@@ -171,7 +171,7 @@ Validasi `PRNT` (blokir cetak):
 | Generic vs customer | Baca generic (`KUNNR` kosong) dan customer (`KUNNR = LIKP-KUNAG`). Merge per MIC. |
 | Override customer | `METHOD`, `KUNNR`, `MAPPING`, `UOM`, `MIC_DESC` selalu menimpa. `LOWER_LIMIT`, `UPPER_LIMIT`, `SEQ_NO` menimpa hanya bila terisi. |
 | MIC khusus customer | Ditambahkan ke daftar. |
-| Mapping kosong | Pesan *"Material COA belum dimapping di ZMAP_COA. Silakan hubungi Tim QA."* lalu `STOP` (seluruh proses berhenti). |
+| Mapping kosong | Pesan *"Material <MATNR> belum ada di Mapping COA (ZQM001). Silakan hubungi Tim QA."* lalu `STOP` (seluruh proses berhenti). |
 | Limit | `ZMAP_COA-LOWER_LIMIT/UPPER_LIMIT` (CHAR20) menimpa limit QAMV bila terisi. |
 | Urutan | `SEQ_NO` menentukan urutan tampil & cetak. |
 
@@ -399,7 +399,7 @@ Aturan khusus:
 |---|---|---|
 | Nomor ODO (Delivery) WAJIB diisi! ... | I | `P_VBELN` kosong |
 | DO tidak ditemukan atau tidak ada item sesuai filter. | S/E | `IT_DATA` kosong |
-| Material COA belum dimapping di ZMAP_COA. Silakan hubungi Tim QA. | S/E + STOP | Mapping kosong |
+| Material <MATNR> belum ada di Mapping COA (ZQM001). Silakan hubungi Tim QA. | S/E + STOP | Mapping kosong |
 | Harap Save perubahan nilai (Preview) terlebih dahulu! | E | EXEC sebelum Save |
 | Pilih 1 ODO! / Tipe film tidak boleh berbeda! | I | EXEC multi DO/material |
 | Nilai MIC tercampur kualitatif dan kuantitatif. Silakan hubungi Tim QA. | I | MIC campur tipe |

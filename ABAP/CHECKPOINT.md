@@ -15,6 +15,10 @@
 ## Log (terbaru di atas)
 
 | Waktu | AI / device | Sub-project | Pekerjaan | Status | Next step |
+| 2026-11-30 | Claude / Linux | COA | IT_ROLL dibuang dari F01 + 2 Smart Form (sandbox); interface ZQMF_COA = PRD sehingga rollback cukup TCODE; regresi 26 DO identik | Selesai di sandbox | Deploy DEV oleh user |
+| 2026-11-30 | Claude / Linux | COA | Batch List pakai tipe lokal (ganti struktur ZQM_COA_DYN_ROLL/HDR), interface 2 Smart Form dibersihkan, sandbox-new; regresi 26 DO identik; Excel/md rilis PRD diperbarui | Selesai di sandbox | Deploy DEV oleh user |
+| 2026-11-30 | Claude / Linux | COA | Excel kebutuhan rilis PRD COA: `subproject/COA/outputs/KEBUTUHAN_RILIS_PRD_COA_20261130.xlsx` | Selesai | Tim isi checklist |
+| 2026-11-30 | Claude / Linux | COA | Dokumen kebutuhan rilis PRD COA (objek, mapping, otorisasi, cutover, rollback) dari source DEV + cek read-only DEV/QA/PRD: `subproject/COA/docs/KEBUTUHAN_RILIS_PRD_COA_20261130.md` | Selesai (dokumen) | Keputusan isi TR; cek KUNNR/MATNR/MIC PRD |
 | 2026-11-26 | Claude / Linux | ABAP_INTERVIEW_STUDY_CASE | IDoc dibangun & diuji penuh di sandbox (03, 53, 51→69→53; bug FM diperbaiki); dokumen digabung ke Word + PDF (docs/export) | Selesai | Review Baginda |
 | 2026-11-25 | Claude / Linux | ABAP_INTERVIEW_STUDY_CASE | Dokumen study case IDoc (07) dan OData (08); ECC tanpa Gateway → OData di S/4; IDoc dibangun dari nol di sandbox | Selesai (dokumen) | Hands-on perlu izin config |
 | 2026-11-25 | Claude / Linux GUI :99 | ABAP_INTERVIEW_STUDY_CASE | Uji GUI sandbox (ALV B/C/D OK, fix filter PO & currency) dan S/4 (syntax 5 OK/3 error field custom, ALV B/D OK, ME23N S/4 dump DDIC); logout keduanya | Selesai | Review Baginda |

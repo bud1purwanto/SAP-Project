@@ -40,7 +40,7 @@ for (const name of names) {
         else lit('*');
       } else if ((mm = l.match(/^\s*SELECT-OPTIONS:?\s+(\w+)\s+FOR\s+([\w-]+)/i))) lit(`RANGES ${mm[1]} FOR ${mm[2]}.`);
       else if ((mm = l.match(/^\s*PARAMETERS:?\s+(\w+)\s+(.*)$/i))) {
-        let rest = mm[2].replace(/AS CHECKBOX/i, 'TYPE C').replace(/DEFAULT\s+'X'/i, "VALUE 'X'").replace(/OBLIGATORY/i, '');
+        let rest = mm[2].replace(/AS CHECKBOX/i, 'TYPE C').replace(/RADIOBUTTON GROUP\s+\w+/i, 'TYPE C').replace(/DEFAULT\s+'X'/i, "VALUE 'X'").replace(/OBLIGATORY/i, '');
         lit(`DATA ${mm[1]} ${rest}`);
       } else if (/^\s*CONTROLS:/i.test(l)) lit('DATA: TCERTI TYPE CXTAB_CONTROL,');
       else if (/^\s*TDETAIL TYPE TABLEVIEW/i.test(l)) lit('      TDETAIL TYPE CXTAB_CONTROL.');

@@ -1,0 +1,352 @@
+{
+ "ZQMI_COA": {
+  "Development AIX": "PROG/ZTRD",
+  "QA": "-",
+  "Production AIX": "-"
+ },
+ "ZQMI_COA_TOP": {
+  "Development AIX": "PROG/ZTRD",
+  "QA": "-",
+  "Production AIX": "-"
+ },
+ "ZQMI_COA_F01": {
+  "Development AIX": "PROG/ZTRD",
+  "QA": "-",
+  "Production AIX": "-"
+ },
+ "ZQMI_COA_F02": {
+  "Development AIX": "PROG/ZTRD",
+  "QA": "-",
+  "Production AIX": "-"
+ },
+ "ZQMI_COA_ALV": {
+  "Development AIX": "PROG/ZTRD",
+  "QA": "-",
+  "Production AIX": "-"
+ },
+ "Z_PROG_INFO": {
+  "Development AIX": "PROG/ZTRD",
+  "QA": "PROG/ZTRD",
+  "Production AIX": "PROG/ZTRD"
+ },
+ "ZMAP_COA_MIC": {
+  "Development AIX": "PROG/ZTRD",
+  "QA": "-",
+  "Production AIX": "-"
+ },
+ "ZMAP_COA_BATCH": {
+  "Development AIX": "PROG/ZTRD",
+  "QA": "-",
+  "Production AIX": "-"
+ },
+ "ZMAP_COA": {
+  "Development AIX": "PROG/ZTRD TABL/ZTRD TRANSP/A dd:20261019 fld:19",
+  "QA": "-",
+  "Production AIX": "-"
+ },
+ "ZMAP_COA_GRP_COL": {
+  "Development AIX": "TABL/ZTRD TRANSP/A dd:20261111 fld:10",
+  "QA": "-",
+  "Production AIX": "-"
+ },
+ "ZMAP_COA_GRP_CST": {
+  "Development AIX": "TABL/ZTRD TRANSP/A dd:20261111 fld:6",
+  "QA": "-",
+  "Production AIX": "-"
+ },
+ "ZLOG_COA": {
+  "Development AIX": "TABL/ZTRD TRANSP/A dd:20261015 fld:16",
+  "QA": "-",
+  "Production AIX": "-"
+ },
+ "ZQM_COA_CUST_COL": {
+  "Development AIX": "TABL/ZTRD TRANSP/A dd:20260916 fld:7",
+  "QA": "-",
+  "Production AIX": "-"
+ },
+ "ZMAP_TYPE": {
+  "Development AIX": "PROG/ZTRD TABL/ZTRD TRANSP/A dd:20250925 fld:19",
+  "QA": "PROG/ZTRD TABL/ZTRD TRANSP/A dd:20250929 fld:19",
+  "Production AIX": "PROG/ZTRD TABL/ZTRD TRANSP/A dd:20251007 fld:19"
+ },
+ "ZPROGINFO": {
+  "Development AIX": "TABL/ZTRD TRANSP/C dd:20120910 fld:4",
+  "QA": "TABL/ZTRD TRANSP/C dd:20120829 fld:4",
+  "Production AIX": "TABL/ZTRD TRANSP/C dd:20121120 fld:4"
+ },
+ "ZBATCHISTORY": {
+  "Development AIX": "TABL/ZTRD TRANSP/A dd:20121229 fld:34",
+  "QA": "TABL/ZTRD TRANSP/A dd:20121229 fld:34",
+  "Production AIX": "TABL/ZTRD TRANSP/A dd:20121229 fld:34"
+ },
+ "ZPALLETR": {
+  "Development AIX": "TABL/ZTRD TRANSP/A dd:20260318 fld:31",
+  "QA": "TABL/ZTRD TRANSP/A dd:20260607 fld:31",
+  "Production AIX": "TABL/ZTRD TRANSP/A dd:20260611 fld:31"
+ },
+ "ZHMS": {
+  "Development AIX": "TABL/ZTRD TRANSP/A dd:20121015 fld:5",
+  "QA": "TABL/ZTRD TRANSP/A dd:20130102 fld:5",
+  "Production AIX": "TABL/ZTRD TRANSP/A dd:20130102 fld:5"
+ },
+ "ZQMSAP": {
+  "Development AIX": "TABL/ZTRD INTTAB/ dd:20201026 fld:28",
+  "QA": "TABL/ZTRD INTTAB/ dd:20201102 fld:28",
+  "Production AIX": "TABL/ZTRD INTTAB/ dd:20201103 fld:28"
+ },
+ "ZQM_GET_BATCH_SR": {
+  "Development AIX": "TABL/ZTRD INTTAB/ dd:20251006 fld:14",
+  "QA": "TABL/ZTRD INTTAB/ dd:20251027 fld:14",
+  "Production AIX": "TABL/ZTRD INTTAB/ dd:20251215 fld:14"
+ },
+ "ZQM_COA_DYN_ROLL": {
+  "Development AIX": "TABL/ZTRD INTTAB/ dd:20260818 fld:14",
+  "QA": "-",
+  "Production AIX": "-"
+ },
+ "ZQM_COA_DYN_HDR": {
+  "Development AIX": "TABL/ZTRD INTTAB/ dd:20260818 fld:14",
+  "QA": "-",
+  "Production AIX": "-"
+ },
+ "ZQM_GET_BATCH_JR_BY_SR": {
+  "Development AIX": " FUNC:SAPLZBARRIER",
+  "QA": " FUNC:SAPLZBARRIER",
+  "Production AIX": " FUNC:SAPLZBARRIER"
+ },
+ "ZQM_GET_BATCH_SR_BY_JR": {
+  "Development AIX": " FUNC:SAPLZBARRIER",
+  "QA": " FUNC:SAPLZBARRIER",
+  "Production AIX": " FUNC:SAPLZBARRIER"
+ },
+ "Z_GET_PRODUCTION_DATE": {
+  "Development AIX": " FUNC:SAPLZTRIAS",
+  "QA": " FUNC:SAPLZTRIAS",
+  "Production AIX": " FUNC:SAPLZTRIAS"
+ },
+ "ZBC_DOWNLOAD_TEMPLATE": {
+  "Development AIX": " FUNC:SAPLZABAP",
+  "QA": " FUNC:SAPLZABAP",
+  "Production AIX": " FUNC:SAPLZABAP"
+ },
+ "ZQMF_COA": {
+  "Development AIX": "SSFO/ZTRD SSST/ZTRD sf:20290114/TRSTDEV",
+  "QA": "SSFO/ZTRD SSST/ZTRD sf:20180920/TRSTDEV",
+  "Production AIX": "SSFO/ZTRD SSST/ZTRD sf:20190406/TRSTDEV"
+ },
+ "ZQMF_COA_BATCH": {
+  "Development AIX": "SSFO/ZTRD sf:20290114/TRSTDEV",
+  "QA": "-",
+  "Production AIX": "-"
+ },
+ "ZQMF_COA_EXPORT": {
+  "Development AIX": "SSFO/ZTRD sf:20290114/TRSTDEV",
+  "QA": "-",
+  "Production AIX": "-"
+ },
+ "ZQMF_COA_BATCH_POTRAIT": {
+  "Development AIX": "-",
+  "QA": "-",
+  "Production AIX": "-"
+ },
+ "ZQMF_COA_BATCH_LANDSCAPE": {
+  "Development AIX": "-",
+  "QA": "-",
+  "Production AIX": "-"
+ },
+ "ZQM001": {
+  "Development AIX": "TABL/ZTRD TRAN/ZTRD TRANSP/A dd:20260928 fld:9 ->ZMAP_COA",
+  "QA": "TABL/ZTRD TRANSP/A dd:20121022 fld:9",
+  "Production AIX": "TABL/ZTRD TRANSP/A dd:20121120 fld:9"
+ },
+ "ZQM002": {
+  "Development AIX": "TRAN/ZTRD ->ZQMI_COA",
+  "QA": "TRAN/ZTRD ->ZQMI_CERTIFICATE",
+  "Production AIX": "TRAN/ZTRD ->ZQMI_CERTIFICATE"
+ },
+ "ZQM003": {
+  "Development AIX": "TRAN/ZTRD ->ZQMI_COA",
+  "QA": "-",
+  "Production AIX": "-"
+ },
+ "ZQM004": {
+  "Development AIX": "TRAN/ZTRD ->ZQMI_PENDING_BARRIER",
+  "QA": "-",
+  "Production AIX": "-"
+ },
+ "ZQM005": {
+  "Development AIX": "TRAN/ZTRD ->ZQMI_PROP_SELECT",
+  "QA": "TRAN/ZTRD ->ZQMI_PROP_SELECT",
+  "Production AIX": "TRAN/ZTRD ->ZQMI_PROP_SELECT"
+ },
+ "ZEQM015": {
+  "Development AIX": "TRAN/ZTRD ->ZQMR_TRACEABILITY_TTE",
+  "QA": "TRAN/ZTRD ->ZQMR_TRACEABILITY_TTE",
+  "Production AIX": "TRAN/ZTRD ->ZQMR_TRACEABILITY_TTE"
+ },
+ "ZQMI_CERTIFICATE": {
+  "Development AIX": "PROG/ZTRD",
+  "QA": "PROG/ZTRD",
+  "Production AIX": "PROG/ZTRD"
+ },
+ "ZQMI_PENDING_BARRIER": {
+  "Development AIX": "PROG/ZTRD",
+  "QA": "-",
+  "Production AIX": "-"
+ },
+ "ZCOA_DIR": {
+  "Development AIX": "-",
+  "QA": "-",
+  "Production AIX": "-"
+ },
+ "PARAM ZCOA_DIR": {
+  "Development AIX": "-",
+  "QA": "-",
+  "Production AIX": "-"
+ },
+ "TEXTID VBBK/Z101": {
+  "Development AIX": "ada",
+  "QA": "ada",
+  "Production AIX": "ada"
+ },
+ "CHAR ZZCODE": {
+  "Development AIX": "CHAR 3",
+  "QA": "CHAR 3",
+  "Production AIX": "CHAR 3"
+ },
+ "CHAR ZZALIAS": {
+  "Development AIX": "CHAR 30",
+  "QA": "CHAR 30",
+  "Production AIX": "CHAR 30"
+ },
+ "CHAR ZZTYPE": {
+  "Development AIX": "CHAR 6",
+  "QA": "CHAR 6",
+  "Production AIX": "CHAR 6"
+ },
+ "CHAR ZZTHICKNESS": {
+  "Development AIX": "NUM 5",
+  "QA": "NUM 5",
+  "Production AIX": "NUM 5"
+ },
+ "CHAR ZZGRAMMAGE": {
+  "Development AIX": "NUM 5",
+  "QA": "NUM 5",
+  "Production AIX": "NUM 5"
+ },
+ "CHAR ZZCORE": {
+  "Development AIX": "CHAR 1",
+  "QA": "CHAR 1",
+  "Production AIX": "CHAR 1"
+ },
+ "CHAR ZZSPLICE-1": {
+  "Development AIX": "NUM 7",
+  "QA": "NUM 7",
+  "Production AIX": "NUM 7"
+ },
+ "CHAR ZZSPLICE-2": {
+  "Development AIX": "NUM 7",
+  "QA": "NUM 7",
+  "Production AIX": "NUM 7"
+ },
+ "CHAR ZZSPLICE-3": {
+  "Development AIX": "NUM 7",
+  "QA": "NUM 7",
+  "Production AIX": "NUM 7"
+ },
+ "CHAR ZZEXPIREDLIVE": {
+  "Development AIX": "NUM 3",
+  "QA": "NUM 3",
+  "Production AIX": "NUM 3"
+ },
+ "CHAR ZZNOMORROLL": {
+  "Development AIX": "CHAR 30",
+  "QA": "CHAR 30",
+  "Production AIX": "CHAR 30"
+ },
+ "CHAR ZZWIDTH": {
+  "Development AIX": "NUM 5",
+  "QA": "NUM 5",
+  "Production AIX": "NUM 5"
+ },
+ "CHAR ZZLENGTH": {
+  "Development AIX": "NUM 7",
+  "QA": "NUM 7",
+  "Production AIX": "NUM 7"
+ },
+ "CHAR ZZPRODLINE": {
+  "Development AIX": "CHAR 2",
+  "QA": "CHAR 2",
+  "Production AIX": "CHAR 2"
+ },
+ "INSPTYPE Z02": {
+  "Development AIX": "ada",
+  "QA": "ada",
+  "Production AIX": "ada"
+ },
+ "INSPTYPE Z03": {
+  "Development AIX": "ada",
+  "QA": "ada",
+  "Production AIX": "ada"
+ },
+ "INSPTYPE Z04": {
+  "Development AIX": "ada",
+  "QA": "ada",
+  "Production AIX": "ada"
+ },
+ "DLVTYPE ZELF": {
+  "Development AIX": "ada",
+  "QA": "ada",
+  "Production AIX": "ada"
+ },
+ "DLVTYPE ZDLF": {
+  "Development AIX": "ada",
+  "QA": "ada",
+  "Production AIX": "ada"
+ },
+ "ZMAP_TYPE ZQMI_C*": {
+  "Development AIX": "-",
+  "QA": "-",
+  "Production AIX": "-"
+ },
+ "ZPROGINFO ZQMI_C*": {
+  "Development AIX": "-",
+  "QA": "-",
+  "Production AIX": "-"
+ },
+ "ROWS ZMAP_COA": {
+  "Development AIX": "n/a",
+  "QA": "n/a",
+  "Production AIX": "n/a"
+ },
+ "ROWS ZMAP_COA_GRP_COL": {
+  "Development AIX": 49,
+  "QA": "n/a",
+  "Production AIX": "n/a"
+ },
+ "ROWS ZMAP_COA_GRP_CST": {
+  "Development AIX": 60,
+  "QA": "n/a",
+  "Production AIX": "n/a"
+ },
+ "ROWS ZLOG_COA": {
+  "Development AIX": "n/a",
+  "QA": "n/a",
+  "Production AIX": "n/a"
+ },
+ "ROWS ZQM_COA_CUST_COL": {
+  "Development AIX": 788,
+  "QA": "n/a",
+  "Production AIX": "n/a"
+ },
+ "INDX ZC COAEXP_*": {
+  "Development AIX": 1,
+  "QA": 0,
+  "Production AIX": 0
+ },
+ "VARIANT ZQMI_COA": {
+  "Development AIX": "DO TESTING,REPORT",
+  "QA": "-",
+  "Production AIX": "-"
+ }
+}
