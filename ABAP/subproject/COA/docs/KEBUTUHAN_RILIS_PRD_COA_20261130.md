@@ -10,6 +10,8 @@ Dibuat 30 Nov 2026. Dasar analisa:
 
 ---
 
+> **Pembagian CR (1 Des 2026):** urutan import 1 Barrier TRDK924965 → 2 Tabel (CR baru) → 3 Master data/program mapping (CR baru) → 4 Print & Report COA TRDK924626. Detail objek per CR: `PEMBAGIAN_CR_COA_20261201.md`.
+
 ## 0. Ringkasan
 
 | Kelompok | Jumlah | Keterangan |
@@ -18,7 +20,7 @@ Dibuat 30 Nov 2026. Dasar analisa:
 | Objek PRD yang tertimpa | 4 | Smart Form + style ZQMF_COA, TCODE ZQM002, program menu ZMAP_GLOBAL (§2.2) |
 | Objek di TR yang perlu diputuskan / dikeluarkan | 7 | §3 |
 | Objek pendukung yang sudah ada di PRD dan identik | 14 | Tidak perlu transport (§4) |
-| Tabel mapping yang harus diisi di PRD | 3 | ZMAP_COA, ZMAP_COA_GRP_COL, ZMAP_COA_GRP_CST lewat ZQM001 (§6) |
+| Tabel mapping yang harus diisi di PRD | 3 | ZMAP_COA lewat ZQM001A; ZMAP_COA_GRP_* dan ZMAP_COA_HDR_* lewat ZQM001B (§6) |
 | Konfigurasi/master standar prasyarat | semua ada | Karakteristik batch, inspection type, delivery type, text ID, printer (§5) |
 
 Status QA hari ini: **objek COA belum ada di QA** (TR belum diimport). Jalur: DEV → QA (UAT/EUT) → PRD.
@@ -47,7 +49,7 @@ Status QA hari ini: **objek COA belum ada di QA** (TR belum diimport). Jalur: DE
 | 3 | PROG (include) | `ZQMI_COA_F01` | Logika utama: genealogi lot JR/SR, alias, TTA, header export INDX, Batch List Excel | ✅ |
 | 4 | PROG (include) | `ZQMI_COA_F02` | Layar 0100/0200, edit value → ZLOG_COA, BDC QA12 | ✅ |
 | 5 | PROG (include) | `ZQMI_COA_ALV` | Report ALV ZQM003 | ✅ |
-| 6 | PROG | `ZMAP_COA` | Menu dispatcher ZQM001 (MIC / Batch List) | ✅ |
+| 6 | PROG | `ZMAP_COA` | Menu ZQM001B (Batch List / Header COA); pilihan MIC disembunyikan di ZQM001B (1 Des) | ✅ |
 | 7 | PROG | `ZMAP_COA_MIC` | Maintain + upload mapping MIC → tabel ZMAP_COA (dynpro 0100, 1000) | ✅ |
 | 8 | PROG | `ZMAP_COA_BATCH` | Maintain mapping kolom Batch List per group (dynpro 9000) | ✅ |
 | 9 | TABL | `ZMAP_COA` | Mapping MIC per material/customer. **Client-independent** (tanpa MANDT), delivery class A, APPL0 | ✅ |
@@ -55,7 +57,7 @@ Status QA hari ini: **objek COA belum ada di QA** (TR belum diimport). Jalur: DE
 | 11 | TABL | `ZMAP_COA_GRP_CST` | Customer → group Batch List (client-dependent) | ✅ |
 | 12 | TABL | `ZLOG_COA` | Log edit value COA. **Client-independent**, APPL1 | ✅ |
 | 13 | SSFO | `ZQMF_COA_EXPORT` | Form COA export (DO `ZELF`), versi 5 baris header dinamis `%TEMPLATE_MAIN_01..05` | ✅ |
-| 14 | TRAN | `ZQM001` → ZMAP_COA, `ZQM003` → ZQMI_COA | TCODE baru. Catatan: di PRD sudah ada **tabel** bernama ZQM001 (2012), beda tipe objek, tidak bentrok | ✅ |
+| 14 | TRAN | `ZQM001A` → ZMAP_COA_MIC, `ZQM001B` → ZMAP_COA, `ZQM003` → ZQMI_COA | TCODE baru (1 Des: ZQM001 dipecah per otorisasi, ZQM001 tidak dibawa ke PRD). Catatan: di PRD sudah ada **tabel** bernama ZQM001 (2012), beda tipe objek, tidak bentrok | ✅ |
 
 Struktur DDIC `ZQM_COA_DYN_ROLL` / `ZQM_COA_DYN_HDR` tidak perlu lagi sejak 30 Nov (lihat §3), dengan syarat versi sandbox 30 Nov sudah di-deploy ke DEV sebelum release.
 
@@ -92,7 +94,7 @@ Dicek 30 Nov. Struktur field (hash DD03L) dan source FM (hash) **sama persis** d
 | FM (FG ZBARRIER) | `ZQM_GET_BATCH_JR_BY_SR` | Genealogi SR → JR |
 | FM (FG ZBARRIER) | `ZQM_GET_BATCH_SR_BY_JR` | Genealogi JR → SR |
 | FM (FG ZTRIAS) | `Z_GET_PRODUCTION_DATE` | Tanggal produksi batch |
-| FM (FG ZABAP) | `ZBC_DOWNLOAD_TEMPLATE` | Download template upload ZQM001 |
+| FM (FG ZABAP) | `ZBC_DOWNLOAD_TEMPLATE` | Download template upload ZQM001A (file tetap `ZQM001.xlsx`) |
 | Struktur | `ZQMSAP` (28 field), `ZQM_GET_BATCH_SR` (14 field) | Tipe field di ZQMI_COA_TOP, hasil FM |
 | Tabel | `ZBATCHISTORY` | Change grade (batch lama ↔ baru) |
 | Tabel | `ZPALLETR`, `ZHMS` | Pallet ID / Lot Gudang Garam |
@@ -127,9 +129,9 @@ Isi mapping disiapkan dan diisi tim setelah transport masuk PRD.
 
 | Tabel | Isi | TCODE |
 |:--|:--|:--|
-| `ZMAP_COA` | Mapping MIC per material/customer | **ZQM001** → pilih *MIC* |
-| `ZMAP_COA_GRP_COL` | Kolom Batch List per group | **ZQM001** → pilih *Batch List* |
-| `ZMAP_COA_GRP_CST` | Customer → group Batch List | **ZQM001** → pilih *Batch List* |
+| `ZMAP_COA` | Mapping MIC per material/customer | **ZQM001A** |
+| `ZMAP_COA_GRP_COL` | Kolom Batch List per group | **ZQM001B** → pilih *Batch List* |
+| `ZMAP_COA_GRP_CST` | Customer → group Batch List | **ZQM001B** → pilih *Batch List* |
 | `ZLOG_COA` | Log edit value | Tidak diisi, terisi sendiri dari ZQM002 |
 | `INDX(ZC)` | Centangan header export per customer | Tidak diisi, terisi sendiri saat cetak |
 
@@ -146,7 +148,7 @@ Pengingat:
 Role PRD yang sudah punya ZQM002 (AGR_1251, S_TCODE): ZTA_QM_COORDINATOR_1, ZTA_QM_DELIVERY_KR_1, ZTS_QM_COORDINATOR_1, ZTS_QM_DELIVERY_KR_1, ZTS_QM_DELIVERY_WR_1, ZTS_QM_REP_COORDINATOR, ZUN_QM_COORDINATOR_1.
 
 - [ ] Tambah **ZQM003** (ALV) ke role yang sama dengan ZQM002 (keputusan user 30 Nov: ZQM002 dan ZQM003 sama).
-- [ ] **ZQM001** (maintain mapping): awal go-live dipegang **IT**; isi mapping tetap di-upload oleh user (keputusan user 30 Nov). Tentukan apakah upload dilakukan user dengan akses ZQM001 sendiri atau IT yang mengunggah file dari user. Menulis ke ZMAP_COA yang client-independent.
+- [ ] **ZQM001A** (Mapping COA, role QA Staff) dan **ZQM001B** (Mapping Batch List & Header COA, role QA Delivery), ZQM004 role QA Lab. ZQM001 dipecah 1 Des karena beda otorisasi. Awal go-live dipegang **IT**; isi mapping tetap di-upload oleh user (keputusan user 30 Nov). Tentukan apakah upload dilakukan user dengan akses ZQM001 sendiri atau IT yang mengunggah file dari user. Menulis ke ZMAP_COA yang client-independent.
 - [ ] Program tidak punya AUTHORITY-CHECK sendiri; kontrol akses hanya lewat S_TCODE.
 - [ ] Perubahan role lewat PFCG di DEV → transport (urusan Basis/security).
 
@@ -162,8 +164,8 @@ Role PRD yang sudah punya ZQM002 (AGR_1251, S_TCODE): ZTA_QM_COORDINATOR_1, ZTA_
 - [ ] 5. Siapkan TR role (§7).
 - [ ] 6. Jadwalkan import PRD di luar jam cetak COA; umumkan ke user ZQM002 bahwa layar berganti.
 - [ ] 7. Import TRDK924626 (+ TR role) ke TRP. Log RC ≤ 4.
-- [ ] 8. Cek PRD: SE38 ZQMI_COA aktif, SE11 4 tabel aktif, SMARTFORMS ZQMF_COA & ZQMF_COA_EXPORT aktif (FM ter-generate), SE93 ZQM002/ZQM003 → ZQMI_COA, ZQM001 → ZMAP_COA.
-- [ ] 9. Tim isi mapping lewat ZQM001 (MIC lalu Batch List).
+- [ ] 8. Cek PRD: SE38 ZQMI_COA aktif, SE11 4 tabel aktif, SMARTFORMS ZQMF_COA & ZQMF_COA_EXPORT aktif (FM ter-generate), SE93 ZQM002/ZQM003 → ZQMI_COA, ZQM001A → ZMAP_COA_MIC, ZQM001B → ZMAP_COA.
+- [ ] 9. Tim isi mapping lewat ZQM001A (MIC), lalu ZQM001B (Batch List, Header COA).
 - [ ] 10. Smoke test §9.
 
 ---
@@ -185,7 +187,7 @@ Role PRD yang sudah punya ZQM002 (AGR_1251, S_TCODE): ZTA_QM_COORDINATOR_1, ZTA_
 |:--|:--|
 | ZQMI_COA bermasalah di PRD | Kembalikan TCODE **ZQM002 → ZQMI_CERTIFICATE** (SE93 di DEV + TR darurat, atau prosedur Basis). Program lama tidak tersentuh transport ini |
 | Smart Form ZQMF_COA | Sejak 30 Nov interface ZQMF_COA sama persis dengan PRD (FUPARAREF: COMPANYTXT, CUSTOMER, DELIVERY, PRODUCT, QUANTITY, WIDTH, IT_QAMV), jadi ZQMI_CERTIFICATE tetap jalan dengan form baru. Bila perlu layout lama, pakai backup XML PRD |
-| Mapping salah | Perbaiki lewat ZQM001; tabel Z, tidak menyentuh data standar |
+| Mapping salah | Perbaiki lewat ZQM001A / ZQM001B; tabel Z, tidak menyentuh data standar |
 | Objek baru lain | Dibiarkan (tidak dipakai bila ZQM002 dikembalikan) |
 
 - [ ] Sebelum import: download XML ZQMF_COA dari PRD sebagai backup (cadangan layout lama).

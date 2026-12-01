@@ -18,7 +18,7 @@ Request **TRDK924626** (owner TRSTDEV, target **TRQ**, status *modifiable*), tas
 | LIMU TABT | ZQM_COA_CUST_COL (hanya setting teknis, TABL-nya tidak ikut) | TABL belum ada |
 | SSFO/SSST | ZQMF_COA (+ style) | ada, versi 2018 → tertimpa |
 | SSFO | ZQMF_COA_EXPORT | belum ada |
-| TRAN | ZQM001, ZQM002, ZQM003, ZQM004 | ZQM002 ada (menunjuk ZQMI_CERTIFICATE), lainnya belum |
+| TRAN | ZQM001A, ZQM001B, ZQM002, ZQM003, ZQM004 (ZQM001 dipecah 1 Des) | ZQM002 ada (menunjuk ZQMI_CERTIFICATE), lainnya belum |
 | VARX | ZQMI_COAREPORT | — |
 
 ## B. Objek yang dipakai program tapi BELUM masuk TRDK924626
@@ -40,7 +40,7 @@ Sudah ada di QA dan tidak perlu ditransport (dicek): ZBATCHISTORY, ZPROGINFO, ZM
 - [ ] 3. Release task TRDK924627, lalu release request TRDK924626.
 - [ ] 4. Import ke TRQ (STMS), cek log RC ≤ 4.
 - [ ] 5. Di QA: SE38 ZQMI_COA → syntax check / generate OK. SE11 tabel COA aktif.
-- [ ] 6. SE93: ZQM002 → ZQMI_COA (bukan ZQMI_CERTIFICATE), ZQM001 → ZMAP_COA, ZQM003 → ZQMI_COA.
+- [ ] 6. SE93: ZQM002 → ZQMI_COA (bukan ZQMI_CERTIFICATE), ZQM001A → ZMAP_COA_MIC, ZQM001B → ZMAP_COA, ZQM003 → ZQMI_COA.
 - [ ] 7. SMARTFORMS: ZQMF_COA, ZQMF_COA_BATCH, ZQMF_COA_EXPORT aktif (generate FM).
 
 ## D. Isi tabel (delivery class A, tidak ikut transport)
@@ -58,7 +58,7 @@ Sudah ada di QA dan tidak perlu ditransport (dicek): ZBATCHISTORY, ZPROGINFO, ZM
 
 ## E. Otorisasi & sistem
 
-- [ ] User uji (TRSTDEV / user tester) di QA 320 punya akses ZQM001/ZQM002/ZQM003/ZQM005, VA01, VL01N/VL02N, QE51N, MSC2N.
+- [ ] User uji (TRSTDEV / user tester) di QA 320 punya akses ZQM001A/ZQM001B/ZQM002/ZQM003/ZQM004/ZQM005, VA01, VL01N/VL02N, QE51N, MSC2N.
 - [ ] Konfirmasi UAT/EUT di client 320 (bukan 360).
 - [ ] Koneksi SAP GUI "QA" di server :99 bisa login client 320.
 

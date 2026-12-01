@@ -1,0 +1,51 @@
+== ZMAP_COA_GRP_COL 
+MANDT|COA_GRP|FIELD_NAME|FIELD_LABEL|SEQ_NO|COL_SIZE|ACTIVE|AENAM|AEDAT|AEZET
+130|DOM-03              |DO_NUMBER                     |DO Number                               |01|S|X|TRSTDEV     |20261201|090213
+130|DOM-03              |ROLL_NUMBER                   |Roll Number                             |02|L|X|TRST-AISYAH |20261124|100056
+130|DOM-03              |BATCH_NUMBER                  |Batch Number                            |03|S|X|TRSTDEV     |20261201|090213
+130|DOM-03              |WIDTH                         |Width                                   |04|S|X|TRSTDEV     |20261201|090213
+130|DOM-03              |LENGTH                        |Length                                  |05|S|X|TRSTDEV     |20261201|090213
+130|DOM-03              |PRODUCTION_DATE               |Production Date                         |06|S|X|TRSTDEV     |20261201|090213
+130|DOM-01              |BATCH_NUMBER                  |Batch Number                            |03|S|X|TRSTDEV     |20261201|090213
+130|DOM-01              |EXPIRED_DATE                  |Expired Date                            |07|S|X|TRSTDEV     |20261201|090213
+130|DOM-01              |LENGTH                        |length (m)                              |05|S|X|TRSTDEV     |20261201|090213
+130|DOM-01              |PRODUCTION_DATE               |Production Date                         |08|S|X|TRSTDEV     |20261201|090213
+130|DOM-01              |ROLL_NUMBER                   |Roll Number                             |02|L|X|TRSTDEV     |20290611|141809
+130|DOM-01              |TYPE                          |Type                                    |01|S|X|TRSTDEV     |20290611|141809
+130|DOM-01              |WEIGHT_PER_ROL                |Weight per rol (kg)                     |06|S|X|TRSTDEV     |20261201|090213
+130|DOM-01              |WIDTH                         |Width (mm)                              |04|S|X|TRSTDEV     |20261201|090213
+130|DOM-02              |DO_NUMBER                     |DO Number                               |01|S|X|TRSTDEV     |20261201|090213
+130|DOM-02              |EXPIRED_DATE                  |Expired Date                            |10|S|X|TRSTDEV     |20261201|090213
+130|DOM-02              |GG_PART_NUMBER                |GG Part Number (OPR)                    |09|L|X|TRSTDEV     |20290611|141809
+130|DOM-02              |HU_NUMBER                     |HU Number                               |03|S|X|TRSTDEV     |20261201|090213
+130|DOM-02              |LENGTH                        |Length                                  |07|S|X|TRSTDEV     |20261201|090213
+130|DOM-02              |PO_NUMBER                     |PO Number                               |02|L|X|TRSTDEV     |20290611|141809
+130|DOM-02              |PRODUCTION_DATE               |Production Date                         |11|S|X|TRSTDEV     |20261201|090213
+130|DOM-02              |ROLL_NUMBER                   |Roll Number                             |05|L|X|TRSTDEV     |20290611|141809
+130|DOM-02              |TYPE                          |Type                                    |04|S|X|TRSTDEV     |20290611|141809
+130|DOM-02              |WEIGHT_PER_ROL                |Weight per rol                          |08|S|X|TRSTDEV     |20261201|090213
+130|DOM-02              |WIDTH                         |Width                                   |06|S|X|TRSTDEV     |20261201|090213
+130|DOM-G               |LENGTH                        |Length                                  |05|S|X|TRSTDEV     |20261201|090213
+130|DOM-G               |ROLL_NUMBER                   |Roll Number                             |03|L|X|TRSTDEV     |20290611|141809
+130|DOM-G               |TYPE                          |Type                                    |02|S|X|TRSTDEV     |20290611|141809
+130|DOM-G               |WEIGHT_PER_ROL                |Weight Per Roll                         |06|S|X|TRSTDEV     |20261201|090213
+130|DOM-G               |WIDTH                         |Width                                   |04|S|X|TRSTDEV     |20261201|090213
+130|EXP-01              |BATCH_NUMBER                  |Batch Number                            |04|S|X|TRSTDEV     |20261201|090213
+130|EXP-01              |JOINT                         |Joint                                   |08|S|X|TRSTDEV     |20290611|143247
+130|EXP-01              |LENGTH                        |Length                                  |06|S|X|TRSTDEV     |20261201|090213
+130|EXP-01              |NO_PALET                      |No Palet                                |01|S|X|TRSTDEV     |20261201|090213
+130|EXP-01              |NUMBER_OF_JOINT               |Number of Joint (Splice)                |09|S|X|TRSTDEV     |20290611|143247
+130|EXP-01              |ROLL_NUMBER                   |Roll Number                             |03|L|X|TRSTDEV     |20290611|143247
+130|EXP-01              |TOTAL_ROLL                    |Total Rol                               |10|S|X|TRSTDEV     |20261201|090213
+130|EXP-01              |TOTAL_WEIGHT_PALET            |Total Weight per palet                  |11|S|X|TRSTDEV     |20261201|090213
+130|EXP-01              |TYPE                          |Type                                    |02|S|X|TRSTDEV     |20290611|143247
+130|EXP-01              |WEIGHT_PER_ROL                |Weight per rol                          |07|S|X|TRSTDEV     |20261201|090213
+130|EXP-01              |WIDTH                         |Width                                   |05|S|X|TRSTDEV     |20261201|090213
+130|EXP-G               |BATCH_NUMBER                  |Batch Number                            |05|S|X|TRSTDEV     |20261201|090213
+130|EXP-G               |HU_NUMBER                     |HU Number                               |03|S|X|TRSTDEV     |20261201|090213
+130|EXP-G               |LENGTH                        |Length                                  |07|S|X|TRSTDEV     |20261201|090213
+130|EXP-G               |NO_PALET                      |No Palet                                |01|S|X|TRSTDEV     |20261201|090213
+130|EXP-G               |ROLL_NUMBER                   |Roll Number                             |04|L|X|TRSTDEV     |20290611|143247
+130|EXP-G               |TYPE                          |Type                                    |02|S|X|TRSTDEV     |20290611|143247
+130|EXP-G               |WIDTH                         |Width                                   |06|S|X|TRSTDEV     |20261201|090213
+130|DOM-G               |HU_NUMBER                     |HU Number                               |01|S|X|TRSTDEV     |20261201|090213

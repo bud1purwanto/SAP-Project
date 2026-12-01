@@ -3,6 +3,14 @@
 ## Terakhir Dikerjakan
 | Atribut | Isi |
 |---|---|
+| Waktu | 2026-12-01 |
+| Pekerjaan | Ubah validasi selection screen `ZQM004` (`ZQMI_PENDING_BARRIER`, `SCREEN 3000` `CRET`) agar hanya **Batch SR** (`V_CHARGS`) yang required, sedangkan tanggal (`S_GSTRP`) opsional |
+| Status | Patched & pushed ke `sandbox-new` (TRS) via `Z_RFC_PROGRAM_UPDATE`, `GENERATE_OK`, TRS = lokal (`src/ZQMI_PENDING_BARRIER.abap`). Belum ke DEV (oleh user) |
+| Backup | `outputs/ZQMI_PENDING_BARRIER_sandbox_new_TRS_20261201.abap` |
+
+## Sebelumnya (26 Nov)
+| Atribut | Isi |
+|---|---|
 | Waktu | 2026-11-26 |
 | Pekerjaan | Analisa laporan tester: NCR approval "hilang" di ZQM004 setelah update WVTR/OTR (DEV, batch SRRPAI/0000407498) |
 | Temuan | Approval TIDAK terhapus di ZLOG_BARRIER (guard v8 jalan). `GET_JUDGEMENT` mengabaikan baris jika UD R/C/L lebih baru dari CPUDT/CPUTM baris → tampil kosong, dan `GET_SHIPMENT` menimpa CANBESHIP=X. Direproduksi read-only di DEV |

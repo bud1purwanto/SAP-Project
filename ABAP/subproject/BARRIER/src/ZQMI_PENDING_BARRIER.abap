@@ -1,5 +1,5 @@
 *&---------------------------------------------------------------------*
-*& Program   : ZQMI_BARRIER_INSP_LIST_TRIAS                            *
+*& Program    : ZQMI_PENDING_BARRIER                                   *
 *& Author     : Budi Purwanto                                          *
 *& Company    : PT. Trias Sentosa, Tbk                                 *
 *& Date       : 11-06-2026                                             *
@@ -470,8 +470,8 @@ AT SELECTION-SCREEN.
         WHEN 'CBAC'.
           CALL SELECTION-SCREEN 1000 .
         WHEN 'CRET'.
-          IF S_GSTRP IS INITIAL AND V_CHARGS IS INITIAL.
-            MESSAGE 'Please input Inspection Date or Batch SR !!' TYPE 'I'.
+          IF V_CHARGS IS INITIAL.
+            MESSAGE 'Please input Batch SR !!' TYPE 'I'.
             LEAVE TO SCREEN 3000.
           ENDIF.
           CLEAR : S_GSTRTP.
@@ -4345,3 +4345,4 @@ FORM RESULT_RECORDING_DELETE USING P_NIK.
     ENDIF.
   ENDLOOP.
 ENDFORM.                    "RESULT_RECORDING_DELETE
+

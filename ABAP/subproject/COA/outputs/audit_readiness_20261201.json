@@ -1,0 +1,304 @@
+{
+  "programs": {
+    "ZQMI_COA": {
+      "sbx": {
+        "lines": 19,
+        "hash": "a1f29dbc7072"
+      },
+      "dev": {
+        "lines": 19,
+        "hash": "a1f29dbc7072"
+      },
+      "qa": {
+        "lines": 0,
+        "hash": "-"
+      },
+      "sbx_eq_dev": true,
+      "dev_eq_qa": false
+    },
+    "ZQMI_COA_TOP": {
+      "sbx": {
+        "lines": 564,
+        "hash": "131fb24695ca"
+      },
+      "dev": {
+        "lines": 564,
+        "hash": "131fb24695ca"
+      },
+      "qa": {
+        "lines": 0,
+        "hash": "-"
+      },
+      "sbx_eq_dev": true,
+      "dev_eq_qa": false
+    },
+    "ZQMI_COA_F01": {
+      "sbx": {
+        "lines": 7019,
+        "hash": "619d7032e46b"
+      },
+      "dev": {
+        "lines": 7019,
+        "hash": "619d7032e46b"
+      },
+      "qa": {
+        "lines": 0,
+        "hash": "-"
+      },
+      "sbx_eq_dev": true,
+      "dev_eq_qa": false
+    },
+    "ZQMI_COA_F02": {
+      "sbx": {
+        "lines": 1189,
+        "hash": "fc24ddea584b"
+      },
+      "dev": {
+        "lines": 1189,
+        "hash": "fc24ddea584b"
+      },
+      "qa": {
+        "lines": 0,
+        "hash": "-"
+      },
+      "sbx_eq_dev": true,
+      "dev_eq_qa": false
+    },
+    "ZQMI_COA_ALV": {
+      "sbx": {
+        "lines": 602,
+        "hash": "5c0c0f7253b0"
+      },
+      "dev": {
+        "lines": 602,
+        "hash": "5c0c0f7253b0"
+      },
+      "qa": {
+        "lines": 0,
+        "hash": "-"
+      },
+      "sbx_eq_dev": true,
+      "dev_eq_qa": false
+    },
+    "ZMAP_COA": {
+      "sbx": {
+        "lines": 49,
+        "hash": "d7505c77558a"
+      },
+      "dev": {
+        "lines": 49,
+        "hash": "d7505c77558a"
+      },
+      "qa": {
+        "lines": 0,
+        "hash": "-"
+      },
+      "sbx_eq_dev": true,
+      "dev_eq_qa": false
+    },
+    "ZMAP_COA_MIC": {
+      "sbx": {
+        "lines": 1571,
+        "hash": "f4dce82ce0a8"
+      },
+      "dev": {
+        "lines": 1571,
+        "hash": "f4dce82ce0a8"
+      },
+      "qa": {
+        "lines": 0,
+        "hash": "-"
+      },
+      "sbx_eq_dev": true,
+      "dev_eq_qa": false
+    },
+    "ZMAP_COA_BATCH": {
+      "sbx": {
+        "lines": 1717,
+        "hash": "5b517649aee6"
+      },
+      "dev": {
+        "lines": 1717,
+        "hash": "5b517649aee6"
+      },
+      "qa": {
+        "lines": 0,
+        "hash": "-"
+      },
+      "sbx_eq_dev": true,
+      "dev_eq_qa": false
+    },
+    "ZMAP_GLOBAL": {
+      "sbx": {
+        "lines": 34,
+        "hash": "1ee2f9a510fb"
+      },
+      "dev": {
+        "lines": 34,
+        "hash": "1ee2f9a510fb"
+      },
+      "qa": {
+        "lines": 29,
+        "hash": "f78af8e592d5"
+      },
+      "sbx_eq_dev": true,
+      "dev_eq_qa": false
+    },
+    "ZQMI_PENDING_BARRIER": {
+      "sbx": {
+        "lines": 4349,
+        "hash": "7da604636b70"
+      },
+      "dev": {
+        "lines": 4349,
+        "hash": "7da604636b70"
+      },
+      "qa": {
+        "lines": 4348,
+        "hash": "fada9ea7f4a8"
+      },
+      "sbx_eq_dev": true,
+      "dev_eq_qa": false
+    }
+  },
+  "tables": {
+    "ZMAP_COA": {
+      "dev_pkg": "NONE",
+      "sbx_fields": "",
+      "dev_fields": "",
+      "qa_fields": "",
+      "sbx_eq_dev": true,
+      "dev_eq_qa": true
+    },
+    "ZMAP_COA_GRP_COL": {
+      "dev_pkg": "NONE",
+      "sbx_fields": "",
+      "dev_fields": "",
+      "qa_fields": "",
+      "sbx_eq_dev": true,
+      "dev_eq_qa": true
+    },
+    "ZMAP_COA_GRP_CST": {
+      "dev_pkg": "NONE",
+      "sbx_fields": "",
+      "dev_fields": "",
+      "qa_fields": "",
+      "sbx_eq_dev": true,
+      "dev_eq_qa": true
+    },
+    "ZMAP_COA_HDR_COL": {
+      "dev_pkg": "NONE",
+      "sbx_fields": "",
+      "dev_fields": "",
+      "qa_fields": "",
+      "sbx_eq_dev": true,
+      "dev_eq_qa": true
+    },
+    "ZMAP_COA_HDR_CST": {
+      "dev_pkg": "NONE",
+      "sbx_fields": "",
+      "dev_fields": "",
+      "qa_fields": "",
+      "sbx_eq_dev": true,
+      "dev_eq_qa": true
+    },
+    "ZLOG_COA": {
+      "dev_pkg": "NONE",
+      "sbx_fields": "",
+      "dev_fields": "",
+      "qa_fields": "",
+      "sbx_eq_dev": true,
+      "dev_eq_qa": true
+    },
+    "ZLOG_PRT_COA": {
+      "dev_pkg": "NONE",
+      "sbx_fields": "",
+      "dev_fields": "",
+      "qa_fields": "",
+      "sbx_eq_dev": true,
+      "dev_eq_qa": true
+    }
+  },
+  "tcodes": {
+    "dev": [],
+    "qa": []
+  },
+  "smartforms": {
+    "ZQMF_COA": {
+      "sandbox-new": {
+        "adm": null,
+        "fm": "ERR:The function module \"SSF_FUNCTION_MODULE_NAME\" cannot be use",
+        "custom_params": [],
+        "hasIndoDate": null
+      },
+      "dev": {
+        "adm": null,
+        "fm": "ERR:The function module \"SSF_FUNCTION_MODULE_NAME\" cannot be use",
+        "custom_params": [],
+        "hasIndoDate": null
+      },
+      "qa": {
+        "adm": null,
+        "fm": "ERR:The function module \"SSF_FUNCTION_MODULE_NAME\" cannot be use",
+        "custom_params": [],
+        "hasIndoDate": null
+      }
+    },
+    "ZQMF_COA_EXPORT": {
+      "sandbox-new": {
+        "adm": null,
+        "fm": "ERR:The function module \"SSF_FUNCTION_MODULE_NAME\" cannot be use",
+        "custom_params": [],
+        "hasIndoDate": null
+      },
+      "dev": {
+        "adm": null,
+        "fm": "ERR:The function module \"SSF_FUNCTION_MODULE_NAME\" cannot be use",
+        "custom_params": [],
+        "hasIndoDate": null
+      },
+      "qa": {
+        "adm": null,
+        "fm": "ERR:The function module \"SSF_FUNCTION_MODULE_NAME\" cannot be use",
+        "custom_params": [],
+        "hasIndoDate": null
+      }
+    }
+  },
+  "crs": {
+    "e070": [],
+    "TRDK924966": [],
+    "TRDK924968": [],
+    "TRDK924970": [],
+    "TRDK924627": [],
+    "TRD_P00023_ZMAP": []
+  },
+  "inactive": [],
+  "wwwdata": {
+    "dev": [],
+    "qa": []
+  },
+  "variants": {
+    "dev": [],
+    "qa": []
+  },
+  "roles": {
+    "dev": {},
+    "qa": {}
+  },
+  "counts": {},
+  "extra_checks": {
+    "f01_dev_has_IT_ROLL": false,
+    "f01_dev_has_INDX": false,
+    "f01_dev_has_HDR_MAP": true,
+    "f01_dev_has_ASK_PRT_NIK": true,
+    "f01_dev_has_ENAME": true,
+    "f01_dev_has_SY_SCOLS": true,
+    "f01_sbx_has_ENAME": true,
+    "alv_dev_has_PA0001": true,
+    "alv_sbx_has_PA0001": true,
+    "barrier_sbx_vs_dev": true,
+    "barrier_dev_vs_qa": false
+  },
+  "tadir_dev": []
+}

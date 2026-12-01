@@ -1,0 +1,818 @@
+{
+  "tables": {
+    "ZMAP_COA": {
+      "dev_pkg": "ZTRD",
+      "sbx_fields": "MATNR:CHAR000018,MIC:CHAR000008,KUNNR:CHAR000010,MIC_DESC:CHAR000040,LOWER_LIMIT:CHAR000020,UPPER_LIMIT:CHAR000020,UOM:CHAR000020,METHOD:CHAR000043,MAPPING:CHAR000043,SEQ_NO:NUMC000003,CPUDT:DATS000008,CPUTM:TIMS000006,USNAM:CHAR000012,TERM1:CHAR000036,AEDAT:DATS000008,PSOTM:TIMS000006,AENAM:CHAR000012,TERM2:CHAR000036,DELETION:CHAR000001",
+      "dev_fields": "MATNR:CHAR000018,MIC:CHAR000008,KUNNR:CHAR000010,MIC_DESC:CHAR000040,LOWER_LIMIT:CHAR000020,UPPER_LIMIT:CHAR000020,UOM:CHAR000020,METHOD:CHAR000043,MAPPING:CHAR000043,SEQ_NO:NUMC000003,CPUDT:DATS000008,CPUTM:TIMS000006,USNAM:CHAR000012,TERM1:CHAR000036,AEDAT:DATS000008,PSOTM:TIMS000006,AENAM:CHAR000012,TERM2:CHAR000036,DELETION:CHAR000001",
+      "qa_fields": "MATNR:CHAR000018,MIC:CHAR000008,KUNNR:CHAR000010,MIC_DESC:CHAR000040,LOWER_LIMIT:CHAR000020,UPPER_LIMIT:CHAR000020,UOM:CHAR000020,METHOD:CHAR000043,MAPPING:CHAR000043,SEQ_NO:NUMC000003,CPUDT:DATS000008,CPUTM:TIMS000006,USNAM:CHAR000012,TERM1:CHAR000036,AEDAT:DATS000008,PSOTM:TIMS000006,AENAM:CHAR000012,TERM2:CHAR000036,DELETION:CHAR000001",
+      "sbx_eq_dev": true,
+      "dev_eq_qa": true
+    },
+    "ZMAP_COA_GRP_COL": {
+      "dev_pkg": "ZTRD",
+      "sbx_fields": "MANDT:CLNT000003,COA_GRP:CHAR000020,FIELD_NAME:CHAR000030,FIELD_LABEL:CHAR000040,SEQ_NO:NUMC000002,COL_SIZE:CHAR000001,ACTIVE:CHAR000001,AENAM:CHAR000012,AEDAT:DATS000008,AEZET:TIMS000006",
+      "dev_fields": "MANDT:CLNT000003,COA_GRP:CHAR000020,FIELD_NAME:CHAR000030,FIELD_LABEL:CHAR000040,SEQ_NO:NUMC000002,COL_SIZE:CHAR000001,ACTIVE:CHAR000001,AENAM:CHAR000012,AEDAT:DATS000008,AEZET:TIMS000006",
+      "qa_fields": "MANDT:CLNT000003,COA_GRP:CHAR000020,FIELD_NAME:CHAR000030,FIELD_LABEL:CHAR000040,SEQ_NO:NUMC000002,COL_SIZE:CHAR000001,ACTIVE:CHAR000001,AENAM:CHAR000012,AEDAT:DATS000008,AEZET:TIMS000006",
+      "sbx_eq_dev": true,
+      "dev_eq_qa": true
+    },
+    "ZMAP_COA_GRP_CST": {
+      "dev_pkg": "ZTRD",
+      "sbx_fields": "MANDT:CLNT000003,KUNNR:CHAR000010,COA_GRP:CHAR000020,AENAM:CHAR000012,AEDAT:DATS000008,AEZET:TIMS000006",
+      "dev_fields": "MANDT:CLNT000003,KUNNR:CHAR000010,COA_GRP:CHAR000020,AENAM:CHAR000012,AEDAT:DATS000008,AEZET:TIMS000006",
+      "qa_fields": "MANDT:CLNT000003,KUNNR:CHAR000010,COA_GRP:CHAR000020,AENAM:CHAR000012,AEDAT:DATS000008,AEZET:TIMS000006",
+      "sbx_eq_dev": true,
+      "dev_eq_qa": true
+    },
+    "ZMAP_COA_HDR_COL": {
+      "dev_pkg": "ZTRD",
+      "sbx_fields": "MANDT:CLNT000003,COA_GRP:CHAR000020,FIELD_NAME:CHAR000030,FIELD_LABEL:CHAR000040,SEQ_NO:NUMC000002,COL_SIZE:CHAR000001,ACTIVE:CHAR000001,AENAM:CHAR000012,AEDAT:DATS000008,AEZET:TIMS000006",
+      "dev_fields": "MANDT:CLNT000003,COA_GRP:CHAR000020,FIELD_NAME:CHAR000030,FIELD_LABEL:CHAR000040,SEQ_NO:NUMC000002,COL_SIZE:CHAR000001,ACTIVE:CHAR000001,AENAM:CHAR000012,AEDAT:DATS000008,AEZET:TIMS000006",
+      "qa_fields": "MANDT:CLNT000003,COA_GRP:CHAR000020,FIELD_NAME:CHAR000030,FIELD_LABEL:CHAR000040,SEQ_NO:NUMC000002,COL_SIZE:CHAR000001,ACTIVE:CHAR000001,AENAM:CHAR000012,AEDAT:DATS000008,AEZET:TIMS000006",
+      "sbx_eq_dev": true,
+      "dev_eq_qa": true
+    },
+    "ZMAP_COA_HDR_CST": {
+      "dev_pkg": "ZTRD",
+      "sbx_fields": "MANDT:CLNT000003,KUNNR:CHAR000010,COA_GRP:CHAR000020,AENAM:CHAR000012,AEDAT:DATS000008,AEZET:TIMS000006",
+      "dev_fields": "MANDT:CLNT000003,KUNNR:CHAR000010,COA_GRP:CHAR000020,AENAM:CHAR000012,AEDAT:DATS000008,AEZET:TIMS000006",
+      "qa_fields": "MANDT:CLNT000003,KUNNR:CHAR000010,COA_GRP:CHAR000020,AENAM:CHAR000012,AEDAT:DATS000008,AEZET:TIMS000006",
+      "sbx_eq_dev": true,
+      "dev_eq_qa": true
+    },
+    "ZLOG_COA": {
+      "dev_pkg": "ZTRD",
+      "sbx_fields": "SEQ:NUMC000010,VBELN:CHAR000010,PRUEFLOS:NUMC000012,MIC:CHAR000008,KUNNR:CHAR000010,VALUE1:FLTP000016,VALUE2:CHAR000025,CPUDT:DATS000008,CPUTM:TIMS000006,USNAM:CHAR000012,TERM1:CHAR000036,AEDAT:DATS000008,PSOTM:TIMS000006,AENAM:CHAR000012,TERM2:CHAR000036,DELETION:CHAR000001",
+      "dev_fields": "SEQ:NUMC000010,VBELN:CHAR000010,PRUEFLOS:NUMC000012,MIC:CHAR000008,KUNNR:CHAR000010,VALUE1:FLTP000016,VALUE2:CHAR000025,CPUDT:DATS000008,CPUTM:TIMS000006,USNAM:CHAR000012,TERM1:CHAR000036,AEDAT:DATS000008,PSOTM:TIMS000006,AENAM:CHAR000012,TERM2:CHAR000036,DELETION:CHAR000001",
+      "qa_fields": "SEQ:NUMC000010,VBELN:CHAR000010,PRUEFLOS:NUMC000012,MIC:CHAR000008,KUNNR:CHAR000010,VALUE1:FLTP000016,VALUE2:CHAR000025,CPUDT:DATS000008,CPUTM:TIMS000006,USNAM:CHAR000012,TERM1:CHAR000036,AEDAT:DATS000008,PSOTM:TIMS000006,AENAM:CHAR000012,TERM2:CHAR000036,DELETION:CHAR000001",
+      "sbx_eq_dev": true,
+      "dev_eq_qa": true
+    },
+    "ZLOG_PRT_COA": {
+      "dev_pkg": "ZTRD",
+      "sbx_fields": "MANDT:CLNT000003,VBELN:CHAR000010,PRT_SEQ:NUMC000004,PERNR:NUMC000008,USNAM:CHAR000012,TERMINAL:CHAR000036,CPUDT:DATS000008,CPUTM:TIMS000006",
+      "dev_fields": "MANDT:CLNT000003,VBELN:CHAR000010,PRT_SEQ:NUMC000004,PERNR:NUMC000008,USNAM:CHAR000012,TERMINAL:CHAR000036,CPUDT:DATS000008,CPUTM:TIMS000006",
+      "qa_fields": "MANDT:CLNT000003,VBELN:CHAR000010,PRT_SEQ:NUMC000004,PERNR:NUMC000008,USNAM:CHAR000012,TERMINAL:CHAR000036,CPUDT:DATS000008,CPUTM:TIMS000006",
+      "sbx_eq_dev": true,
+      "dev_eq_qa": true
+    }
+  },
+  "tcodes": {
+    "dev": [
+      {
+        "TCODE": "ZQM001",
+        "PGMNA": "ZMAP_COA"
+      },
+      {
+        "TCODE": "ZQM001A",
+        "PGMNA": "ZMAP_COA_MIC"
+      },
+      {
+        "TCODE": "ZQM001B",
+        "PGMNA": "ZMAP_COA"
+      },
+      {
+        "TCODE": "ZQM002",
+        "PGMNA": "ZQMI_COA"
+      },
+      {
+        "TCODE": "ZQM003",
+        "PGMNA": "ZQMI_COA"
+      },
+      {
+        "TCODE": "ZQM004",
+        "PGMNA": "ZQMI_PENDING_BARRIER"
+      }
+    ],
+    "qa": [
+      {
+        "TCODE": "ZQM002",
+        "PGMNA": "ZQMI_CERTIFICATE"
+      },
+      {
+        "TCODE": "ZQM004",
+        "PGMNA": "ZQMI_PENDING_BARRIER"
+      }
+    ]
+  },
+  "smartforms": {
+    "ZQMF_COA": {
+      "sandbox-new": {
+        "adm": {
+          "FORMNAME": "ZQMF_COA",
+          "LASTUSER": "TRSTDEV",
+          "LASTDATE": "20290114",
+          "LASTTIME": "172422",
+          "MASTERLANG": "E"
+        },
+        "fm": "/1BCDWB/SF00000394",
+        "custom_params": [
+          "COMPANYTXT(I:STRING)",
+          "CUSTOMER(I:KNA1-NAME1)",
+          "DELIVERY(I:LIKP-VBELN)",
+          "FORMATTING_ERROR(X:)",
+          "INTERNAL_ERROR(X:)",
+          "IT_QAMV(T:QAMV)",
+          "PRODUCT(I:CHAR30)",
+          "QUANTITY(I:CHAR12)",
+          "SEND_ERROR(X:)",
+          "USER_CANCELED(X:)",
+          "WIDTH(I:CHAR40)"
+        ],
+        "hasIndoDate": false
+      },
+      "dev": {
+        "adm": {
+          "FORMNAME": "ZQMF_COA",
+          "LASTUSER": "TRSTDEV",
+          "LASTDATE": "20290114",
+          "LASTTIME": "172422",
+          "MASTERLANG": "E"
+        },
+        "fm": "/1BCDWB/SF00000078",
+        "custom_params": [
+          "COMPANYTXT(I:STRING)",
+          "CUSTOMER(I:KNA1-NAME1)",
+          "DELIVERY(I:LIKP-VBELN)",
+          "FORMATTING_ERROR(X:)",
+          "INTERNAL_ERROR(X:)",
+          "IT_QAMV(T:QAMV)",
+          "PRODUCT(I:CHAR30)",
+          "QUANTITY(I:CHAR12)",
+          "SEND_ERROR(X:)",
+          "USER_CANCELED(X:)",
+          "WIDTH(I:CHAR40)"
+        ],
+        "hasIndoDate": false
+      },
+      "qa": {
+        "adm": {
+          "FORMNAME": "ZQMF_COA",
+          "LASTUSER": "TRSTDEV",
+          "LASTDATE": "20180920",
+          "LASTTIME": "142553",
+          "MASTERLANG": "E"
+        },
+        "fm": "/1BCDWB/SF00000032",
+        "custom_params": [
+          "COMPANYTXT(I:STRING)",
+          "CUSTOMER(I:KNA1-NAME1)",
+          "DELIVERY(I:LIKP-VBELN)",
+          "FORMATTING_ERROR(X:)",
+          "INTERNAL_ERROR(X:)",
+          "IT_QAMV(T:QAMV)",
+          "PRODUCT(I:CHAR30)",
+          "QUANTITY(I:CHAR12)",
+          "SEND_ERROR(X:)",
+          "USER_CANCELED(X:)",
+          "WIDTH(I:CHAR40)"
+        ],
+        "hasIndoDate": false
+      }
+    },
+    "ZQMF_COA_EXPORT": {
+      "sandbox-new": {
+        "adm": {
+          "FORMNAME": "ZQMF_COA_EXPORT",
+          "LASTUSER": "TRSTDEV",
+          "LASTDATE": "20290114",
+          "LASTTIME": "172422",
+          "MASTERLANG": "E"
+        },
+        "fm": "/1BCDWB/SF00000422",
+        "custom_params": [
+          "COMPANYTXT(I:STRING)",
+          "CUSTOMER(I:CHAR80)",
+          "DELIVERY(I:CHAR80)",
+          "EXTRA_LABEL1(I:CHAR30)",
+          "EXTRA_LABEL10(I:CHAR30)",
+          "EXTRA_LABEL11(I:CHAR30)",
+          "EXTRA_LABEL2(I:CHAR30)",
+          "EXTRA_LABEL3(I:CHAR30)",
+          "EXTRA_LABEL4(I:CHAR30)",
+          "EXTRA_LABEL5(I:CHAR30)",
+          "EXTRA_LABEL6(I:CHAR30)",
+          "EXTRA_LABEL7(I:CHAR30)",
+          "EXTRA_LABEL8(I:CHAR30)",
+          "EXTRA_LABEL9(I:CHAR30)",
+          "EXTRA_VALUE1(I:CHAR80)",
+          "EXTRA_VALUE10(I:CHAR80)",
+          "EXTRA_VALUE11(I:CHAR80)",
+          "EXTRA_VALUE2(I:CHAR80)",
+          "EXTRA_VALUE3(I:CHAR80)",
+          "EXTRA_VALUE4(I:CHAR80)",
+          "EXTRA_VALUE5(I:CHAR80)",
+          "EXTRA_VALUE6(I:CHAR80)",
+          "EXTRA_VALUE7(I:CHAR80)",
+          "EXTRA_VALUE8(I:CHAR80)",
+          "EXTRA_VALUE9(I:CHAR80)",
+          "FORMATTING_ERROR(X:)",
+          "H_LABEL1(I:CHAR30)",
+          "H_LABEL2(I:CHAR30)",
+          "H_LABEL3(I:CHAR30)",
+          "H_LABEL4(I:CHAR30)",
+          "H_LABEL5(I:CHAR30)",
+          "INTERNAL_ERROR(X:)",
+          "IT_QAMV(T:QAMV)",
+          "PRODUCT(I:CHAR80)",
+          "QUANTITY(I:CHAR80)",
+          "SEND_ERROR(X:)",
+          "USER_CANCELED(X:)",
+          "WIDTH(I:CHAR80)"
+        ],
+        "hasIndoDate": null
+      },
+      "dev": {
+        "adm": {
+          "FORMNAME": "ZQMF_COA_EXPORT",
+          "LASTUSER": "TRSTDEV",
+          "LASTDATE": "20290114",
+          "LASTTIME": "172422",
+          "MASTERLANG": "E"
+        },
+        "fm": "/1BCDWB/SF00000223",
+        "custom_params": [
+          "COMPANYTXT(I:STRING)",
+          "CUSTOMER(I:CHAR80)",
+          "DELIVERY(I:CHAR80)",
+          "EXTRA_LABEL1(I:CHAR30)",
+          "EXTRA_LABEL10(I:CHAR30)",
+          "EXTRA_LABEL11(I:CHAR30)",
+          "EXTRA_LABEL2(I:CHAR30)",
+          "EXTRA_LABEL3(I:CHAR30)",
+          "EXTRA_LABEL4(I:CHAR30)",
+          "EXTRA_LABEL5(I:CHAR30)",
+          "EXTRA_LABEL6(I:CHAR30)",
+          "EXTRA_LABEL7(I:CHAR30)",
+          "EXTRA_LABEL8(I:CHAR30)",
+          "EXTRA_LABEL9(I:CHAR30)",
+          "EXTRA_VALUE1(I:CHAR80)",
+          "EXTRA_VALUE10(I:CHAR80)",
+          "EXTRA_VALUE11(I:CHAR80)",
+          "EXTRA_VALUE2(I:CHAR80)",
+          "EXTRA_VALUE3(I:CHAR80)",
+          "EXTRA_VALUE4(I:CHAR80)",
+          "EXTRA_VALUE5(I:CHAR80)",
+          "EXTRA_VALUE6(I:CHAR80)",
+          "EXTRA_VALUE7(I:CHAR80)",
+          "EXTRA_VALUE8(I:CHAR80)",
+          "EXTRA_VALUE9(I:CHAR80)",
+          "FORMATTING_ERROR(X:)",
+          "H_LABEL1(I:CHAR30)",
+          "H_LABEL2(I:CHAR30)",
+          "H_LABEL3(I:CHAR30)",
+          "H_LABEL4(I:CHAR30)",
+          "H_LABEL5(I:CHAR30)",
+          "INTERNAL_ERROR(X:)",
+          "IT_QAMV(T:QAMV)",
+          "PRODUCT(I:CHAR80)",
+          "QUANTITY(I:CHAR80)",
+          "SEND_ERROR(X:)",
+          "USER_CANCELED(X:)",
+          "WIDTH(I:CHAR80)"
+        ],
+        "hasIndoDate": null
+      },
+      "qa": {
+        "adm": null,
+        "fm": "",
+        "custom_params": [],
+        "hasIndoDate": null
+      }
+    }
+  },
+  "crs": {
+    "e070": {
+      "error": "The WHERE condition has an unexpected format."
+    },
+    "TRDK924966": [
+      {
+        "AS4POS": "000001",
+        "PGMID": "R3TR",
+        "OBJECT": "PROG",
+        "OBJ_NAME": "ZQMI_PENDING_BARRIER"
+      },
+      {
+        "AS4POS": "000002",
+        "PGMID": "R3TR",
+        "OBJECT": "TRAN",
+        "OBJ_NAME": "ZQM004"
+      }
+    ],
+    "TRDK924968": [
+      {
+        "AS4POS": "000001",
+        "PGMID": "R3TR",
+        "OBJECT": "TABL",
+        "OBJ_NAME": "ZLOG_COA"
+      },
+      {
+        "AS4POS": "000002",
+        "PGMID": "R3TR",
+        "OBJECT": "TABL",
+        "OBJ_NAME": "ZLOG_PRT_COA"
+      },
+      {
+        "AS4POS": "000003",
+        "PGMID": "R3TR",
+        "OBJECT": "TABL",
+        "OBJ_NAME": "ZMAP_COA"
+      },
+      {
+        "AS4POS": "000004",
+        "PGMID": "R3TR",
+        "OBJECT": "TABL",
+        "OBJ_NAME": "ZMAP_COA_GRP_COL"
+      },
+      {
+        "AS4POS": "000005",
+        "PGMID": "R3TR",
+        "OBJECT": "TABL",
+        "OBJ_NAME": "ZMAP_COA_GRP_CST"
+      },
+      {
+        "AS4POS": "000006",
+        "PGMID": "R3TR",
+        "OBJECT": "TABL",
+        "OBJ_NAME": "ZMAP_COA_HDR_COL"
+      },
+      {
+        "AS4POS": "000007",
+        "PGMID": "R3TR",
+        "OBJECT": "TABL",
+        "OBJ_NAME": "ZMAP_COA_HDR_CST"
+      }
+    ],
+    "TRDK924970": [
+      {
+        "AS4POS": "000001",
+        "PGMID": "R3TR",
+        "OBJECT": "PROG",
+        "OBJ_NAME": "ZMAP_COA"
+      },
+      {
+        "AS4POS": "000002",
+        "PGMID": "LIMU",
+        "OBJECT": "REPS",
+        "OBJ_NAME": "ZMAP_GLOBAL"
+      },
+      {
+        "AS4POS": "000003",
+        "PGMID": "LIMU",
+        "OBJECT": "REPT",
+        "OBJ_NAME": "ZMAP_GLOBAL"
+      },
+      {
+        "AS4POS": "000004",
+        "PGMID": "R3TR",
+        "OBJECT": "PROG",
+        "OBJ_NAME": "ZMAP_COA_MIC"
+      },
+      {
+        "AS4POS": "000005",
+        "PGMID": "R3TR",
+        "OBJECT": "PROG",
+        "OBJ_NAME": "ZMAP_COA_BATCH"
+      },
+      {
+        "AS4POS": "000006",
+        "PGMID": "R3TR",
+        "OBJECT": "TRAN",
+        "OBJ_NAME": "ZQM001A"
+      },
+      {
+        "AS4POS": "000007",
+        "PGMID": "R3TR",
+        "OBJECT": "TRAN",
+        "OBJ_NAME": "ZQM001B"
+      }
+    ],
+    "TRDK924627": [
+      {
+        "AS4POS": "000001",
+        "PGMID": "R3TR",
+        "OBJECT": "PROG",
+        "OBJ_NAME": "ZQMI_COA"
+      },
+      {
+        "AS4POS": "000002",
+        "PGMID": "R3TR",
+        "OBJECT": "PROG",
+        "OBJ_NAME": "ZQMI_COA_TOP"
+      },
+      {
+        "AS4POS": "000003",
+        "PGMID": "R3TR",
+        "OBJECT": "PROG",
+        "OBJ_NAME": "ZQMI_COA_F01"
+      },
+      {
+        "AS4POS": "000004",
+        "PGMID": "R3TR",
+        "OBJECT": "PROG",
+        "OBJ_NAME": "ZQMI_COA_F02"
+      },
+      {
+        "AS4POS": "000011",
+        "PGMID": "R3TR",
+        "OBJECT": "TRAN",
+        "OBJ_NAME": "ZQM003"
+      },
+      {
+        "AS4POS": "000013",
+        "PGMID": "R3TR",
+        "OBJECT": "TRAN",
+        "OBJ_NAME": "ZQM002"
+      },
+      {
+        "AS4POS": "000020",
+        "PGMID": "R3TR",
+        "OBJECT": "PROG",
+        "OBJ_NAME": "ZQMI_COA_ALV"
+      },
+      {
+        "AS4POS": "000023",
+        "PGMID": "R3TR",
+        "OBJECT": "SSFO",
+        "OBJ_NAME": "ZQMF_COA"
+      },
+      {
+        "AS4POS": "000033",
+        "PGMID": "LIMU",
+        "OBJECT": "VARX",
+        "OBJ_NAME": "ZQMI_COAREPORT"
+      },
+      {
+        "AS4POS": "000034",
+        "PGMID": "R3TR",
+        "OBJECT": "SSST",
+        "OBJ_NAME": "ZQMF_COA"
+      },
+      {
+        "AS4POS": "000036",
+        "PGMID": "R3TR",
+        "OBJECT": "SSFO",
+        "OBJ_NAME": "ZQMF_COA_EXPORT"
+      },
+      {
+        "AS4POS": "000046",
+        "PGMID": "LIMU",
+        "OBJECT": "REPS",
+        "OBJ_NAME": "ZQMI_PENDING_BARRIER"
+      }
+    ],
+    "TRD_P00023_ZMAP": [
+      {
+        "TRKORR": "TRD_P00023",
+        "PGMID": "R3TR",
+        "OBJECT": "PROG",
+        "OBJ_NAME": "ZMAP_GLOBAL"
+      },
+      {
+        "TRKORR": "TRD_P00023",
+        "PGMID": "R3TR",
+        "OBJECT": "PROG",
+        "OBJ_NAME": "ZMAP_TYPE"
+      },
+      {
+        "TRKORR": "TRD_P00023",
+        "PGMID": "R3TR",
+        "OBJECT": "TABL",
+        "OBJ_NAME": "ZMAP_TYPE"
+      },
+      {
+        "TRKORR": "TRD_P00023",
+        "PGMID": "R3TR",
+        "OBJECT": "TRAN",
+        "OBJ_NAME": "ZMAP"
+      }
+    ]
+  },
+  "inactive": [
+    {
+      "OBJECT": "REPT",
+      "OBJ_NAME": "ZQMRQEVAC50",
+      "UNAME": "PST_ABAP"
+    },
+    {
+      "OBJECT": "REPS",
+      "OBJ_NAME": "ZQM_QE01_VAL6",
+      "UNAME": "PST_ABAP"
+    },
+    {
+      "OBJECT": "REPS",
+      "OBJ_NAME": "ZQM_P01_LN",
+      "UNAME": "PST_ABAP"
+    },
+    {
+      "OBJECT": "REPT",
+      "OBJ_NAME": "ZMAP_COA_MIC",
+      "UNAME": "TRSTDEV"
+    },
+    {
+      "OBJECT": "REPS",
+      "OBJ_NAME": "ZQMI_CHANGE_STAT_HU_F01_BACKUP",
+      "UNAME": "PST_ABAP"
+    },
+    {
+      "OBJECT": "REPS",
+      "OBJ_NAME": "ZQM_HU02_R02",
+      "UNAME": "PST_ABAP"
+    },
+    {
+      "OBJECT": "REPS",
+      "OBJ_NAME": "ZQMC_INSPECTIONPLAN_F01_01",
+      "UNAME": "PST_ABAP"
+    },
+    {
+      "OBJECT": "REPS",
+      "OBJ_NAME": "ZQMR_PROCUREMENT_PROP_F01_BACK",
+      "UNAME": "PST_ABAP"
+    },
+    {
+      "OBJECT": "REPS",
+      "OBJ_NAME": "ZQM_QS21_QL",
+      "UNAME": "PST_ABAP"
+    },
+    {
+      "OBJECT": "REPS",
+      "OBJ_NAME": "ZQM_QE01_VAL4",
+      "UNAME": "PST_ABAP"
+    },
+    {
+      "OBJECT": "REPT",
+      "OBJ_NAME": "ZQMI_TESTING",
+      "UNAME": "TRSTDEV"
+    },
+    {
+      "OBJECT": "DYNP",
+      "OBJ_NAME": "ZQMI_DEFECTAREA_BAK                     0100",
+      "UNAME": "TRSTDEV"
+    },
+    {
+      "OBJECT": "REPS",
+      "OBJ_NAME": "ZQMI_DEL_INS_LIST_F01_BACKUP",
+      "UNAME": "PST_ABAP"
+    },
+    {
+      "OBJECT": "REPS",
+      "OBJ_NAME": "ZQMC_INSPECTIONPLAN_F01_BACKUP",
+      "UNAME": "PST_ABAP"
+    },
+    {
+      "OBJECT": "REPS",
+      "OBJ_NAME": "ZQMC_BDC_HU02_BYIP",
+      "UNAME": "PST_ABAP"
+    },
+    {
+      "OBJECT": "REPT",
+      "OBJ_NAME": "ZQMI_PROP_SELECT_COBA",
+      "UNAME": "TRSTDEV"
+    },
+    {
+      "OBJECT": "CUAD",
+      "OBJ_NAME": "ZQMI_PROP_SELECT_COBA",
+      "UNAME": "TRSTDEV"
+    },
+    {
+      "OBJECT": "REPT",
+      "OBJ_NAME": "ZQMI_BARRIER_PASS_FAIL_CP",
+      "UNAME": "TRSTDEV"
+    },
+    {
+      "OBJECT": "DYNP",
+      "OBJ_NAME": "ZQMI_BARRIER_PASS_FAIL_CP               2000",
+      "UNAME": "TRSTDEV"
+    },
+    {
+      "OBJECT": "REPT",
+      "OBJ_NAME": "ZQMR_BARRIER_MAP_CP",
+      "UNAME": "TRSTDEV"
+    }
+  ],
+  "wwwdata": {
+    "dev": [],
+    "qa": []
+  },
+  "variants": {
+    "dev": [
+      {
+        "REPORT": "ZQMI_COA",
+        "VARIANT": "DO TESTING",
+        "ENAME": "",
+        "EDAT": "00000000",
+        "AENAME": "TRSTDEV",
+        "AEDAT": "00000000"
+      },
+      {
+        "REPORT": "ZQMI_COA",
+        "VARIANT": "REPORT",
+        "ENAME": "",
+        "EDAT": "00000000",
+        "AENAME": "TRSTDEV",
+        "AEDAT": "00000000"
+      },
+      {
+        "REPORT": "ZQMI_PENDING_BARRIER",
+        "VARIANT": "PENDING",
+        "ENAME": "",
+        "EDAT": "00000000",
+        "AENAME": "TRSTDEV",
+        "AEDAT": "00000000"
+      },
+      {
+        "REPORT": "ZQMI_PENDING_BARRIER",
+        "VARIANT": "TTE",
+        "ENAME": "TRSTDEV",
+        "EDAT": "20260630",
+        "AENAME": "",
+        "AEDAT": "00000000"
+      }
+    ],
+    "qa": [
+      {
+        "REPORT": "ZQMI_PENDING_BARRIER",
+        "VARIANT": "PENDING",
+        "ENAME": "TRST-BUDI",
+        "EDAT": "20261201",
+        "AENAME": "TRST-BUDI",
+        "AEDAT": "20261201"
+      }
+    ]
+  },
+  "roles": {
+    "dev": {
+      "ZQM002": [
+        "ZTS_QM_DELIVERY_WR_1",
+        "ZTS_QM_DELIVERY_KR_1",
+        "ZTS_QM_REP_COORDINATOR",
+        "ZTA_QM_DELIVERY_KR_1",
+        "ZTA_QM_COORDINATOR_1",
+        "ZTS_QM_COORDINATOR_1",
+        "ZUN_QM_COORDINATOR_1"
+      ]
+    },
+    "qa": {
+      "ZQM002": [
+        "ZTA_QM_COORDINATOR_1",
+        "ZTA_QM_DELIVERY_KR_1",
+        "ZTS_QM_COORDINATOR_1",
+        "ZTS_QM_DELIVERY_KR_1",
+        "ZTS_QM_DELIVERY_WR_1",
+        "ZTS_QM_REP_COORDINATOR",
+        "ZUN_QM_COORDINATOR_1"
+      ]
+    }
+  },
+  "tadir_dev": [
+    {
+      "OBJECT": "TRAN",
+      "OBJ_NAME": "ZQM002",
+      "DEVCLASS": "ZTRD"
+    },
+    {
+      "OBJECT": "SSFO",
+      "OBJ_NAME": "ZQMF_COA",
+      "DEVCLASS": "ZTRD"
+    },
+    {
+      "OBJECT": "SSST",
+      "OBJ_NAME": "ZQMF_COA",
+      "DEVCLASS": "ZTRD"
+    },
+    {
+      "OBJECT": "PROG",
+      "OBJ_NAME": "ZQMI_COA",
+      "DEVCLASS": "ZTRD"
+    },
+    {
+      "OBJECT": "PROG",
+      "OBJ_NAME": "ZQMI_COA_TOP",
+      "DEVCLASS": "ZTRD"
+    },
+    {
+      "OBJECT": "PROG",
+      "OBJ_NAME": "ZQMI_COA_F01",
+      "DEVCLASS": "ZTRD"
+    },
+    {
+      "OBJECT": "PROG",
+      "OBJ_NAME": "ZQMI_COA_F02",
+      "DEVCLASS": "ZTRD"
+    },
+    {
+      "OBJECT": "TABL",
+      "OBJ_NAME": "ZMAP_COA",
+      "DEVCLASS": "ZTRD"
+    },
+    {
+      "OBJECT": "TRAN",
+      "OBJ_NAME": "ZQM003",
+      "DEVCLASS": "ZTRD"
+    },
+    {
+      "OBJECT": "TRAN",
+      "OBJ_NAME": "ZQM004",
+      "DEVCLASS": "ZTRD"
+    },
+    {
+      "OBJECT": "TABL",
+      "OBJ_NAME": "ZMAP_COA_GRP_CST",
+      "DEVCLASS": "ZTRD"
+    },
+    {
+      "OBJECT": "TABL",
+      "OBJ_NAME": "ZMAP_COA_GRP_COL",
+      "DEVCLASS": "ZTRD"
+    },
+    {
+      "OBJECT": "PROG",
+      "OBJ_NAME": "ZQMI_PENDING_BARRIER",
+      "DEVCLASS": "ZTRD"
+    },
+    {
+      "OBJECT": "SSFO",
+      "OBJ_NAME": "ZQMF_COA_BATCH",
+      "DEVCLASS": "ZTRD"
+    },
+    {
+      "OBJECT": "SSFO",
+      "OBJ_NAME": "ZQMF_COA_EXPORT",
+      "DEVCLASS": "ZTRD"
+    },
+    {
+      "OBJECT": "PROG",
+      "OBJ_NAME": "ZMAP_COA",
+      "DEVCLASS": "ZTRD"
+    },
+    {
+      "OBJECT": "TABL",
+      "OBJ_NAME": "ZLOG_PRT_COA",
+      "DEVCLASS": "ZTRD"
+    },
+    {
+      "OBJECT": "TRAN",
+      "OBJ_NAME": "ZQM001A",
+      "DEVCLASS": "ZTRD"
+    },
+    {
+      "OBJECT": "TRAN",
+      "OBJ_NAME": "ZQM001B",
+      "DEVCLASS": "ZTRD"
+    },
+    {
+      "OBJECT": "TABL",
+      "OBJ_NAME": "ZLOG_COA",
+      "DEVCLASS": "ZTRD"
+    },
+    {
+      "OBJECT": "PROG",
+      "OBJ_NAME": "ZQMI_COA_ALV",
+      "DEVCLASS": "ZTRD"
+    },
+    {
+      "OBJECT": "PROG",
+      "OBJ_NAME": "ZMAP_COA_BATCH",
+      "DEVCLASS": "ZTRD"
+    },
+    {
+      "OBJECT": "TABL",
+      "OBJ_NAME": "ZMAP_COA_HDR_COL",
+      "DEVCLASS": "ZTRD"
+    },
+    {
+      "OBJECT": "TABL",
+      "OBJ_NAME": "ZMAP_COA_HDR_CST",
+      "DEVCLASS": "ZTRD"
+    },
+    {
+      "OBJECT": "PROG",
+      "OBJ_NAME": "ZMAP_COA_MIC",
+      "DEVCLASS": "ZTRD"
+    },
+    {
+      "OBJECT": "PROG",
+      "OBJ_NAME": "ZMAP_GLOBAL",
+      "DEVCLASS": "ZTRD"
+    }
+  ],
+  "qa_counts": {
+    "ZMAP_COA": 0,
+    "ZMAP_COA_GRP_COL": 0,
+    "ZMAP_COA_GRP_CST": 0,
+    "ZMAP_COA_HDR_COL": 0,
+    "ZMAP_COA_HDR_CST": 0,
+    "ZLOG_COA": 0,
+    "ZLOG_PRT_COA": 0
+  },
+  "dev_counts": {
+    "ZMAP_COA": 260,
+    "ZMAP_COA_GRP_COL": 49,
+    "ZMAP_COA_GRP_CST": 60,
+    "ZMAP_COA_HDR_COL": 68,
+    "ZMAP_COA_HDR_CST": 12,
+    "ZLOG_COA": 6,
+    "ZLOG_PRT_COA": 6
+  },
+  "other_open_crs_for_coa": []
+}

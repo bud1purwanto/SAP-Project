@@ -2,19 +2,21 @@
 
 | Atribut | Isi |
 |---|---|
-| 2026-11-26 17:15 | Antigravity / RFC QA | COA | Duplikasi Data UAT & EUT COA ke QA (TRQ 320) via RFC: 18 SO (`0000015855`..`0000015872`), 18 DO (`0085051549`..`0085051583`, 52 item LIPS), 2 MatDoc `309` (`4903968712`/`4903968713`), 2 batch baru terklasifikasi (`0003885919`/`0003885920`), 4 `ZZALIAS` (`AUSP`), dan dokumentasi gap (`docs/DATA_UAT_EUT_QA_20261126.md`) | Selesai (Data QA Siap UAT/EUT) | Import TR COA ke QA & Jalankan UAT/EUT |
-| 2026-11-25 08:44 | Antigravity / RFC | ZJR_EXEC | Pembuatan & aktivasi FM Remote-Enabled Z_RFC_PROGRAM_UPDATE di Function Group ZTOOLS (LZTOOLSU06) S/4HANA ADB 130 sesuai referensi Sandbox. Syntax SAPLZTOOLS 0 error & verified live via PyRFC (EV_SUCCESS=X) | Selesai (OK) | Siap digunakan untuk testing conversion tools |
-| Waktu | 2026-11-25 |
-| AI / device | Claude / Linux |
-| Sub-project | ABAP_INTERVIEW_STUDY_CASE |
-| Pekerjaan | Study case interview ABAP (permintaan Pak Adi Yuda): analisa DEV read-only ZMM052 (ALV), ZSD113 (BAPI), BAdI BADI_SLS_ITEM_SCR_CUS/ZBADI_ADD_TAB_SO, MV45AFZZ/ZB (kosong), SmartForm ZMMF_PO_LOCAL; docs 00-05 di subproject baru |
-| Status | Dokumen + uji sandbox-new/S4 (GUI belum) |
-| Next step | Review Baginda; hands-on di sandbox-new; IDoc & OO ABAP menyusul |
-| Backup | subproject/ABAP_INTERVIEW_STUDY_CASE/CHECKPOINT.md |
+| Waktu | 2026-12-01 16:43 |
+| AI / device | Antigravity / Linux |
+| Sub-project | COA |
+| Pekerjaan | Verifikasi live `DWINACTIV` di `TRD` 130: `REPT ZMAP_COA_MIC` sudah aktif (0 objek inactive di `TRDK924969`/`TRDK924970`), siap Test Run & release |
+| Status | Selesai (bersih di DEV) |
+| Next step | Test Run & release `TRDK924969` (CR 3) & `TRDK924626` (CR 4) ke QA, urus role `PFCG`, cek `ZQM001.xlsx` AL11 -> UAT |
+| Backup | `subproject/COA/outputs/audit_readiness_20261201_v2.json` |
 
 ## Log (terbaru di atas)
 
 | Waktu | AI / device | Sub-project | Pekerjaan | Status | Next step |
+| 2026-12-01 16:43 | Antigravity / Linux | COA | Verifikasi live `DWINACTIV` `TRD` 130 untuk `TRDK924969`/`TRDK924970`: `REPT ZMAP_COA_MIC` sudah aktif, 0 objek inactive tersisa | Selesai (bersih) | Test Run Again & release `TRDK924969` ke QA |
+| 2026-12-01 16:35 | Antigravity / Linux | COA | Ikat `LIMU VARX ZQMI_PENDING_BARRIER PENDING` ke CR 4 (`TRDK924627` pos 47) via `TR_APPEND_TO_COMM_OBJS_KEYS` (`RC 0`); update `MATRIX_CR_COA_20261201.md` | Selesai di DEV | Aktifkan REPT, buat TR role, release CR 3 & 4 ke QA |
+| 2026-12-01 16:28 | Antigravity / Linux | COA | Audit kesiapan rilis COA (TRS/TRD/TRQ): 10 program + 2 SF + 7 tabel sinkron; temuan: REPT ZMAP_COA_MIC inactive, 0 role ZQM001A/B/003/004, variant PENDING tidak di CR, CR 3 & 4 belum di QA | Selesai (audit) | Aktifkan REPT, buat TR role, release CR 3 & 4 ke QA |
+| 2026-12-01 14:22 | Antigravity / Linux | BARRIER | Ubah validasi `ZQM004` (`ZQMI_PENDING_BARRIER`) hanya Batch SR (`V_CHARGS`) required, `S_GSTRP` opsional; push TRS `GENERATE_OK` | Selesai di TRS | Uji GUI `ZQM004` & terapkan ke DEV |
 | 2026-11-30 | Claude / Linux | COA | IT_ROLL dibuang dari F01 + 2 Smart Form (sandbox); interface ZQMF_COA = PRD sehingga rollback cukup TCODE; regresi 26 DO identik | Selesai di sandbox | Deploy DEV oleh user |
 | 2026-11-30 | Claude / Linux | COA | Batch List pakai tipe lokal (ganti struktur ZQM_COA_DYN_ROLL/HDR), interface 2 Smart Form dibersihkan, sandbox-new; regresi 26 DO identik; Excel/md rilis PRD diperbarui | Selesai di sandbox | Deploy DEV oleh user |
 | 2026-11-30 | Claude / Linux | COA | Excel kebutuhan rilis PRD COA: `subproject/COA/outputs/KEBUTUHAN_RILIS_PRD_COA_20261130.xlsx` | Selesai | Tim isi checklist |

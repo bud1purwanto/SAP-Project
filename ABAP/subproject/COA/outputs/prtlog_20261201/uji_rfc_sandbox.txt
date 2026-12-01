@@ -1,0 +1,14 @@
+PLANT 2000 QA-Z02 RC     0  PERS          8
+   00000943 Mr Mugi Slamet Priyanto
+   00001439 Mr Ali Suyanto
+   00001522 Mr Satyo AP
+LOG 85004567   0001 00000943 Mr Mugi Slamet Priya TRSTDEV      08.07.2029 11:55:55
+   TERM
+LOG 85004567   0002 00000943 Mr Mugi Slamet Priya TRSTDEV      08.07.2029 11:55:55
+   TERM
+ALV 85004567
+00000943 - Mr Mugi Slamet Priyanto (08.07.2029 11:55)
+ALV 85004567
+00000943 - Mr Mugi Slamet Priyanto (08.07.2029 11:55)
+ALV 1
+CLEANED          2 
