@@ -2,17 +2,20 @@
 
 | Atribut | Isi |
 |---|---|
-| Waktu | 2026-12-01 16:43 |
+| Waktu | 2026-12-02 15:14 |
 | AI / device | Antigravity / Linux |
 | Sub-project | COA |
-| Pekerjaan | Verifikasi live `DWINACTIV` di `TRD` 130: `REPT ZMAP_COA_MIC` sudah aktif (0 objek inactive di `TRDK924969`/`TRDK924970`), siap Test Run & release |
-| Status | Selesai (bersih di DEV) |
-| Next step | Test Run & release `TRDK924969` (CR 3) & `TRDK924626` (CR 4) ke QA, urus role `PFCG`, cek `ZQM001.xlsx` AL11 -> UAT |
-| Backup | `subproject/COA/outputs/audit_readiness_20261201_v2.json` |
+| Pekerjaan | Kirim email notifikasi hapus mapping COA QA (`TRQ` 320) ke `sitiaisyah@trst.co.id` (CC `budi.purwanto@trst.co.id`) via `https://mcp.trias-sentosa.com/v1/gateway/mcp-email` (`sent`) + update `MCP Email` di `mcp_config.json` |
+| Status | Selesai (`messageId: <8f464bbb-f1b9-2079-fd71-cc4c9e135a9c@trst.co.id>`) |
+| Next step | Tim testing upload/maintenance di `ZQM001A` & `ZQM001B` QA (`TRQ` 320); restore dari backup jika diminta |
+| Backup | `subproject/COA/outputs/BACKUP_ZQM001B_BATCH_HEADER_QA_TRQ320_20261202.md` |
 
 ## Log (terbaru di atas)
 
 | Waktu | AI / device | Sub-project | Pekerjaan | Status | Next step |
+| 2026-12-02 15:14 | Antigravity / Linux | COA | Kirim email notifikasi hapus mapping COA QA (`TRQ` 320) ke `sitiaisyah@trst.co.id` (CC `budi.purwanto@trst.co.id`) via `MCP Email` baru (`sent`) + update `mcp_config.json` | Selesai | Test upload/maintenance `ZQM001A`/`ZQM001B` di QA |
+| 2026-12-02 15:06 | Antigravity / Linux | COA | Backup `.md` & hard delete 45 baris Batch List + Header Export di `QA` (`TRQ` 320) via RFC (`GRP_COL` 11, `GRP_CST` 5, `HDR_COL` 24, `HDR_CST` 5; `AFTER: 0`, `DOM-G` 6 & `EXP-G` 5 utuh); email `sitiaisyah@trst.co.id` tertahan (kredensial personal MCP Email belum disetel) | Hapus selesai; email tertahan | Konfirmasi kirim via corporate mailbox / setel kredensial |
+| 2026-12-02 14:36 | Antigravity / Linux | COA | Hard delete 56 baris `ZMAP_COA` (`SRALNI` & `SRALZI`, incl. `1141100266`) di `QA` (`TRQ` 320) via RFC atas perintah eksplisit Baginda; backup di `outputs/ZMAP_COA_QA_TRQ320_SRALNI_SRALZI_backup_20261202.json` | Selesai (`0` tersisa) | Test upload mapping di `QA` |
 | 2026-12-01 16:43 | Antigravity / Linux | COA | Verifikasi live `DWINACTIV` `TRD` 130 untuk `TRDK924969`/`TRDK924970`: `REPT ZMAP_COA_MIC` sudah aktif, 0 objek inactive tersisa | Selesai (bersih) | Test Run Again & release `TRDK924969` ke QA |
 | 2026-12-01 16:35 | Antigravity / Linux | COA | Ikat `LIMU VARX ZQMI_PENDING_BARRIER PENDING` ke CR 4 (`TRDK924627` pos 47) via `TR_APPEND_TO_COMM_OBJS_KEYS` (`RC 0`); update `MATRIX_CR_COA_20261201.md` | Selesai di DEV | Aktifkan REPT, buat TR role, release CR 3 & 4 ke QA |
 | 2026-12-01 16:28 | Antigravity / Linux | COA | Audit kesiapan rilis COA (TRS/TRD/TRQ): 10 program + 2 SF + 7 tabel sinkron; temuan: REPT ZMAP_COA_MIC inactive, 0 role ZQM001A/B/003/004, variant PENDING tidak di CR, CR 3 & 4 belum di QA | Selesai (audit) | Aktifkan REPT, buat TR role, release CR 3 & 4 ke QA |

@@ -1,0 +1,89 @@
+# Backup Mapping Batch List & Header Export COA — QA (`TRQ` 320)
+
+| Atribut | Isi |
+|---|---|
+| Server | `QA (TRQ 320)` |
+| Tanggal Backup | `2026-12-02` |
+| TCODE | `ZQM001B` (`ZMAP_COA_BATCH`) |
+| Tujuan | Backup sebelum hard delete via RFC untuk testing UAT |
+
+---
+
+## 1. Batch List — Kolom (`ZMAP_COA_GRP_COL`)
+
+Filter: `COA_GRP = 'DOM-02'` (**11 baris**, urut `SEQ_NO`)
+
+| MANDT | COA_GRP | SEQ_NO | FIELD_NAME | FIELD_LABEL | COL_SIZE | ACTIVE | AENAM | AEDAT | AEZET |
+|---|---|---|---|---|---|---|---|---|---|
+| 320 | DOM-02 | 01 | DO_NUMBER | DO Number | M | X | TRSTDEV | 20261202 | 114120 |
+| 320 | DOM-02 | 02 | PO_NUMBER | PO Number | L | X | TRSTDEV | 20261202 | 114120 |
+| 320 | DOM-02 | 03 | HU_NUMBER | HU Number | M | X | TRSTDEV | 20261202 | 114120 |
+| 320 | DOM-02 | 04 | TYPE | Type | S | X | TRSTDEV | 20261202 | 114120 |
+| 320 | DOM-02 | 05 | ROLL_NUMBER | Roll Number | L | X | TRSTDEV | 20261202 | 114120 |
+| 320 | DOM-02 | 06 | WIDTH | Width | M | X | TRSTDEV | 20261202 | 114120 |
+| 320 | DOM-02 | 07 | LENGTH | Length | M | X | TRSTDEV | 20261202 | 114120 |
+| 320 | DOM-02 | 08 | WEIGHT_PER_ROL | Weight per rol | M | X | TRSTDEV | 20261202 | 114120 |
+| 320 | DOM-02 | 09 | GG_PART_NUMBER | GG Part Number (OPR) | L | X | TRSTDEV | 20261202 | 114120 |
+| 320 | DOM-02 | 10 | EXPIRED_DATE | Expired Date | M | X | TRSTDEV | 20261202 | 114120 |
+| 320 | DOM-02 | 11 | PRODUCTION_DATE | Production Date | M | X | TRSTDEV | 20261202 | 114120 |
+
+---
+
+## 2. Batch List — Customer (`ZMAP_COA_GRP_CST`)
+
+Filter: `COA_GRP = 'DOM-02' OR KUNNR = '1141000391' OR KUNNR = '1141100208'` (**5 baris**)
+
+| MANDT | KUNNR | Nama Customer | COA_GRP | AENAM | AEDAT | AEZET |
+|---|---|---|---|---|---|---|
+| 320 | 1142000000 | GUDANG GARAM TBK | DOM-02 | TRSTDEV | 20261202 | 114121 |
+| 320 | 1142000001 | GUDANG GARAM Tbk, PT. | DOM-02 | TRSTDEV | 20261202 | 114121 |
+| 320 | 1142000002 | GUDANG GARAM, PT. | DOM-02 | TRSTDEV | 20261202 | 114121 |
+| 320 | 1141000391 | TEST CREDIT CONTROL | DOM-01 | TRSTDEV | 20261202 | 114121 |
+| 320 | 1141100208 | YENOM PTE. LTD. | EXP-01 | TRSTDEV | 20261202 | 114121 |
+
+---
+
+## 3. Header Export — Kolom (`ZMAP_COA_HDR_COL`)
+
+Filter: `COA_GRP IN ('EXP-LC', 'EXP-LIF', 'EXP-PART', 'EXP-RAW')` (**24 baris**, urut `COA_GRP`, `SEQ_NO`)
+
+| MANDT | COA_GRP | SEQ_NO | FIELD_NAME | FIELD_LABEL | COL_SIZE | ACTIVE | AENAM | AEDAT | AEZET |
+|---|---|---|---|---|---|---|---|---|---|
+| 320 | EXP-LC | 01 | CUSTOMER_NAME | Customer Name | M | X | TRSTDEV | 20261202 | 114120 |
+| 320 | EXP-LC | 02 | PO_NUMBER | PO Number | M | X | TRSTDEV | 20261202 | 114120 |
+| 320 | EXP-LC | 03 | PI_NUMBER | PI Number | M | X | TRSTDEV | 20261202 | 114120 |
+| 320 | EXP-LC | 04 | PRODUCT | Product | M | X | TRSTDEV | 20261202 | 114120 |
+| 320 | EXP-LC | 05 | QUANTITY | Quantity | M | X | TRSTDEV | 20261202 | 114120 |
+| 320 | EXP-LC | 06 | LC_NUMBER | LC Number | M | X | TRSTDEV | 20261202 | 114120 |
+| 320 | EXP-LIF | 01 | CUSTOMER_NAME | Customer Name | M | X | TRSTDEV | 20261202 | 114120 |
+| 320 | EXP-LIF | 02 | PO_NUMBER | PO Number | M | X | TRSTDEV | 20261202 | 114120 |
+| 320 | EXP-LIF | 03 | PI_NUMBER | PI Number | M | X | TRSTDEV | 20261202 | 114120 |
+| 320 | EXP-LIF | 04 | PRODUCT | Product | M | X | TRSTDEV | 20261202 | 114120 |
+| 320 | EXP-LIF | 05 | QUANTITY | Quantity | M | X | TRSTDEV | 20261202 | 114120 |
+| 320 | EXP-LIF | 06 | SHELF_LIFE | Shelf Life | M | X | TRSTDEV | 20261202 | 114120 |
+| 320 | EXP-PART | 01 | CUSTOMER_NAME | Customer Name | M | X | TRSTDEV | 20261202 | 114120 |
+| 320 | EXP-PART | 02 | PO_NUMBER | PO Number | M | X | TRSTDEV | 20261202 | 114120 |
+| 320 | EXP-PART | 03 | PI_NUMBER | PI Number | M | X | TRSTDEV | 20261202 | 114120 |
+| 320 | EXP-PART | 04 | PRODUCT | Product | M | X | TRSTDEV | 20261202 | 114120 |
+| 320 | EXP-PART | 05 | QUANTITY | Quantity | M | X | TRSTDEV | 20261202 | 114120 |
+| 320 | EXP-PART | 06 | PART_NUMBER | #Part | M | X | TRSTDEV | 20261202 | 114120 |
+| 320 | EXP-RAW | 01 | CUSTOMER_NAME | Customer Name | M | X | TRSTDEV | 20261202 | 114120 |
+| 320 | EXP-RAW | 02 | PO_NUMBER | PO Number | M | X | TRSTDEV | 20261202 | 114120 |
+| 320 | EXP-RAW | 03 | PI_NUMBER | PI Number | M | X | TRSTDEV | 20261202 | 114120 |
+| 320 | EXP-RAW | 04 | PRODUCT | Product | M | X | TRSTDEV | 20261202 | 114120 |
+| 320 | EXP-RAW | 05 | QUANTITY | Quantity | M | X | TRSTDEV | 20261202 | 114120 |
+| 320 | EXP-RAW | 06 | RAW_MATERIAL_CODE | Raw Material Code | M | X | TRSTDEV | 20261202 | 114120 |
+
+---
+
+## 4. Header Export — Customer (`ZMAP_COA_HDR_CST`)
+
+Filter: `COA_GRP IN ('EXP-LC', 'EXP-LIF', 'EXP-PART', 'EXP-RAW')` (**5 baris**)
+
+| MANDT | KUNNR | Nama Customer | COA_GRP | AENAM | AEDAT | AEZET |
+|---|---|---|---|---|---|---|
+| 320 | 1141100071 | P & C PACKAGE INC. | EXP-LC | TRSTDEV | 20261202 | 114121 |
+| 320 | 1141100079 | WOO SUNG MULTI - FILM CO., LTD. | EXP-LC | TRSTDEV | 20261202 | 114121 |
+| 320 | 1141100131 | FLEXO MANUFACTURING CORPORATION | EXP-LIF | TRSTDEV | 20261202 | 114121 |
+| 320 | 1141100208 | YENOM PTE. LTD. | EXP-PART | TRSTDEV | 20261202 | 114121 |
+| 320 | 1141100082 | UPM RAFLATAC SDN BHD | EXP-RAW | TRSTDEV | 20261202 | 114121 |

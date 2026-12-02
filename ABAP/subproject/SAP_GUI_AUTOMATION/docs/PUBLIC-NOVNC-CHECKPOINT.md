@@ -114,3 +114,23 @@ Tambahan: saat toolbar dikecilkan ke bubble, chip user/Keluar dan chip Clipboard
 Uji user nonaktif oleh operator: sesi pcr memang tertutup, tetapi baru saat revalidasi berikutnya (sampai sekitar 2,5 menit). Sekarang `oidc-auth-server.py` mengecek status user tiap `PCR_CHECK_SECONDS` (15 dtk) lewat MCP `GET /v1/auth/me` memakai access token dari login/refresh. Endpoint ini tidak membuat token baru; ia menolak bila user nonaktif (cek DB) atau token dicabut setelah ganti password (Redis `user:revoked_before`). Bila `/me` menolak, dipastikan dengan refresh; refresh yang ditolak menutup sesi dan memutus VNC. Refresh rutin tiap `PCR_REFRESH_SECONDS` (600 dtk) untuk memperbarui access token (berlaku 15 menit). Uji sesi palsu: diputus 3 detik setelah server mulai. Backup sebelum perubahan: `oidc-auth-server.py.bak-20261120c`.
 Uji nyata 2026-11-20 oleh operator: TRST-BUDI login 14:39:33, VNC tersambung 14:39:35, user dinonaktifkan di MCP, sesi ditutup dan VNC diputus 14:40:07; login ulang 14:40:18 ditolak (401).
 - 2026-11-20: Zoom out/in di desktop sempat kembali ke 100% karena noVNC (resize=off) mereset skala ke 1.0 setiap ukuran kontainer berubah (mis. scrollbar browser hilang). mobile-assistant.js sekarang menimpa `_updateScale` agar zoom pilihan user tetap; mode Pas Layar ikut menyesuaikan ukuran jendela. Versi aset `?v=20261120_7`.
+
+## 2026-12-02: SAP GUI pribadi per user (pcr) + tombol login di pc
+
+- **pcr** (login MCP) sekarang membuka SAP GUI **pribadi** milik user yang login, bukan layar bersama :99, supaya beberapa orang tidak bentrok.
+  - Isi tiap layar pribadi: Xvfb :120+, openbox, SAP GUI Java (`user.home` = `~/.local/opt/pcr-auth-proxy/sap-homes/<user>`), dan x11vnc writable di localhost:6200+.
+  - Dijalankan `sap-user-session.sh` sebagai unit `systemd --user pcr-sap-<display>`, jadi tetap hidup walau gateway di-restart.
+  - Satu user = satu layar. Semua browser/perangkat user itu melihat layar yang sama.
+  - Layar dibuat saat login (pemanasan) atau saat WebSocket pertama. State-nya di `sap-sessions.json`.
+  - Dihentikan saat user logout, sesi dicabut MCP (nonaktif/ganti password), sesi kedaluwarsa, atau setelah 8 jam tanpa koneksi (`PCR_SAP_IDLE_SECONDS`).
+  - Maksimal 8 layar (`PCR_SAP_MAX_SESSIONS`), tiap layar dibatasi `MemoryMax=2G`.
+- **Layar bersama :99** (dipakai otomasi/cua-driver) bisa dibuka dari pcr lewat tombol "Layar bersama" (`path=websockify?target=shared`).
+  - View-only (diproksikan ke 6080), kecuali user di `PCR_SHARED_WRITERS` (sekarang `TRST-BUDI`, ke 6083 writable).
+- **pc** tetap layar bersama view-only tanpa login, ditambah tombol "Login sesi sendiri" yang mengarah ke https://pcr.abap.web.id/.
+- **Log pemakaian**: field `target` (personal/shared) dan event `sap_session_start` / `sap_session_stop`.
+- **Uji 2026-12-02** (gateway uji di port 6092, display :140/:141):
+  - dua user tersambung bersamaan ke layar masing-masing (ABAP:140, ABAP:141);
+  - kill sesi user A menghentikan unit-nya, user B tetap jalan;
+  - layar bersama tampil view-only;
+  - tombol pindah layar bolak-balik berfungsi di desktop dan iPhone.
+- **Cadangan**: `oidc-auth-server.py.bak-20261202`, `mobile-assistant.js.bak-20261202`, `mobile-assistant.css.bak-20261202`.

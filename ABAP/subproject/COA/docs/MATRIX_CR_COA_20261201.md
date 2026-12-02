@@ -8,8 +8,8 @@ Sumber: E071 DEV (TRD), dicek 1 Des 2026 sore setelah objek dipindah ke masing-m
 |:-:|---|---|---|---|:-:|
 | 1 | TRDK924965 | TRDK924966 | AB - Create new program Barrier Inspection Result for COA | Released (sudah di QA) | 2 |
 | 2 | TRDK924967 | TRDK924968 | AB - Create table for COA Automation | Released 15:29, **sudah di QA** (import 15:38, RC 4) | 14 |
-| 3 | TRDK924969 | TRDK924970 | AB - Create New Program Mapping COA & Batch List | Modifiable (testing) | 7 |
-| 4 | TRDK924626 | TRDK924627 | AB - Enhancement Program for COA Automation Project | Modifiable (testing) | 13 |
+| 3 | TRDK924969 | TRDK924970 | AB - Create New Program Mapping COA & Batch List | Released, **sudah di QA** (1 Des 16:47) | 7 |
+| 4 | TRDK924626 | TRDK924627 | AB - Enhancement Program for COA Automation Project | Released, **sudah di QA** (2 Des 13:08) | 13 |
 
 Urutan import ke QA/PRD: 1 → 2 → 3 → 4.
 

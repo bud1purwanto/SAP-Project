@@ -1,0 +1,10 @@
+import { serverManager } from 'file:///var/www/MCP/MCP%20SAP/sap-leader-mcp/src/server-manager.js';
+import { call_function } from 'file:///var/www/MCP/MCP%20SAP/sap-leader-mcp/src/tools/query-tools.js';
+await serverManager.loadConfig(); await serverManager.setActiveServer('sandbox-new');
+const t=await call_function({function_name:'RFC_READ_TABLE',parameters:{QUERY_TABLE:'TFDIR',DELIMITER:'|',OPTIONS:[{TEXT:"FUNCNAME = 'Z_RFC_PROGRAM_UPDATE'"}],FIELDS:[{FIELDNAME:'PNAME'},{FIELDNAME:'INCLUDE'}]}});
+const [pn,inc]=t.result.DATA[0].WA.split('|').map(s=>s.trim());
+const incl=pn.replace(/^SAPL/,'L')+'U'+inc; console.log(incl);
+const p=['REPORT ZTMP_RD.','TYPES TL(255). DATA: LT TYPE TABLE OF TL, LS TYPE TL.',`READ REPORT '${incl}' INTO LT.`,'LOOP AT LT INTO LS.','WRITE: / LS(200).','ENDLOOP.'];
+const c=await call_function({function_name:'RFC_ABAP_INSTALL_AND_RUN',parameters:{PROGRAM:p.map(LINE=>({LINE}))}});
+console.log((c.result?.WRITES||[]).map(w=>w.ZEILE).join('\n'));
+process.exit(0);
