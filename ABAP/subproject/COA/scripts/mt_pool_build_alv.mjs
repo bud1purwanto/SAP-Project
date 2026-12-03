@@ -22,7 +22,7 @@ inc.ZQMI_COA_TOP.forEach((l, i) => {
     else lit('*');
   } else if ((m = l.match(/^\s*SELECT-OPTIONS:?\s+(\w+)\s+FOR\s+([\w-]+)/i))) lit(`RANGES ${m[1]} FOR ${m[2]}.`);
   else if ((m = l.match(/^\s*PARAMETERS:?\s+(\w+)\s+(.*)$/i))) {
-    let rest = m[2].replace(/AS CHECKBOX/i, 'TYPE C').replace(/DEFAULT\s+'X'/i, "VALUE 'X'").replace(/OBLIGATORY/i, '');
+    let rest = m[2].replace(/RADIOBUTTON GROUP \w+/i, 'TYPE C').replace(/AS CHECKBOX/i, 'TYPE C').replace(/DEFAULT\s+'X'/i, "VALUE 'X'").replace(/OBLIGATORY/i, '');
     lit(`DATA ${m[1]} ${rest}`);
   } else if (/^\s*CONTROLS:/i.test(l)) { lit('DATA: TCERTI TYPE CXTAB_CONTROL,'); }
   else if (/^\s*TDETAIL TYPE TABLEVIEW/i.test(l)) { lit('      TDETAIL TYPE CXTAB_CONTROL.'); }

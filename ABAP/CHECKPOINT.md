@@ -2,17 +2,23 @@
 
 | Atribut | Isi |
 |---|---|
-| Waktu | 2026-12-02 15:14 |
+| Waktu | 2026-12-03 18:40 |
 | AI / device | Antigravity / Linux |
-| Sub-project | COA |
-| Pekerjaan | Kirim email notifikasi hapus mapping COA QA (`TRQ` 320) ke `sitiaisyah@trst.co.id` (CC `budi.purwanto@trst.co.id`) via `https://mcp.trias-sentosa.com/v1/gateway/mcp-email` (`sent`) + update `MCP Email` di `mcp_config.json` |
-| Status | Selesai (`messageId: <8f464bbb-f1b9-2079-fd71-cc4c9e135a9c@trst.co.id>`) |
-| Next step | Tim testing upload/maintenance di `ZQM001A` & `ZQM001B` QA (`TRQ` 320); restore dari backup jika diminta |
-| Backup | `subproject/COA/outputs/BACKUP_ZQM001B_BATCH_HEADER_QA_TRQ320_20261202.md` |
+| Sub-project | COA / BARRIER |
+| Pekerjaan | Pembaruan 5 SOP / User Manual (`.md` & `.docx`) menjadi 6 screenshot per T-Code (`TRQ 320`) + bahasa 100% ramah pengguna tanpa istilah teknis (`TOTAL_FORBIDDEN_HITS=0`) |
+| Status | Selesai (5 `.docx` @ 6 gambar + 6 `.md` terverifikasi di `subproject/COA/docs/user_manual/` & `subproject/BARRIER/docs/`) |
+| Next step | Distribusi User Manual ke Pak Budi, Danar, dan tim QA untuk uji & Go-Live |
+| Backup | `subproject/COA/docs/user_manual/README.md` |
 
 ## Log (terbaru di atas)
 
 | Waktu | AI / device | Sub-project | Pekerjaan | Status | Next step |
+| 2026-12-03 18:40 | Antigravity / Linux | COA / BARRIER | Pembaruan 5 SOP / User Manual (`ZQM001A`–`ZQM004`) menjadi 6 screenshot per T-Code (`TRQ 320`) + bahasa ramah pengguna tanpa istilah teknis (`TOTAL_FORBIDDEN_HITS=0`) | Selesai | Distribusi ke Pak Budi, Danar, dan tim QA |
+| 2026-12-03 18:24 | Antigravity / Linux | BARRIER | Simulasi QA (`0003885929`/`0003885211`) & patch `ZQM004` (`ZQMI_PENDING_BARRIER`) di `TRS`: update `STATUS` real-time saat edit ALV + lookup toleransi `QAMV` di preview (`4.578`L, `GENERATE_OK`, 0 diff) | Selesai di `TRS` | Uji GUI `ZQM004` di `TRS` & terapkan ke `DEV` |
+| 2026-12-03 17:17 | Antigravity / Linux | COA | Analisa kendala NIK Print COA (`ZQM002`) di QA (`TRQ 320`) (`QAK_CRD02` kurang `PLOG`/`P_ORGIN`) & kirim email ke `sitiaisyah@trst.co.id` CC `budi.purwanto@trst.co.id` (`sent`) | Selesai | Tambah `PLOG` & `P_ORGIN` ke role `ZTS_QM_COA` di `PFCG` + `PFUD` |
+| 2026-12-03 17:15 | Antigravity / Linux | BARRIER | Patch `ZQM004` (`ZQMI_PENDING_BARRIER`): blokir tanpa Inspection Lot (`ZQM004P`)/`MERKNR` + `NO_ZERO = 'X'` kolom `VALUE1..4`/`LAST_VALUE` | Selesai di `TRS` (`GENERATE_OK`) | Uji GUI `ZQM004` di `TRS` & terapkan ke `DEV` |
+| 2026-12-03 17:00 | Antigravity / Linux | COA | Fix `CHECK_DETAIL_PRINT` (`ZQMI_COA_F02`) di `sandbox-new`: nilai `0` kuantitatif dalam limit valid (screen `0100` & `0200`); syntax RC 0, readback 1223L identik, uji `6288` item 10 + `3828`/`4908`/`3817`/`6234` + 7 edge case lolos | Selesai di `sandbox-new` | Uji GUI & deploy `ZQMI_COA_F02` ke `DEV` |
+| 2026-12-03 16:30 | Antigravity / Linux | COA / BARRIER | Pembuatan 5 SOP / User Manual (`.md` & `.docx` ber-screenshot QA `TRQ 320`) untuk `ZQM001A`, `ZQM001B`, `ZQM002`, `ZQM003`, `ZQM004` | Selesai | Distribusi ke Pak Budi, Danar, dan tim QA |
 | 2026-12-02 15:14 | Antigravity / Linux | COA | Kirim email notifikasi hapus mapping COA QA (`TRQ` 320) ke `sitiaisyah@trst.co.id` (CC `budi.purwanto@trst.co.id`) via `MCP Email` baru (`sent`) + update `mcp_config.json` | Selesai | Test upload/maintenance `ZQM001A`/`ZQM001B` di QA |
 | 2026-12-02 15:06 | Antigravity / Linux | COA | Backup `.md` & hard delete 45 baris Batch List + Header Export di `QA` (`TRQ` 320) via RFC (`GRP_COL` 11, `GRP_CST` 5, `HDR_COL` 24, `HDR_CST` 5; `AFTER: 0`, `DOM-G` 6 & `EXP-G` 5 utuh); email `sitiaisyah@trst.co.id` tertahan (kredensial personal MCP Email belum disetel) | Hapus selesai; email tertahan | Konfirmasi kirim via corporate mailbox / setel kredensial |
 | 2026-12-02 14:36 | Antigravity / Linux | COA | Hard delete 56 baris `ZMAP_COA` (`SRALNI` & `SRALZI`, incl. `1141100266`) di `QA` (`TRQ` 320) via RFC atas perintah eksplisit Baginda; backup di `outputs/ZMAP_COA_QA_TRQ320_SRALNI_SRALZI_backup_20261202.json` | Selesai (`0` tersisa) | Test upload mapping di `QA` |

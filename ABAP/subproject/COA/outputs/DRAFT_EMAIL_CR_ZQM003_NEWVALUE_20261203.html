@@ -1,0 +1,63 @@
+<!--
+Kepada : William
+Cc     : Siti Aisyah; SAP-ABAP
+Subjek : Permintaan CR ABAP - Perbaikan Bug ZQM003 New Value COA (Ref Issue 26032-01)
+-->
+<div style="font-family: Calibri, sans-serif; font-size: 11pt; color: #000000; line-height: 1.4;">
+<p>Dear Pak William,</p>
+
+<p>Mohon bantuannya untuk dibuatkan <b>CR ABAP baru</b> untuk perbaikan bug di T-Code <b>ZQM003</b> (Report COA), project COA Automation, Ref Issue <b>26032-01</b>. CR Print &amp; Report <b>TRDK924626</b> sudah masuk QA, jadi perbaikan ini perlu CR terpisah.</p>
+
+<p><b>Temuan</b> (smoke test QA TRQ 320, 3 Des 2026):</p>
+<ul>
+  <li>ZQM003 menampilkan New Value milik DO lain.</li>
+</ul>
+<table style="border-collapse: collapse; border: 1px solid #000;">
+  <tr style="background-color: #D9D9D9;">
+    <th style="border: 1px solid #000; padding: 4px;">DO</th>
+    <th style="border: 1px solid #000; padding: 4px;">Customer</th>
+    <th style="border: 1px solid #000; padding: 4px;">MIC</th>
+    <th style="border: 1px solid #000; padding: 4px;">ZLOG_COA untuk DO ini</th>
+    <th style="border: 1px solid #000; padding: 4px;">ZQM002</th>
+    <th style="border: 1px solid #000; padding: 4px;">ZQM003</th>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #000; padding: 4px;"><b>0085051549</b></td>
+    <td style="border: 1px solid #000; padding: 4px;">1141000004</td>
+    <td style="border: 1px solid #000; padding: 4px;">SAABSTTR</td>
+    <td style="border: 1px solid #000; padding: 4px;">kosong</td>
+    <td style="border: 1px solid #000; padding: 4px;">0</td>
+    <td style="border: 1px solid #000; padding: 4px;">43 (<b>salah</b>)</td>
+  </tr>
+</table>
+<ul>
+  <li>Nilai 43 berasal dari edit New Value di DO <b>0085051582</b> (customer dan MIC sama, inspection lot kosong).</li>
+</ul>
+
+<p><b>Penyebab dan dampak:</b></p>
+<ol>
+  <li>Include <b>ZQMI_COA_ALV</b> membaca ZLOG_COA dengan kunci PRUEFLOS + MIC + KUNNR, tanpa VBELN. ZQM002 sudah membaca dengan VBELN + PRUEFLOS + MIC + KUNNR.</li>
+  <li>New Value bisa terbawa ke DO lain untuk customer yang sama, bila lot kosong atau lot yang sama dipakai di beberapa DO.</li>
+  <li>Kondisi ini sudah ada sebelum patch 2 Des, jadi bukan regresi.</li>
+</ol>
+
+<p><b>Perbaikan:</b> tambah VBELN pada SELECT dan READ ZLOG_COA di ZQMI_COA_ALV (FORM RPT_BUILD), sama dengan kunci ZQM002.</p>
+
+<p><b>Detail CR yang diminta:</b></p>
+<table style="border-collapse: collapse; border: 1px solid #000;">
+  <tr style="background-color: #D9D9D9;">
+    <th style="border: 1px solid #000; padding: 4px;">Item</th>
+    <th style="border: 1px solid #000; padding: 4px;">Isi</th>
+  </tr>
+  <tr><td style="border: 1px solid #000; padding: 4px;">Judul CR (usulan)</td><td style="border: 1px solid #000; padding: 4px;">AB - Fix ZQM003 New Value per DO (COA Automation)</td></tr>
+  <tr><td style="border: 1px solid #000; padding: 4px;">Objek</td><td style="border: 1px solid #000; padding: 4px;">R3TR PROG ZQMI_COA_ALV (include ZQMI_COA)</td></tr>
+  <tr><td style="border: 1px solid #000; padding: 4px;">Package</td><td style="border: 1px solid #000; padding: 4px;">ZTRD</td></tr>
+  <tr><td style="border: 1px solid #000; padding: 4px;">Alur</td><td style="border: 1px solid #000; padding: 4px;">DEV TRD &rarr; QA TRQ &rarr; PRD</td></tr>
+  <tr><td style="border: 1px solid #000; padding: 4px;">Urutan import</td><td style="border: 1px solid #000; padding: 4px;">Setelah <b>TRDK924626</b></td></tr>
+  <tr><td style="border: 1px solid #000; padding: 4px;">Uji ulang di QA</td><td style="border: 1px solid #000; padding: 4px;">ZQM003 DO 0085051549 dan 0085051582: New Value hanya tampil di DO yang diedit</td></tr>
+</table>
+
+<p>Mohon nomor CR dan task-nya di-share supaya objek bisa langsung dimasukkan. Karena berkaitan dengan go-live COA, mohon dibantu hari ini.</p>
+
+<p>Best Regards,<br>J. Budi</p>
+</div>

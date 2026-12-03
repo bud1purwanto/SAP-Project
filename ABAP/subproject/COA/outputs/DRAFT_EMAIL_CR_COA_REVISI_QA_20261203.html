@@ -1,0 +1,68 @@
+<!--
+Kepada : William
+Cc     : Siti Aisyah; SAP-ABAP
+Subjek : Permintaan CR ABAP - Revisi COA dari Tim QA (urutan item, validasi out limit, Smart Form)
+-->
+<div style="font-family: Calibri, sans-serif; font-size: 11pt; color: #000000; line-height: 1.4;">
+<p>Dear Pak William,</p>
+
+<p>Mohon bantuannya untuk dibuatkan <b>CR ABAP baru</b> untuk revisi COA Automation dari Tim QA. CR Print &amp; Report <b>TRDK924626</b> sudah masuk QA, jadi revisi ini perlu CR terpisah.</p>
+
+<p><b>Isi perubahan:</b></p>
+<table style="border-collapse: collapse; border: 1px solid #000; font-family: Calibri, sans-serif; font-size: 11pt;">
+  <tr style="background-color: #D9D9D9;">
+    <th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">No</th>
+    <th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Permintaan</th>
+    <th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Perubahan</th>
+    <th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Hasil uji (sandbox / data DEV)</th>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">1</td>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Daftar MIC ZQM002 urut per item DO (sebelumnya ikut abjad material, mis. DO <b>0085006288</b>: item 10, 30, 20)</td>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Urutan per item DO. Sekaligus memperbaiki bug label material roll yang tertukar setelah perhitungan rata-rata barrier</td>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Regresi 23 DO standar identik; DO 0085006288 urut 10 &rarr; 20 &rarr; 30, nilai tidak berubah</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">2</td>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Validasi out limit dan value kosong di screen awal ZQM002 (permintaan QA manager)</td>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Tombol Print screen 0100 memakai validasi yang sama dengan Print screen 0200, dengan pesan yang sama. Data yang masuk screen 0200 pasti OK</td>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">24/24 DO sesuai; uji GUI: out limit dan value kosong diblok, data OK masuk screen 0200</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">3</td>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">COA domestik: nama hari di atas tanda tangan diganti "Surabaya"</td>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">"Kamis, 03 Desember 2026" &rarr; "Surabaya, 03 Desember 2026". COA ekspor tidak berubah</td>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Render PDF sesuai</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">4</td>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Judul "CERTIFICATE OF ANALYSIS" lebih besar dari subjudul (domestik dan ekspor)</td>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Paragraf T1 di Smart Style: 12pt &rarr; 14pt. Subjudul tetap 12pt, isi tabel tetap 10pt</td>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Uji 62 MIC (2 halaman): hanya judul yang berubah, posisi elemen lain dan potongan halaman sama</td>
+  </tr>
+</table>
+
+<p><b>Objek untuk CR:</b></p>
+<table style="border-collapse: collapse; border: 1px solid #000; font-family: Calibri, sans-serif; font-size: 11pt;">
+  <tr style="background-color: #D9D9D9;">
+    <th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Objek</th>
+    <th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Tipe</th>
+    <th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Keterangan</th>
+    <th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">No permintaan</th>
+  </tr>
+  <tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;"><b>ZQMI_COA_TOP</b></td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">R3TR PROG</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Include ZQMI_COA, field urutan item</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">1</td></tr>
+  <tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;"><b>ZQMI_COA_F01</b></td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">R3TR PROG</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Include ZQMI_COA, sort per item + fix label roll</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">1</td></tr>
+  <tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;"><b>ZQMI_COA_F02</b></td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">R3TR PROG</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Include ZQMI_COA, validasi cetak di screen 0100</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">2</td></tr>
+  <tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;"><b>ZQMF_COA</b></td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">R3TR SSFO</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Smart Form COA domestik</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">3</td></tr>
+  <tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;"><b>ZQMF_COA</b></td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">R3TR SSST</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Smart Style, dipakai ZQMF_COA dan ZQMF_COA_EXPORT</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">4</td></tr>
+</table>
+<ul>
+  <li>Smart Form <b>ZQMF_COA_EXPORT</b> tidak diubah; judulnya ikut membesar lewat Smart Style.</li>
+  <li>Package <b>ZTRD</b>, alur DEV TRD &rarr; QA TRQ &rarr; PRD.</li>
+  <li>Urutan import: setelah <b>TRDK924626</b> dan <b>TRDK924971</b>.</li>
+</ul>
+
+<p>Mohon nomor CR dan task-nya di-share supaya objek bisa langsung dimasukkan.</p>
+
+<p>Best Regards,<br>J. Budi</p>
+</div>

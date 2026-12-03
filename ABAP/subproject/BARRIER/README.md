@@ -23,8 +23,9 @@ Barrier Inspection List & Upload, Result Recording dan Usage Decision untuk kara
 
 ## 3. Dokumen Kunci (baca dulu)
 
-Belum ada.
+- [USER_MANUAL_ZQM004_BARRIER_INSPECTION.md](docs/USER_MANUAL_ZQM004_BARRIER_INSPECTION.md) / [USER_MANUAL_ZQM004_BARRIER_INSPECTION.docx](docs/USER_MANUAL_ZQM004_BARRIER_INSPECTION.docx) — SOP / User Manual `ZQM004` (berbasis data & screenshot QA `TRQ 320`).
+- [2026-11-05_ANALISA_ZQM004_TEMPLATE_KOLOM_VALUE.md](docs/2026-11-05_ANALISA_ZQM004_TEMPLATE_KOLOM_VALUE.md) — Analisa template Excel `ZQM004`.
 
 ## 4. Catatan / Aturan Khusus
 
-- Belum ada dokumen di `docs/`. Buat FS/checkpoint dari [01_TEMPLATE](../../01_TEMPLATE/).
+- Checkpoint detail: [CHECKPOINT.md](CHECKPOINT.md).

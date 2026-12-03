@@ -1,0 +1,501 @@
+### 0085006234
+EXEC_ERR 
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+{
+  name: 'ABAPError',
+  group: 2,
+  code: 3,
+  codeString: 'RFC_ABAP_RUNTIME_FAILURE',
+  key: '',
+  message: 'Ada hasil MIC yang belum di-record, COA tidak bisa dicetak. Silakan hubungi Tim',
+  abapMsgClass: '',
+  abapMsgType: '',
+  abapMsgNumber: '',
+  abapMsgV1: '',
+  abapMsgV2: '',
+  abapMsgV3: '',
+  abapMsgV4: ''
+}
+
+Node.js v26.7.0
+### 0085006235
+EXEC_ERR 
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+{
+  name: 'ABAPError',
+  group: 2,
+  code: 3,
+  codeString: 'RFC_ABAP_RUNTIME_FAILURE',
+  key: '',
+  message: 'Ada value MIC di luar Lower/Upper Limit. Ubah value & Save sebelum Print, atau h',
+  abapMsgClass: '',
+  abapMsgType: '',
+  abapMsgNumber: '',
+  abapMsgV1: '',
+  abapMsgV2: '',
+  abapMsgV3: '',
+  abapMsgV4: ''
+}
+
+Node.js v26.7.0
+### 0085006240
+EXEC_ERR 
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+{
+  name: 'ABAPError',
+  group: 2,
+  code: 3,
+  codeString: 'RFC_ABAP_RUNTIME_FAILURE',
+  key: '',
+  message: 'Ada value MIC di luar Lower/Upper Limit. Ubah value & Save sebelum Print, atau h',
+  abapMsgClass: '',
+  abapMsgType: '',
+  abapMsgNumber: '',
+  abapMsgV1: '',
+  abapMsgV2: '',
+  abapMsgV3: '',
+  abapMsgV4: ''
+}
+
+Node.js v26.7.0
+### 0085006241
+EXEC_ERR 
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+{
+  name: 'ABAPError',
+  group: 2,
+  code: 3,
+  codeString: 'RFC_ABAP_RUNTIME_FAILURE',
+  key: '',
+  message: 'Ada value MIC di luar Lower/Upper Limit. Ubah value & Save sebelum Print, atau h',
+  abapMsgClass: '',
+  abapMsgType: '',
+  abapMsgNumber: '',
+  abapMsgV1: '',
+  abapMsgV2: '',
+  abapMsgV3: '',
+  abapMsgV4: ''
+}
+
+Node.js v26.7.0
+### 0085006242
+EXEC_ERR 
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+{
+  name: 'ABAPError',
+  group: 2,
+  code: 3,
+  codeString: 'RFC_ABAP_RUNTIME_FAILURE',
+  key: '',
+  message: 'Ada value MIC di luar Lower/Upper Limit. Ubah value & Save sebelum Print, atau h',
+  abapMsgClass: '',
+  abapMsgType: '',
+  abapMsgNumber: '',
+  abapMsgV1: '',
+  abapMsgV2: '',
+  abapMsgV3: '',
+  abapMsgV4: ''
+}
+
+Node.js v26.7.0
+### 0085006243
+EXEC_ERR 
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+{
+  name: 'ABAPError',
+  group: 2,
+  code: 3,
+  codeString: 'RFC_ABAP_RUNTIME_FAILURE',
+  key: '',
+  message: 'Ada hasil MIC yang belum di-record, COA tidak bisa dicetak. Silakan hubungi Tim',
+  abapMsgClass: '',
+  abapMsgType: '',
+  abapMsgNumber: '',
+  abapMsgV1: '',
+  abapMsgV2: '',
+  abapMsgV3: '',
+  abapMsgV4: ''
+}
+
+Node.js v26.7.0
+### 0085006244
+EXEC_ERR 
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+{
+  name: 'ABAPError',
+  group: 2,
+  code: 3,
+  codeString: 'RFC_ABAP_RUNTIME_FAILURE',
+  key: '',
+  message: 'Ada value MIC di luar Lower/Upper Limit. Ubah value & Save sebelum Print, atau h',
+  abapMsgClass: '',
+  abapMsgType: '',
+  abapMsgNumber: '',
+  abapMsgV1: '',
+  abapMsgV2: '',
+  abapMsgV3: '',
+  abapMsgV4: ''
+}
+
+Node.js v26.7.0
+### 0085006245
+EXEC_ERR 
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+{
+  name: 'ABAPError',
+  group: 2,
+  code: 3,
+  codeString: 'RFC_ABAP_RUNTIME_FAILURE',
+  key: '',
+  message: 'Ada value MIC di luar Lower/Upper Limit. Ubah value & Save sebelum Print, atau h',
+  abapMsgClass: '',
+  abapMsgType: '',
+  abapMsgNumber: '',
+  abapMsgV1: '',
+  abapMsgV2: '',
+  abapMsgV3: '',
+  abapMsgV4: ''
+}
+
+Node.js v26.7.0
+### 0085006270
+#EXEC SRAABI
+#MASUK0200
+#D|PAABTH00|X|X|20.53|19.40|20.60|
+#D|PAABTSMD|X|X|13.46|11.00|18.00|
+#D|PAABTSTD|X|X|27.31|22.00|35.00|
+#D|PAABELMD|X|X|166|120|240|
+#D|PAABELTD|X|X|56|30|90|
+#D|PAABSHMD|X|X|4.49|3.00|5.00|
+#D|PAABSHTD|X|X|1.92|0.00|3.00|
+#D|PAABHZ00|X|X|1.38|1.00|2.00|
+#D|PAABG400|X|X|93|90|100|
+#D|SAABSTTR|X|X|40|38|42|
+#D|PAABFDNT|X|X|0.358|0.300|0.500|
+#D|PAABFDTR|X|X|0.467|0.300|0.600|
+#END
+### 0085006271
+EXEC_ERR 
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+{
+  name: 'ABAPError',
+  group: 2,
+  code: 3,
+  codeString: 'RFC_ABAP_RUNTIME_FAILURE',
+  key: '',
+  message: 'Ada value MIC di luar Lower/Upper Limit. Ubah value & Save sebelum Print, atau h',
+  abapMsgClass: '',
+  abapMsgType: '',
+  abapMsgNumber: '',
+  abapMsgV1: '',
+  abapMsgV2: '',
+  abapMsgV3: '',
+  abapMsgV4: ''
+}
+
+Node.js v26.7.0
+### 0085006272
+#EXEC SREASI
+#MASUK0200
+#D|PAH8TH00|X|X|50.14|48.50|51.50|
+#D|PAH8TSMD|X|X|13.27|12.00|18.00|
+#D|PAH8TSTD|X|X|27.36|25.00|32.00|
+#D|PAH8ELMD|X|X|178|150|220|
+#D|PAH8ELTD|X|X|72|50|80|
+#D|PAH8SHMD|X|X|4.90|3.00|5.00|
+#D|PAH8SHTD|X|X|1.37|0.50|1.50|
+#D|SEASSTUZ|X|X|42|38|44|
+#D|PEASFDUZ|X|X|0.543|0.400|0.700|
+#D|SEASODMZ|X|X|2.56|2.20|2.70|
+#END
+### 0085006276
+EXEC_ERR 
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+{
+  name: 'ABAPError',
+  group: 2,
+  code: 3,
+  codeString: 'RFC_ABAP_RUNTIME_FAILURE',
+  key: '',
+  message: 'Ada value MIC di luar Lower/Upper Limit. Ubah value & Save sebelum Print, atau h',
+  abapMsgClass: '',
+  abapMsgType: '',
+  abapMsgNumber: '',
+  abapMsgV1: '',
+  abapMsgV2: '',
+  abapMsgV3: '',
+  abapMsgV4: ''
+}
+
+Node.js v26.7.0
+### 0085006277
+#EXEC SRACBI
+#MASUK0200
+#D|PACBTH00|X|X|17.87|17.46|18.54|
+#D|PACBTSMD|X|X|15.81|11.00|18.00|
+#D|PACBTSTD|X|X|25.75|22.00|35.00|
+#D|PACBELMD|X|X|185|120|240|
+#D|PACBELTD|X|X|56|30|90|
+#D|SACBSHMD|X|X|6.93|6.00|8.00|
+#D|SACBSHTD|X|X|8.83|7.00|9.00|
+#D|SACBHZ00|X|X|1.72|1.50|2.50|
+#D|SACBG400|X|X|91|85|100|
+#D|SACBSIIN|X|X|108|102|108|
+#D|SACBSIOT|X|X|107|102|108|
+#D|PACBSSIN|X|X|294|200|400|
+#D|PACBSSOT|X|X|267|200|400|
+#D|SACBFDIN|X|X|0.275|0.200|0.400|
+#END
+### 0085006278
+EXEC_ERR 
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+{
+  name: 'ABAPError',
+  group: 2,
+  code: 3,
+  codeString: 'RFC_ABAP_RUNTIME_FAILURE',
+  key: '',
+  message: 'Ada hasil MIC yang belum di-record, COA tidak bisa dicetak. Silakan hubungi Tim',
+  abapMsgClass: '',
+  abapMsgType: '',
+  abapMsgNumber: '',
+  abapMsgV1: '',
+  abapMsgV2: '',
+  abapMsgV3: '',
+  abapMsgV4: ''
+}
+
+Node.js v26.7.0
+### 0085006279
+EXEC_ERR 
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+{
+  name: 'ABAPError',
+  group: 2,
+  code: 3,
+  codeString: 'RFC_ABAP_RUNTIME_FAILURE',
+  key: '',
+  message: 'Ada hasil MIC yang belum di-record, COA tidak bisa dicetak. Silakan hubungi Tim',
+  abapMsgClass: '',
+  abapMsgType: '',
+  abapMsgNumber: '',
+  abapMsgV1: '',
+  abapMsgV2: '',
+  abapMsgV3: '',
+  abapMsgV4: ''
+}
+
+Node.js v26.7.0
+### 0085006280
+EXEC_ERR 
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+{
+  name: 'ABAPError',
+  group: 2,
+  code: 3,
+  codeString: 'RFC_ABAP_RUNTIME_FAILURE',
+  key: '',
+  message: 'Ada hasil MIC yang belum di-record, COA tidak bisa dicetak. Silakan hubungi Tim',
+  abapMsgClass: '',
+  abapMsgType: '',
+  abapMsgNumber: '',
+  abapMsgV1: '',
+  abapMsgV2: '',
+  abapMsgV3: '',
+  abapMsgV4: ''
+}
+
+Node.js v26.7.0
+### 0085006281
+EXEC_ERR 
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+{
+  name: 'ABAPError',
+  group: 2,
+  code: 3,
+  codeString: 'RFC_ABAP_RUNTIME_FAILURE',
+  key: '',
+  message: 'Ada hasil MIC yang belum di-record, COA tidak bisa dicetak. Silakan hubungi Tim',
+  abapMsgClass: '',
+  abapMsgType: '',
+  abapMsgNumber: '',
+  abapMsgV1: '',
+  abapMsgV2: '',
+  abapMsgV3: '',
+  abapMsgV4: ''
+}
+
+Node.js v26.7.0
+### 0085006282
+#EXEC SRAACI
+#MASUK0200
+#D|PAACTH00|X|X|20.05|19.40|20.60|
+#D|PAACTSMD|X|X|13.57|11.00|18.00|
+#D|PAACTSTD|X|X|32.51|22.00|35.00|
+#D|PAACELMD|X|X|179|120|240|
+#D|PAACELTD|X|X|44|30|90|
+#D|PAACSHMD|X|X|3.85|3.00|5.00|
+#D|PAACSHTD|X|X|1.30|0.00|3.00|
+#D|PAACHZ00|X|X|1.71|1.00|2.00|
+#D|PAACG400|X|X|96|90|100|
+#END
+### 0085006284
+EXEC_ERR 
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+{
+  name: 'ABAPError',
+  group: 2,
+  code: 3,
+  codeString: 'RFC_ABAP_RUNTIME_FAILURE',
+  key: '',
+  message: 'Ada value MIC di luar Lower/Upper Limit. Ubah value & Save sebelum Print, atau h',
+  abapMsgClass: '',
+  abapMsgType: '',
+  abapMsgNumber: '',
+  abapMsgV1: '',
+  abapMsgV2: '',
+  abapMsgV3: '',
+  abapMsgV4: ''
+}
+
+Node.js v26.7.0
+### 0085006285
+EXEC_ERR 
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+{
+  name: 'ABAPError',
+  group: 2,
+  code: 3,
+  codeString: 'RFC_ABAP_RUNTIME_FAILURE',
+  key: '',
+  message: 'Ada hasil MIC yang belum di-record, COA tidak bisa dicetak. Silakan hubungi Tim',
+  abapMsgClass: '',
+  abapMsgType: '',
+  abapMsgNumber: '',
+  abapMsgV1: '',
+  abapMsgV2: '',
+  abapMsgV3: '',
+  abapMsgV4: ''
+}
+
+Node.js v26.7.0
+### 0085006286
+EXEC_ERR 
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+{
+  name: 'ABAPError',
+  group: 2,
+  code: 3,
+  codeString: 'RFC_ABAP_RUNTIME_FAILURE',
+  key: '',
+  message: 'Ada value MIC di luar Lower/Upper Limit. Ubah value & Save sebelum Print, atau h',
+  abapMsgClass: '',
+  abapMsgType: '',
+  abapMsgNumber: '',
+  abapMsgV1: '',
+  abapMsgV2: '',
+  abapMsgV3: '',
+  abapMsgV4: ''
+}
+
+Node.js v26.7.0
+### 0085003757
+EXEC_ERR 
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+{
+  name: 'ABAPError',
+  group: 2,
+  code: 3,
+  codeString: 'RFC_ABAP_RUNTIME_FAILURE',
+  key: '',
+  message: 'Ada hasil MIC yang belum di-record, COA tidak bisa dicetak. Silakan hubungi Tim',
+  abapMsgClass: '',
+  abapMsgType: '',
+  abapMsgNumber: '',
+  abapMsgV1: '',
+  abapMsgV2: '',
+  abapMsgV3: '',
+  abapMsgV4: ''
+}
+
+Node.js v26.7.0
+### 0085003759
+EXEC_ERR 
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+{
+  name: 'ABAPError',
+  group: 2,
+  code: 3,
+  codeString: 'RFC_ABAP_RUNTIME_FAILURE',
+  key: '',
+  message: 'Ada value MIC di luar Lower/Upper Limit. Ubah value & Save sebelum Print, atau h',
+  abapMsgClass: '',
+  abapMsgType: '',
+  abapMsgNumber: '',
+  abapMsgV1: '',
+  abapMsgV2: '',
+  abapMsgV3: '',
+  abapMsgV4: ''
+}
+
+Node.js v26.7.0
+### 0085006288
+EXEC_ERR 
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+{
+  name: 'ABAPError',
+  group: 2,
+  code: 3,
+  codeString: 'RFC_ABAP_RUNTIME_FAILURE',
+  key: '',
+  message: 'Ada hasil MIC yang belum di-record, COA tidak bisa dicetak. Silakan hubungi Tim',
+  abapMsgClass: '',
+  abapMsgType: '',
+  abapMsgNumber: '',
+  abapMsgV1: '',
+  abapMsgV2: '',
+  abapMsgV3: '',
+  abapMsgV4: ''
+}
+
+Node.js v26.7.0

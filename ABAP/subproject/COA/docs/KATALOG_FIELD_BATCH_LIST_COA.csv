@@ -11,8 +11,8 @@ No,Field Name (Input Key),Header Label (Default),Kategori,Size (S/M/L),Sumber Da
 10,HU_NUMBER,HU Number,Handling,M,VEKP-EXIDV (Handling Unit No),1000000045
 11,NO_PALET,No Palet,Packaging,M,Handling Unit Pallet ID,P-01
 12,NO_PALET_TRIAS,No Palet Trias,Packaging,M,HU Pallet ID Internal,P-01
-13,TOTAL_ROLL,Total Roll,Quantity,S,Jumlah Roll dalam Pallet,4
-14,TOTAL_WEIGHT_PALET,Total Weight Per Pallet,Quantity,S,Total Berat Pallet (KG),1250.50
+13,TOTAL_ROLL,Total Roll,Quantity,S,Tetap 1 per baris sejak 3 Des 2026 - CR TRDK924975,1
+14,TOTAL_WEIGHT_PALET,Total Weight Per Pallet,Quantity,S,Dikosongkan sejak 3 Des 2026 - CR TRDK924975,(kosong)
 15,TYPE,Type,Material,S,Klasifikasi Material / ZZCODE,BOPP-PLAIN
 16,THICK,Thick,Dimension,S,Karakteristik Batch THICKNESS (Micron),20
 17,WIDTH,Width,Dimension,S,LIPS-ZZWIDTH (Lebar Roll - mm),1250
@@ -27,6 +27,6 @@ No,Field Name (Input Key),Header Label (Default),Kategori,Size (S/M/L),Sumber Da
 26,TREATMENT_OUT,Treatment OUT,Spec,M,Karakteristik Corona Sisi Luar,38 DYNE
 27,PRODUCTION_DATE,Production Date,Date,M,MCH1-HSDAT (Tgl Produksi),15.09.2024
 28,MANUFACTURING_DATE,Manufacturing Date,Date,M,MCH1-HSDAT (Tgl Manufaktur),15.09.2024
-29,EXPIRED_DATE,Expired Date,Date,M,MCH1-VFDAT (Tgl Kedaluwarsa),15.09.2026
+29,EXPIRED_DATE,Expired Date,Shelf Life,M,Karakteristik batch ZZEXPIREDLIVE (hari) sejak 3 Des 2026 - CR TRDK924975,365 Days
 30,USED_BEFORE,Used Before,Date,M,MCH1-VFDAT (Batas Pemakaian),15.09.2026
 31,GG_PART_NUMBER,GG Part Number (OPR),Customer Mat,M,Part Number Khusus Gudang Garam,GG-BOPP-20

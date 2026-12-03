@@ -1,0 +1,126 @@
+--- ZQMI_COA_F02_sandbox-new_outlim_base.abap	2026-12-03 12:00:22.242158035 +0700
++++ ZQMI_COA_F02_outlim_patch.abap	2026-12-03 12:04:56.450888460 +0700
+@@ -333,7 +333,19 @@
+             ENDLOOP.
+             SHIFT VBELN LEFT DELETING LEADING '0'.
+             SORT IT_DETAIL BY NUMMIC NUM ASCENDING MIC ASCENDING.
+-            CALL SCREEN 0200.
++            " 03/12/2026 (QA manager): validasi sama dgn Print screen
++            " 0200, data tidak valid tidak boleh masuk screen 0200.
++            DATA: LV_EXEC_EMPTY TYPE C,
++                  LV_EXEC_RANGE TYPE C.
++            PERFORM CHECK_DETAIL_PRINT
++              CHANGING LV_EXEC_EMPTY LV_EXEC_RANGE.
++            IF LV_EXEC_EMPTY = 'X'.
++              MESSAGE 'Ada hasil MIC yang belum di-record, COA tidak bisa dicetak. Silakan hubungi Tim QA.' TYPE 'I' DISPLAY LIKE 'E'.
++            ELSEIF LV_EXEC_RANGE = 'X'.
++              MESSAGE 'Ada value MIC di luar Lower/Upper Limit. Ubah value & Save sebelum Print, atau hubungi Tim QA.' TYPE 'I' DISPLAY LIKE 'E'.
++            ELSE.
++              CALL SCREEN 0200.
++            ENDIF.
+           ELSE.
+             MESSAGE 'Nilai MIC tercampur kualitatif dan kuantitatif. Silakan hubungi Tim QA.' TYPE 'I'.
+           ENDIF.
+@@ -807,43 +819,8 @@
+       DATA: LV_RANGE_FOUND TYPE C.
+       DATA: LV_CHK_STR TYPE C LENGTH 17.
+       DATA: LV_CHK_VAL TYPE QAMR-MITTELWERT.
+-      CLEAR: LV_EMPTY_FOUND, LV_RANGE_FOUND.
+-      LOOP AT IT_DETAIL.
+-        PERFORM SET_COA_RANGE_FLAG
+-          USING IT_DETAIL-TYPE IT_DETAIL-MICMIN
+-                IT_DETAIL-MICMAX IT_DETAIL-RAW_MICMIN
+-                IT_DETAIL-RAW_MICMAX IT_DETAIL-CMICMIT
+-          CHANGING IT_DETAIL-RANGE_FLAG.
+-        MODIFY IT_DETAIL TRANSPORTING RANGE_FLAG.
+-      ENDLOOP.
+-      " Fix 19/11/2026: baris yang tidak dicentang (tidak dicetak) tidak ikut dicek
+-      LOOP AT IT_DETAIL WHERE CHK EQ 'X' AND ( CMICMIT EQ '-' OR CMICMIT IS INITIAL OR CMICMIT EQ '00000000'
+-                              OR CMICMIT EQ '0' OR CMICMIT EQ '0.00' OR CMICMIT EQ '0.000' ).
+-        LV_EMPTY_FOUND = 'X'.
+-        EXIT.
+-      ENDLOOP.
+-
+-      IF LV_EMPTY_FOUND IS INITIAL.
+-        LOOP AT IT_DETAIL WHERE CHK EQ 'X' AND TYPE EQ 'X'.
+-          IF IT_DETAIL-MICMIN IS INITIAL AND IT_DETAIL-MICMAX IS INITIAL.
+-            CONTINUE.
+-          ENDIF.
+-          CLEAR: LV_CHK_STR, LV_CHK_VAL.
+-          LV_CHK_STR = IT_DETAIL-CMICMIT.
+-          REPLACE ALL OCCURRENCES OF ',' IN LV_CHK_STR WITH '.'.
+-          CONDENSE LV_CHK_STR NO-GAPS.
+-          TRY.
+-              LV_CHK_VAL = LV_CHK_STR.
+-            CATCH CX_ROOT.
+-              CONTINUE.
+-          ENDTRY.
+-          IF ( IT_DETAIL-MICMIN IS NOT INITIAL AND LV_CHK_VAL < IT_DETAIL-RAW_MICMIN ) OR
+-             ( IT_DETAIL-MICMAX IS NOT INITIAL AND LV_CHK_VAL > IT_DETAIL-RAW_MICMAX ).
+-            LV_RANGE_FOUND = 'X'.
+-            EXIT.
+-          ENDIF.
+-        ENDLOOP.
+-      ENDIF.
++      " 03/12/2026: validasi cetak dipakai bersama screen 0100 (EXEC)
++      PERFORM CHECK_DETAIL_PRINT CHANGING LV_EMPTY_FOUND LV_RANGE_FOUND.
+ 
+       IF LV_EMPTY_FOUND = 'X'.
+         MESSAGE 'Ada hasil MIC yang belum di-record, COA tidak bisa dicetak. Silakan hubungi Tim QA.' TYPE 'I' DISPLAY LIKE 'E'.
+@@ -1186,4 +1163,54 @@
+     EXPORTING
+       PERCENTAGE = PERCENT
+       TEXT       = TEXT.
+-ENDFORM.
+\ No newline at end of file
++ENDFORM.
++*&---------------------------------------------------------------------*
++*&      Form  CHECK_DETAIL_PRINT
++*&---------------------------------------------------------------------*
++*       Validasi cetak COA atas IT_DETAIL (baris dicentang):
++*       P_EMPTY = ada hasil MIC belum di-record,
++*       P_RANGE = ada value di luar Lower/Upper Limit.
++*       Dipakai tombol Print screen 0100 (EXEC) dan screen 0200 (PRNT).
++*----------------------------------------------------------------------*
++FORM CHECK_DETAIL_PRINT CHANGING P_EMPTY TYPE C
++                                 P_RANGE TYPE C.
++  DATA: LV_CHK_STR TYPE C LENGTH 17.
++  DATA: LV_CHK_VAL TYPE QAMR-MITTELWERT.
++  CLEAR: P_EMPTY, P_RANGE.
++  LOOP AT IT_DETAIL.
++    PERFORM SET_COA_RANGE_FLAG
++      USING IT_DETAIL-TYPE IT_DETAIL-MICMIN
++            IT_DETAIL-MICMAX IT_DETAIL-RAW_MICMIN
++            IT_DETAIL-RAW_MICMAX IT_DETAIL-CMICMIT
++      CHANGING IT_DETAIL-RANGE_FLAG.
++    MODIFY IT_DETAIL TRANSPORTING RANGE_FLAG.
++  ENDLOOP.
++  " Fix 19/11/2026: baris yang tidak dicentang (tidak dicetak) tidak ikut dicek
++  LOOP AT IT_DETAIL WHERE CHK EQ 'X' AND ( CMICMIT EQ '-' OR CMICMIT IS INITIAL OR CMICMIT EQ '00000000'
++                          OR CMICMIT EQ '0' OR CMICMIT EQ '0.00' OR CMICMIT EQ '0.000' ).
++    P_EMPTY = 'X'.
++    EXIT.
++  ENDLOOP.
++
++  IF P_EMPTY IS INITIAL.
++    LOOP AT IT_DETAIL WHERE CHK EQ 'X' AND TYPE EQ 'X'.
++      IF IT_DETAIL-MICMIN IS INITIAL AND IT_DETAIL-MICMAX IS INITIAL.
++        CONTINUE.
++      ENDIF.
++      CLEAR: LV_CHK_STR, LV_CHK_VAL.
++      LV_CHK_STR = IT_DETAIL-CMICMIT.
++      REPLACE ALL OCCURRENCES OF ',' IN LV_CHK_STR WITH '.'.
++      CONDENSE LV_CHK_STR NO-GAPS.
++      TRY.
++          LV_CHK_VAL = LV_CHK_STR.
++        CATCH CX_ROOT.
++          CONTINUE.
++      ENDTRY.
++      IF ( IT_DETAIL-MICMIN IS NOT INITIAL AND LV_CHK_VAL < IT_DETAIL-RAW_MICMIN ) OR
++         ( IT_DETAIL-MICMAX IS NOT INITIAL AND LV_CHK_VAL > IT_DETAIL-RAW_MICMAX ).
++        P_RANGE = 'X'.
++        EXIT.
++      ENDIF.
++    ENDLOOP.
++  ENDIF.
++ENDFORM.                    " CHECK_DETAIL_PRINT

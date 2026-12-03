@@ -1,0 +1,18 @@
+--- ZQMI_COA_F02_sandbox_new_TRS_before_zero_inlimit_20261203.abap	2026-12-03 16:52:57.496126194 +0700
++++ ZQMI_COA_F02_zero_inlimit_patch.abap	2026-12-03 16:53:10.340402383 +0700
+@@ -1186,8 +1186,15 @@
+     MODIFY IT_DETAIL TRANSPORTING RANGE_FLAG.
+   ENDLOOP.
+   " Fix 19/11/2026: baris yang tidak dicentang (tidak dicetak) tidak ikut dicek
++  " Fix 03/12/2026: nilai 0/0.00/0.000 valid jika kuantitatif, punya limit, dan dalam limit
+   LOOP AT IT_DETAIL WHERE CHK EQ 'X' AND ( CMICMIT EQ '-' OR CMICMIT IS INITIAL OR CMICMIT EQ '00000000'
+                           OR CMICMIT EQ '0' OR CMICMIT EQ '0.00' OR CMICMIT EQ '0.000' ).
++    IF ( IT_DETAIL-CMICMIT EQ '0' OR IT_DETAIL-CMICMIT EQ '0.00' OR IT_DETAIL-CMICMIT EQ '0.000' )
++       AND IT_DETAIL-TYPE EQ 'X'
++       AND ( IT_DETAIL-MICMIN IS NOT INITIAL OR IT_DETAIL-MICMAX IS NOT INITIAL )
++       AND IT_DETAIL-RANGE_FLAG IS INITIAL.
++      CONTINUE.
++    ENDIF.
+     P_EMPTY = 'X'.
+     EXIT.
+   ENDLOOP.

@@ -1,0 +1,100 @@
+--- ZQMI_COA_TOP_sandbox-new_shelflife_base.abap	2026-12-03 15:19:30.207693633 +0700
++++ ZQMI_COA_TOP_shelflife_patch.abap	2026-12-03 15:19:30.264069864 +0700
+@@ -445,6 +445,8 @@
+         CHARG     TYPE LIPS-CHARG,
+         PROD_DATE TYPE CHAR10,
+         EXP_DATE  TYPE CHAR10,
++        " 03/12/2026: ZZEXPIREDLIVE (hari) utk Expired Date & Shelf Life
++        LIVE_DAYS TYPE I,
+       END OF GT_DATE_CACHE.
+ DATA: GS_DATE_CACHE LIKE GT_DATE_CACHE.
+ 
+--- ZQMI_COA_F01_sandbox-new_shelflife_base.abap	2026-12-03 15:19:30.255725902 +0700
++++ ZQMI_COA_F01_shelflife_patch.abap	2026-12-03 15:19:30.264846495 +0700
+@@ -2905,13 +2905,21 @@
+     CONDENSE P_VGRM.
+   ENDIF.
+ * Use the first batch Expired Date from the Batch List cache.
++* 03/12/2026 (Tim QA): Shelf Life = ZZEXPIREDLIVE terkecil, mis. 180 Days
+   IF P_VLIF IS INITIAL.
+-    LOOP AT GT_DATE_CACHE INTO GS_DATE_CACHE.
+-      IF GS_DATE_CACHE-EXP_DATE IS NOT INITIAL.
+-        P_VLIF = GS_DATE_CACHE-EXP_DATE.
+-        EXIT.
++    DATA: LV_LIVE_MIN TYPE I,
++          LV_LIVE_HDR TYPE CHAR20.
++    CLEAR LV_LIVE_MIN.
++    LOOP AT GT_DATE_CACHE INTO GS_DATE_CACHE
++      WHERE LIVE_DAYS > 0.
++      IF LV_LIVE_MIN = 0 OR GS_DATE_CACHE-LIVE_DAYS < LV_LIVE_MIN.
++        LV_LIVE_MIN = GS_DATE_CACHE-LIVE_DAYS.
+       ENDIF.
+     ENDLOOP.
++    IF LV_LIVE_MIN > 0.
++      PERFORM FMT_LIVE_DAYS USING LV_LIVE_MIN CHANGING LV_LIVE_HDR.
++      P_VLIF = LV_LIVE_HDR.
++    ENDIF.
+   ENDIF.
+   IF P_VMFR IS INITIAL.
+     P_VMFR = 'PT. Trias Sentosa Tbk'.
+@@ -4807,13 +4815,16 @@
+       P_RAW_VAL = LV_HWGT.
+ 
+     WHEN 'EXPIRED_DATE'.
++      " 03/12/2026 (Tim QA): tampil nilai ZZEXPIREDLIVE, mis. 365 Days
++      DATA LV_LIVE_COL TYPE CHAR20.
++      CLEAR LV_LIVE_COL.
+       READ TABLE GT_DATE_CACHE INTO GS_DATE_CACHE
+         WITH KEY CHARG = P_BATCH-CHARG BINARY SEARCH.
+-      IF SY-SUBRC = 0.
+-        P_RAW_VAL = GS_DATE_CACHE-EXP_DATE.
+-      ELSE.
+-        P_RAW_VAL = ''.
++      IF SY-SUBRC = 0 AND GS_DATE_CACHE-LIVE_DAYS > 0.
++        PERFORM FMT_LIVE_DAYS USING GS_DATE_CACHE-LIVE_DAYS
++                              CHANGING LV_LIVE_COL.
+       ENDIF.
++      P_RAW_VAL = LV_LIVE_COL.
+ 
+     WHEN 'PRODUCTION_DATE'.
+       READ TABLE GT_DATE_CACHE INTO GS_DATE_CACHE
+@@ -5351,6 +5362,7 @@
+       CONCATENATE LV_EXPD+6(2) '.' LV_EXPD+4(2) '.' LV_EXPD(4)
+              INTO GS_DATE_CACHE-EXP_DATE.
+     ENDIF.
++    GS_DATE_CACHE-LIVE_DAYS = LV_DAYS.
+ 
+     APPEND GS_DATE_CACHE TO GT_DATE_CACHE.
+   ENDLOOP.
+@@ -5359,6 +5371,20 @@
+ ENDFORM.
+ 
+ *&---------------------------------------------------------------------*
++*&      Form  FMT_LIVE_DAYS
++*&---------------------------------------------------------------------*
++*       03/12/2026: ZZEXPIREDLIVE (hari) -> teks "365 Days"
++*----------------------------------------------------------------------*
++FORM FMT_LIVE_DAYS USING    PV_DAYS TYPE I
++                   CHANGING PV_TEXT TYPE CHAR20.
++  DATA LV_NUM TYPE CHAR10.
++  CLEAR PV_TEXT.
++  CHECK PV_DAYS > 0.
++  WRITE PV_DAYS TO LV_NUM NO-GROUPING LEFT-JUSTIFIED.
++  CONCATENATE LV_NUM 'Days' INTO PV_TEXT SEPARATED BY SPACE.
++ENDFORM.                    "FMT_LIVE_DAYS
++
++*&---------------------------------------------------------------------*
+ *&      Form  PREPARE_CHAR_CACHE
+ *&---------------------------------------------------------------------*
+ FORM PREPARE_CHAR_CACHE TABLES PT_BATCHES STRUCTURE IT_DATA.
+--- ZMAP_COA_BATCH_sandbox-new_shelflife_base.abap	2026-12-03 15:19:30.256656487 +0700
++++ ZMAP_COA_BATCH_shelflife_patch.abap	2026-12-03 15:19:30.264996430 +0700
+@@ -307,7 +307,7 @@
+   _ADD_F 'TOTAL_ROLL'         'Total Roll'              'Quantity'     'S'.
+   _ADD_F 'TOTAL_WEIGHT_PALET' 'Total Weight Per Pallet' 'Quantity'     'S'.
+   _ADD_F 'GG_PART_NUMBER'     'GG Part Number (OPR)'    'Customer Mat' 'L'.
+-  _ADD_F 'EXPIRED_DATE'       'Expired Date'            'Date'         'S'.
++  _ADD_F 'EXPIRED_DATE'       'Expired Date'            'Shelf Life'   'S'.
+   _ADD_F 'PRODUCTION_DATE'    'Production Date'         'Date'         'S'.
+   _ADD_F 'LENGTH_OF_SPLICE'   'Length Of Splice'        'Spec'         'S'.
+   _ADD_F 'NUMBER_OF_JOINT'    'Number of Joint (Splice)' 'Spec'        'S'.

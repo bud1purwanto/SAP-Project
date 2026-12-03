@@ -1,0 +1,23 @@
+--- ZQMI_COA_F01_shelflife_patch.abap	2026-12-03 15:19:30.264846495 +0700
++++ ZQMI_COA_F01_totroll_patch.abap	2026-12-03 15:31:53.868789228 +0700
+@@ -4803,16 +4803,12 @@
+       ENDIF.
+ 
+     WHEN 'TOTAL_ROLL'.
+-      CLEAR: LV_HPAL, LV_HROL, LV_HWGT.
+-      PERFORM GET_HU_PALLET_INFO USING P_BATCH-VBELN P_BATCH-CHARG
+-                              CHANGING LV_HPAL LV_HROL LV_HWGT.
+-      P_RAW_VAL = LV_HROL.
++      " 03/12/2026 (Tim QA): Total Roll per baris Batch List = 1
++      P_RAW_VAL = '1'.
+ 
+     WHEN 'TOTAL_WEIGHT_PALET'.
+-      CLEAR: LV_HPAL, LV_HROL, LV_HWGT.
+-      PERFORM GET_HU_PALLET_INFO USING P_BATCH-VBELN P_BATCH-CHARG
+-                              CHANGING LV_HPAL LV_HROL LV_HWGT.
+-      P_RAW_VAL = LV_HWGT.
++      " 03/12/2026 (Tim QA): Total Weight Per Pallet dikosongkan
++      P_RAW_VAL = ''.
+ 
+     WHEN 'EXPIRED_DATE'.
+       " 03/12/2026 (Tim QA): tampil nilai ZZEXPIREDLIVE, mis. 365 Days

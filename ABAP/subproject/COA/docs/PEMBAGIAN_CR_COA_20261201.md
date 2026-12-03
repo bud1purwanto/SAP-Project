@@ -1,5 +1,9 @@
 # Pembagian CR COA Automation (urutan transport)
 
+> **Urutan naik ke PRD: TRDK924965 → TRDK924967 → TRDK924969 → TRDK924626 → TRDK924971 → TRDK924975.**
+> CR 6 (TRDK924975) wajib setelah CR 4, karena CR 4 juga membawa TOP/F01/F02, ZQMF_COA, dan style ZQMF_COA versi lama.
+> CR 5 (TRDK924971) wajib setelah CR 4, karena CR 4 juga membawa ZQMI_COA_ALV versi lama. Kalau urutannya terbalik, versi lama menimpa fix.
+
 Ditetapkan user 1 Des 2026. Tujuan: satu objek hanya ada di satu CR, dan CR diimport ke QA/PRD sesuai urutan di bawah.
 Ref Issue: 26032-01. Permintaan CR 2 dan 3 dikirim ke William 1 Des 2026 (14:33 dan 14:36 WIB).
 
@@ -8,7 +12,9 @@ Ref Issue: 26032-01. Permintaan CR 2 dan 3 dikirim ke William 1 Des 2026 (14:33 
 | 1 | **TRDK924965** (task TRDK924966) "Create new program Barrier Inspection Result for COA" | Barrier | **Released, sudah di QA** (transport partial). Revisi barrier berikutnya ikut CR 4 |
 | 2 | **TRDK924967** (task TRDK924968) "AB - Create table for COA Automation", dibuat 1 Des 15:03 | Tabel | **Released 1 Des 15:29, di QA** (import 15:38 RC 4; 7 tabel aktif, jumlah field = DEV) |
 | 3 | **TRDK924969** (task TRDK924970) "AB - Create New Program Mapping COA & Batch List", dibuat 1 Des 15:14 | Master data (program mapping) | Modifiable; lengkap 7 objek (1 Des, dipindah Claude) |
-| 4 | **TRDK924626** (task TRDK924627) "AB - Enhancement Program for COA Automation Project" | Print & Report COA | Ada, Modifiable |
+| 4 | **TRDK924626** (task TRDK924627) "AB - Enhancement Program for COA Automation Project" | Print & Report COA | **Released 2 Des 11:45** (task 11:45), sudah di QA |
+| 5 | **TRDK924971** (task TRDK924972) "AB - Update ZQM003 case fix bug new value COA", dibuat William (TRSTDEV) 3 Des 09:48 | Fix bug New Value ZQM003 (ZQMI_COA_ALV) | **Released 3 Des 10:24** (task 10:24), menunggu import QA oleh Basis |
+| 6 | **TRDK924975** (task TRDK924976) "AB - Update ZQM002 case bug validation data", dibuat William (TRSTDEV) 3 Des 14:47 | Revisi Tim QA: urut item, validasi out limit 0100, tanggal Surabaya, judul 14pt | Modifiable; 5 objek terkunci. **Isi di DEV belum dipasang** (cek 3 Des) |
 
 ## Objek per CR (posisi E071 task TRDK924627 per 1 Des 2026)
 
@@ -76,3 +82,76 @@ Snapshot sebelum/sesudah: `outputs/tcode_title_20261201/e071_before_move.txt` / 
 2. Pindahkan objek bagian 2 ke task CR Tabel, dan bagian 3 (termasuk ZMAP_GLOBAL) ke task CR Master data (SE09 / `TR_DELETE_COMM_OBJECT_KEYS` + insert ke CR baru, supaya lock ikut pindah).
 3. Cek ulang tidak ada objek yang tercatat di dua CR (E071 per objek), lalu cek status CR di ABAP-Git project COA Automation (id 3).
 4. Release dan import sesuai urutan 1 → 2 → 3 → 4. Program di CR 3 dan 4 butuh tabel dari CR 2. CR 4 juga butuh tabel mapping yang sudah terisi (lewat ZQM001A/ZQM001B dari CR 3).
+
+## CR 5: TRDK924971, fix bug New Value ZQM003 (3 Des 2026)
+Diminta lewat email ke William 3 Des (Message-ID `<8aa9ddc2-13d5-450d-84d8-da8992cbe363@trst.co.id>`). Bug ditemukan saat smoke test QA 3 Des: ZQM003 DO 0085051549 menampilkan New Value 43 dari DO 0085051582, karena ZLOG_COA dibaca tanpa VBELN.
+
+| Item | Isi |
+|---|---|
+| Issue / tiket | Issue no **26032-05** (bukan 26032-01). Komunikasi lanjut lewat ITSM GLPI **#0020385** (https://itsm.trst.co.id/front/ticket.form.php?id=20385), sesuai balasan William 3 Des 09:53 |
+| CR / task | TRDK924971 (K, Modifiable) / TRDK924972 (S, Modifiable), owner TRSTDEV, 3 Des 09:48 |
+| Objek | R3TR PROG ZQMI_COA_ALV (pos 1, terkunci) |
+| Isi perubahan | Kunci ZLOG_COA di ZQM003 = VBELN + PRUEFLOS + MIC + KUNNR (SELECT, SORT, READ di RPT_BUILD), sama dengan ZQM002 |
+
+Validasi DEV 3 Des (RFC, baca saja):
+| Cek | Hasil |
+|---|---|
+| Source ZQMI_COA_ALV DEV = sandbox-new = `src/tcode_title_sbx/ZQMI_COA_ALV.abap` | Sama (626 baris) |
+| Selisih DEV vs QA | Hanya ZQMI_COA_ALV, dan hanya bagian kunci VBELN. 9 program COA lain identik DEV = QA |
+| Syntax ZQMI_COA (DEV) | RC 0 |
+| Objek inaktif ZQMI_COA* (DEV) | 0 |
+| ZQMI_COA_ALV juga tercatat di TRDK924626/924627 | Ya (versi lama, sudah di QA). Karena itu CR 5 diimport setelah CR 4 |
+
+Bukti: `outputs/cr5_trdk924971_20261203/` (source DEV/QA/SBX). Script: `scripts/_adhoc/dev_check_cr_trdk924971.mjs`, `cmp_coa_dev_qa.mjs`.
+
+Catatan teknis: koneksi RFC bernama "Quality AIX" ternyata mengarah ke TRD (DEV). Untuk QA, pakai nama koneksi `QA` (TRQ 320).
+
+Langkah berikutnya:
+1. Release TRDK924972, lalu TRDK924971, kemudian import ke QA. Draft email permintaan release sudah ada di mailbox (Drafts), salinannya di `outputs/DRAFT_EMAIL_RELEASE_CR_TRDK924971_20261203.html`. Update juga di tiket GLPI #0020385.
+2. Uji ulang ZQM003 di QA. Untuk DO 0085051549, MIC SAABSTTR, New Value harus kosong (bukan 43). Untuk DO 0085051582, New Value 43 tetap tampil.
+3. Import ke PRD sesuai urutan di atas.
+
+## CR 6: TRDK924975, revisi COA dari Tim QA (3 Des 2026)
+Diminta lewat email ke William 3 Des (Message-ID `<a7bc3394-9064-a84e-7907-2407e2a4e45a@trst.co.id>`, dikirim ulang karena font tabel Outlook: `<7bf61f45-72dc-4aa0-1051-6bd0871e5334@trst.co.id>`).
+
+| Item | Isi |
+|---|---|
+| Issue / tiket | Issue no **26032-06** (Update ZQM002 case bug validation data), dibalas William lewat ITSM GLPI |
+| CR / task | TRDK924975 (K, Modifiable) / TRDK924976 (S, Modifiable), owner TRSTDEV, 3 Des 14:47 |
+| Isi | 1) urut MIC ZQM002 per item DO + fix label roll setelah GET_BAR_AVG; 2) validasi kosong/out limit di Print screen 0100 (FORM CHECK_DETAIL_PRINT); 3) tanggal COA domestik "Surabaya, dd Bulan yyyy"; 4) judul T1 12 → 14pt (domestik + ekspor); 5) Batch List Expired Date + header Shelf Life = ZZEXPIREDLIVE "N Days" (plus ZMAP_COA_BATCH); 6) Batch List Total Roll = 1, Total Weight Per Pallet kosong. File F01 untuk DEV: `outputs/ZQMI_COA_F01_totroll_patch.abap` (kebutuhan 1+5+6) |
+| Urutan import | Setelah TRDK924626 (objek yang sama) dan TRDK924969 (ZMAP_COA_BATCH). Tidak tumpang tindih dengan TRDK924971 (ZQMI_COA_ALV) |
+
+Objek di task TRDK924976:
+| Pos | Objek | Lock | Isi di DEV (cek 3 Des) | Sumber patch |
+|---|---|---|---|---|
+| 1 | R3TR PROG ZQMI_COA_TOP | X | **Terpasang** 3 Des 15:36 (568, sama dengan patch) | `outputs/ZQMI_COA_TOP_shelflife_patch.abap` (568; urut item + Shelf Life) |
+| 2 | R3TR PROG ZQMI_COA_F01 | X | **Terpasang** 3 Des 15:36 (7101, sama dengan patch) | `outputs/ZQMI_COA_F01_totroll_patch.abap` (7101; urut item + Shelf Life + Total Roll) |
+| 3 | R3TR PROG ZQMI_COA_F02 | X | **Terpasang** 3 Des 15:36 (1216, sama dengan patch) | `outputs/ZQMI_COA_F02_outlim_patch.abap` (1216) |
+| 4 | R3TR SSFO ZQMF_COA | X | **Terpasang** (FM hasil generate berisi "Surabaya", DATE_COMPUTE_DAY 0) | `outputs/ZQMF_COA_surabaya_candidate.xml` |
+| 5 | R3TR SSST ZQMF_COA | X | **Terpasang** (T1 = 140, D2 tetap 120) | SMARTSTYLES → Paragraph T1 → 14 pt |
+| 6 | R3TR PROG ZMAP_COA_BATCH | X | **Terpasang** 3 Des 15:36 (1717, sama dengan patch). Ditambahkan Claude 3 Des atas perintah user (`scripts/_adhoc/dev_bind_zmap_coa_batch_cr6.mjs`, RC 0). Sebelumnya hanya di TRDK924969/970 (released) | `outputs/ZMAP_COA_BATCH_shelflife_patch.abap` (kategori EXPIRED_DATE) |
+| 7 | R3TR PROG ZQMI_PENDING_BARRIER | X | Diikat Claude 3 Des atas perintah user (`scripts/_adhoc/dev_bind_pending_barrier_cr6.mjs`, RC 0). Sebelumnya hanya di TRDK924965/966 dan TRDK924626/627 (released) | - |
+
+Validasi DEV 3 Des (RFC, baca saja):
+| Cek | Hasil |
+|---|---|
+| CR dan task ada, status modifiable | OK |
+| 5 objek terdaftar dan terkunci di TRDK924976 | OK |
+| Objek yang sama di CR lain yang belum released | Tidak ada. TOP/F01/F02/ZQMF_COA juga ada di TRDK924626/924627, tetapi CR itu sudah released |
+| Objek inaktif ZQM*COA* di DEV | 0 |
+| Isi objek = versi sandbox-new | **Belum**, kelima objek masih versi sebelum perubahan |
+
+Setelah dipasang di DEV, perlu dicek ulang: source TOP/F01/F02 = file patch, syntax ZQMI_COA RC 0, %CODE2 ZQMF_COA berisi "Surabaya", T1 = 140, lalu regenerate ZQMF_COA_EXPORT.
+
+Validasi DEV setelah dipasang user, 3 Des 15:37 (RFC, baca saja, `scripts/_adhoc/dev_check_cr6_install_20261203.mjs`, salinan source di `outputs/dev_check_cr6_20261203/`):
+| Cek | Hasil |
+|---|---|
+| Source ZQMI_COA_TOP / F01 / F02 / ZMAP_COA_BATCH = file patch | OK, 568 / 7101 / 1216 / 1717 baris, 0 baris beda |
+| Syntax ZQMI_COA dan ZMAP_COA_BATCH | RC 0 |
+| ZQMF_COA (FM /1BCDWB/SF00000078) | "Surabaya" ada, DATE_COMPUTE_DAY tidak ada |
+| ZQMF_COA_EXPORT (FM /1BCDWB/SF00000223) | Ter-generate ulang 15:37 (memuat style baru); tidak memuat "Surabaya", sesuai karena hanya domestik |
+| Smartstyle ZQMF_COA | T1 = 140 (14pt), D2 tetap 120 |
+| Objek inaktif Z*COA* | 0 |
+| CR TRDK924975 / task TRDK924976 | Modifiable, 6 objek terkunci |
+| Uji GUI DEV 3 Des (6 permintaan) | SESUAI semua, `outputs/uji_gui_cr6_dev_20261203/` (Excel + markdown) |
+| Belum | Release CR |

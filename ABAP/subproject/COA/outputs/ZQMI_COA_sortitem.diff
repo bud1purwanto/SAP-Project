@@ -1,0 +1,121 @@
+--- "ZQMI_COA_TOP_Development AIX_sortitem_base.abap"	2026-12-03 11:42:03.108384581 +0700
++++ ZQMI_COA_TOP_sortitem_patch.abap	2026-12-03 11:43:19.828798643 +0700
+@@ -48,6 +48,8 @@
+         COA_PATH TYPE C LENGTH 7,
+         BATCH_MIC LIKE QAMV-VERWMERKM,
+         ALIAS TYPE AUSP-ATWRT,
++        " Urutan tampil: item DO terkecil per material COA
++        ITEM_SORT LIKE LIPS-UECHA,
+       END OF IT_DATA.
+ 
+ DATA: BEGIN OF IT_MIC1 OCCURS 0,
+--- "ZQMI_COA_F01_Development AIX_sortitem_base.abap"	2026-12-03 11:42:03.220387004 +0700
++++ ZQMI_COA_F01_sortitem_patch.abap	2026-12-03 11:48:10.492332747 +0700
+@@ -187,7 +187,8 @@
+       MESSAGE 'DO tidak ditemukan atau tidak ada item sesuai filter.' TYPE 'S' DISPLAY LIKE 'E'.
+       RETURN.
+     ENDIF.
+-    SORT IT_DATA BY VBELN COA_MAT NUMMIC NUM ASCENDING MIC ASCENDING CHK DESCENDING.
++    SORT IT_DATA BY VBELN ITEM_SORT COA_MAT NUMMIC NUM ASCENDING
++                    MIC ASCENDING CHK DESCENDING.
+     CALL SCREEN 0100.
+   ENDIF.
+ 
+@@ -542,6 +543,10 @@
+   CLEAR IT_DATA. REFRESH IT_DATA.
+   SORT IT_MIC1 BY VBELN POSNR CHARG.
+   LOOP AT IT_LOT.
++    " Fix 03/12/2026: index roll disimpan; GET_BAR_AVG me-LOOP IT_LOT
++    " sehingga header (COA_MAT/MATNR/WERKS dst) harus dipulihkan.
++    DATA LV_LOT_IX TYPE SY-TABIX.
++    LV_LOT_IX = SY-TABIX.
+     READ TABLE IT_MIC1 WITH KEY VBELN = IT_LOT-VBELN POSNR = IT_LOT-POSNR CHARG = IT_LOT-CHARG BINARY SEARCH.
+     IF SY-SUBRC EQ 0.
+       " Perf 30/11/2026: mulai dari index binary search, berhenti saat
+@@ -637,6 +642,7 @@
+               PERFORM GET_BAR_AVG USING IT_MIC1-VBELN
+                       IT_MIC1-MIC
+                       CHANGING LV_BARVAL LV_BARCNT.
++              READ TABLE IT_LOT INDEX LV_LOT_IX.
+               IF LV_BARCNT > 0.
+                 PERFORM MICFMT USING IT_MIC1-MIC IT_LOT-WERKS
+                         CHANGING GV_DEC GV_UOM.
+@@ -1006,7 +1012,10 @@
+ 
+     MODIFY IT_DATA.
+   ENDLOOP.
+-  SORT IT_DATA BY VBELN COA_MAT CHK DESCENDING NUMMIC NUM ASCENDING MIC ASCENDING.
++  " Urut per item DO (item terkecil per material COA), lalu material
++  PERFORM SET_ITEM_SORT.
++  SORT IT_DATA BY VBELN ITEM_SORT COA_MAT CHK DESCENDING NUMMIC NUM
++                  ASCENDING MIC ASCENDING.
+   PERFORM ALIAS_MESSAGE.
+ ENDFORM.                    "get_data
+ *&---------------------------------------------------------------------*
+@@ -2077,7 +2086,8 @@
+     ENDIF.
+     MODIFY IT_DATA.
+   ENDLOOP.
+-  SORT IT_DATA BY VBELN COA_MAT CHK DESCENDING NUMMIC NUM ASCENDING MIC ASCENDING.
++  SORT IT_DATA BY VBELN ITEM_SORT COA_MAT CHK DESCENDING NUMMIC NUM
++                  ASCENDING MIC ASCENDING.
+ ENDFORM.                    " SELMAPPING
+ *&---------------------------------------------------------------------*
+ *&      Form  F_PRINT
+@@ -7016,4 +7026,54 @@
+       P_QMIC = LV_NEW.
+     ENDIF.
+   ENDIF.
+-ENDFORM.                    " TTA_MAP_MIC
+\ No newline at end of file
++ENDFORM.                    " TTA_MAP_MIC
++*&---------------------------------------------------------------------*
++*&      Form  SET_ITEM_SORT
++*&---------------------------------------------------------------------*
++*       Kunci urutan tampil per item DO: untuk tiap VBELN + material
++*       COA diambil nomor item induk (UECHA) terkecil dari roll-nya.
++*----------------------------------------------------------------------*
++FORM SET_ITEM_SORT.
++  TYPES: BEGIN OF TY_ISORT,
++           VBELN   TYPE LIPS-VBELN,
++           COA_MAT TYPE MARA-MATNR,
++           ITEM    TYPE LIPS-UECHA,
++         END OF TY_ISORT.
++  DATA: LT_ISORT TYPE SORTED TABLE OF TY_ISORT
++                 WITH UNIQUE KEY VBELN COA_MAT,
++        LT_SRC   LIKE TABLE OF IT_DATA,
++        LS_SRC   LIKE IT_DATA,
++        LS_ISORT TYPE TY_ISORT.
++  FIELD-SYMBOLS <LS_IS> TYPE TY_ISORT.
++
++  " Sumber: roll (IT_LOT) + baris MIC (IT_DATA)
++  LT_SRC[] = IT_LOT[].
++  APPEND LINES OF IT_DATA TO LT_SRC.
++
++  LOOP AT LT_SRC INTO LS_SRC.
++    CLEAR LS_ISORT.
++    LS_ISORT-VBELN   = LS_SRC-VBELN.
++    LS_ISORT-COA_MAT = LS_SRC-COA_MAT.
++    LS_ISORT-ITEM    = LS_SRC-UECHA.
++    IF LS_ISORT-ITEM IS INITIAL.
++      LS_ISORT-ITEM = LS_SRC-POSNR.
++    ENDIF.
++    READ TABLE LT_ISORT ASSIGNING <LS_IS>
++      WITH TABLE KEY VBELN   = LS_ISORT-VBELN
++                     COA_MAT = LS_ISORT-COA_MAT.
++    IF SY-SUBRC <> 0.
++      INSERT LS_ISORT INTO TABLE LT_ISORT.
++    ELSEIF LS_ISORT-ITEM < <LS_IS>-ITEM.
++      <LS_IS>-ITEM = LS_ISORT-ITEM.
++    ENDIF.
++  ENDLOOP.
++
++  LOOP AT IT_DATA.
++    CLEAR LS_ISORT.
++    READ TABLE LT_ISORT INTO LS_ISORT
++      WITH TABLE KEY VBELN   = IT_DATA-VBELN
++                     COA_MAT = IT_DATA-COA_MAT.
++    IT_DATA-ITEM_SORT = LS_ISORT-ITEM.
++    MODIFY IT_DATA.
++  ENDLOOP.
++ENDFORM.                    " SET_ITEM_SORT

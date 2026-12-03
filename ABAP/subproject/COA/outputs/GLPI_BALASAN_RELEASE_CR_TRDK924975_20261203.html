@@ -1,0 +1,50 @@
+<p>Dear Pak William,</p>
+<p>Terima kasih untuk CR-nya. Perubahan untuk Issue no 26032-06 (Update ZQM002 case bug validation data) sudah dipasang di DEV dan sudah diuji dengan hasil sesuai.</p>
+<p>Mohon bantuannya untuk <strong>release CR TRDK924975</strong> (task TRDK924976) agar bisa lanjut ke QA.</p>
+<ul>
+<li>CR no.: <strong>TRDK924975</strong></li>
+<li>CR Description: AB - Update ZQM002 case bug validation data</li>
+<li>SAP Object List:
+<ul>
+<li>Program
+<ul>
+<li>ZQMI_COA_TOP</li>
+<li>ZQMI_COA_F01</li>
+<li>ZQMI_COA_F02</li>
+<li>ZMAP_COA_BATCH (tambahan, sudah masuk task TRDK924976 tetapi belum ada di daftar objek di tiket)</li>
+</ul>
+</li>
+<li>SAP Smart Form
+<ul>
+<li>ZQMF_COA</li>
+</ul>
+</li>
+<li>SAP Smart Style
+<ul>
+<li>ZQMF_COA</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p>Hasil uji di DEV (client 130):</p>
+<table border="1" cellpadding="4" cellspacing="0" style="border-collapse: collapse;">
+<thead>
+<tr><th>No</th><th>Permintaan</th><th>DO uji</th><th>Hasil</th></tr>
+</thead>
+<tbody>
+<tr><td>1</td><td>MIC ZQM002 urut per item DO</td><td>85006288</td><td>Urut item 10, 20, 30</td></tr>
+<tr><td>2</td><td>Validasi out limit di screen awal</td><td>85006234, 85006235, 85006277</td><td>Data kosong/out limit diblok di screen awal, data OK masuk screen 2</td></tr>
+<tr><td>3</td><td>Tanggal COA domestik "Surabaya"</td><td>85006272</td><td>Tercetak "Surabaya, 03 Desember 2026", COA export tidak berubah</td></tr>
+<tr><td>4</td><td>Title COA 14pt</td><td>85006272, 85006277</td><td>Title 14pt, teks lain tetap 12pt</td></tr>
+<tr><td>5</td><td>Expired Date Batch List dan Shelf Life header dari ZZEXPIREDLIVE</td><td>85006201, 85006087, 85006277</td><td>Tampil "180 Days" / "365 Days", header ambil nilai terkecil</td></tr>
+<tr><td>6</td><td>Batch List Total Roll = 1, Total Weight per pallet kosong</td><td>85006277</td><td>Sesuai di 18/18 baris</td></tr>
+</tbody>
+</table>
+<p>Catatan:</p>
+<ul>
+<li>Source di DEV sudah dicek sama dengan versi yang diuji, syntax check OK, tidak ada objek inaktif.</li>
+<li>Urutan import ke QA/PRD: setelah TRDK924969 dan TRDK924626, karena objeknya sama.</li>
+<li>Hasil uji lengkap (Excel) terlampir.</li>
+</ul>
+<p>Regards,<br>J. Budi</p>
