@@ -1,7 +1,9 @@
 # Aturan project SAP
 
 ## Testing SAP GUI = di server lewat SSH (bukan laptop user)
-Kalau user minta testing/uji lewat SAP GUI, jalankan di SAP GUI Java yang ada di server (display virtual Xvfb `:99`), jangan pakai desktop/laptop user (jangan pakai tool computer-use yang mengendalikan laptop).
+Kalau user minta testing/uji lewat SAP GUI, jalankan di SAP GUI Java yang ada di server, jangan pakai desktop/laptop user (jangan pakai tool computer-use yang mengendalikan laptop).
+
+**Sesi default = sesi PCR pribadi user (TRST-BUDI), display Xvfb `:120`** (VNC pcr.abap.web.id, badge TRST-BUDI, x11vnc port 6200). Pakai sesi ini, beserta login yang sudah ada di dalamnya, untuk semua uji GUI. Display `:99` ("Layar bersama") hanya dipakai kalau user **secara eksplisit** minta sesi bersama (aturan user 3 Des 2026). Sebelum mulai, cek jendelanya: `DISPLAY=:120 xdotool search --name "TRQ|TRD|TRP"`. Contoh di bawah memakai `:99`; ganti dengan `:120`.
 
 Cara (terbukti 18 Nov 2026):
 - Kendali input: `DISPLAY=:99 xdotool` (klik, ketik, F8, F3). Screenshot: `PIL.ImageGrab.grab(xdisplay=':99')`. Tidak ada ImageMagick. Window SAP GUI 1440x900, command field di (108,66).
