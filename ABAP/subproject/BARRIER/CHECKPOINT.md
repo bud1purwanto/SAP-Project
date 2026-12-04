@@ -21,9 +21,9 @@
 ## Sebelumnya (3 Des)
 | Atribut | Isi |
 |---|---|
-| Waktu | 2026-12-03 18:40 |
-| Pekerjaan | Pembaruan SOP / User Manual `ZQM004` (`USER_MANUAL_ZQM004_BARRIER_INSPECTION.md` & `.docx`) dengan 6 screenshot langkah demi langkah QA `TRQ 320` dan bahasa 100% ramah pengguna (nol istilah teknis) |
-| Status | Selesai (`docs/USER_MANUAL_ZQM004_BARRIER_INSPECTION.md` & `.docx` + salinan di `subproject/COA/docs/user_manual/`) |
+| Waktu | 2026-12-04 08:40 |
+| Pekerjaan | Pembaruan SOP / User Manual `ZQM004` (`USER_MANUAL_ZQM004_BARRIER_INSPECTION.md` & `.docx`) dengan 8 screenshot terbaru fitur `NO_ZERO` & update `STATUS`/`Last Value` real-time memakai data `CYCLE = 3` (`Batch SR 0000407203`, `MZUBD-18`, `VALUE1..3`) tanpa istilah teknis |
+| Status | Selesai (`images=8`, `TOTAL_FORBIDDEN_HITS=0`, `605 KB`, tersinkron di `BARRIER/docs/` & `COA/docs/user_manual/`) |
 | Dokumen | `docs/USER_MANUAL_ZQM004_BARRIER_INSPECTION.docx` |
 
 ## Sebelumnya (1 Des)
@@ -63,3 +63,6 @@
 | Next step | Uji GUI ZQM004 di TRS: data NOT YET cycle 3 → Template harus Value 1–3; upload balik. Lalu transport ke dev/QA |
 | Dokumen | `docs/2026-11-05_ANALISA_ZQM004_TEMPLATE_KOLOM_VALUE.md` |
 | Backup | `outputs/ZQMI_PENDING_BARRIER_sandbox_new_TRS_before_template_cycle_20261105.abap` |
+- 4 Des: uji GUI upload DEV berhasil (file di folder kerja sesi SAP GUI /tmp/abap/SAPGUI/TRD.<sesi>/work, diizinkan security GUI Java; security tidak diubah). Batch 0000999999 dan 0000000001 merah "Inspection Lot not found!", O2TR 0.00 kosong NOT YET, MVTR 0.10 OK. Submit 2 baris tanpa lot diblok (tanpa popup, tanpa posting). Screen 0200 memang read-only (EDIT hanya 0100). Screenshot gui_uji_dev_20261203/dev_20..25, Excel CR sheet 8 diperbarui.
+- 4 Des (revisi QA ZQM004 manual): edit value di screen 0100 tidak lagi update Last Value/Status live. Handler DATA_CHANGED_FINISHED dikembalikan ke versi asli (hanya GET_SELECTED_ROWS); Last Value/Status dihitung ulang oleh FORM REFRESH setelah Submit sukses (kode lama, tidak diubah). Upload preview (GET_DATA_PREVIEW) tidak diubah. Pushed sandbox-new, GENERATE_OK, baca ulang = lokal. Backup: outputs/ZQMI_PENDING_BARRIER_sandbox_new_TRS_before_manual_nolive_20261204.abap. CR TRDK924975 sudah released: perlu CR baru untuk DEV. Belum uji GUI.
+- 4 Des: email minta CR baru revisi ZQM004 manual (objek ZQMI_PENDING_BARRIER, import setelah TRDK924975) terkirim ke william.fp (cc sitiaisyah, SAP-ABAP), messageId <761bac29-4429-8c56-8179-e3778ba45bff@trst.co.id>. Draft: outputs/DRAFT_EMAIL_CR_ZQM004_MANUAL_20261204.html. Menunggu nomor CR.

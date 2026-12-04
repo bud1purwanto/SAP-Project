@@ -68,7 +68,7 @@ source.push(
   '  CALL METHOD LO_CURRENT->LOAD',
   '    EXPORTING',
   "      IM_ACTIVE = 'X'",
-  "      IM_FORMNAME = 'ZQMF_COA'",
+  `      IM_FORMNAME = '${formName}'`,
   '      IM_LANGUAGE = SY-LANGU.',
   '  CALL METHOD LO_UPLOAD->XML_UPLOAD',
   '    EXPORTING',

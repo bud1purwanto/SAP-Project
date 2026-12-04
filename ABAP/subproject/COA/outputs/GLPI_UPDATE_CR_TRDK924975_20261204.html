@@ -1,0 +1,39 @@
+<div style="font-family: Calibri, sans-serif; font-size: 11pt; color: #000000; line-height: 1.4;">
+<p>Dear Pak William,</p>
+<p>Update untuk Issue no 26032-06 (Update ZQM002 case bug validation data). Ada permintaan tambahan dari Tim QA tanggal 4 Des: tanggal di COA <b>export</b> juga diganti "Surabaya" (sebelumnya hanya domestik). Perubahan sudah dipasang di DEV, diuji, dan objeknya sudah masuk CR yang sama. Mohon bantuannya untuk <b>release CR TRDK924975</b> (task TRDK924976) agar bisa lanjut ke QA.</p>
+<ul>
+<li>CR no.: <b>TRDK924975</b></li>
+<li>CR Description: AB - Update ZQM002 case bug validation data</li>
+<li>SAP Object List (task TRDK924976):</li>
+</ul>
+<table style="border-collapse: collapse; font-family: Calibri, sans-serif; font-size: 11pt;">
+<tr><th style="border: 1px solid #000; padding: 4px; background: #D9E1F2;">No</th><th style="border: 1px solid #000; padding: 4px; background: #D9E1F2;">Tipe</th><th style="border: 1px solid #000; padding: 4px; background: #D9E1F2;">Objek</th><th style="border: 1px solid #000; padding: 4px; background: #D9E1F2;">Keterangan</th></tr>
+<tr><td style="border: 1px solid #000; padding: 4px;">1</td><td style="border: 1px solid #000; padding: 4px;">Program</td><td style="border: 1px solid #000; padding: 4px;">ZQMI_COA_TOP</td><td style="border: 1px solid #000; padding: 4px;"></td></tr>
+<tr><td style="border: 1px solid #000; padding: 4px;">2</td><td style="border: 1px solid #000; padding: 4px;">Program</td><td style="border: 1px solid #000; padding: 4px;">ZQMI_COA_F01</td><td style="border: 1px solid #000; padding: 4px;"></td></tr>
+<tr><td style="border: 1px solid #000; padding: 4px;">3</td><td style="border: 1px solid #000; padding: 4px;">Program</td><td style="border: 1px solid #000; padding: 4px;">ZQMI_COA_F02</td><td style="border: 1px solid #000; padding: 4px;"></td></tr>
+<tr><td style="border: 1px solid #000; padding: 4px;">4</td><td style="border: 1px solid #000; padding: 4px;">Smart Form</td><td style="border: 1px solid #000; padding: 4px;">ZQMF_COA</td><td style="border: 1px solid #000; padding: 4px;"></td></tr>
+<tr><td style="border: 1px solid #000; padding: 4px;">5</td><td style="border: 1px solid #000; padding: 4px;">Smart Style</td><td style="border: 1px solid #000; padding: 4px;">ZQMF_COA</td><td style="border: 1px solid #000; padding: 4px;"></td></tr>
+<tr><td style="border: 1px solid #000; padding: 4px;">6</td><td style="border: 1px solid #000; padding: 4px;">Program</td><td style="border: 1px solid #000; padding: 4px;">ZMAP_COA_BATCH</td><td style="border: 1px solid #000; padding: 4px;">Tambahan (kebutuhan Shelf Life), belum ada di daftar objek GLPI</td></tr>
+<tr><td style="border: 1px solid #000; padding: 4px;">7</td><td style="border: 1px solid #000; padding: 4px;">Program</td><td style="border: 1px solid #000; padding: 4px;">ZQMI_PENDING_BARRIER</td><td style="border: 1px solid #000; padding: 4px;">Tambahan (ZQM004 barrier), belum ada di daftar objek GLPI</td></tr>
+<tr><td style="border: 1px solid #000; padding: 4px;">8</td><td style="border: 1px solid #000; padding: 4px;">Smart Form</td><td style="border: 1px solid #000; padding: 4px;"><b>ZQMF_COA_EXPORT</b></td><td style="border: 1px solid #000; padding: 4px;"><b>Baru 4 Des</b> (tanggal COA export "Surabaya"), belum ada di daftar objek GLPI</td></tr>
+</table>
+<p>Hasil uji di DEV (client 130), semua sesuai:</p>
+<table style="border-collapse: collapse; font-family: Calibri, sans-serif; font-size: 11pt;">
+<tr><th style="border: 1px solid #000; padding: 4px; background: #D9E1F2;">No</th><th style="border: 1px solid #000; padding: 4px; background: #D9E1F2;">Permintaan</th><th style="border: 1px solid #000; padding: 4px; background: #D9E1F2;">Data uji (DEV)</th><th style="border: 1px solid #000; padding: 4px; background: #D9E1F2;">Hasil</th></tr>
+<tr><td style="border: 1px solid #000; padding: 4px;">1</td><td style="border: 1px solid #000; padding: 4px;">MIC ZQM002 urut per item DO</td><td style="border: 1px solid #000; padding: 4px;">DO 85006288</td><td style="border: 1px solid #000; padding: 4px;">Urut item 10, 20, 30</td></tr>
+<tr><td style="border: 1px solid #000; padding: 4px;">2</td><td style="border: 1px solid #000; padding: 4px;">Validasi out limit di screen awal</td><td style="border: 1px solid #000; padding: 4px;">DO 85006234, 85006235, 85006277</td><td style="border: 1px solid #000; padding: 4px;">Data kosong/out limit diblok di screen awal; data OK masuk screen 2</td></tr>
+<tr><td style="border: 1px solid #000; padding: 4px;">3</td><td style="border: 1px solid #000; padding: 4px;">Nama hari di tanggal COA diganti "Surabaya" (domestik dan <b>export</b>)</td><td style="border: 1px solid #000; padding: 4px;">DO 85006272 (domestik), 85006277 (export)</td><td style="border: 1px solid #000; padding: 4px;">Domestik "Surabaya, 03 Desember 2026"; export <b>"Surabaya, December 04, 2026"</b></td></tr>
+<tr><td style="border: 1px solid #000; padding: 4px;">4</td><td style="border: 1px solid #000; padding: 4px;">Title COA 14pt</td><td style="border: 1px solid #000; padding: 4px;">DO 85006272, 85006277</td><td style="border: 1px solid #000; padding: 4px;">Title 14pt, teks lain tetap 12pt</td></tr>
+<tr><td style="border: 1px solid #000; padding: 4px;">5</td><td style="border: 1px solid #000; padding: 4px;">Expired Date Batch List dan Shelf Life header dari ZZEXPIREDLIVE</td><td style="border: 1px solid #000; padding: 4px;">DO 85006201, 85006087, 85006277</td><td style="border: 1px solid #000; padding: 4px;">Tampil "180 Days" / "365 Days"; header ambil nilai terkecil</td></tr>
+<tr><td style="border: 1px solid #000; padding: 4px;">6</td><td style="border: 1px solid #000; padding: 4px;">Batch List Total Roll = 1, Total Weight per pallet kosong</td><td style="border: 1px solid #000; padding: 4px;">DO 85006277</td><td style="border: 1px solid #000; padding: 4px;">Sesuai di 18/18 baris</td></tr>
+<tr><td style="border: 1px solid #000; padding: 4px;">7</td><td style="border: 1px solid #000; padding: 4px;">ZQM004 barrier: status langsung update saat value diedit</td><td style="border: 1px solid #000; padding: 4px;">Batch 0000407203</td><td style="border: 1px solid #000; padding: 4px;">Status OK / NOT OK / NOT YET berubah saat value diedit, tanpa Execute ulang (9/9 skenario)</td></tr>
+<tr><td style="border: 1px solid #000; padding: 4px;">8</td><td style="border: 1px solid #000; padding: 4px;">ZQM004 barrier: 0.00 tidak tampil, tanpa inspection lot tidak bisa diproses</td><td style="border: 1px solid #000; padding: 4px;">Batch 0000407203, 0000999999, 0000000001</td><td style="border: 1px solid #000; padding: 4px;">0 / 0.00 tampil kosong (NOT YET); batch tanpa lot muncul error "Inspection Lot not found!" dan Submit diblok</td></tr>
+</table>
+<p>Catatan:</p>
+<ul>
+<li>Source di DEV sudah dicek sama dengan versi yang diuji, syntax check OK, tidak ada objek inaktif.</li>
+<li>Urutan import ke QA/PRD: setelah <b>TRDK924969</b> dan <b>TRDK924626</b>, karena objeknya sama (ZQMF_COA_EXPORT juga ada di TRDK924626).</li>
+<li>Hasil uji lengkap (Excel) terlampir.</li>
+</ul>
+<p>Best Regards,<br>J. Budi</p>
+</div>

@@ -1,0 +1,5 @@
+Batch	Inspection	Value1	Value2	Value3	Value4	Last
+0000407203	MVTR	0.10				
+0000407203	O2TR	0.00				
+0000000001	MVTR	5				
+0000999999	MVTR	5				

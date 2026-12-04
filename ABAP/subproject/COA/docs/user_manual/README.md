@@ -24,4 +24,4 @@ Dokumen ini berisi panduan langkah demi langkah yang mudah diikuti untuk penggun
 | `ZQM001B` | Group bawaan: `DOM-G`, `EXP-G` · Group pelanggan: `DOM-01`, `EXP-01` |
 | `ZQM002` | Nomor ODO Domestik: `0085051549` · Nomor ODO Export: `0085051584` |
 | `ZQM003` | Nomor ODO tanpa revisi: `0085051549` · Nomor ODO dengan nilai revisi: `0085051582` |
-| `ZQM004` | Plant: `1000`, Batch SR: `0002081006` (MVTR & OTR status Belum Diputuskan / Not Yet) |
+| `ZQM004` | Plant: `2000`, Batch SR: `0000407203` (3 kali uji / `CYCLE = 3`, MVTR & OTR status Belum Diputuskan / Not Yet) |

@@ -1,0 +1,91 @@
+--- ZQMI_COA_F01_sbx_pre_blfast_20261204.abap	2026-12-04 08:44:54.253752093 +0700
++++ ZQMI_COA_F01_sbx_blfast_patch_20261204.abap	2026-12-04 08:46:02.405766190 +0700
+@@ -1816,6 +1816,30 @@
+       SET PROPERTY OF LO_COLUMNS 'NumberFormat' = '@'.
+     ENDIF.
+   ENDLOOP.
++* 04/12/2026: Batch List DO besar (2.300 roll) lambat. Dulu tiap sel
++* 7-8 perintah OLE (format, value, rata, border), dikirim satu per
++* satu ke GUI. Sekarang per sel hanya Value (+ format teks bila perlu),
++* diantre NO FLUSH dan dikirim per 200 baris. Format teks kolom sudah
++* dipasang di loop header; rata tengah + border dipasang sekali untuk
++* seluruh area data (hasil sama).
++  DATA: LT_TXTCOL TYPE STANDARD TABLE OF CHAR1 WITH DEFAULT KEY,
++        LV_TXTCOL TYPE CHAR1,
++        LV_NROW   TYPE I.
++* Handle sel untuk antrean NO FLUSH tidak boleh variabel lokal.
++  STATICS SO_CELL TYPE OLE2_OBJECT.
++  LOOP AT LT_CFG.
++    IF LT_CFG-FIELD_NAME = 'BATCH_NUMBER' OR
++       LT_CFG-FIELD_NAME = 'ROLL_NUMBER'   OR
++       LT_CFG-FIELD_NAME = 'DO_NUMBER'     OR
++       LT_CFG-FIELD_NAME = 'PO_NUMBER'     OR
++       LT_CFG-FIELD_NAME = 'HU_NUMBER'     OR
++       LT_CFG-FIELD_NAME = 'NO_PALET'      OR
++       LT_CFG-FIELD_NAME = 'GG_PART_NUMBER'.
++      APPEND 'X' TO LT_TXTCOL.
++    ELSE.
++      APPEND ' ' TO LT_TXTCOL.
++    ENDIF.
++  ENDLOOP.
+   LV_ROW = LV_TBL_ROW.
+   LOOP AT GT_DYN_ROLL.
+     LV_ROW = LV_ROW + 1.
+@@ -1829,29 +1853,38 @@
+       IF <FS_VALUE> IS ASSIGNED.
+         LV_VALUE = <FS_VALUE>.
+       ENDIF.
+-      CALL METHOD OF LO_SHEET 'Cells' = LO_CELL
++      CALL METHOD OF LO_SHEET 'Cells' = SO_CELL NO FLUSH
+         EXPORTING #1 = LV_ROW #2 = LV_COLUMN.
+-      READ TABLE LT_CFG INDEX LV_COLUMN.
+-      IF LT_CFG-FIELD_NAME = 'BATCH_NUMBER' OR
+-         LT_CFG-FIELD_NAME = 'ROLL_NUMBER'   OR
+-         LT_CFG-FIELD_NAME = 'DO_NUMBER'     OR
+-         LT_CFG-FIELD_NAME = 'PO_NUMBER'     OR
+-         LT_CFG-FIELD_NAME = 'HU_NUMBER'     OR
+-         LT_CFG-FIELD_NAME = 'NO_PALET'      OR
+-         LT_CFG-FIELD_NAME = 'GG_PART_NUMBER'.
+-        SET PROPERTY OF LO_CELL 'NumberFormat' = '@'.
+-      ELSEIF LV_VALUE IS NOT INITIAL AND LV_VALUE(1) = '0' AND LV_VALUE CO '0123456789 '.
+-        SET PROPERTY OF LO_CELL 'NumberFormat' = '@'.
++      CLEAR LV_TXTCOL.
++      READ TABLE LT_TXTCOL INTO LV_TXTCOL INDEX LV_COLUMN.
++      IF LV_TXTCOL IS INITIAL AND LV_VALUE IS NOT INITIAL AND
++         LV_VALUE(1) = '0' AND LV_VALUE CO '0123456789 '.
++        SET PROPERTY OF SO_CELL 'NumberFormat' = '@' NO FLUSH.
+       ENDIF.
+-      SET PROPERTY OF LO_CELL 'Value' = LV_VALUE.
+-      SET PROPERTY OF LO_CELL 'HorizontalAlignment' = -4108.
+-      SET PROPERTY OF LO_CELL 'VerticalAlignment' = -4108.
+-      GET PROPERTY OF LO_CELL 'Borders' = LO_BORDERS.
+-      SET PROPERTY OF LO_BORDERS 'LineStyle' = 1.
+-      SET PROPERTY OF LO_BORDERS 'Weight' = 2.
++      SET PROPERTY OF SO_CELL 'Value' = LV_VALUE NO FLUSH.
+     ENDDO.
++    LV_NROW = LV_NROW + 1.
++    IF LV_NROW >= 200.
++      CALL METHOD CL_GUI_CFW=>FLUSH
++        EXCEPTIONS
++          OTHERS = 1.
++      CLEAR LV_NROW.
++    ENDIF.
+   ENDLOOP.
+-
++  IF LV_ROW > LV_TBL_ROW.
++    LV_R1 = LV_TBL_ROW + 1.
++    CALL METHOD OF LO_SHEET 'Cells' = LO_C1
++      EXPORTING #1 = LV_R1 #2 = 1.
++    CALL METHOD OF LO_SHEET 'Cells' = LO_C2
++      EXPORTING #1 = LV_ROW #2 = LV_COL_COUNT.
++    CALL METHOD OF LO_SHEET 'Range' = LO_RNG
++      EXPORTING #1 = LO_C1 #2 = LO_C2.
++    SET PROPERTY OF LO_RNG 'HorizontalAlignment' = -4108.
++    SET PROPERTY OF LO_RNG 'VerticalAlignment' = -4108.
++    GET PROPERTY OF LO_RNG 'Borders' = LO_BORDERS.
++    SET PROPERTY OF LO_BORDERS 'LineStyle' = 1.
++    SET PROPERTY OF LO_BORDERS 'Weight' = 2.
++  ENDIF.
+ * Lebar kolom = AutoFit isi data + ruang 2, maksimal sesuai Size
+ * mapping (S = 12, M = 18, L = 24). Bila isi lebih panjang dari batas,
+ * sel data kolom itu dibuat Wrap Text (turun baris, tidak terpotong).

@@ -1,5 +1,7 @@
 # Generator Excel hasil uji GUI DEV CR TRDK924975 (3 Des 2026)
 # Jalankan: <venv>/bin/python build_excel.py
+# PERHATIAN (4 Des): workbook sekarang punya sheet 7-8 Barrier (dibuat di luar script ini) dan sheet 9 (add_sheet9_blperf.py).
+# Jangan jalankan ulang script ini ke file yang sama: sheet 7-9 akan hilang. Tambah sheet baru dengan load_workbook.
 import json, datetime, os
 from openpyxl import Workbook
 from openpyxl.drawing.image import Image as XLImage

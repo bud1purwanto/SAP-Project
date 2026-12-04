@@ -2,17 +2,18 @@
 
 | Atribut | Isi |
 |---|---|
-| Waktu | 2026-12-03 18:40 |
+| Waktu | 2026-12-04 08:40 |
 | AI / device | Antigravity / Linux |
-| Sub-project | COA / BARRIER |
-| Pekerjaan | Pembaruan 5 SOP / User Manual (`.md` & `.docx`) menjadi 6 screenshot per T-Code (`TRQ 320`) + bahasa 100% ramah pengguna tanpa istilah teknis (`TOTAL_FORBIDDEN_HITS=0`) |
-| Status | Selesai (5 `.docx` @ 6 gambar + 6 `.md` terverifikasi di `subproject/COA/docs/user_manual/` & `subproject/BARRIER/docs/`) |
-| Next step | Distribusi User Manual ke Pak Budi, Danar, dan tim QA untuk uji & Go-Live |
-| Backup | `subproject/COA/docs/user_manual/README.md` |
+| Sub-project | BARRIER / COA |
+| Pekerjaan | Pembaruan SOP / User Manual `ZQM004` dengan 8 screenshot terbaru (`NO_ZERO` kolom kosong tanpa `0.000` + update `STATUS`/`Last Value` real-time) memakai data `CYCLE = 3` (`Batch SR 0000407203`, `VALUE1..3`) tanpa istilah teknis |
+| Status | Selesai (`images=8`, `TOTAL_FORBIDDEN_HITS=0`, `605 KB`, `BARRIER/docs/` & `COA/docs/user_manual/`) |
+| Next step | Distribusi User Manual ke Pak Budi, Danar, dan tim QA |
+| Backup | `subproject/BARRIER/docs/USER_MANUAL_ZQM004_BARRIER_INSPECTION.md` |
 
 ## Log (terbaru di atas)
 
 | Waktu | AI / device | Sub-project | Pekerjaan | Status | Next step |
+| 2026-12-04 08:40 | Antigravity / Linux | BARRIER / COA | Pembaruan User Manual `ZQM004` dengan 8 screenshot terbaru (`CYCLE = 3`, `0000407203`, `NO_ZERO`, `STATUS`/`Last Value` otomatis) tanpa istilah teknis | Selesai | Distribusi ke Pak Budi, Danar, dan tim QA |
 | 2026-12-03 18:40 | Antigravity / Linux | COA / BARRIER | Pembaruan 5 SOP / User Manual (`ZQM001A`–`ZQM004`) menjadi 6 screenshot per T-Code (`TRQ 320`) + bahasa ramah pengguna tanpa istilah teknis (`TOTAL_FORBIDDEN_HITS=0`) | Selesai | Distribusi ke Pak Budi, Danar, dan tim QA |
 | 2026-12-03 18:24 | Antigravity / Linux | BARRIER | Simulasi QA (`0003885929`/`0003885211`) & patch `ZQM004` (`ZQMI_PENDING_BARRIER`) di `TRS`: update `STATUS` real-time saat edit ALV + lookup toleransi `QAMV` di preview (`4.578`L, `GENERATE_OK`, 0 diff) | Selesai di `TRS` | Uji GUI `ZQM004` di `TRS` & terapkan ke `DEV` |
 | 2026-12-03 17:17 | Antigravity / Linux | COA | Analisa kendala NIK Print COA (`ZQM002`) di QA (`TRQ 320`) (`QAK_CRD02` kurang `PLOG`/`P_ORGIN`) & kirim email ke `sitiaisyah@trst.co.id` CC `budi.purwanto@trst.co.id` (`sent`) | Selesai | Tambah `PLOG` & `P_ORGIN` ke role `ZTS_QM_COA` di `PFCG` + `PFUD` |

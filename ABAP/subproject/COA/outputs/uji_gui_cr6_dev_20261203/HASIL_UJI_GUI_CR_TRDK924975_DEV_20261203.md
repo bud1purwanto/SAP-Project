@@ -57,3 +57,18 @@ Header export DO 6277: 18 batch, semua ZZEXPIREDLIVE 180 → popup Shelf Life te
 - Download Batch List (OLE Excel) tidak bisa di SAP GUI Java Linux: "XLSX gagal disimpan; workbook tetap dibuka". Tombol dan popup Batch List diuji di GUI. Isi Batch List diambil lewat RFC dengan memanggil FORM program DEV yang sama (GET_DATA → PREPARE_DYNAMIC_ROLL_COLUMNS → GET_COA_COL_VALUE).
 - Print preview tidak dipakai karena macet di GUI Java. COA dicetak ke spool lalu dibaca lewat RFC.
 - Efek uji di DEV: 2 log cetak baru di ZLOG_PRT_COA (DO 6277 dan 6272, NIK 943) dan 2 spool yang tidak dikirim ke printer. Tidak ada data transaksi yang diubah.
+
+## 9. Performa Batch List DO besar (tambahan 4 Des 2026)
+
+Laporan Aisyah: Batch List DO **0085006288** (2.300 batch) belum terbuka setelah 7 menit. Patch `ZQMI_COA_F01` (`DOWNLOAD_BATCH_LIST_XLSX`: Cells + Value `NO FLUSH`, kirim per 200 baris, rata tengah + border sekali per range) sudah di DEV (deploy user 4 Des; source DEV = patch).
+
+| Langkah (DEV 130, display :121) | Hasil | Status |
+|---|---|---|
+| ZQM002 DO 0085006288, F8 | Tampil 3 item (10 SRA9JI, 20 SRAABI, 30 SRAAAI) | SESUAI |
+| Print semua baris | Popup "Tipe film tidak boleh berbeda!" (validasi lama) | SESUAI |
+| Centang 16 MIC item 10, Print | Masuk screen 0200 | SESUAI |
+| Batch List → Open + Tampilkan Header → OK | Selesai ±5,8 dtk, kembali ke screen 0200 tanpa error | SESUAI |
+
+- GUI Java Linux tidak punya Excel: waktu di atas belum termasuk Excel mengisi sel. Perkiraan waktu riil di Windows ±25–40 dtk total; versi lama >7 menit.
+- Regresi isi Batch List 24 DO skenario (DEV setelah patch vs baseline sebelum patch): **24/24 identik**. Emulasi format sel lama vs baru: 0 beda; round trip OLE 135.919 → 227 (DO 6288: 121.900 → 20). Detail: `../regresi_blfast_20261204/`.
+- Excel: sheet `9 Batch List Performa` (sheet 7–8 = Barrier ZQM004).

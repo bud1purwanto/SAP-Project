@@ -1,0 +1,51 @@
+<!--
+Kepada : william.fp@trst.co.id
+Cc     : sitiaisyah@trst.co.id; SAP-ABAP@trst.co.id
+Subjek : Permintaan CR ABAP - Revisi ZQM004 Barrier input manual dari Tim QA
+-->
+<div style="font-family: Calibri, sans-serif; font-size: 11pt; color: #000000; line-height: 1.4;">
+<p>Dear Pak William,</p>
+
+<p>Mohon bantuannya untuk dibuatkan <b>CR ABAP baru</b> untuk revisi ZQM004 (Barrier Inspection) dari Tim QA. CR <b>TRDK924975</b> sudah released, jadi revisi ini perlu CR terpisah.</p>
+
+<p><b>Isi perubahan:</b></p>
+<table style="border-collapse: collapse; border: 1px solid #000; font-family: Calibri, sans-serif; font-size: 11pt;">
+  <tr style="background-color: #D9D9D9;">
+    <th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Mode</th>
+    <th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">As Is</th>
+    <th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">To Be</th>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Manual (input value 1, 2, 3)</td>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Setiap value diisi, Last Value dan Status langsung ikut berubah, padahal belum Submit</td>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Saat value diisi, Last Value dan Status tidak berubah. Keduanya baru ter-update setelah Submit berhasil</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Upload (preview)</td>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Last Value dan Status terhitung di preview, error tampil di message, value tersimpan saat Submit</td>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Tidak berubah (sudah sesuai)</td>
+  </tr>
+</table>
+
+<p><b>Objek untuk CR:</b></p>
+<table style="border-collapse: collapse; border: 1px solid #000; font-family: Calibri, sans-serif; font-size: 11pt;">
+  <tr style="background-color: #D9D9D9;">
+    <th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Objek</th>
+    <th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Tipe</th>
+    <th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Keterangan</th>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;"><b>ZQMI_PENDING_BARRIER</b></td>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">R3TR PROG</td>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Program ZQM004, event edit ALV tidak lagi menghitung Last Value dan Status</td>
+  </tr>
+</table>
+<ul>
+  <li>Package <b>ZTRD</b>, alur DEV TRD &rarr; QA TRQ &rarr; PRD.</li>
+  <li>Urutan import: setelah <b>TRDK924975</b>.</li>
+</ul>
+
+<p>Mohon nomor CR dan task-nya di-share supaya objek bisa langsung dimasukkan.</p>
+
+<p>Best Regards,<br>J. Budi</p>
+</div>

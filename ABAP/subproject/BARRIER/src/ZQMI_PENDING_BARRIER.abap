@@ -393,154 +393,19 @@ FIELD-SYMBOLS :
 *----------------------------------------------------------------------*
 CLASS CLASS1 DEFINITION.
   PUBLIC SECTION.
-    METHODS HANDLE FOR EVENT DATA_CHANGED_FINISHED OF CL_GUI_ALV_GRID
-      IMPORTING E_MODIFIED ET_GOOD_CELLS.
+    METHODS HANDLE FOR EVENT DATA_CHANGED_FINISHED OF CL_GUI_ALV_GRID.
 ENDCLASS.                    "CLASS1 DEFINITION
 *----------------------------------------------------------------------*
 *       CLASS CLASS1 IMPLEMENTATION
 *----------------------------------------------------------------------*
 CLASS CLASS1 IMPLEMENTATION.
   METHOD HANDLE.
-    DATA: LS_MODI    TYPE LVC_S_MODI,
-          LT_ROWS    TYPE STANDARD TABLE OF I,
-          LV_ROW_ID  TYPE I,
-          LV_V1      TYPE STRING,
-          LV_V2      TYPE STRING,
-          LV_V3      TYPE STRING,
-          LV_V4      TYPE STRING,
-          LV_MERKNR  TYPE QAMV-MERKNR,
-          LV_MIC     TYPE QPMK-MKMNR,
-          LV_VER     TYPE QPMK-VERSION,
-          LV_WERK    TYPE QPMK-ZAEHLER,
-          LV_TOL_UN  TYPE QAMV-TOLERANZUN,
-          LV_TOL_OB  TYPE QAMV-TOLERANZOB,
-          LV_TOL_OK  TYPE C LENGTH 1,
-          LV_UPDATED TYPE C LENGTH 1,
-          LS_STABLE  TYPE LVC_S_STBL,
-          LS_MAP     LIKE WA_MAP_INSP_CHAR.
-    FIELD-SYMBOLS: <FS_ROW> LIKE LINE OF IT_OUTPUT.
-
+* 04/12/2026 (Tim QA): edit manual tidak lagi update Last Value/Status.
+* Keduanya dihitung ulang setelah Submit berhasil (FORM REFRESH).
     IF IT_OUTPUT IS NOT INITIAL.
       CALL METHOD G_GRID->GET_SELECTED_ROWS
         IMPORTING
           ET_ROW_NO = LT_ROW_NO[].
-    ENDIF.
-
-    IF E_MODIFIED EQ 'X' AND ET_GOOD_CELLS IS NOT INITIAL AND IT_OUTPUT IS NOT INITIAL.
-      LOOP AT ET_GOOD_CELLS INTO LS_MODI.
-        IF LS_MODI-FIELDNAME EQ 'VALUE1'
-           OR LS_MODI-FIELDNAME EQ 'VALUE2'
-           OR LS_MODI-FIELDNAME EQ 'VALUE3'
-           OR LS_MODI-FIELDNAME EQ 'VALUE4'.
-          APPEND LS_MODI-ROW_ID TO LT_ROWS.
-        ENDIF.
-      ENDLOOP.
-      SORT LT_ROWS.
-      DELETE ADJACENT DUPLICATES FROM LT_ROWS.
-
-      LOOP AT LT_ROWS INTO LV_ROW_ID.
-        READ TABLE IT_OUTPUT ASSIGNING <FS_ROW> INDEX LV_ROW_ID.
-        IF SY-SUBRC EQ 0.
-          LV_V4 = <FS_ROW>-VALUE4. CONDENSE LV_V4.
-          LV_V3 = <FS_ROW>-VALUE3. CONDENSE LV_V3.
-          LV_V2 = <FS_ROW>-VALUE2. CONDENSE LV_V2.
-          LV_V1 = <FS_ROW>-VALUE1. CONDENSE LV_V1.
-
-          IF LV_V4 NE '' AND LV_V4 NE '0.000'.
-            <FS_ROW>-LAST_VALUE = <FS_ROW>-VALUE4.
-          ELSEIF LV_V3 NE '' AND LV_V3 NE '0.000'.
-            <FS_ROW>-LAST_VALUE = <FS_ROW>-VALUE3.
-          ELSEIF LV_V2 NE '' AND LV_V2 NE '0.000'.
-            <FS_ROW>-LAST_VALUE = <FS_ROW>-VALUE2.
-          ELSEIF LV_V1 NE '' AND LV_V1 NE '0.000'.
-            <FS_ROW>-LAST_VALUE = <FS_ROW>-VALUE1.
-          ELSE.
-            CLEAR <FS_ROW>-LAST_VALUE.
-          ENDIF.
-
-          CLEAR: LV_TOL_UN, LV_TOL_OB, LV_TOL_OK, LV_MERKNR, LV_MIC, LV_VER, LV_WERK, LS_MAP.
-          LV_MERKNR = <FS_ROW>-MERKNR.
-          IF LV_MERKNR IS INITIAL.
-            IF <FS_ROW>-INSPECTION CS 'WVTR' OR <FS_ROW>-INSPECTION CS 'MVTR'.
-              LV_MERKNR = <FS_ROW>-WVTR_CHAR.
-            ELSEIF <FS_ROW>-INSPECTION CS 'OTR' OR <FS_ROW>-INSPECTION CS 'O2TR'.
-              LV_MERKNR = <FS_ROW>-OTR_CHAR.
-            ENDIF.
-          ENDIF.
-
-          IF <FS_ROW>-PRUEFLOS IS NOT INITIAL AND LV_MERKNR IS NOT INITIAL.
-            SELECT SINGLE TOLERANZUN TOLERANZOB
-              INTO (LV_TOL_UN, LV_TOL_OB)
-              FROM QAMV
-             WHERE PRUEFLOS EQ <FS_ROW>-PRUEFLOS
-               AND MERKNR   EQ LV_MERKNR.
-            IF SY-SUBRC EQ 0.
-              LV_TOL_OK = 'X'.
-            ENDIF.
-          ENDIF.
-
-          IF LV_TOL_OK IS INITIAL.
-            IF <FS_ROW>-INSPECTION CS 'WVTR' OR <FS_ROW>-INSPECTION CS 'MVTR'.
-              LV_MIC = <FS_ROW>-WVTR_MIC.
-              LV_VER = <FS_ROW>-WVTR_VERSION.
-            ELSEIF <FS_ROW>-INSPECTION CS 'OTR' OR <FS_ROW>-INSPECTION CS 'O2TR'.
-              LV_MIC = <FS_ROW>-OTR_MIC.
-              LV_VER = <FS_ROW>-OTR_VERSION.
-            ENDIF.
-            IF LV_MIC IS INITIAL.
-              LV_MIC = <FS_ROW>-VERWMERKM.
-            ENDIF.
-            IF LV_VER IS INITIAL.
-              LV_VER = <FS_ROW>-MKVERSION.
-            ENDIF.
-            LV_WERK = <FS_ROW>-WERKS.
-            IF LV_WERK IS INITIAL.
-              LV_WERK = <FS_ROW>-WERK.
-            ENDIF.
-
-            READ TABLE IT_MAP_INSP_CHAR INTO LS_MAP
-              WITH KEY MATNR = <FS_ROW>-MATNR VERWMERKM = LV_MIC.
-            IF SY-SUBRC EQ 0.
-              LV_TOL_UN = LS_MAP-TOLERANZUN.
-              LV_TOL_OB = LS_MAP-TOLERANZOB.
-              LV_TOL_OK = 'X'.
-            ELSEIF LV_MIC IS NOT INITIAL.
-              SELECT SINGLE TOLERANZUN TOLERANZOB
-                INTO (LV_TOL_UN, LV_TOL_OB)
-                FROM QPMK
-               WHERE ZAEHLER EQ LV_WERK
-                 AND MKMNR   EQ LV_MIC
-                 AND VERSION EQ LV_VER.
-              IF SY-SUBRC EQ 0.
-                LV_TOL_OK = 'X'.
-              ENDIF.
-            ENDIF.
-          ENDIF.
-
-          IF <FS_ROW>-LAST_VALUE IS NOT INITIAL
-             AND <FS_ROW>-LAST_VALUE NE '0.000'
-             AND <FS_ROW>-LAST_VALUE NE ' '.
-            IF LV_TOL_OK EQ 'X'.
-              <FS_ROW>-STATUS = 'OK'.
-              IF <FS_ROW>-LAST_VALUE < LV_TOL_UN OR <FS_ROW>-LAST_VALUE > LV_TOL_OB.
-                <FS_ROW>-STATUS = 'NOT OK'.
-              ENDIF.
-            ENDIF.
-          ELSE.
-            <FS_ROW>-STATUS = 'NOT YET'.
-          ENDIF.
-
-          LV_UPDATED = 'X'.
-        ENDIF.
-      ENDLOOP.
-
-      IF LV_UPDATED EQ 'X'.
-        LS_STABLE-ROW = 'X'.
-        LS_STABLE-COL = 'X'.
-        CALL METHOD G_GRID->REFRESH_TABLE_DISPLAY
-          EXPORTING
-            IS_STABLE = LS_STABLE.
-      ENDIF.
     ENDIF.
   ENDMETHOD.                    "HANDLE
 ENDCLASS.                    "CLASS1 IMPLEMENTATION
