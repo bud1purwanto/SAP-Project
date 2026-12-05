@@ -31,7 +31,7 @@ ZQM001A, ZQM001B, ZQM002 (DO domestik + export), dan ZQM004 OK. **ZQM003 GAGAL (
 ## B. Hari go-live
 | No | Item | Status |
 |:-:|---|:-:|
-| 17 | Import CR ke PRD, RC ≤ 4, urutan TRDK924965 → TRDK924967 → TRDK924969 → TRDK924626 → **TRDK924971** (fix ZQM003, wajib setelah CR 4) → **TRDK924975** (revisi Tim QA, belum released; lihat `MATRIX_CR_COA_20261201.md`) | ❌ |
+| 17 | Import CR ke PRD, RC ≤ 4, urutan TRDK924965 → TRDK924967 → TRDK924969 → TRDK924626 → **TRDK924971** (fix ZQM003, wajib setelah CR 4) → **TRDK924975** (revisi Tim QA, released 4 Des) → **TRDK924977** (revisi ZQM004 input manual, belum released; lihat `MATRIX_CR_COA_20261201.md`) | ❌ |
 | 18 | Cek teknis PRD (program, 7 tabel, Smart Form, SE93, variant) | ❌. Kondisi PRD sekarang: ZQM002 → ZQMI_CERTIFICATE "Certificate"; tabel ZMAP_COA* belum ada; ZQM001A/B, ZQM003, ZQM004 belum ada |
 | 19 | Role PRD generate + user compare | ❌ |
 | 20 | Upload mapping PRD (ZQM001A, lalu ZQM001B), cek jumlah baris | ❌ |

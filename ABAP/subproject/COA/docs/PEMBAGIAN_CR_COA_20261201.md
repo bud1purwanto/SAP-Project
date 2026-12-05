@@ -1,7 +1,8 @@
 # Pembagian CR COA Automation (urutan transport)
 
-> **Urutan naik ke PRD: TRDK924965 → TRDK924967 → TRDK924969 → TRDK924626 → TRDK924971 → TRDK924975.**
+> **Urutan naik ke PRD: TRDK924965 → TRDK924967 → TRDK924969 → TRDK924626 → TRDK924971 → TRDK924975 → TRDK924977.**
 > CR 6 (TRDK924975) wajib setelah CR 4, karena CR 4 juga membawa TOP/F01/F02, ZQMF_COA, dan style ZQMF_COA versi lama.
+> CR 7 (TRDK924977) wajib setelah CR 6, karena CR 6 juga membawa ZQMI_PENDING_BARRIER versi sebelumnya (status live saat edit manual).
 > CR 5 (TRDK924971) wajib setelah CR 4, karena CR 4 juga membawa ZQMI_COA_ALV versi lama. Kalau urutannya terbalik, versi lama menimpa fix.
 
 Ditetapkan user 1 Des 2026. Tujuan: satu objek hanya ada di satu CR, dan CR diimport ke QA/PRD sesuai urutan di bawah.
@@ -14,7 +15,8 @@ Ref Issue: 26032-01. Permintaan CR 2 dan 3 dikirim ke William 1 Des 2026 (14:33 
 | 3 | **TRDK924969** (task TRDK924970) "AB - Create New Program Mapping COA & Batch List", dibuat 1 Des 15:14 | Master data (program mapping) | Modifiable; lengkap 7 objek (1 Des, dipindah Claude) |
 | 4 | **TRDK924626** (task TRDK924627) "AB - Enhancement Program for COA Automation Project" | Print & Report COA | **Released 2 Des 11:45** (task 11:45), sudah di QA |
 | 5 | **TRDK924971** (task TRDK924972) "AB - Update ZQM003 case fix bug new value COA", dibuat William (TRSTDEV) 3 Des 09:48 | Fix bug New Value ZQM003 (ZQMI_COA_ALV) | **Released 3 Des 10:24** (task 10:24), menunggu import QA oleh Basis |
-| 6 | **TRDK924975** (task TRDK924976) "AB - Update ZQM002 case bug validation data", dibuat William (TRSTDEV) 3 Des 14:47 | Revisi Tim QA: urut item, validasi out limit 0100, tanggal Surabaya, judul 14pt | Modifiable; 5 objek terkunci. **Isi di DEV belum dipasang** (cek 3 Des) |
+| 6 | **TRDK924975** (task TRDK924976) "AB - Update ZQM002 case bug validation data", dibuat William (TRSTDEV) 3 Des 14:47 | Revisi Tim QA: urut item, validasi out limit 0100, tanggal Surabaya (domestik + export), judul 14pt, Shelf Life, barrier ZQM004 | **Released 4 Des 09:43** (task 09:43), 8 objek; import QA diminta ke Basis 4 Des |
+| 7 | **TRDK924977** (task TRDK924978) "AB - Update ZQM004 case bug Last Value and Status", dibuat William (TRSTDEV) 4 Des 22:07 | Revisi Tim QA ZQM004: input manual tidak update Last Value/Status sebelum Submit (ZQMI_PENDING_BARRIER) | Modifiable; 1 objek, source DEV = patch sandbox (cek 5 Des), belum uji GUI DEV |
 
 ## Objek per CR (posisi E071 task TRDK924627 per 1 Des 2026)
 
@@ -155,3 +157,15 @@ Validasi DEV setelah dipasang user, 3 Des 15:37 (RFC, baca saja, `scripts/_adhoc
 | CR TRDK924975 / task TRDK924976 | Modifiable, 6 objek terkunci |
 | Uji GUI DEV 3 Des (6 permintaan) | SESUAI semua, `outputs/uji_gui_cr6_dev_20261203/` (Excel + markdown) |
 | Belum | Release CR |
+
+## CR 7: TRDK924977, revisi ZQM004 input manual (4 Des 2026)
+| Atribut | Isi |
+|---|---|
+| CR / task | TRDK924977 (K, Modifiable) / TRDK924978 (S, Modifiable), owner TRSTDEV, 4 Des 22:07 |
+| Permintaan | Tim QA (Aisyah, 4 Des): input manual value 1/2/3 di ZQM004 tidak boleh langsung mengubah Last Value dan Status; keduanya baru ter-update setelah Submit berhasil. Preview upload tetap menampilkan Last Value/Status (tidak berubah) |
+| Perubahan | Handler DATA_CHANGED_FINISHED dikembalikan ke versi asli (hanya GET_SELECTED_ROWS). Hitung ulang setelah Submit tetap lewat FORM REFRESH |
+| Objek | R3TR PROG ZQMI_PENDING_BARRIER (pos 1) |
+| Urutan import | Setelah TRDK924975 (objek yang sama) |
+| Email permintaan CR | Ke William 4 Des, messageId `<761bac29-4429-8c56-8179-e3778ba45bff@trst.co.id>` (`../../BARRIER/outputs/DRAFT_EMAIL_CR_ZQM004_MANUAL_20261204.html`) |
+| Cek DEV 5 Des | Source = patch sandbox (0 baris beda), tidak ada versi inaktif |
+| Belum | Uji GUI DEV, release CR, import QA |

@@ -1,7 +1,7 @@
 # Matrix CR COA Automation
 
 Sumber: E071 DEV (TRD), dicek 1 Des 2026 sore setelah objek dipindah ke masing-masing CR. Ref Issue 26032-01.
-Update 3 Des 2026: CR revisi 5 (TRDK924971, issue 26032-05) dan 6 (TRDK924975, issue 26032-06).
+Update 5 Des 2026: CR 7 TRDK924977 (revisi ZQM004 input manual). Update 3 Des 2026: CR revisi 5 (TRDK924971, issue 26032-05) dan 6 (TRDK924975, issue 26032-06).
 
 ## Ringkasan CR
 
@@ -12,9 +12,10 @@ Update 3 Des 2026: CR revisi 5 (TRDK924971, issue 26032-05) dan 6 (TRDK924975, i
 | 3 | TRDK924969 | TRDK924970 | AB - Create New Program Mapping COA & Batch List | Released, **sudah di QA** (1 Des 16:47) | 7 |
 | 4 | TRDK924626 | TRDK924627 | AB - Enhancement Program for COA Automation Project | Released, **sudah di QA** (2 Des 13:08) | 13 |
 | 5 | TRDK924971 | TRDK924972 | AB - Update ZQM003 case fix bug new value COA | Released 3 Des 10:24, **sudah di QA** | 1 |
-| 6 | TRDK924975 | TRDK924976 | AB - Update ZQM002 case bug validation data | **Modifiable**; 7 objek (termasuk ZQMI_PENDING_BARRIER, diikat 3 Des) terpasang di DEV 3 Des 15:36, source = patch, syntax RC 0 (cek 15:37) | 6 |
+| 6 | TRDK924975 | TRDK924976 | AB - Update ZQM002 case bug validation data | **Released 4 Des 09:43**; import QA diminta ke Basis 4 Des | 8 |
+| 7 | TRDK924977 | TRDK924978 | AB - Update ZQM004 case bug Last Value and Status | **Modifiable** (dibuat 4 Des 22:07); source DEV = patch sandbox (cek 5 Des) | 1 |
 
-Urutan import ke QA/PRD: 1 → 2 → 3 → 4 → 5 → 6. CR 5 dan 6 membawa versi baru objek CR 4 (dan ZMAP_COA_BATCH dari CR 3), jadi wajib diimport sesudahnya.
+Urutan import ke QA/PRD: 1 → 2 → 3 → 4 → 5 → 6 → 7. CR 7 membawa versi baru ZQMI_PENDING_BARRIER dari CR 6, jadi wajib sesudahnya. CR 5 dan 6 membawa versi baru objek CR 4 (dan ZMAP_COA_BATCH dari CR 3), jadi wajib diimport sesudahnya.
 
 ## Matrix objek × CR
 
@@ -101,6 +102,11 @@ Keenam objek sudah dipasang user di DEV 3 Des 15:36 dan tervalidasi (lihat PEMBA
 | SSST ZQMF_COA | SMARTSTYLES → Paragraph Formats → T1 → Font size 14 pt |
 
 ZQMF_COA_EXPORT tidak masuk CR 6: form-nya tidak diubah, dan judulnya ikut membesar lewat style.
+
+### CR 7: TRDK924977, revisi ZQM004 input manual (Tim QA, 4 Des)
+| No | Kebutuhan | Peminta | Objek | Status 5 Des |
+|:-:|---|---|---|---|
+| 1 | Input manual value 1/2/3 tidak langsung mengubah Last Value dan Status; baru ter-update setelah Submit berhasil. Preview upload tidak berubah | Tim QA (Aisyah) | ZQMI_PENDING_BARRIER | Sandbox ✅ (GENERATE_OK), DEV terpasang (source = patch), uji GUI belum |
 
 ## Catatan
 - Variant `ZQMI_PENDING_BARRIER` `PENDING` sudah diikat ke CR 4 (`TRDK924627` pos 47, `LIMU VARX`, 1 Des 16:35) agar ikut ter-transport ke PRD.
