@@ -307,7 +307,7 @@ FORM INIT_FIELD_DICTIONARY.
   _ADD_F 'TOTAL_ROLL'         'Total Roll'              'Quantity'     'S'.
   _ADD_F 'TOTAL_WEIGHT_PALET' 'Total Weight Per Pallet' 'Quantity'     'S'.
   _ADD_F 'GG_PART_NUMBER'     'GG Part Number (OPR)'    'Customer Mat' 'L'.
-  _ADD_F 'EXPIRED_DATE'       'Expired Date'            'Date'         'S'.
+  _ADD_F 'EXPIRED_DATE'       'Expired Date'            'Shelf Life'   'S'.
   _ADD_F 'PRODUCTION_DATE'    'Production Date'         'Date'         'S'.
   _ADD_F 'LENGTH_OF_SPLICE'   'Length Of Splice'        'Spec'         'S'.
   _ADD_F 'NUMBER_OF_JOINT'    'Number of Joint (Splice)' 'Spec'        'S'.
@@ -749,7 +749,7 @@ FORM FCAT_COLUMN CHANGING PT_FCAT TYPE LVC_T_FCAT.
   ELSE.
     LS_FC-COLTEXT = 'Label di Batch List'.
   ENDIF.
-  LS_FC-OUTPUTLEN = 30.
+  LS_FC-OUTPUTLEN = 40.
   LS_FC-EDIT      = 'X'.
   LS_FC-LOWERCASE = 'X'.
   APPEND LS_FC TO PT_FCAT.

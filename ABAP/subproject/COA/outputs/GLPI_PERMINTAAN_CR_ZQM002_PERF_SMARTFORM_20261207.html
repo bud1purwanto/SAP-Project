@@ -1,0 +1,49 @@
+<!--
+Kepada : William (ITSM GLPI)
+Judul  : Permintaan CR ABAP - Performa ZQM002 (DO multi-level SS) + jarak header Smart Form COA (COA Automation)
+-->
+<div style="font-family: Calibri, sans-serif; font-size: 11pt; color: #000000; line-height: 1.4;">
+<p>Dear Pak William,</p>
+
+<p>Mohon bantuannya untuk dibuatkan <b>CR ABAP baru</b> untuk project COA Automation, berisi 2 perbaikan: performa <b>ZQM002</b> dan jarak header di Smart Form COA. CR sebelumnya untuk objek-objek ini sudah di PRD, jadi perbaikan ini perlu CR terpisah.</p>
+
+<p><b>1. Performa ZQM002 (program ZQMI_COA)</b></p>
+<ul>
+  <li>Di PRD, ZQM002 sangat lambat untuk DO dengan rantai secondary slitting bertingkat (JR &rarr; MS &rarr; SS).</li>
+  <li>Hasil trace SAT di PRD (7 Des 2026):</li>
+</ul>
+<table style="border-collapse: collapse; font-family: Calibri, sans-serif; font-size: 11pt;">
+<tr><th style="border: 1px solid #000; padding: 4px; background: #D9E1F2; font-family: Calibri, sans-serif; font-size: 11pt;">DO</th><th style="border: 1px solid #000; padding: 4px; background: #D9E1F2; font-family: Calibri, sans-serif; font-size: 11pt;">Material</th><th style="border: 1px solid #000; padding: 4px; background: #D9E1F2; font-family: Calibri, sans-serif; font-size: 11pt;">Jumlah roll</th><th style="border: 1px solid #000; padding: 4px; background: #D9E1F2; font-family: Calibri, sans-serif; font-size: 11pt;">Waktu proses</th><th style="border: 1px solid #000; padding: 4px; background: #D9E1F2; font-family: Calibri, sans-serif; font-size: 11pt;">Penyebab utama (dari SAT)</th></tr>
+<tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;"><b>0085462027</b></td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">SRAC2I</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">514</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;"><b>504,5 detik</b></td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;" rowspan="2">FM <b>ZQM_GET_BATCH_SR_BY_JR</b> dipanggil ulang per roll (±85% waktu); di dalam FM, SELECT CABN dijalankan setiap panggilan (±56&ndash;58% waktu)</td></tr>
+<tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;"><b>0085462028</b></td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">SRAC2I</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">240</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;"><b>302,7 detik</b></td></tr>
+</table>
+<p><b>Perbaikan</b> (hanya include <b>ZQMI_COA_F01</b>, FM ZQM_GET_BATCH_* tidak diubah):</p>
+<ul>
+  <li>Hasil FM <b>ZQM_GET_BATCH_JR_BY_SR</b> / <b>ZQM_GET_BATCH_SR_BY_JR</b> disimpan per batch, sehingga batch yang sama tidak ditelusuri ulang.</li>
+  <li>Data CABN dibaca sekali saat program dibuka, lalu dikirim ke FM lewat parameter <b>T_CABN</b> (pola yang sama dengan ZQMI_BARRIER_PASS_FAIL).</li>
+  <li>Perhitungan rata-rata SR sibling di ZQM002 dihitung sekali per lot SR, bukan per roll.</li>
+</ul>
+<p>Hasil uji di DEV (23 DO skenario COA + 1 DO besar): nilai, MIC, dan lot yang tampil <b>identik</b> dengan program sebelumnya. Waktu di PRD akan diukur ulang dengan SAT setelah CR masuk.</p>
+
+<p><b>2. Jarak header Smart Form COA</b></p>
+<ul>
+  <li>Window <b>MAIN</b> di Smart Form <b>ZQMF_COA</b> (domestik) dan <b>ZQMF_COA_EXPORT</b> (export) diturunkan <b>4,5 cm</b>: posisi atas 1,5 cm &rarr; <b>6,0 cm</b>, tinggi 25,5 cm &rarr; <b>21,0 cm</b>.</li>
+  <li>Tidak ada perubahan isi, logika, maupun Smart Style. Sudah dicetak di sandbox (termasuk COA 60 MIC) dan halaman berlanjut normal.</li>
+</ul>
+
+<p><b>Detail CR yang diminta:</b></p>
+<table style="border-collapse: collapse; font-family: Calibri, sans-serif; font-size: 11pt;">
+<tr><th style="border: 1px solid #000; padding: 4px; background: #D9E1F2; font-family: Calibri, sans-serif; font-size: 11pt;">Item</th><th style="border: 1px solid #000; padding: 4px; background: #D9E1F2; font-family: Calibri, sans-serif; font-size: 11pt;">Isi</th></tr>
+<tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Judul CR (usulan)</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">AB - Update ZQM002 case performance multi-level SS + COA header spacing</td></tr>
+<tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Objek</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">R3TR PROG <b>ZQMI_COA_F01</b> (include ZQM002/ZQM003)<br>R3TR SSFO <b>ZQMF_COA</b><br>R3TR SSFO <b>ZQMF_COA_EXPORT</b></td></tr>
+<tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Package</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZTRD</td></tr>
+<tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Alur</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">DEV TRD &rarr; QA TRQ &rarr; PRD</td></tr>
+<tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Urutan import</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Setelah CR COA yang sudah di PRD (terakhir <b>TRDK924975</b>, <b>TRDK924977</b>)</td></tr>
+<tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Uji di QA</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZQM002: DO skenario COA QA tampil dengan nilai sama seperti sebelum CR.<br>Print COA domestik dan export: header/kop tidak tertimpa isi, halaman lanjutan normal.</td></tr>
+<tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Uji di PRD</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">SAT ulang ZQM002 untuk DO <b>0085462027</b> dan <b>0085462028</b>, dibandingkan dengan SAT sebelum CR.</td></tr>
+</table>
+
+<p>Mohon nomor CR dan task-nya di-share supaya perubahan bisa langsung dipasang di DEV dan objeknya dimasukkan ke CR.</p>
+
+<p>Best Regards,<br>J. Budi</p>
+</div>

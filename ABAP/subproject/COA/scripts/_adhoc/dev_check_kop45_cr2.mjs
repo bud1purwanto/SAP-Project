@@ -1,0 +1,11 @@
+import { serverManager } from 'file:///var/www/MCP/MCP%20SAP/sap-leader-mcp/src/server-manager.js';
+import { call_function } from 'file:///var/www/MCP/MCP%20SAP/sap-leader-mcp/src/tools/query-tools.js';
+await serverManager.loadConfig(); const s=await serverManager.setActiveServer('Development AIX'); console.log('server', s.name||'', s.sysid||'', s.client||'');
+const q=async(t,o,f)=>{const r=await call_function({function_name:'RFC_READ_TABLE',parameters:{QUERY_TABLE:t,DELIMITER:'|',OPTIONS:o.map(x=>({TEXT:x})),FIELDS:f.map(x=>({FIELDNAME:x}))}});return (r.result?.DATA??[JSON.stringify(r).slice(0,300)]).map(x=>x.WA??x);};
+const si=await call_function({function_name:'RFC_SYSTEM_INFO',parameters:{}}); console.log('SYSID', si.result?.RFCSI_EXPORT?.RFCSYSID, si.result?.RFCSI_EXPORT?.RFCDATABS);
+console.log('E071 924983/924984\n'+(await q('E071',["TRKORR IN ('TRDK924983','TRDK924984')"],['TRKORR','AS4POS','PGMID','OBJECT','OBJ_NAME','LOCKFLAG'])).join('\n'));
+console.log('E07T', await q('E07T',["TRKORR IN ('TRDK924983','TRDK924984')"],['TRKORR','AS4TEXT']));
+console.log('E071 ZQMF\n'+(await q('E071',["OBJ_NAME LIKE 'ZQMF_COA%'","AND TRKORR >= 'TRDK924600'"],['TRKORR','AS4POS','PGMID','OBJECT','OBJ_NAME','LOCKFLAG'])).join('\n'));
+console.log('TADIR\n'+(await q('TADIR',["OBJ_NAME LIKE 'ZQMF_COA%'"],['PGMID','OBJECT','OBJ_NAME','DEVCLASS','AUTHOR'])).join('\n'));
+console.log('E071K count', (await q('E071K',["TRKORR IN ('TRDK924983','TRDK924984')"],['TRKORR','OBJECT','OBJNAME','TABKEY'])).join('\n'));
+process.exit(0);

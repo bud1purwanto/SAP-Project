@@ -28,6 +28,8 @@ ZQM001A, ZQM001B, ZQM002 (DO domestik + export), dan ZQM004 OK. **ZQM003 GAGAL (
 
 **Update 3 Des:** patch kunci lengkap (VBELN+PRUEFLOS+MIC+KUNNR) sudah di sandbox-new. Regresi: 23 DO DEV identik; QA DO 549 tidak bocor lagi; DO 571/582/592 tetap sama (`outputs/regresi_zlog_vbeln_20261203/`). Siang: sudah di DEV (CR **TRDK924971**, belum released). Regresi DEV 23 DO identik. Uji live QA 45 DO: bocor hilang di DO 549, 573, 577. Validasi 17/17 baris ZLOG OK. Sore: TRDK924971 sudah di QA. Regresi QA 45 DO identik, uji GUI ZQM003 QA OK (`outputs/gui_qa_zqm003_fix_20261203/`). Sisa: import PRD setelah CR 4.
 
+**Update 7 Des:** status PRD ada di `docs/STATUS_PRD_COA_20261207.md`. Ringkasnya: 7 CR masuk PRD 5 Des 17:54 dan source DEV = QA = PRD. Mapping ZMAP_COA baru 2.693 baris. Role baru belum ada. Belum ada cetak.
+
 ## B. Hari go-live
 | No | Item | Status |
 |:-:|---|:-:|

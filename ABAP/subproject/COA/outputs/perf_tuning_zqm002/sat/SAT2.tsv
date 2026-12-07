@@ -1,0 +1,879 @@
+07.12.2026                                                                                 Dynamic List Display                                                                                        1
+
+Hit List
+
+	    Hits	Gross [microsec]	Net [microsec]	Gross [%]	Net [%]	Statement/Event	Prg.Called	CallingPrg
+
+	185,288	     28,248,168	   28,248,168	     9.33	   9.33	DB: Fetch AUFM	SAPLZBARRIER	SAPLZBARRIER
+	185,288	     26,954,044	   26,954,044	     8.90	   8.90	DB: Fetch CABN	SAPLZBARRIER	SAPLZBARRIER
+	185,288	     25,269,801	   25,269,801	     8.35	   8.35	DB: Fetch CABN	SAPLZBARRIER	SAPLZBARRIER
+	185,288	     25,158,243	   25,158,243	     8.31	   8.31	DB: Fetch CABN	SAPLZBARRIER	SAPLZBARRIER
+	185,288	     25,152,723	   25,152,723	     8.31	   8.31	DB: Fetch CABN	SAPLZBARRIER	SAPLZBARRIER
+	185,288	     25,025,616	   25,025,616	     8.27	   8.27	DB: Fetch CABN	SAPLZBARRIER	SAPLZBARRIER
+	185,288	     24,835,896	   24,835,896	     8.20	   8.20	DB: Fetch CABN	SAPLZBARRIER	SAPLZBARRIER
+	 19,916	     16,383,789	   16,383,789	     5.41	   5.41	DB: Fetch MCH1	SAPLZBARRIER	SAPLZBARRIER
+	 84,699	     12,333,883	   12,333,883	     4.07	   4.07	DB: Fetch AFPO	SAPLZBARRIER	SAPLZBARRIER
+	 84,699	     11,968,746	   11,968,746	     3.95	   3.95	DB: Fetch ZBATCHISTORY	ZQMI_COA	ZQMI_COA
+	 83,321	     11,370,056	   11,370,056	     3.76	   3.76	DB: Fetch QALS	ZQMI_COA	ZQMI_COA
+	185,288	     37,650,358	    9,402,190	    12.44	   3.11	Fetch AUFM	SAPLZBARRIER	SAPLZBARRIER
+	185,048	    263,968,671	    6,610,347	    87.20	   2.18	Call Function ZQM_GET_BATCH_SR_BY_JR	SAPLZBARRIER	SAPLZBARRIER
+	 83,321	     16,472,322	    5,035,731	     5.44	   1.66	Select Single QALS	ZQMI_COA	ZQMI_COA
+	 84,699	     16,198,993	    4,230,247	     5.35	   1.40	Fetch ZBATCHISTORY	ZQMI_COA	ZQMI_COA
+	185,288	     31,273,471	    4,155,024	    10.33	   1.37	Select Single CABN	SAPLZBARRIER	SAPLZBARRIER
+	185,288	     29,326,188	    4,028,658	     9.69	   1.33	Select Single CABN	SAPLZBARRIER	SAPLZBARRIER
+	185,288	     28,931,872	    3,951,720	     9.56	   1.31	Select Single CABN	SAPLZBARRIER	SAPLZBARRIER
+	185,288	     29,225,447	    3,923,365	     9.65	   1.30	Select Single CABN	SAPLZBARRIER	SAPLZBARRIER
+	185,288	     29,091,240	    3,922,514	     9.61	   1.30	Select Single CABN	SAPLZBARRIER	SAPLZBARRIER
+	185,288	     29,304,995	    3,891,292	     9.68	   1.29	Select Single CABN	SAPLZBARRIER	SAPLZBARRIER
+	 19,920	      3,629,818	    3,629,818	     1.20	   1.20	DB: Fetch AUFM	SAPLZBARRIER	SAPLZBARRIER
+	185,288	      2,809,932	    2,656,786	     0.93	   0.88	Open Cursor AUFM	SAPLZBARRIER	SAPLZBARRIER
+	  5,825	      2,087,516	    2,087,516	     0.69	   0.69	DB: Fetch AUFM	SAPLZBARRIER	SAPLZBARRIER
+	 84,699	     14,255,892	    1,853,273	     4.71	   0.61	Select Single AFPO	SAPLZBARRIER	SAPLZBARRIER
+	  5,825	      5,216,007	    1,574,192	     1.72	   0.52	Fetch AUFM	SAPLZBARRIER	SAPLZBARRIER
+	  5,825	     17,398,426	    1,002,171	     5.75	   0.33	Fetch MCH1	SAPLZBARRIER	SAPLZBARRIER
+	 84,699	      1,058,094	      990,394	     0.35	   0.33	Open Cursor ZBATCHISTORY	ZQMI_COA	ZQMI_COA
+	  3,360	        690,447	      690,447	     0.23	   0.23	DB: Fetch QAMV	ZQMI_COA	ZQMI_COA
+	  1,615	        572,433	      572,433	     0.19	   0.19	DB: Fetch AFPO	SAPLZBARRIER	SAPLZBARRIER
+	    869	        445,350	      445,350	     0.15	   0.15	DB: Fetch QAMR	ZQMI_COA	ZQMI_COA
+	 83,321	     17,396,542	      366,796	     5.75	   0.12	Perform GET_NEWEST_BATCH	ZQMI_COA	ZQMI_COA
+	    240	    296,515,551	      339,908	    97.95	   0.11	Perform GET_MIC	ZQMI_COA	ZQMI_COA
+	  1,615	        336,029	      336,029	     0.11	   0.11	DB: Fetch AUFM	SAPLZBARRIER	SAPLZBARRIER
+	  1,842	        229,318	      229,318	     0.08	   0.08	DB: Fetch ZBATCHISTORY	ZQMI_COA	ZQMI_COA
+	    869	        640,515	      195,165	     0.21	   0.06	Fetch QAMR	ZQMI_COA	ZQMI_COA
+	  1,378	        165,991	      165,991	     0.05	   0.05	DB: Fetch QALS	ZQMI_COA	ZQMI_COA
+	185,288	        164,403	      164,403	     0.05	   0.05	DB: Open CABN	SAPLZBARRIER	SAPLZBARRIER
+	  5,825	        165,910	      160,621	     0.05	   0.05	Open Cursor MCH1	SAPLZBARRIER	SAPLZBARRIER
+	185,288	        153,036	      153,036	     0.05	   0.05	DB: Open AUFM	SAPLZBARRIER	SAPLZBARRIER
+	  5,825	        150,747	      145,534	     0.05	   0.05	Open Cursor AUFM	SAPLZBARRIER	SAPLZBARRIER
+	185,288	        144,807	      144,807	     0.05	   0.05	DB: Open CABN	SAPLZBARRIER	SAPLZBARRIER
+	185,288	        144,256	      144,256	     0.05	   0.05	DB: Open CABN	SAPLZBARRIER	SAPLZBARRIER
+	185,288	        143,902	      143,902	     0.05	   0.05	DB: Open CABN	SAPLZBARRIER	SAPLZBARRIER
+	185,288	        143,839	      143,839	     0.05	   0.05	DB: Open CABN	SAPLZBARRIER	SAPLZBARRIER
+	185,288	        143,110	      143,110	     0.05	   0.05	DB: Open CABN	SAPLZBARRIER	SAPLZBARRIER
+	  5,825	      2,228,862	      141,346	     0.74	   0.05	Fetch AUFM	SAPLZBARRIER	SAPLZBARRIER
+	    960	        457,933	      121,034	     0.15	   0.04	Fetch AUFM	SAPLZBARRIER	SAPLZBARRIER
+	      1	    302,660,196	      119,584	    99.98	   0.04	Perform GET_DATA	ZQMI_COA	ZQMI_COA
+	  5,825	        110,676	      105,597	     0.04	   0.03	Open Cursor AUFM	SAPLZBARRIER	SAPLZBARRIER
+	    236	    260,347,170	       93,768	    86.00	   0.03	Call Function ZQM_GET_BATCH_SR_BY_JR	SAPLZBARRIER	ZQMI_COA
+	  1,842	        318,656	       89,338	     0.11	   0.03	Fetch ZBATCHISTORY	ZQMI_COA	ZQMI_COA
+	    960	        659,961	       86,853	     0.22	   0.03	Fetch AFPO	SAPLZBARRIER	SAPLZBARRIER
+	  1,378	        249,200	       82,137	     0.08	   0.03	Select Single QALS	ZQMI_COA	ZQMI_COA
+	    246	         79,876	       79,876	     0.03	   0.03	DB: Fetch AUFM	SAPLZBARRIER	SAPLZBARRIER
+	  3,360	        770,658	       77,345	     0.25	   0.03	Select Single QAMV	ZQMI_COA	ZQMI_COA
+	 84,699	         68,675	       68,675	     0.02	   0.02	DB: Open AFPO	SAPLZBARRIER	SAPLZBARRIER
+	 84,699	         67,608	       67,608	     0.02	   0.02	DB: Open ZBATCHISTORY	ZQMI_COA	ZQMI_COA
+	 83,321	         66,535	       66,535	     0.02	   0.02	DB: Open QALS	ZQMI_COA	ZQMI_COA
+	    246	         66,302	       66,302	     0.02	   0.02	DB: Fetch AUFM	SAPLZBARRIER	SAPLZBARRIER
+	185,288	         63,137	       63,137	     0.02	   0.02	Close Cursor AUFM	SAPLZBARRIER	SAPLZBARRIER
+	    246	         54,338	       54,338	     0.02	   0.02	DB: Fetch AFPO	SAPLZBARRIER	SAPLZBARRIER
+	    272	         49,836	       49,836	     0.02	   0.02	DB: Fetch MKPF	ZQMI_COA	ZQMI_COA
+	      8	         48,728	       48,728	     0.02	   0.02	DB: Fetch MSEG	ZQMI_COA	ZQMI_COA
+	    960	         47,026	       45,949	     0.02	   0.02	Open Cursor AFPO	SAPLZBARRIER	SAPLZBARRIER
+	    960	         45,105	       43,784	     0.01	   0.01	Open Cursor AUFM	SAPLZBARRIER	SAPLZBARRIER
+	    246	         42,984	       42,984	     0.01	   0.01	DB: Fetch AUFM	SAPLZBARRIER	SAPLZBARRIER
+	    246	         42,334	       42,334	     0.01	   0.01	DB: Fetch AFPO	SAPLZBARRIER	SAPLZBARRIER
+	  3,360	         76,292	       39,470	     0.03	   0.01	Perform GET_JR_AVG	ZQMI_COA	ZQMI_COA
+	    246	         38,920	       38,920	     0.01	   0.01	DB: Fetch AUFM	SAPLZBARRIER	SAPLZBARRIER
+	    236	         35,931	       35,931	     0.01	   0.01	DB: Fetch QALS	ZQMI_COA	ZQMI_COA
+	    240	         35,778	       35,778	     0.01	   0.01	DB: Fetch LIKP	ZQMI_COA	ZQMI_COA
+	    240	         33,703	       33,703	     0.01	   0.01	DB: Fetch QALS	ZQMI_COA	ZQMI_COA
+	 84,699	         26,457	       26,457	     0.01	   0.01	Close Cursor ZBATCHISTORY	ZQMI_COA	ZQMI_COA
+	    869	         26,985	       26,229	     0.01	   0.01	Open Cursor QAMR	ZQMI_COA	ZQMI_COA
+	    246	         23,921	       23,632	     0.01	   0.01	Open Cursor AFPO	SAPLZBARRIER	SAPLZBARRIER
+	  1,842	         22,218	       20,659	     0.01	   0.01	Open Cursor ZBATCHISTORY	ZQMI_COA	ZQMI_COA
+	    246	         20,884	       20,630	     0.01	   0.01	Open Cursor AUFM	SAPLZBARRIER	SAPLZBARRIER
+	     48	         20,474	       20,474	     0.01	   0.01	DB: Fetch AUSP	ZQMI_COA	ZQMI_COA
+	    246	         17,730	       17,466	     0.01	   0.01	Open Cursor AUFM	SAPLZBARRIER	SAPLZBARRIER
+	 19,916	         17,179	       17,179	     0.01	   0.01	DB: Open MCH1	SAPLZBARRIER	SAPLZBARRIER
+	 19,920	         16,760	       16,760	     0.01	   0.01	DB: Open AUFM	SAPLZBARRIER	SAPLZBARRIER
+	    240	         49,817	       15,852	     0.02	   0.01	Select Single QALS	ZQMI_COA	ZQMI_COA
+	     56	         15,130	       15,130	    <0.01	  <0.01	DB: Fetch QALS	ZQMI_COA	ZQMI_COA
+	    240	         12,852	       12,852	    <0.01	  <0.01	Perform ALIAS_FILL_ZMAP	ZQMI_COA	ZQMI_COA
+	    246	         51,228	       12,308	     0.02	  <0.01	Fetch AUFM	SAPLZBARRIER	SAPLZBARRIER
+	    246	         55,275	       12,291	     0.02	  <0.01	Fetch AUFM	SAPLZBARRIER	SAPLZBARRIER
+	     48	         10,873	       10,873	    <0.01	  <0.01	DB: Fetch INOB	ZQMI_COA	ZQMI_COA
+	    236	        395,216	       10,390	     0.13	  <0.01	Call Function ZQM_GET_BATCH_JR_BY_SR	SAPLZBARRIER	ZQMI_COA
+	    240	      5,800,596	        9,995	     1.92	  <0.01	Perform GET_TRACED_LOTS	ZQMI_COA	ZQMI_COA
+	      1	    302,719,329	        9,583	   100.00	  <0.01	Call Transaction ZQM002	SAPLS_ABAP_TRACE_DATA	SAPLS_ABAP_TRACE_DATA
+	      2	         24,278	        8,394	     0.01	  <0.01	Call Screen 1000	ZQMI_COA	ZQMI_COA
+	      8	         57,565	        7,245	     0.02	  <0.01	Fetch MKPF	ZQMI_COA	ZQMI_COA
+	     28	          6,990	        6,990	    <0.01	  <0.01	DB: Fetch QAMR	ZQMI_COA	ZQMI_COA
+	      1	         12,236	        6,851	    <0.01	  <0.01	Call Screen 0100	ZQMI_COA	ZQMI_COA
+	      2	          6,689	        6,689	    <0.01	  <0.01	DB: Fetch MAPL	ZQMI_COA	ZQMI_COA
+	     28	          6,535	        6,535	    <0.01	  <0.01	DB: Fetch QPMK	ZQMI_COA	ZQMI_COA
+	    240	         42,247	        6,283	     0.01	  <0.01	Select Single LIKP	ZQMI_COA	ZQMI_COA
+	    246	         48,777	        6,200	     0.02	  <0.01	Select Single AFPO	SAPLZBARRIER	SAPLZBARRIER
+	     14	          6,154	        6,154	    <0.01	  <0.01	DB: Fetch ZMAP_COA	ZQMI_COA	ZQMI_COA
+	     16	          5,954	        5,954	    <0.01	  <0.01	DB: Fetch QAMR	ZQMI_COA	ZQMI_COA
+	  3,360	          7,166	        5,866	    <0.01	  <0.01	Perform MICFMT	ZQMI_COA	ZQMI_COA
+	  1,364	        248,352	        5,693	     0.08	  <0.01	Perform GET_ORIGINAL_BATCH	ZQMI_COA	ZQMI_COA
+	     28	          5,471	        5,471	    <0.01	  <0.01	DB: Fetch QAMR	ZQMI_COA	ZQMI_COA
+	  1,378	        259,193	        5,395	     0.09	  <0.01	Perform GET_NEWEST_BATCH	ZQMI_COA	ZQMI_COA
+	  5,825	          5,005	        5,005	    <0.01	  <0.01	DB: Open AUFM	SAPLZBARRIER	SAPLZBARRIER
+	    246	          5,168	        4,871	    <0.01	  <0.01	Open Cursor AUFM	SAPLZBARRIER	SAPLZBARRIER
+	     28	          4,462	        4,462	    <0.01	  <0.01	DB: Fetch QAMV	ZQMI_COA	ZQMI_COA
+	    236	         40,542	        4,442	     0.01	  <0.01	Select Single QALS	ZQMI_COA	ZQMI_COA
+	    246	         58,601	        4,263	     0.02	  <0.01	Fetch AFPO	SAPLZBARRIER	SAPLZBARRIER
+	      8	          3,901	        3,901	    <0.01	  <0.01	DB: Fetch MKPF	ZQMI_COA	ZQMI_COA
+	    246	          4,155	        3,883	    <0.01	  <0.01	Open Cursor AUFM	SAPLZBARRIER	SAPLZBARRIER
+	      8	         52,524	        3,796	     0.02	  <0.01	Fetch MSEG	ZQMI_COA	ZQMI_COA
+	    246	         83,518	        3,642	     0.03	  <0.01	Fetch AUFM	SAPLZBARRIER	SAPLZBARRIER
+	      8	          3,484	        3,484	    <0.01	  <0.01	DB: Fetch MSEG	ZQMI_COA	ZQMI_COA
+	  1,680	          5,305	        3,405	    <0.01	  <0.01	Perform MICFMT	ZQMI_COA	ZQMI_COA
+	  3,360	          3,242	        3,242	    <0.01	  <0.01	Perform COPY	ZQMI_COA	ZQMI_COA
+	    246	         69,491	        3,189	     0.02	  <0.01	Fetch AUFM	SAPLZBARRIER	SAPLZBARRIER
+	  3,360	          2,786	        2,786	    <0.01	  <0.01	DB: Open QAMV	ZQMI_COA	ZQMI_COA
+	      4	          2,487	        2,487	    <0.01	  <0.01	DB: Fetch QALS	ZQMI_COA	ZQMI_COA
+	  5,825	          2,421	        2,421	    <0.01	  <0.01	Close Cursor MCH1	SAPLZBARRIER	SAPLZBARRIER
+	     14	          2,352	        2,352	    <0.01	  <0.01	DB: Fetch ZLOG_COA	ZQMI_COA	ZQMI_COA
+	      1	         22,808	        2,293	     0.01	  <0.01	Fetch AUSP	ZQMI_COA	ZQMI_COA
+	     14	          2,221	        2,221	    <0.01	  <0.01	DB: Fetch LIKP	ZQMI_COA	ZQMI_COA
+	      4	         31,788	        2,163	     0.01	  <0.01	Perform GET_VALID_COMPONENT_FROM_MSEG	ZQMI_COA	ZQMI_COA
+	  5,825	          2,094	        2,094	    <0.01	  <0.01	Close Cursor AUFM	SAPLZBARRIER	SAPLZBARRIER
+	  5,825	          2,059	        2,059	    <0.01	  <0.01	Close Cursor AUFM	SAPLZBARRIER	SAPLZBARRIER
+	      4	      4,779,323	        1,987	     1.58	  <0.01	Call Function ZQM_GET_BATCH_SR_BY_JR	SAPLZBARRIER	ZQMI_COA
+	    240	          1,940	        1,940	    <0.01	  <0.01	Perform TTA_CHECK	ZQMI_COA	ZQMI_COA
+	      4	         83,025	        1,878	     0.03	  <0.01	Perform GET_VALID_COMPONENT_FROM_MSEG	ZQMI_COA	ZQMI_COA
+	      1	         21,784	        1,845	     0.01	  <0.01	Submit Report ZQMI_COA	RSDBRUNT	RSDBRUNT
+	      1	          1,826	        1,826	    <0.01	  <0.01	DB: Fetch LIPS	ZQMI_COA	ZQMI_COA
+	      7	          4,672	        1,777	    <0.01	  <0.01	PAI Dynpro ZQMI_COA	ZQMI_COA	ZQMI_COA
+	     14	          1,667	        1,667	    <0.01	  <0.01	DB: Fetch LIKP	ZQMI_COA	ZQMI_COA
+	      1	         11,585	        1,648	    <0.01	  <0.01	Perform ALIAS_RESOLVE	ZQMI_COA	ZQMI_COA
+	  1,842	          1,533	        1,533	    <0.01	  <0.01	DB: Open ZBATCHISTORY	ZQMI_COA	ZQMI_COA
+	    238	         53,371	        1,527	     0.02	  <0.01	Perform GET_ORIGINAL_BATCH	ZQMI_COA	ZQMI_COA
+	      7	         33,856	        1,496	     0.01	  <0.01	Dynpro Entry	ZQMI_COA	ZQMI_COA
+	     14	          1,493	        1,493	    <0.01	  <0.01	DB: Fetch ZMAP_COA	ZQMI_COA	ZQMI_COA
+	      9	          1,482	        1,482	    <0.01	  <0.01	DB: Fetch CABN	SAPLCTCE	SAPLCTCE
+	  1,615	          1,464	        1,464	    <0.01	  <0.01	DB: Open AUFM	SAPLZBARRIER	SAPLZBARRIER
+	     56	         16,661	        1,414	     0.01	  <0.01	Select Single QALS	ZQMI_COA	ZQMI_COA
+	  1,615	          1,359	        1,359	    <0.01	  <0.01	DB: Open AFPO	SAPLZBARRIER	SAPLZBARRIER
+	     28	          8,361	        1,322	    <0.01	  <0.01	Select Single QAMR	ZQMI_COA	ZQMI_COA
+	      1	         12,184	        1,276	    <0.01	  <0.01	Fetch INOB	ZQMI_COA	ZQMI_COA
+	      5	         50,015	        1,243	     0.02	  <0.01	PBO Dynpro SAPMSSY0	SAPMSSY0	SAPMSSY0
+	    720	          2,187	        1,185	    <0.01	  <0.01	Perform MICFMT	ZQMI_COA	ZQMI_COA
+	      8	          1,173	        1,173	    <0.01	  <0.01	DB: Fetch AFPO	ZQMI_COA	ZQMI_COA
+	      2	          1,115	        1,115	    <0.01	  <0.01	Load Report SAPLSUNI	SAPLSUNI	SAPLOMCV
+	  1,378	          1,072	        1,072	    <0.01	  <0.01	DB: Open QALS	ZQMI_COA	ZQMI_COA
+	    236	         47,341	        1,058	     0.02	  <0.01	Perform GET_ORIGINAL_BATCH	ZQMI_COA	ZQMI_COA
+	     14	          3,409	        1,015	    <0.01	  <0.01	Select Single ZLOG_COA	ZQMI_COA	ZQMI_COA
+	     28	          7,612	        1,004	    <0.01	  <0.01	Select Single QPMK	ZQMI_COA	ZQMI_COA
+	      2	            969	          969	    <0.01	  <0.01	Diag Message Output ZQMI_COA 1000	ZQMI_COA	ZQMI_COA
+	    240	         34,844	          912	     0.01	  <0.01	Perform GET_MT_LOTS	ZQMI_COA	ZQMI_COA
+	      2	            907	          888	    <0.01	  <0.01	Diag Message Output ZQMI_COA 0100	ZQMI_COA	ZQMI_COA
+	     28	          6,401	          851	    <0.01	  <0.01	Select Single QAMR	ZQMI_COA	ZQMI_COA
+	      2	    302,723,470	          851	   100.00	  <0.01	Program ZQMI_COA	SAPLS_ABAP_TRACE_DATA	SAPLS_ABAP_TRACE_DATA
+	     30	            851	          851	    <0.01	  <0.01	Perform GET_AVG_KEY	ZQMI_COA	ZQMI_COA
+	     28	          5,363	          831	    <0.01	  <0.01	Select Single QAMV	ZQMI_COA	ZQMI_COA
+	     14	          2,316	          811	    <0.01	  <0.01	Select Single ZMAP_COA	ZQMI_COA	ZQMI_COA
+	    869	            696	          696	    <0.01	  <0.01	DB: Open QAMR	ZQMI_COA	ZQMI_COA
+	    240	          1,476	          615	    <0.01	  <0.01	Perform ALIAS_CONVERT	ZQMI_COA	ZQMI_COA
+	      2	            613	          613	    <0.01	  <0.01	Load CUA Objects SAPMSSY0 1000	ZQMI_COA	ZQMI_COA
+	      5	            600	          600	    <0.01	  <0.01	DB: Prepare AUFM	SAPLZBARRIER	SAPLZBARRIER
+	  1,842	            576	          576	    <0.01	  <0.01	Close Cursor ZBATCHISTORY	ZQMI_COA	ZQMI_COA
+	      8	          1,797	          576	    <0.01	  <0.01	Select Single AFPO	ZQMI_COA	ZQMI_COA
+	      1	            561	          554	    <0.01	  <0.01	Module PAI %_BACK S	ZQMI_COA	ZQMI_COA
+	      1	            553	          553	    <0.01	  <0.01	PERFORM (ext) %_BACK_1000 S	RSDBRUNT	ZQMI_COA
+	      5	          2,303	          547	    <0.01	  <0.01	PBO Dynpro ZQMI_COA	ZQMI_COA	ZQMI_COA
+	      5	            529	          529	    <0.01	  <0.01	DB: Prepare MCH1	SAPLZBARRIER	SAPLZBARRIER
+	      2	            523	          523	    <0.01	  <0.01	Set Pf-status %_00 S	RSDBRUNT	RSDBRUNT
+	      2	         13,089	          519	    <0.01	  <0.01	Dynpro Entry	ZQMI_COA	ZQMI_COA
+	      1	          1,482	          516	    <0.01	  <0.01	PBO Dynpro ZQMI_COA	ZQMI_COA	ZQMI_COA
+	      2	            509	          509	    <0.01	  <0.01	Load Report SAPLSVAR	SAPLSVAR	RSDBRUNT
+	      1	            506	          506	    <0.01	  <0.01	Perform SET_ITEM_SORT	ZQMI_COA	ZQMI_COA
+	      2	            447	          436	    <0.01	  <0.01	Load Report ZQMI_COA	ZQMI_COA	SAPLS_ABAP_TRACE_DATA
+	     14	          6,656	          427	    <0.01	  <0.01	Select Single ZMAP_COA	ZQMI_COA	ZQMI_COA
+	      5	            406	          406	    <0.01	  <0.01	DB: Prepare AUFM	SAPLZBARRIER	SAPLZBARRIER
+	      2	            402	          402	    <0.01	  <0.01	DB: Fetch DD01L	RADBTDDF	RADBTDDF
+	      9	            515	          400	    <0.01	  <0.01	Open Cursor CABN	SAPLCTCE	SAPLCTCE
+	      1	    302,694,542	          368	    99.99	  <0.01	Dynpro Entry	SAPMSSY0	SAPMSSY0
+	      5	            363	          363	    <0.01	  <0.01	DB: Prepare AFPO	SAPLZBARRIER	SAPLZBARRIER
+	      1	          7,541	          342	    <0.01	  <0.01	Perform ALIAS_TRANSLATE_GROUP	ZQMI_COA	ZQMI_COA
+	      3	            335	          335	    <0.01	  <0.01	DB: Prepare MKPF	ZQMI_COA	ZQMI_COA
+	      8	            419	          333	    <0.01	  <0.01	Open Cursor MKPF	ZQMI_COA	ZQMI_COA
+	      1	            333	          333	    <0.01	  <0.01	DB: Fetch MARA	ZQMI_COA	ZQMI_COA
+	      2	          1,322	          331	    <0.01	  <0.01	Perform INIT_1_SCREEN	RSDBRUNT	RSDBRUNT
+	     16	          6,325	          330	    <0.01	  <0.01	Select Count(*) QAMR	ZQMI_COA	ZQMI_COA
+	    960	            329	          329	    <0.01	  <0.01	Close Cursor AFPO	SAPLZBARRIER	SAPLZBARRIER
+	      2	            328	          328	    <0.01	  <0.01	Load CUA Objects ZQMI_COA 1000	ZQMI_COA	ZQMI_COA
+	      3	         24,944	          323	     0.01	  <0.01	System Event SYSTEM-EXIT	ZQMI_COA	ZQMI_COA
+	      2	          3,804	          322	    <0.01	  <0.01	DCO Dynpro ZQMI_COA	ZQMI_COA	ZQMI_COA
+	      1	         21,822	          310	     0.01	  <0.01	System Event Module <LIST-PBO>	SAPMSSY0	SAPMSSY0
+	      1	         21,797	          308	     0.01	  <0.01	PERFORM (ext) %_RETURN_TO_SELSCREEN S	RSDBRUNT	SAPMSSY0
+	      1	            305	          305	    <0.01	  <0.01	Export To Memory ZQMI_COA ____	ZQMI_COA	ZQMI_COA
+	    960	            303	          303	    <0.01	  <0.01	Close Cursor AUFM	SAPLZBARRIER	SAPLZBARRIER
+	      1	          2,129	          303	    <0.01	  <0.01	Fetch LIPS	ZQMI_COA	ZQMI_COA
+	      1	         21,804	          302	     0.01	  <0.01	PERFORM (ext) %_LIST_RETURN S	SAPMSSY0	ZQMI_COA
+	      8	          4,225	          286	    <0.01	  <0.01	Select Single MKPF	ZQMI_COA	ZQMI_COA
+	      4	            283	          283	    <0.01	  <0.01	Import From Memory %_HD_TCODE S	SAPSHDTV	SAPSHDTV
+	      6	         34,999	          281	     0.01	  <0.01	Call Function ZQM_GET_BATCH_JR_BY_SR	SAPLZBARRIER	SAPLZBARRIER
+	      2	            474	          278	    <0.01	  <0.01	Call M. LCL_MYXMLPARSER=>ABAP_PARSE	CL_GUI_DATAMANAGER============CP	CL_GUI_DATAMANAGER============CP
+	      2	            453	          269	    <0.01	  <0.01	Perform SHAPE_SSCR	RSDBRUNT	RSDBRUNT
+	    869	            266	          266	    <0.01	  <0.01	Close Cursor QAMR	ZQMI_COA	ZQMI_COA
+	     14	          2,484	          256	    <0.01	  <0.01	Select Single LIKP	ZQMI_COA	ZQMI_COA
+	      2	            276	          245	    <0.01	  <0.01	PERFORM (ext) %_END_OF_PBO S	RSDBRUNT	ZQMI_COA
+	    246	            245	          245	    <0.01	  <0.01	DB: Open AUFM	SAPLZBARRIER	SAPLZBARRIER
+	      8	            298	          244	    <0.01	  <0.01	Open Cursor MSEG	ZQMI_COA	ZQMI_COA
+	      1	            244	          244	    <0.01	  <0.01	DB: Fetch ZMAP_COA	ZQMI_COA	ZQMI_COA
+	      2	            238	          238	    <0.01	  <0.01	Perform MODIFY_SCREEN	RSDBRUNT	RSDBRUNT
+	      4	          2,786	          235	    <0.01	  <0.01	Select Single QALS	ZQMI_COA	ZQMI_COA
+	      2	            353	          233	    <0.01	  <0.01	Perform INIT_1_PROG	RSDBRUNT	RSDBRUNT
+	      4	         54,809	          232	     0.02	  <0.01	Call Function ZQM_GET_BATCH_JR_BY_SR	SAPLZBARRIER	ZQMI_COA
+	    246	            232	          232	    <0.01	  <0.01	DB: Open AFPO	SAPLZBARRIER	SAPLZBARRIER
+	     10	            226	          226	    <0.01	  <0.01	Perform GET_AVG_KEY	ZQMI_COA	ZQMI_COA
+	      2	            225	          221	    <0.01	  <0.01	Open Cursor DD01L	RADBTDDF	RADBTDDF
+	      4	            218	          218	    <0.01	  <0.01	Import From Memory %_KYK_ACTIVE S	SAPMSSYD	SAPMSSYD
+	     14	          1,891	          217	    <0.01	  <0.01	Select Single LIKP	ZQMI_COA	ZQMI_COA
+	      8	            260	          215	    <0.01	  <0.01	Open Cursor MSEG	ZQMI_COA	ZQMI_COA
+	      1	            214	          214	    <0.01	  <0.01	DB: Fetch LIKP	ZQMI_COA	ZQMI_COA
+	    246	            210	          210	    <0.01	  <0.01	DB: Open AFPO	SAPLZBARRIER	SAPLZBARRIER
+	    246	            207	          207	    <0.01	  <0.01	DB: Open AUFM	SAPLZBARRIER	SAPLZBARRIER
+	    246	            207	          207	    <0.01	  <0.01	DB: Open AUFM	SAPLZBARRIER	SAPLZBARRIER
+	    246	            203	          203	    <0.01	  <0.01	DB: Open AUFM	SAPLZBARRIER	SAPLZBARRIER
+	    272	            202	          202	    <0.01	  <0.01	DB: Open MKPF	ZQMI_COA	ZQMI_COA
+	      2	            661	          202	    <0.01	  <0.01	Perform FILL_EXCL_TAB	RSDBRUNT	RSDBRUNT
+	      1	            198	          198	    <0.01	  <0.01	Export To Memory ZQMI_COA	ZQMI_COA	ZQMI_COA
+	    240	            196	          196	    <0.01	  <0.01	DB: Open QALS	ZQMI_COA	ZQMI_COA
+	      2	            195	          195	    <0.01	  <0.01	Load Dynpro ZQMI_COA 1000	ZQMI_COA	ZQMI_COA
+	      1	            293	          188	    <0.01	  <0.01	Open Cursor AUSP	ZQMI_COA	ZQMI_COA
+	      2	            308	          187	    <0.01	  <0.01	Call M. CL_GUI_PROPS_CONSUMER=>CREATE_CONSUMER	CL_GUI_PROPS_CONSUMER=========CP	SAPFGUICNTL
+	      2	            187	          187	    <0.01	  <0.01	Load Report SAPLOMCV	SAPLOMCV	SAPCNVE
+	    240	            186	          186	    <0.01	  <0.01	DB: Open LIKP	ZQMI_COA	ZQMI_COA
+	      2	            175	          175	    <0.01	  <0.01	Load Report SAPLTHFB	SAPLTHFB	CL_GUI_PROPS_CONSUMER=========CP
+	      4	          8,053	          175	    <0.01	  <0.01	Perform GET_VALID_ORDER_FROM_MSEG	ZQMI_COA	ZQMI_COA
+	    236	            169	          169	    <0.01	  <0.01	DB: Open QALS	ZQMI_COA	ZQMI_COA
+	      1	            259	          165	    <0.01	  <0.01	Open Cursor LIPS	ZQMI_COA	ZQMI_COA
+	      2	            200	          165	    <0.01	  <0.01	Perform %_IMODE_INIT S	SAPMSSYD	SAPMSSYD
+	      2	            223	          162	    <0.01	  <0.01	Call M. LCL_MYXMLPARSER=>CLASS_CONSTRUCTOR	CL_GUI_DATAMANAGER============CP	CL_GUI_DATAMANAGER============CP
+	      2	            157	          157	    <0.01	  <0.01	Diag Message Input ZQMI_COA 0100	ZQMI_COA	ZQMI_COA
+	      2	            198	          157	    <0.01	  <0.01	Module PBO TCERTI_CHANGE_TC_ATTR	ZQMI_COA	ZQMI_COA
+	      2	            988	          154	    <0.01	  <0.01	Call Function DD_DOHD_SET_GET	SAPLSDDO	SAPLSDDO
+	      1	            148	          148	    <0.01	  <0.01	DB Buffer: Fetch TABL FETCH	ZQMI_COA	ZQMI_COA
+	      1	            200	          140	    <0.01	  <0.01	Open Cursor INOB	ZQMI_COA	ZQMI_COA
+	      5	            396	          139	    <0.01	  <0.01	Call Function AC_FLUSH_CALL_INTERNAL	SAPLOLEA	SAPLOLEA
+	      2	            143	          132	    <0.01	  <0.01	PERFORM (ext) RESOLVE_BLOCK_REFS	RSDBSPBL	RSDBRUNT
+	      5	            127	          127	    <0.01	  <0.01	DB: Declare Cursor AUFM	SAPLZBARRIER	SAPLZBARRIER
+	      1	            126	          126	    <0.01	  <0.01	Export To Memory ZQMI_COA ____	ZQMI_COA	ZQMI_COA
+	     14	            125	          125	    <0.01	  <0.01	Perform SET_COA_RANGE_FLAG	ZQMI_COA	ZQMI_COA
+	      2	            167	          121	    <0.01	  <0.01	Open Cursor MAPL	ZQMI_COA	ZQMI_COA
+	     14	            216	          120	    <0.01	  <0.01	Perform %_SHOW_TAB_PART_2 S	RSDBRUNT	RSDBRUNT
+	      2	            819	          120	    <0.01	  <0.01	PBO Dynpro ZQMI_COA	ZQMI_COA	ZQMI_COA
+	      8	          3,602	          118	    <0.01	  <0.01	Fetch MSEG	ZQMI_COA	ZQMI_COA
+	      1	            116	          116	    <0.01	  <0.01	DB: Fetch CAWNT	ZQMI_COA	ZQMI_COA
+	      2	            113	          113	    <0.01	  <0.01	PERFORM (ext) FILL_BLOCKS	RSDBSPBL	RSDBRUNT
+	      1	            229	          112	    <0.01	  <0.01	Select Single CAWNT	ZQMI_COA	ZQMI_COA
+	      2	            110	          110	    <0.01	  <0.01	Load Report SAPLSGUI	SAPLSGUI	SAPLSVSM
+	      2	            110	          110	    <0.01	  <0.01	Load Report RSDBRUNT	RSDBRUNT	ZQMI_COA
+	      2	            108	          108	    <0.01	  <0.01	Load CUA Objects ZQMI_COA 0100	ZQMI_COA	ZQMI_COA
+	      2	          3,002	          108	    <0.01	  <0.01	PERFORM (ext) INIT_%_INIT	RSDBRUNT	ZQMI_COA
+	      1	            105	          105	    <0.01	  <0.01	Perform POP_SCREEN	RSDBRUNT	RSDBRUNT
+	      2	          2,681	          104	    <0.01	  <0.01	Perform %_INIT_PBO_FIRST S	RSDBRUNT	RSDBRUNT
+	      4	          2,144	          100	    <0.01	  <0.01	Perform GET_VALID_ORDER_FROM_MSEG	ZQMI_COA	ZQMI_COA
+	      1	             98	           98	    <0.01	  <0.01	Load Dynpro ZQMI_COA 0100	ZQMI_COA	ZQMI_COA
+	      2	             97	           97	    <0.01	  <0.01	Load Report SAPLSVSM	SAPLSVSM	SAPLSCNT
+	      1	             97	           97	    <0.01	  <0.01	Export To Memory ZQMI_COA	RSDBSPVD	RSDBSPVD
+	      1	             96	           96	    <0.01	  <0.01	Import From Memory ZQMI_COA	ZQMI_COA	ZQMI_COA
+	      1	             93	           93	    <0.01	  <0.01	DB: Prepare AUFM	SAPLZBARRIER	SAPLZBARRIER
+	      1	          3,477	           91	    <0.01	  <0.01	Perform ALIAS_LOAD_PLAN	ZQMI_COA	ZQMI_COA
+	      1	            497	           88	    <0.01	  <0.01	Select Single MARA	ZQMI_COA	ZQMI_COA
+	      1	          3,628	           88	    <0.01	  <0.01	Perform ALIAS_LOAD_PLAN	ZQMI_COA	ZQMI_COA
+	      1	             87	           87	    <0.01	  <0.01	DB: Fetch CAWN	ZQMI_COA	ZQMI_COA
+	      4	          3,238	           86	    <0.01	  <0.01	Call Function CONVERSION_EXIT_MATN1_OUTPUT	SAPLOMCV	SAPCNVE
+	      2	            150	           86	    <0.01	  <0.01	Call Function RS_VARIANT_FOR_ONE_SCREEN	SAPLSVAR	RSDBRUNT
+	      1	             85	           85	    <0.01	  <0.01	DB: Prepare AUSP	ZQMI_COA	ZQMI_COA
+	      2	            400	           83	    <0.01	  <0.01	Call M. CL_ABAP_TYPEDESCR=>CLASS_CONSTRUCTOR	CL_ABAP_TYPEDESCR=============CP	SAPLOMCV
+	    246	             82	           82	    <0.01	  <0.01	Close Cursor AUFM	SAPLZBARRIER	SAPLZBARRIER
+	      1	             82	           82	    <0.01	  <0.01	DB: Prepare CABN	SAPLCTCE	SAPLCTCE
+	     14	         11,537	           81	    <0.01	  <0.01	Perform ALIAS_APPLY_LIMIT	ZQMI_COA	ZQMI_COA
+	      1	             81	           81	    <0.01	  <0.01	DB: Fetch ZMAP_COA	ZQMI_COA	ZQMI_COA
+	    246	             80	           80	    <0.01	  <0.01	Close Cursor AUFM	SAPLZBARRIER	SAPLZBARRIER
+	      1	             80	           80	    <0.01	  <0.01	Load Dynpro ZQMI_COA 0100	ZQMI_COA	ZQMI_COA
+	      1	            107	           79	    <0.01	  <0.01	Open Cursor ZMAP_COA	ZQMI_COA	ZQMI_COA
+	      2	          5,346	           79	    <0.01	  <0.01	PBO Dynpro ZQMI_COA	ZQMI_COA	ZQMI_COA
+	      2	            522	           79	    <0.01	  <0.01	PERFORM (ext) PUSH_RESTORE	RSDBSPVA	RSDBRUNT
+	      1	    302,672,538	           78	    99.98	  <0.01	System Event LDB-Processing	ZQMI_COA	ZQMI_COA
+	      2	             77	           77	    <0.01	  <0.01	Perform FILL_SELNUM	RSDBRUNT	RSDBRUNT
+	      9	          1,559	           77	    <0.01	  <0.01	Fetch CABN	SAPLCTCE	SAPLCTCE
+	      5	            540	           76	    <0.01	  <0.01	Call Function SYSTEM_COMBO_OUTPUT	SAPLSCNT	SAPMSSYD
+	      2	             76	           76	    <0.01	  <0.01	Diag Message Input ZQMI_COA 1000	ZQMI_COA	ZQMI_COA
+	    246	             75	           75	    <0.01	  <0.01	Close Cursor AFPO	SAPLZBARRIER	SAPLZBARRIER
+	      2	             75	           75	    <0.01	  <0.01	Perform CHECK_SCR_VERSION	RSDBRUNT	RSDBRUNT
+	      1	             74	           74	    <0.01	  <0.01	DB: Prepare LIPS	ZQMI_COA	ZQMI_COA
+	      4	             88	           74	    <0.01	  <0.01	Import From Shared Buffer %L6B15F3CF840F0A00E1008000C0A80197 S	CL_GUI_PROPS_CONSUMER=========CP	CL_GUI_PROPS_CONSUMER=========CP
+	      2	             73	           73	    <0.01	  <0.01	Perform %_SEL_SCREEN_O S	ZQMI_COA	ZQMI_COA
+	    246	             73	           73	    <0.01	  <0.01	Close Cursor AUFM	SAPLZBARRIER	SAPLZBARRIER
+	      1	             73	           73	    <0.01	  <0.01	Call C AUDIT_WRITE_ENTRY	SAPLSECU	SAPLSECU
+	      2	            552	           72	    <0.01	  <0.01	PBO Dynpro ZQMI_COA	ZQMI_COA	ZQMI_COA
+	      2	            105	           70	    <0.01	  <0.01	Load Dynpro SAPMSSY0 1000	ZQMI_COA	ZQMI_COA
+	      1	            314	           70	    <0.01	  <0.01	Select Single LIKP	ZQMI_COA	ZQMI_COA
+	      1	             70	           70	    <0.01	  <0.01	Load CUA Objects SAPMSSY0 1000	ZQMI_COA	ZQMI_COA
+	      1	             69	           69	    <0.01	  <0.01	Load CUA Objects SAPMSSY0 1000	SAPMSSY0	SAPMSSY0
+	      1	             69	           69	    <0.01	  <0.01	DB: Prepare AUFM	SAPLZBARRIER	SAPLZBARRIER
+	      2	          6,757	           68	    <0.01	  <0.01	Fetch MAPL	ZQMI_COA	ZQMI_COA
+	     16	          6,437	           68	    <0.01	  <0.01	Perform GET_JR_PREV_LOT	ZQMI_COA	ZQMI_COA
+	      2	          1,217	           66	    <0.01	  <0.01	Call Function DDIF_DOMA_GET	SAPLSDIF	SAPLMGV_NUMBER_CONVERSION
+	      5	          1,234	           66	    <0.01	  <0.01	Perform %_CTL_OUTPUT S	SAPMSSYD	SAPMSSYD
+	      2	             66	           66	    <0.01	  <0.01	Load Report RSDBSPVA	RSDBSPVA	RSDBRUNT
+	      1	             66	           66	    <0.01	  <0.01	DB: Prepare ZBATCHISTORY	ZQMI_COA	ZQMI_COA
+	      2	          1,088	           64	    <0.01	  <0.01	Call Function DD_DOMA_GET	SAPLSDDO	SAPLSDIF
+	    246	             64	           64	    <0.01	  <0.01	Close Cursor AUFM	SAPLZBARRIER	SAPLZBARRIER
+	      5	             64	           64	    <0.01	  <0.01	Perform RESET_BUFFER	SAPLOLEA	SAPLOLEA
+	      5	            461	           63	    <0.01	  <0.01	PERFORM (ext) SET_TRANSACTION_VARIANT	SAPSHDTV	SAPLSCNT
+	      2	             63	           63	    <0.01	  <0.01	Load Report SAPLSFES	SAPLSFES	SAPLOLEA
+	      2	             63	           63	    <0.01	  <0.01	PERFORM (ext) PUSH_SP	RSDBSPMC	RSDBRUNT
+	      5	            495	           62	    <0.01	  <0.01	Call Function AC_FLUSH_CALL	SAPLOLEA	SAPLOLEA
+	      2	            207	           62	    <0.01	  <0.01	Call M. CL_GUI_PROPS_CONSUMER=>INIT_GUI_DATA	CL_GUI_PROPS_CONSUMER=========CP	CL_GUI_PROPS_CONSUMER=========CP
+	      1	             62	           62	    <0.01	  <0.01	DB: Prepare AUFM	SAPLZBARRIER	SAPLZBARRIER
+	      8	            332	           61	    <0.01	  <0.01	Module PBO %_CTL_INIT1 S	SAPMSSYD	SAPMSSYD
+	      1	             60	           60	    <0.01	  <0.01	DB: Prepare QAMV	ZQMI_COA	ZQMI_COA
+	      2	             97	           59	    <0.01	  <0.01	Call Function ICON_CREATE	SAPLICON	RSDBRUNT
+	      2	             59	           59	    <0.01	  <0.01	Load Report CL_GUI_PROPS_CONSUMER=========CP	CL_GUI_PROPS_CONSUMER=========CP	SAPFGUICNTL
+	      2	             58	           58	    <0.01	  <0.01	Load Report CL_ABAP_TYPEDESCR=============CP	CL_ABAP_TYPEDESCR=============CP	SAPLOMCV
+	      1	             57	           57	    <0.01	  <0.01	DB: Prepare QALS	ZQMI_COA	ZQMI_COA
+	      2	            415	           57	    <0.01	  <0.01	Call Function DOKU_OBJECT_EXIST	SAPLDSYA	RSDBRUNT
+	     28	             57	           57	    <0.01	  <0.01	Module PBO TCERTI_SET_ICON	ZQMI_COA	ZQMI_COA
+	      1	             57	           57	    <0.01	  <0.01	DB: Prepare MARA	ZQMI_COA	ZQMI_COA
+	      4	          1,136	           56	    <0.01	  <0.01	Perform %_CTL_INPUT S	SAPMSSYD	SAPMSSYD
+	      2	            729	           56	    <0.01	  <0.01	PERFORM (ext) SE_DD01L_DOMNAME_DOMNAME	RADBTDDF	RADBTDDO
+	     14	             56	           56	    <0.01	  <0.01	Perform ALIAS_NORM_DESC	ZQMI_COA	ZQMI_COA
+	      1	            606	           55	    <0.01	  <0.01	Perform ALIAS_READ_MAP	ZQMI_COA	ZQMI_COA
+	      1	             55	           55	    <0.01	  <0.01	DB: Prepare ZMAP_COA	ZQMI_COA	ZQMI_COA
+	      1	             55	           55	    <0.01	  <0.01	Load Report CL_MESSAGE_HELPER=============CP	CL_MESSAGE_HELPER=============CP	ZQMI_COA
+	      2	             55	           55	    <0.01	  <0.01	Perform ADJUST_EXCL_TAB	RSDBRUNT	RSDBRUNT
+	      2	            865	           54	    <0.01	  <0.01	Perform INIT_GUI_LISTENER	SAPFGUICNTL	SAPFGUICNTL
+	      4	             54	           54	    <0.01	  <0.01	Import From Shared Buffer %C6B15F3CF840F0A00E1008000C0A80197 S	CL_GUI_PROPS_CONSUMER=========CP	CL_GUI_PROPS_CONSUMER=========CP
+	      2	             81	           53	    <0.01	  <0.01	Call Function DOCU_EXIST_CHECK	SAPLSDOD	SAPLDSYA
+	      1	             53	           53	    <0.01	  <0.01	DB: Prepare AUFM	SAPLZBARRIER	SAPLZBARRIER
+	      1	             53	           53	    <0.01	  <0.01	DB: Prepare AFPO	SAPLZBARRIER	SAPLZBARRIER
+	      2	             52	           52	    <0.01	  <0.01	Load Report CL_ABAP_STRUCTDESCR===========CP	CL_ABAP_STRUCTDESCR===========CP	CL_ABAP_TYPEDESCR=============CP
+	      2	             51	           51	    <0.01	  <0.01	Call Function FUNCTION_INCLUDE_SPLIT	SAPLSUNI	SAPLSUNI
+	      1	             51	           51	    <0.01	  <0.01	DB: Prepare QALS	ZQMI_COA	ZQMI_COA
+	     28	             51	           51	    <0.01	  <0.01	Module PBO TCERTI_GET_LINES	ZQMI_COA	ZQMI_COA
+	      1	             51	           51	    <0.01	  <0.01	Import From Memory ZQMI_COA	RSDBSPVD	RSDBSPVD
+	     14	             54	           51	    <0.01	  <0.01	Perform CHECK_FIRST_LINE	RSDBRUNT	RSDBRUNT
+	      1	             49	           49	    <0.01	  <0.01	DB: Prepare QALS	ZQMI_COA	ZQMI_COA
+	      1	             49	           49	    <0.01	  <0.01	DB: Prepare INOB	ZQMI_COA	ZQMI_COA
+	      1	             49	           49	    <0.01	  <0.01	DB: Prepare QAMR	ZQMI_COA	ZQMI_COA
+	      1	             48	           48	    <0.01	  <0.01	DB: Prepare AUFM	SAPLZBARRIER	SAPLZBARRIER
+	      5	             47	           47	    <0.01	  <0.01	DB: Declare Cursor MCH1	SAPLZBARRIER	SAPLZBARRIER
+	      1	            135	           47	    <0.01	  <0.01	Select Single CAWN	ZQMI_COA	ZQMI_COA
+	     56	             46	           46	    <0.01	  <0.01	DB: Open QALS	ZQMI_COA	ZQMI_COA
+	      1	             46	           46	    <0.01	  <0.01	DB: Prepare AFPO	SAPLZBARRIER	SAPLZBARRIER
+	      2	             46	           46	    <0.01	  <0.01	Load Report SAPLMGV_NUMBER_CONVERSION	SAPLMGV_NUMBER_CONVERSION	SAPLOMCV
+	      4	             82	           46	    <0.01	  <0.01	Open Cursor VARID	RSDBRUNT	RSDBRUNT
+	      2	            448	           46	    <0.01	  <0.01	Fetch DD01L	RADBTDDF	RADBTDDF
+	      1	             45	           45	    <0.01	  <0.01	DB: Prepare AUFM	SAPLZBARRIER	SAPLZBARRIER
+	      1	            125	           44	    <0.01	  <0.01	Fetch ZMAP_COA	ZQMI_COA	ZQMI_COA
+	      2	             44	           44	    <0.01	  <0.01	Load Report SAPLDSYA	SAPLDSYA	RSDBRUNT
+	     16	          6,369	           44	    <0.01	  <0.01	Perform JR_LOT_HAS_RESULT	ZQMI_COA	ZQMI_COA
+	      5	             44	           44	    <0.01	  <0.01	DB: Declare Cursor AUFM	SAPLZBARRIER	SAPLZBARRIER
+	      8	            271	           44	    <0.01	  <0.01	Perform %_CTL_INIT S	SAPMSSYD	SAPMSSYD
+	      9	          2,093	           43	    <0.01	  <0.01	Perform MICFMT	ZQMI_COA	ZQMI_COA
+	      2	             43	           43	    <0.01	  <0.01	Load Report SAPLSDDO	SAPLSDDO	SAPLSDIF
+	      1	             42	           42	    <0.01	  <0.01	DB: Prepare MAPL	ZQMI_COA	ZQMI_COA
+	     14	             42	           42	    <0.01	  <0.01	Perform SET_OPTI_PUSH	RSDBRUNT	RSDBRUNT
+	      1	            154	           42	    <0.01	  <0.01	Perform ALIAS_MESSAGE	ZQMI_COA	ZQMI_COA
+	      1	             42	           42	    <0.01	  <0.01	DB: Prepare QAMR	ZQMI_COA	ZQMI_COA
+	      2	             42	           42	    <0.01	  <0.01	Load Report SAPLSDOD	SAPLSDOD	SAPLDSYA
+	     48	             42	           42	    <0.01	  <0.01	DB: Open AUSP	ZQMI_COA	ZQMI_COA
+	      1	            286	           42	    <0.01	  <0.01	Fetch ZMAP_COA	ZQMI_COA	ZQMI_COA
+	      1	             41	           41	    <0.01	  <0.01	Load Report RSDBSPVD	RSDBSPVD	RSDBRUNT
+	      2	             41	           41	    <0.01	  <0.01	Load Report RSDBSPBL	RSDBSPBL	RSDBRUNT
+	      9	             41	           41	    <0.01	  <0.01	Close Cursor CABN	SAPLCTCE	SAPLCTCE
+	      1	             40	           40	    <0.01	  <0.01	DB: Prepare QPMK	ZQMI_COA	ZQMI_COA
+	      2	             40	           40	    <0.01	  <0.01	Perform PROVIDE_SUBMIT_INFO_01	RSDBRUNT	RSDBRUNT
+	      5	             74	           39	    <0.01	  <0.01	Call Function VRM_QUEUE_FLUSH_SIGNATURE	SAPLSVSM	SAPLSVSM
+	      2	             39	           39	    <0.01	  <0.01	Load Report SAPLOLEA	SAPLOLEA	SAPFGUICNTL
+	     14	             39	           39	    <0.01	  <0.01	Perform GET_SEL_TEXT	RSDBRUNT	RSDBRUNT
+	     14	             38	           38	    <0.01	  <0.01	Perform ALIAS_NORM_DESC	ZQMI_COA	ZQMI_COA
+	      2	            444	           38	    <0.01	  <0.01	Call M. CL_GUI_PROPS_CONSUMER=>CLASS_CONSTRUCTOR	CL_GUI_PROPS_CONSUMER=========CP	SAPFGUICNTL
+	      4	          1,172	           36	    <0.01	  <0.01	Module PAI %_CTL_INPUT1 S	SAPMSSYD	SAPMSSYD
+	      2	          1,024	           36	    <0.01	  <0.01	Call Function DD_DOHD_GET	SAPLSDDO	SAPLSDDO
+	      4	             36	           36	    <0.01	  <0.01	DB Buffer: Open TABL OPEN	RSDBRUNT	RSDBRUNT
+	      2	             36	           36	    <0.01	  <0.01	Load Report CL_GUI_DATAMANAGER============CP	CL_GUI_DATAMANAGER============CP	SAPFGUICNTL
+	      1	             36	           36	    <0.01	  <0.01	DB: Prepare MSEG	ZQMI_COA	ZQMI_COA
+	      1	             35	           35	    <0.01	  <0.01	Call M. CL_MESSAGE_HELPER=>SET_MSG_VARS_FOR_CLIKE	CL_MESSAGE_HELPER=============CP	ZQMI_COA
+	      1	             35	           35	    <0.01	  <0.01	DB: Prepare MSEG	ZQMI_COA	ZQMI_COA
+	     48	             35	           35	    <0.01	  <0.01	DB: Open INOB	ZQMI_COA	ZQMI_COA
+	      2	             35	           35	    <0.01	  <0.01	Load Report SAPMSSY0	SAPMSSY0	ZQMI_COA
+	      2	            807	           35	    <0.01	  <0.01	PERFORM (ext) OPERATE_ON_DD	RADBTDDO	SAPLSDDO
+	      5	             55	           35	    <0.01	  <0.01	Call Function GUI_HAS_OBJECTS	SAPLSFES	SAPLSFES
+	      7	             55	           34	    <0.01	  <0.01	Perform %_UPD_TAB_PART_2 S	RSDBRUNT	RSDBRUNT
+	      4	          1,418	           34	    <0.01	  <0.01	Call Function CONVERSION_EXIT_MATN2_OUTPUT	SAPLMGV_NUMBER_CONVERSION	SAPLOMCV
+	      4	             34	           34	    <0.01	  <0.01	Import From Shared Buffer %M6B15F3CF840F0A00E1008000C0A80197 S	CL_GUI_PROPS_CONSUMER=========CP	CL_GUI_PROPS_CONSUMER=========CP
+	     20	             34	           34	    <0.01	  <0.01	Call M. {O:12*CL_GUI_PROPS_CONSUMER}->IF_GUI_DYNAMIC_DATA~ON_VALUE	CL_GUI_PROPS_CONSUMER=========CP	CL_GUI_DATAMANAGER============CP
+	      5	             33	           33	    <0.01	  <0.01	Call C RFCControl	SAPMSSYD	SAPMSSYD
+	      3	             33	           33	    <0.01	  <0.01	DCI Dynpro ZQMI_COA	ZQMI_COA	ZQMI_COA
+	      2	             33	           33	    <0.01	  <0.01	Load Report CL_ABAP_CLASSDESCR============CP	CL_ABAP_CLASSDESCR============CP	CL_ABAP_TYPEDESCR=============CP
+	      1	             33	           33	    <0.01	  <0.01	DB: Prepare AFPO	ZQMI_COA	ZQMI_COA
+	      2	             33	           33	    <0.01	  <0.01	Load Report SAPFSDS1	SAPFSDS1	SAPLDSYA
+	      2	             33	           33	    <0.01	  <0.01	Load Report RSDBSPMC	RSDBSPMC	RSDBRUNT
+	      1	             33	           33	    <0.01	  <0.01	Load Report SAPLZBARRIER	SAPLZBARRIER	ZQMI_COA
+	      1	             33	           33	    <0.01	  <0.01	Load Dynpro SAPMSSY0 0121	ZQMI_COA	ZQMI_COA
+	      3	             33	           33	    <0.01	  <0.01	DB: Declare Cursor MKPF	ZQMI_COA	ZQMI_COA
+	      4	            816	           33	    <0.01	  <0.01	Perform DIAG_XML_HANDLING	SAPMSSYD	SAPMSSYD
+	      5	            313	           32	    <0.01	  <0.01	Call Function VRM_QUEUE_FLUSH	SAPLSVSM	SAPLSCNT
+	      1	             33	           32	    <0.01	  <0.01	Open Cursor ZMAP_COA	ZQMI_COA	ZQMI_COA
+	      2	             70	           32	    <0.01	  <0.01	PERFORM (ext) TRANSFORM_NEW_OLD	SAPFSDS1	SAPLDSYA
+	      8	             41	           32	    <0.01	  <0.01	Call Function BDC_RUNNING	SAPLSBDC	SAPLSTTM
+	      5	             53	           31	    <0.01	  <0.01	PERFORM (ext) HRNP	SAPFSPOR	SAPMSSYD
+	      2	             31	           31	    <0.01	  <0.01	Load Report SAPFGUICNTL	SAPFGUICNTL	SAPMSSYD
+	      1	             31	           31	    <0.01	  <0.01	DB: Prepare QAMR	ZQMI_COA	ZQMI_COA
+	      2	             76	           31	    <0.01	  <0.01	Call Function RS_VARIANT_FOR_ONE_SCREEN	SAPLSVAR	RSDBRUNT
+	      2	             31	           31	    <0.01	  <0.01	Call M. CL_ABAP_ELEMDESCR=>LOAD_CLASS	CL_ABAP_ELEMDESCR=============CP	CL_ABAP_TYPEDESCR=============CP
+	      2	             31	           31	    <0.01	  <0.01	Call M. LCL_COPY_CONSUMER=>REG_CONSUMER	CL_DYNAMIC_GUI_EXTENSIONS=====CP	CL_DYNAMIC_GUI_EXTENSIONS=====CP
+	      5	             30	           30	    <0.01	  <0.01	DB: Declare Cursor AFPO	SAPLZBARRIER	SAPLZBARRIER
+	      8	             30	           30	    <0.01	  <0.01	DB Buffer: Get TABLP GET	ZQMI_COA	ZQMI_COA
+	      1	             30	           30	    <0.01	  <0.01	DB: Prepare QAMV	ZQMI_COA	ZQMI_COA
+	      2	             54	           30	    <0.01	  <0.01	Call M. {O:14*LCL_MYDATAMGRCONSUMER}->CREATE_NEW_CONSUMER	CL_GUI_DATAMANAGER============CP	CL_GUI_DATAMANAGER============CP
+	      1	             30	           30	    <0.01	  <0.01	DB: Prepare ZLOG_COA	ZQMI_COA	ZQMI_COA
+	      1	             30	           30	    <0.01	  <0.01	DB: Prepare AFPO	SAPLZBARRIER	SAPLZBARRIER
+	      2	          1,716	           30	    <0.01	  <0.01	PERFORM (ext) HANDLE_DIAG_INPUT_DATA	SAPFGUICNTL	SAPMSSYD
+	      2	             30	           30	    <0.01	  <0.01	Call C DIAG_XMLBLOB_RECEIVE	CL_GUI_DATAMANAGER============CP	CL_GUI_DATAMANAGER============CP
+	      2	             30	           30	    <0.01	  <0.01	Load Report SAPLSDIF	SAPLSDIF	SAPLMGV_NUMBER_CONVERSION
+	      2	             29	           29	    <0.01	  <0.01	Load Report CL_ABAP_OBJECTDESCR===========CP	CL_ABAP_OBJECTDESCR===========CP	CL_ABAP_CLASSDESCR============CP
+	      2	          1,955	           29	    <0.01	  <0.01	Perform PUSH_SCREEN	RSDBRUNT	RSDBRUNT
+	      5	            732	           28	    <0.01	  <0.01	Perform %_CTL_OUTPUT_FLUSH S	SAPMSSYD	SAPMSSYD
+	      2	             28	           28	    <0.01	  <0.01	Load Report SAPLSTTM	SAPLSTTM	SAPLSGUI
+	      2	             42	           27	    <0.01	  <0.01	Set Titlebar %_T S	RSDBRUNT	RSDBRUNT
+	      2	             27	           27	    <0.01	  <0.01	Load Report RADBTDDO	RADBTDDO	SAPLSDDO
+	      1	             27	           27	    <0.01	  <0.01	DB: Prepare MKPF	ZQMI_COA	ZQMI_COA
+	     28	             27	           27	    <0.01	  <0.01	DB: Open QPMK	ZQMI_COA	ZQMI_COA
+	      2	             27	           27	    <0.01	  <0.01	Load Report SAPFSPOR	SAPFSPOR	RSDBRUNT
+	      4	             26	           26	    <0.01	  <0.01	Export To Memory %_FLAG_SET_VAR_FIELDS S	SAPSHDTV	SAPSHDTV
+	      2	             26	           26	    <0.01	  <0.01	DB Buffer: Open TABL OPEN	ZQMI_COA	ZQMI_COA
+	      2	             26	           26	    <0.01	  <0.01	Load Report CL_DATAPROVIDER===============CP	CL_DATAPROVIDER===============CP	SAPLSVSM
+	      2	             26	           26	    <0.01	  <0.01	Load Report CL_ABAP_ELEMDESCR=============CP	CL_ABAP_ELEMDESCR=============CP	CL_ABAP_TYPEDESCR=============CP
+	      5	            580	           26	    <0.01	  <0.01	PERFORM (ext) HANDLE_FLUSH_PBO	SAPFGUICNTL	SAPMSSYD
+	      1	             26	           26	    <0.01	  <0.01	DB: Prepare ZMAP_COA	ZQMI_COA	ZQMI_COA
+	      2	             26	           26	    <0.01	  <0.01	Load Report SAPLICON	SAPLICON	RSDBRUNT
+	      2	            774	           26	    <0.01	  <0.01	Call M. CL_GUI_DATAMANAGER=>ON_INPUT	CL_GUI_DATAMANAGER============CP	SAPFGUICNTL
+	      1	             26	           26	    <0.01	  <0.01	DB: Declare Cursor ZBATCHISTORY	ZQMI_COA	ZQMI_COA
+	      4	             25	           25	    <0.01	  <0.01	DB Buffer: Open TABL OPEN	SAPLSVAR	SAPLSVAR
+	      2	             38	           25	    <0.01	  <0.01	ASSIGN (dyn) ICON_ENTER_MORE	SAPLICON	SAPLICON
+	      1	             25	           25	    <0.01	  <0.01	Load Report SAPLSECU	SAPLSECU	RSDBRUNT
+	      1	             25	           25	    <0.01	  <0.01	DB: Prepare LIKP	ZQMI_COA	ZQMI_COA
+	     28	             25	           25	    <0.01	  <0.01	DB: Open QAMR	ZQMI_COA	ZQMI_COA
+	      2	            115	           25	    <0.01	  <0.01	Call Function FUNCTION_EXISTS	SAPLSUNI	SAPLOMCV
+	      2	             24	           24	    <0.01	  <0.01	Load Report CL_ABAP_TABLEDESCR============CP	CL_ABAP_TABLEDESCR============CP	CL_ABAP_TYPEDESCR=============CP
+	      4	          1,183	           24	    <0.01	  <0.01	Perform MICFMT	ZQMI_COA	ZQMI_COA
+	      2	             24	           24	    <0.01	  <0.01	Load Report /PLMB/CL_SPI_CONVEXIT=========CP	/PLMB/CL_SPI_CONVEXIT=========CP	SAPLMGV_NUMBER_CONVERSION
+	      2	             24	           24	    <0.01	  <0.01	Load Report SAPLSBDC	SAPLSBDC	SAPLSTTM
+	      1	            204	           23	    <0.01	  <0.01	Call Function CONVERSION_EXIT_ATINN_INPUT	SAPLCTCE	ZQMI_COA
+	      2	            787	           23	    <0.01	  <0.01	Perform %_INIT_PBO_LAST S	RSDBRUNT	RSDBRUNT
+	      2	             96	           23	    <0.01	  <0.01	Perform PROG_HAS_VARI	RSDBRUNT	RSDBRUNT
+	      2	             23	           23	    <0.01	  <0.01	Load Report CL_ABAP_DATADESCR=============CP	CL_ABAP_DATADESCR=============CP	CL_ABAP_ELEMDESCR=============CP
+	      4	          3,482	           23	    <0.01	  <0.01	System Event SYSTEM-EXIT	ZQMI_COA	ZQMI_COA
+	      1	             23	           23	    <0.01	  <0.01	DB: Prepare ZBATCHISTORY	ZQMI_COA	ZQMI_COA
+	      2	             23	           23	    <0.01	  <0.01	Load Report CL_ABAP_REFDESCR==============CP	CL_ABAP_REFDESCR==============CP	CL_ABAP_TYPEDESCR=============CP
+	     28	             23	           23	    <0.01	  <0.01	DB: Open QAMV	ZQMI_COA	ZQMI_COA
+	      2	             23	           23	    <0.01	  <0.01	Call M. {O:16*LCL_COPY_CONSUMER}->IF_GUI_DYNAMIC_DATA~ON_NEW_NODE	CL_DYNAMIC_GUI_EXTENSIONS=====CP	CL_GUI_DATAMANAGER============CP
+	      4	             36	           22	    <0.01	  <0.01	Select Single DOKIL	SAPLSDOD	SAPLSDOD
+	      1	             22	           22	    <0.01	  <0.01	DB: Prepare QAMR	ZQMI_COA	ZQMI_COA
+	      2	             22	           22	    <0.01	  <0.01	Load Report RADBTDDF	RADBTDDF	RADBTDDO
+	      1	             22	           22	    <0.01	  <0.01	Message S001	ZQMI_COA	ZQMI_COA
+	      5	             22	           22	    <0.01	  <0.01	Call Function GRFC_GET_TABLES	SAPLGRFC	SAPLOLEA
+	      1	             22	           22	    <0.01	  <0.01	DB: Declare Cursor CABN	SAPLCTCE	SAPLCTCE
+	      1	             22	           22	    <0.01	  <0.01	Perform %_SELECTED_FIELD S	RSDBRUNT	RSDBRUNT
+	      5	             21	           21	    <0.01	  <0.01	Call C C_GUI_SUPPORT	SAPLSCNT	SAPLSCNT
+	      5	             76	           21	    <0.01	  <0.01	Call Function GUI_IS_ITS	SAPLSFES	SAPMSSYD
+	      2	            166	           21	    <0.01	  <0.01	Perform GET_MORE_ICONS	RSDBRUNT	RSDBRUNT
+	      2	             21	           21	    <0.01	  <0.01	Load Report CL_ABAP_INTFDESCR=============CP	CL_ABAP_INTFDESCR=============CP	CL_ABAP_TYPEDESCR=============CP
+	      1	             56	           21	    <0.01	  <0.01	PERFORM (ext) CONTROL_END	SAPFGUICNTL	SAPMSSYD
+	      1	             21	           21	    <0.01	  <0.01	Perform %_SELC_CHECK_PAI S	RSDBRUNT	RSDBRUNT
+	      2	             38	           21	    <0.01	  <0.01	Select Single TDCLD	SAPFSDS1	SAPFSDS1
+	      2	             21	           21	    <0.01	  <0.01	Load Report CL_ABAP_CHAR_UTILITIES========CP	CL_ABAP_CHAR_UTILITIES========CP	CL_GUI_DATAMANAGER============CP
+	      2	             21	           21	    <0.01	  <0.01	Load Report SAPFSYSCALLS	SAPFSYSCALLS	SAPMSSYD
+	      2	             21	           21	    <0.01	  <0.01	Load Report SAPDB__S	SAPDB__S	ZQMI_COA
+	      2	             20	           20	    <0.01	  <0.01	Load Report SAPLSCNT	SAPLSCNT	SAPMSSYD
+	      2	             20	           20	    <0.01	  <0.01	DB Buffer: Get TABLP GET	ZQMI_COA	ZQMI_COA
+	      1	             20	           20	    <0.01	  <0.01	Load Report SAPLSABE	SAPLSABE	RSDBRUNT
+	      5	             20	           20	    <0.01	  <0.01	Perform SET_EXIT_FLAG	SAPSHDTV	SAPSHDTV
+	      4	          1,308	           20	    <0.01	  <0.01	Perform SETUP_STATICS	SAPLMGV_NUMBER_CONVERSION	SAPLMGV_NUMBER_CONVERSION
+	      2	             20	           20	    <0.01	  <0.01	Load Report CL_DYNAMIC_GUI_EXTENSIONS=====CP	CL_DYNAMIC_GUI_EXTENSIONS=====CP	CL_GUI_PROPS_CONSUMER=========CP
+	      4	             25	           20	    <0.01	  <0.01	Call Function SYSTEM_SCREEN_INPUT	SAPLSCNT	SAPMSSYD
+	     22	             55	           20	    <0.01	  <0.01	Call M. {O:17*LCL_MYGENERIC_CTRL_CONSUMER}->ONVALUE	CL_GUI_DATAMANAGER============CP	CL_GUI_DATAMANAGER============CP
+	      2	             20	           20	    <0.01	  <0.01	Perform USER_OK_TC	ZQMI_COA	ZQMI_COA
+	      4	          3,459	           20	    <0.01	  <0.01	PERFORM (ext) CONVERSION_EXIT	SAPCNVE	ZQMI_COA
+	      1	             20	           20	    <0.01	  <0.01	DB: Declare Cursor QAMV	ZQMI_COA	ZQMI_COA
+	      2	             41	           20	    <0.01	  <0.01	Select Single TMCNV	SAPLMGV_NUMBER_CONVERSION	SAPLMGV_NUMBER_CONVERSION
+	      2	          3,733	           20	    <0.01	  <0.01	PERFORM (ext) INIT_PBO	RSDBRUNT	ZQMI_COA
+	      5	            515	           20	    <0.01	  <0.01	Call Function AC_SYSTEM_FLUSH	SAPLOLEA	SAPFGUICNTL
+	      1	             19	           19	    <0.01	  <0.01	DB: Declare Cursor AUSP	ZQMI_COA	ZQMI_COA
+	      1	             19	           19	    <0.01	  <0.01	DB: Declare Cursor LIPS	ZQMI_COA	ZQMI_COA
+	      4	             34	           19	    <0.01	  <0.01	Open Cursor VARID	SAPLSVAR	SAPLSVAR
+	      1	             19	           19	    <0.01	  <0.01	Export To Memory %_HD_TCODE S	SAPSHDTV	SAPSHDTV
+	      1	             19	           19	    <0.01	  <0.01	DB: Declare Cursor MARA	ZQMI_COA	ZQMI_COA
+	      6	             19	           19	    <0.01	  <0.01	Call C AB_GET_C_PARMS	SAPCNVE	SAPCNVE
+	      5	          1,253	           19	    <0.01	  <0.01	Module PBO %_CTL_OUTPUT1 S	SAPMSSYD	SAPMSSYD
+	      5	             19	           19	    <0.01	  <0.01	Call C DY_GET_COMBOBOX_FOR_HELP	SAPLSCNT	SAPLSCNT
+	      1	             18	           18	    <0.01	  <0.01	Import From Shared Buffer %L6B15F3CF840F0A00E1008000C0A80197 S	CL_GUI_PROPS_CONSUMER=========CP	CL_GUI_PROPS_CONSUMER=========CP
+	      4	             18	           18	    <0.01	  <0.01	DB Buffer: Fetch TABL FETCH	SAPLSVAR	SAPLSVAR
+	      2	             18	           18	    <0.01	  <0.01	Load Report /PLMB/CL_RFC_CONNECTOR========CP	/PLMB/CL_RFC_CONNECTOR========CP	SAPLMGV_NUMBER_CONVERSION
+	      2	             29	           18	    <0.01	  <0.01	Set Titlebar T0100	ZQMI_COA	ZQMI_COA
+	      2	            119	           18	    <0.01	  <0.01	Call M. {O:12*CL_GUI_PROPS_CONSUMER}->CONSTRUCTOR	CL_GUI_PROPS_CONSUMER=========CP	CL_GUI_PROPS_CONSUMER=========CP
+	      2	             32	           17	    <0.01	  <0.01	Select Single TFDIR	SAPLSUNI	SAPLSUNI
+	      2	             17	           17	    <0.01	  <0.01	PERFORM (ext) %_INIT_SCR_TEXTS S	ZQMI_COA	RSDBRUNT
+	      1	             17	           17	    <0.01	  <0.01	DB: Declare Cursor AUFM	SAPLZBARRIER	SAPLZBARRIER
+	      2	             17	           17	    <0.01	  <0.01	Load Report SAPSHDTV	SAPSHDTV	SAPLSCNT
+	      4	             17	           17	    <0.01	  <0.01	DB Buffer: Fetch TABL FETCH	RSDBRUNT	RSDBRUNT
+	      2	             17	           17	    <0.01	  <0.01	Load Report SAPLLANG	SAPLLANG	SAPCNVE
+	      2	             17	           17	    <0.01	  <0.01	Load Report SAPCNVE	SAPCNVE	SAPLDSYA
+	      1	             17	           17	    <0.01	  <0.01	DB: Declare Cursor QAMV	ZQMI_COA	ZQMI_COA
+	      2	            997	           17	    <0.01	  <0.01	Call Function CONVERSION_EXIT_ATINN_INPUT	SAPLCTCE	ZQMI_COA
+	      2	             17	           17	    <0.01	  <0.01	Load Report SAPLCTCE	SAPLCTCE	ZQMI_COA
+	      2	             17	           17	    <0.01	  <0.01	DB Buffer: Get TABL GET	SAPFSDS1	SAPFSDS1
+	      2	             17	           17	    <0.01	  <0.01	Load Report SAPMSSYD	SAPMSSYD	SAPMSSY0
+	      2	             72	           17	    <0.01	  <0.01	Module PBO %_S_ERDAT S	ZQMI_COA	ZQMI_COA
+	      5	            497	           17	    <0.01	  <0.01	Call Function SYSTEM_SCREEN_OUTPUT	SAPLSCNT	SAPMSSYD
+	      2	            113	           17	    <0.01	  <0.01	System Event SYSTEM-EXIT	SAPLDSYA	SAPLDSYA
+	      5	            748	           16	    <0.01	  <0.01	Module PBO %_CTL_OUTPUT_FLUSH S	SAPMSSYD	SAPMSSYD
+	      2	             16	           16	    <0.01	  <0.01	PERFORM (ext) SET_CURR_VSCR	RSDBSPVA	RSDBRUNT
+	     16	             16	           16	    <0.01	  <0.01	DB: Open QAMR	ZQMI_COA	ZQMI_COA
+	      2	             97	           15	    <0.01	  <0.01	Call Function SAPGUI_GET_SUPPORT_VSETCACHE	SAPLSGUI	SAPLSVSM
+	      2	            281	           15	    <0.01	  <0.01	Call Function CONVERSION_EXIT_ATINN_INPUT	SAPLCTCE	ZQMI_COA
+	      2	          3,748	           15	    <0.01	  <0.01	Perform %_INIT_PBO_NEW S	ZQMI_COA	ZQMI_COA
+	      1	             20	           15	    <0.01	  <0.01	System Event SYSTEM-EXIT	ZQMI_COA	ZQMI_COA
+	      2	             15	           15	    <0.01	  <0.01	DB Buffer: Get TABLP GET	SAPLSUNI	SAPLSUNI
+	      1	             15	           15	    <0.01	  <0.01	DB: Declare Cursor QALS	ZQMI_COA	ZQMI_COA
+	      8	             27	           15	    <0.01	  <0.01	Perform IS_EMERGENCY	SAPMSSYD	SAPMSSYD
+	      4	            679	           15	    <0.01	  <0.01	Perform GET_ORIGINAL_BATCH	ZQMI_COA	ZQMI_COA
+	      1	             15	           15	    <0.01	  <0.01	PERFORM (ext) INIT_BLOCKS_PAI	RSDBSPBL	RSDBRUNT
+	      2	             57	           15	    <0.01	  <0.01	Perform PROG_HAS_VARI	RSDBRUNT	RSDBRUNT
+	      2	             15	           15	    <0.01	  <0.01	Load Report CL_ABAP_COMPLEXDESCR==========CP	CL_ABAP_COMPLEXDESCR==========CP	CL_ABAP_STRUCTDESCR===========CP
+	      4	             15	           15	    <0.01	  <0.01	DB Buffer: Open TABL OPEN	SAPLSVAR	SAPLSVAR
+	      2	             15	           15	    <0.01	  <0.01	DB Buffer: Get TABLP GET	RSDBRUNT	RSDBRUNT
+	      1	            962	           15	    <0.01	  <0.01	Perform DIAG_XML_HANDLING	SAPMSSYD	SAPMSSYD
+	      2	             15	           15	    <0.01	  <0.01	DB Buffer: Open TABL OPEN	SAPLMGV_NUMBER_CONVERSION	SAPLMGV_NUMBER_CONVERSION
+	      1	             15	           15	    <0.01	  <0.01	DB: Declare Cursor AFPO	SAPLZBARRIER	SAPLZBARRIER
+	      2	             15	           15	    <0.01	  <0.01	Load Report SAPLGRFC	SAPLGRFC	SAPLOLEA
+	      4	             22	           14	    <0.01	  <0.01	Perform SET_EXIT_FLAG	SAPFSPOR	SAPFSPOR
+	      1	             23	           14	    <0.01	  <0.01	Open Cursor ZMAP_TYPE	ZQMI_COA	ZQMI_COA
+	      2	            443	           14	    <0.01	  <0.01	Call Function CONVERSION_EXIT_ATINN_INPUT	SAPLCTCE	ZQMI_COA
+	      2	    302,672,565	           14	    99.98	  <0.01	PAI Dynpro SAPMSSY0	SAPMSSY0	SAPMSSY0
+	     28	             14	           14	    <0.01	  <0.01	DB: Open QAMR	ZQMI_COA	ZQMI_COA
+	      2	             14	           14	    <0.01	  <0.01	Perform INTERPRET_GOTSTATE	SAPLSDIF	SAPLSDIF
+	      4	             14	           14	    <0.01	  <0.01	DB Buffer: Get TABLP GET	SAPLSDOD	SAPLSDOD
+	      1	             65	           14	    <0.01	  <0.01	PERFORM (ext) IMPORT_VAR_FROM_MEM_STATIC	RSDBSPVD	RSDBRUNT
+	      5	             14	           14	    <0.01	  <0.01	Call C DYNP_GET_SUBSCREEN	SAPLSCNT	SAPLSCNT
+	      2	             14	           14	    <0.01	  <0.01	Load Report %_CCNTL S	%_CCNTL	CL_GUI_PROPS_CONSUMER=========CP
+	      1	             14	           14	    <0.01	  <0.01	DB: Declare Cursor QALS	ZQMI_COA	ZQMI_COA
+	      5	             14	           14	    <0.01	  <0.01	Call C DYNP_SET_STATUS	SAPMSSYD	SAPMSSYD
+	      2	             14	           14	    <0.01	  <0.01	Call M. CL_ABAP_ELEMDESCR=>CLASS_CONSTRUCTOR	CL_ABAP_ELEMDESCR=============CP	CL_ABAP_TYPEDESCR=============CP
+	      2	             54	           13	    <0.01	  <0.01	Call Function GUI_HAS_ACTIVEX	SAPLSFES	SAPLOLEA
+	      2	             50	           13	    <0.01	  <0.01	Call Function CAT_IS_ACTIVE	SAPLSTTM	SAPLSGUI
+	      2	             79	           13	    <0.01	  <0.01	PERFORM (ext) CONVERSION_EXIT	SAPCNVE	SAPLDSYA
+	      2	             22	           13	    <0.01	  <0.01	Call Function ICON_CREATE	SAPLICON	RSDBRUNT
+	      4	             13	           13	    <0.01	  <0.01	Call C DYNP_OKCODE_GET	SAPMSSYD	SAPMSSYD
+	      3	             13	           13	    <0.01	  <0.01	Import From Memory %_FLAG_SET_VAR_FIELDS S	SAPSHDTV	SAPSHDTV
+	      2	             13	           13	    <0.01	  <0.01	Load Report %_CICON S	%_CICON	SAPLICON
+	      1	             13	           13	    <0.01	  <0.01	Load Report RSDBSPVD	RSDBSPVD	RSDBRUNT
+	      2	             13	           13	    <0.01	  <0.01	Load Report SAPLSPLUGIN	SAPLSPLUGIN	SAPLSFES
+	      1	            109	           13	    <0.01	  <0.01	PERFORM (ext) %_IMPORT_VAR_FROM_MEM S	ZQMI_COA	RSDBRUNT
+	      2	             17	           13	    <0.01	  <0.01	Select Single /PLMB/RFC_DEST	/PLMB/CL_RFC_CONNECTOR========CP	/PLMB/CL_RFC_CONNECTOR========CP
+	      4	             13	           13	    <0.01	  <0.01	Call M. /PLMB/CL_RFC_CONNECTOR=>IS_DMZ_SYSTEM	/PLMB/CL_RFC_CONNECTOR========CP	SAPLMGV_NUMBER_CONVERSION
+	      2	            272	           13	    <0.01	  <0.01	Call Function CONVERSION_EXIT_ATINN_INPUT	SAPLCTCE	ZQMI_COA
+	      1	             13	           13	    <0.01	  <0.01	Perform FILL_INACTIVE_INVISIBLE	RSDBSPVA	RSDBSPVA
+	      1	             12	           12	    <0.01	  <0.01	DB: Declare Cursor QALS	ZQMI_COA	ZQMI_COA
+	      2	             12	           12	    <0.01	  <0.01	Call C ICF_DISPATCH	SAPLSPLUGIN	SAPLSPLUGIN
+	      2	             12	           12	    <0.01	  <0.01	Call C C_GUI_SUPPORT	SAPMSSYD	SAPMSSYD
+	     14	             12	           12	    <0.01	  <0.01	DB: Open ZMAP_COA	ZQMI_COA	ZQMI_COA
+	      1	             12	           12	    <0.01	  <0.01	DB: Declare Cursor QAMR	ZQMI_COA	ZQMI_COA
+	      2	             12	           12	    <0.01	  <0.01	PERFORM (ext) FILL_RSSELINT	RSDBRUNT	ZQMI_COA
+	      1	             12	           12	    <0.01	  <0.01	Load Dynpro SAPMSSY0 0120	SAPMSSY0	SAPMSSY0
+	      2	             13	           12	    <0.01	  <0.01	Module PAI USER_COMMAND_0100	ZQMI_COA	ZQMI_COA
+	      1	             12	           12	    <0.01	  <0.01	Load Report %_CCXTAB S	%_CCXTAB	ZQMI_COA
+	      8	            116	           12	    <0.01	  <0.01	Call M. {O:13*LCL_MYXMLCONSUMER}->ONTAG	CL_GUI_DATAMANAGER============CP	CL_GUI_DATAMANAGER============CP
+	      1	             86	           12	    <0.01	  <0.01	PBO Dynpro SAPMSSY0	ZQMI_COA	ZQMI_COA
+	      2	            443	           12	    <0.01	  <0.01	PERFORM (ext) %_EXPORT_VAR_TO_MEM S	ZQMI_COA	RSDBSPVA
+	      1	            452	           12	    <0.01	  <0.01	Perform %_START_REPORT S	RSDBRUNT	RSDBRUNT
+	      2	             43	           12	    <0.01	  <0.01	Call M. CL_DYNAMIC_GUI_EXTENSIONS=>REGISTER_CONSUMER	CL_DYNAMIC_GUI_EXTENSIONS=====CP	CL_GUI_PROPS_CONSUMER=========CP
+	      4	             37	           12	    <0.01	  <0.01	Open Cursor VARID	SAPLSVAR	SAPLSVAR
+	      1	             28	           12	    <0.01	  <0.01	PERFORM (ext) SUBMIT_VARI_INFO	RSDBSPVA	RSDBRUNT
+	      2	             22	           11	    <0.01	  <0.01	Select Single T002	SAPLLANG	SAPLLANG
+	      1	            142	           11	    <0.01	  <0.01	Perform %_AUTH_SUBMIT S	RSDBRUNT	RSDBRUNT
+	      1	            334	           11	    <0.01	  <0.01	Perform EXPORT_VAR_2_MEM	RSDBRUNT	RSDBRUNT
+	      2	             23	           11	    <0.01	  <0.01	PERFORM (ext) %_LINK_S_ERDAT S	ZQMI_COA	RSDBRUNT
+	      2	             55	           11	    <0.01	  <0.01	PERFORM (ext) %_SHOW_TAB S	RSDBRUNT	ZQMI_COA
+	      2	            485	           11	    <0.01	  <0.01	Call M. LCL_MYXMLPARSER=>PARSE	CL_GUI_DATAMANAGER============CP	CL_GUI_DATAMANAGER============CP
+	      2	          3,759	           11	    <0.01	  <0.01	Module PBO %_INIT_PBO S	ZQMI_COA	ZQMI_COA
+	      2	             11	           11	    <0.01	  <0.01	Call C C_GUI_SUPPORT	SAPMSSYD	SAPMSSYD
+	      4	             41	           11	    <0.01	  <0.01	Call M. {O:17*LCL_MYGENERIC_CTRL_CONSUMER}->CREATE_NEW_CONSUMER	CL_GUI_DATAMANAGER============CP	CL_GUI_DATAMANAGER============CP
+	      1	             11	           11	    <0.01	  <0.01	DB: Declare Cursor INOB	ZQMI_COA	ZQMI_COA
+	      6	             11	           11	    <0.01	  <0.01	Call C AB_SET_C_PARMS	SAPCNVE	SAPCNVE
+	      9	             11	           11	    <0.01	  <0.01	DB: Open CABN	SAPLCTCE	SAPLCTCE
+	      2	             11	           11	    <0.01	  <0.01	DB Buffer: Get TABL GET	SAPLLANG	SAPLLANG
+	      2	             11	           11	    <0.01	  <0.01	Load Report %_CSYDB0 S	%_CSYDB0	RSDBRUNT
+	      2	             11	           11	    <0.01	  <0.01	DB Buffer: Get TABLP GET	ZQMI_COA	ZQMI_COA
+	      1	             11	           11	    <0.01	  <0.01	DB: Declare Cursor QAMR	ZQMI_COA	ZQMI_COA
+	      1	             11	           11	    <0.01	  <0.01	DB: Declare Cursor ZMAP_COA	ZQMI_COA	ZQMI_COA
+	      2	             26	           11	    <0.01	  <0.01	Call Function CAT_IS_ACTIVE	SAPLSTTM	SAPLSGUI
+	      2	             33	           11	    <0.01	  <0.01	Call Function CONVERSION_EXIT_ISOLA_OUTPUT	SAPLLANG	SAPCNVE
+	      2	             19	           11	    <0.01	  <0.01	Call Function DOCU_EXIST_CHECK	SAPLSDOD	SAPLDSYA
+	      1	             10	           10	    <0.01	  <0.01	DB: Declare Cursor MSEG	ZQMI_COA	ZQMI_COA
+	      2	             10	           10	    <0.01	  <0.01	Call Function SAPGUI_GET_SUPPORT_BLOBS	SAPLSGUI	SAPFGUICNTL
+	      2	             14	           10	    <0.01	  <0.01	Call M. CL_DYNAMIC_GUI_EXTENSIONS=>GET_DATACHANGE_CONSUMER	CL_DYNAMIC_GUI_EXTENSIONS=====CP	CL_GUI_DATAMANAGER============CP
+	      2	             44	           10	    <0.01	  <0.01	Module PBO %_P_WERKS S	ZQMI_COA	ZQMI_COA
+	      1	            980	           10	    <0.01	  <0.01	Module PAI %_CTL_AT_EXIT1 S	SAPMSSYD	SAPMSSYD
+	      2	            718	           10	    <0.01	  <0.01	Call M. CL_GUI_DATAMANAGER=>PARSE_INPUT	CL_GUI_DATAMANAGER============CP	CL_GUI_DATAMANAGER============CP
+	      2	             52	           10	    <0.01	  <0.01	Module PBO %_P_CHARG S	ZQMI_COA	ZQMI_COA
+	      8	             24	           10	    <0.01	  <0.01	Call M. {O:19*LCL_MYXMLCONSUMER}->ONTAGEND	CL_GUI_DATAMANAGER============CP	CL_GUI_DATAMANAGER============CP
+	      5	              9	            9	    <0.01	  <0.01	Call C C_GUI_SUPPORT	SAPLSFES	SAPLSFES
+	      2	             14	            9	    <0.01	  <0.01	PERFORM (ext) INIT_IMODE	SAPFSYSCALLS	SAPMSSYD
+	      6	             14	            9	    <0.01	  <0.01	Call M. {O:19*LCL_MYGENERIC_CTRL_CONSUMER}->ONEXECUTE	CL_GUI_DATAMANAGER============CP	CL_GUI_DATAMANAGER============CP
+	     14	              9	            9	    <0.01	  <0.01	DB: Open ZMAP_COA	ZQMI_COA	ZQMI_COA
+	      2	            285	            9	    <0.01	  <0.01	Module PBO %_END_OF_PBO S	ZQMI_COA	ZQMI_COA
+	      2	              9	            9	    <0.01	  <0.01	Perform DET_FORMNAME	RADBTDDO	RADBTDDO
+	      2	              9	            9	    <0.01	  <0.01	Call C ThUsrInfo	SAPLTHFB	SAPLTHFB
+	      8	              9	            9	    <0.01	  <0.01	Call C BDC_RUNNING	SAPLSBDC	SAPLSBDC
+	      5	              9	            9	    <0.01	  <0.01	Call C DIAG_COMBOBOX_SET_SIGTABLE	SAPLSVSM	SAPLSVSM
+	      2	            790	            9	    <0.01	  <0.01	Module PBO %_PF_STATUS S	ZQMI_COA	ZQMI_COA
+	      2	              9	            9	    <0.01	  <0.01	Call Function GUI_IS_AVAILABLE	SAPLSFES	SAPLOLEA
+	      2	              9	            9	    <0.01	  <0.01	DB Buffer: Get TABLP GET	SAPLS_ABAP_TRACE_DATA	SAPLS_ABAP_TRACE_DATA
+	      1	              9	            9	    <0.01	  <0.01	DB Buffer: Open TABL OPEN	ZQMI_COA	ZQMI_COA
+	      2	              9	            9	    <0.01	  <0.01	ASSIGN (dyn) ICON_DISPLAY_MORE	SAPLICON	SAPLICON
+	      8	              9	            9	    <0.01	  <0.01	DB: Open MSEG	ZQMI_COA	ZQMI_COA
+	      2	              9	            9	    <0.01	  <0.01	Perform DET_STATES	RADBTDDO	RADBTDDO
+	      5	             11	            9	    <0.01	  <0.01	Call Function SAPGUI_GET_SUPPORT_RFCQUEUE	SAPLSGUI	SAPLOLEA
+	      1	             49	            9	    <0.01	  <0.01	PERFORM (ext) %_INIT_PAI S	RSDBRUNT	ZQMI_COA
+	      2	             18	            9	    <0.01	  <0.01	Call Function TH_GET_SESSION_ID	SAPLTHFB	CL_GUI_PROPS_CONSUMER=========CP
+	      2	             29	            9	    <0.01	  <0.01	Module PAI TCERTI_USER_COMMAND	ZQMI_COA	ZQMI_COA
+	      1	             69	            9	    <0.01	  <0.01	PERFORM (ext) %_CTL_END S	SAPMSSYD	ZQMI_COA
+	      1	             35	            9	    <0.01	  <0.01	Call M. CL_GUI_PROPS_CONSUMER=>SYNC_GUI_DATA	CL_GUI_PROPS_CONSUMER=========CP	SAPFGUICNTL
+	      2	             36	            9	    <0.01	  <0.01	PERFORM (ext) %_INIT-GET S	ZQMI_COA	RSDBRUNT
+	      2	             40	            9	    <0.01	  <0.01	Module PBO %_P_MATNR S	ZQMI_COA	ZQMI_COA
+	      1	             82	            9	    <0.01	  <0.01	Call Function RSAU_WRITE_SUBMIT_AUDIT_LOG	SAPLSECU	RSDBRUNT
+	      2	             42	            9	    <0.01	  <0.01	PERFORM (ext) %_SHOW_TAB S	RSDBRUNT	ZQMI_COA
+	      2	             39	            8	    <0.01	  <0.01	Module PBO %_P_POSNR S	ZQMI_COA	ZQMI_COA
+	      2	             49	            8	    <0.01	  <0.01	PBO Dynpro ZQMI_COA	ZQMI_COA	ZQMI_COA
+	      2	             36	            8	    <0.01	  <0.01	Call Function SAPGUI_GET_SUPPORT_PROPPUMP	SAPLSGUI	CL_GUI_DATAMANAGER============CP
+	      2	            781	            8	    <0.01	  <0.01	PERFORM (ext) SET_PF_STATUS	RSDBRUNT	ZQMI_COA
+	      5	             12	            8	    <0.01	  <0.01	Perform DIAG_XML_SEND	SAPMSSYD	SAPMSSYD
+	      2	             46	            8	    <0.01	  <0.01	Module PBO %_P_VBELN S	ZQMI_COA	ZQMI_COA
+	      2	             42	            8	    <0.01	  <0.01	Module PBO %_P_ATWRT S	ZQMI_COA	ZQMI_COA
+	     14	              8	            8	    <0.01	  <0.01	DB: Open ZLOG_COA	ZQMI_COA	ZQMI_COA
+	      1	              8	            8	    <0.01	  <0.01	DB Buffer: Get TABL GET	SAPSHDTV	SAPSHDTV
+	      2	              8	            8	    <0.01	  <0.01	Call Function GUI_HAS_OBJECTS	SAPLSFES	SAPLSFES
+	      1	              8	            8	    <0.01	  <0.01	DB: Declare Cursor AFPO	ZQMI_COA	ZQMI_COA
+	      4	             26	            8	    <0.01	  <0.01	Fetch VARID	SAPLSVAR	SAPLSVAR
+	      2	             20	            8	    <0.01	  <0.01	Call Function ICF_IS_PLUGIN_SESSION	SAPLSPLUGIN	SAPLSFES
+	      5	              8	            8	    <0.01	  <0.01	PERFORM (ext) BEFORE_FLUSH	SAPFGUICNTL	SAPLOLEA
+	      2	             23	            8	    <0.01	  <0.01	Call Function SAPGUI_GET_SUPPORT_BLOBS	SAPLSGUI	SAPLOLEA
+	      1	            105	            8	    <0.01	  <0.01	PERFORM (ext) EXPORT_VAR_TO_MEM_STATIC	RSDBSPVD	RSDBRUNT
+	      4	              8	            8	    <0.01	  <0.01	Perform IS_EMERGENCY	SAPMSSYD	SAPMSSYD
+	      1	              7	            7	    <0.01	  <0.01	DB: Declare Cursor AUFM	SAPLZBARRIER	SAPLZBARRIER
+	     14	              7	            7	    <0.01	  <0.01	DB: Open LIKP	ZQMI_COA	ZQMI_COA
+	      2	              9	            7	    <0.01	  <0.01	Call M. {O:13*LCL_MYXML46ACONSUMERCONSUMER}->CREATE_NEW_CONSUMER	CL_GUI_DATAMANAGER============CP	CL_GUI_DATAMANAGER============CP
+	      4	             24	            7	    <0.01	  <0.01	Fetch VARID	RSDBRUNT	RSDBRUNT
+	      2	             38	            7	    <0.01	  <0.01	Call M. {O:12*CL_GUI_PROPS_CONSUMER}->INIT_GUI_DATA	CL_GUI_PROPS_CONSUMER=========CP	CL_GUI_PROPS_CONSUMER=========CP
+	      1	             14	            7	    <0.01	  <0.01	PERFORM (ext) %_UPD_TAB_PART_1 S	RSDBRUNT	ZQMI_COA
+	      2	             41	            7	    <0.01	  <0.01	Module PBO STATUS_0100	ZQMI_COA	ZQMI_COA
+	      2	              7	            7	    <0.01	  <0.01	Perform HANDLE_SUBTY_WITH_SELTAB	RSDBRUNT	RSDBRUNT
+	      2	             12	            7	    <0.01	  <0.01	PERFORM (ext) %_LINK_P_VBELN S	ZQMI_COA	RSDBRUNT
+	      8	              7	            7	    <0.01	  <0.01	DB: Open MKPF	ZQMI_COA	ZQMI_COA
+	      1	             15	            7	    <0.01	  <0.01	Select Single SHDSTU	SAPSHDTV	SAPSHDTV
+	      2	              7	            7	    <0.01	  <0.01	Perform PUSH_BL	RSDBSPBL	RSDBSPBL
+	      8	              7	            7	    <0.01	  <0.01	DB: Open AFPO	ZQMI_COA	ZQMI_COA
+	      1	            456	            7	    <0.01	  <0.01	PERFORM (ext) %_OK_CODE_1000 S	RSDBRUNT	ZQMI_COA
+	      2	             14	            7	    <0.01	  <0.01	Call Function CAT_IS_ACTIVE	SAPLSTTM	SAPLOLEA
+	      1	            205	            7	    <0.01	  <0.01	PERFORM (ext) %_EXPORT_VAR_TO_MEM S	ZQMI_COA	RSDBRUNT
+	     14	              7	            7	    <0.01	  <0.01	DB: Open LIKP	ZQMI_COA	ZQMI_COA
+	      2	              7	            7	    <0.01	  <0.01	Import From Memory FUNCTION_LIB	SAPLSUNI	SAPLSUNI
+	      1	             56	            7	    <0.01	  <0.01	Module PAI %_INIT_PAI S	ZQMI_COA	ZQMI_COA
+	      2	             13	            7	    <0.01	  <0.01	PERFORM (ext) %_LINK_P_CHARG S	ZQMI_COA	RSDBRUNT
+	      2	              6	            6	    <0.01	  <0.01	PERFORM (ext) %_INIT_GET_EVENTS S	SAPDB__S	ZQMI_COA
+	      2	              6	            6	    <0.01	  <0.01	Call M. CL_ABAP_REFDESCR=>CLASS_CONSTRUCTOR	CL_ABAP_REFDESCR==============CP	CL_ABAP_TYPEDESCR=============CP
+	      2	              6	            6	    <0.01	  <0.01	Call C DYNP_GET_STATUS	SAPFSPOR	SAPFSPOR
+	      2	              6	            6	    <0.01	  <0.01	Call M. {O:15*LCL_CONTEXT_MGR}->IF_GUI_DYNAMIC_DATA~ON_NEW_NODE	CL_DYNAMIC_GUI_EXTENSIONS=====CP	CL_GUI_DATAMANAGER============CP
+	      1	              6	            6	    <0.01	  <0.01	DB: Declare Cursor QPMK	ZQMI_COA	ZQMI_COA
+	      2	              6	            6	    <0.01	  <0.01	Perform SET_ACTIVE_TAB	RSDBRUNT	RSDBRUNT
+	      1	              8	            6	    <0.01	  <0.01	System Event SYSTEM-EXIT	ZQMI_COA	ZQMI_COA
+	      2	              6	            6	    <0.01	  <0.01	Perform GET_READSTATE	SAPLSDIF	SAPLSDIF
+	      2	              6	            6	    <0.01	  <0.01	PERFORM (ext) FILL_RSSELINT	RSDBRUNT	ZQMI_COA
+	      2	              6	            6	    <0.01	  <0.01	PERFORM (ext) FILL_RSSELINT	RSDBRUNT	ZQMI_COA
+	      4	              6	            6	    <0.01	  <0.01	DB Buffer: Fetch TABL FETCH	SAPLSVAR	SAPLSVAR
+	      5	              6	            6	    <0.01	  <0.01	Call C C_GUI_SUPPORT	SAPLSFES	SAPLSFES
+	      1	             75	            6	    <0.01	  <0.01	Module PAI %_CTL_END S	ZQMI_COA	ZQMI_COA
+	      2	             31	            6	    <0.01	  <0.01	PERFORM (ext) %_SHOW_TAB S	RSDBRUNT	ZQMI_COA
+	      2	             31	            6	    <0.01	  <0.01	PERFORM (ext) %_SHOW_TAB S	RSDBRUNT	ZQMI_COA
+	      2	             61	            6	    <0.01	  <0.01	Perform HANDLE_INVISIBLES	RSDBRUNT	RSDBRUNT
+	      2	             34	            6	    <0.01	  <0.01	PERFORM (ext) %_SHOW_TAB S	RSDBRUNT	ZQMI_COA
+	      2	             10	            6	    <0.01	  <0.01	PERFORM (ext) %_LINK_P_POSNR S	ZQMI_COA	RSDBRUNT
+	      2	             10	            6	    <0.01	  <0.01	PERFORM (ext) %_LINK_P_MATNR S	ZQMI_COA	RSDBRUNT
+	      1	             15	            6	    <0.01	  <0.01	Module PAI %_END_OF_SCREEN S	ZQMI_COA	ZQMI_COA
+	      2	             34	            6	    <0.01	  <0.01	PERFORM (ext) %_SHOW_TAB S	RSDBRUNT	ZQMI_COA
+	      2	            529	            6	    <0.01	  <0.01	Perform SET_GUI_STATUS	RSDBRUNT	RSDBRUNT
+	      2	             12	            6	    <0.01	  <0.01	PERFORM (ext) %_LINK_P_WERKS S	ZQMI_COA	RSDBRUNT
+	      2	             11	            6	    <0.01	  <0.01	PERFORM (ext) %_LINK_P_ATWRT S	ZQMI_COA	RSDBRUNT
+	      1	              5	            5	    <0.01	  <0.01	DB: Declare Cursor AUFM	SAPLZBARRIER	SAPLZBARRIER
+	      2	              5	            5	    <0.01	  <0.01	PERFORM (ext) FILL_RSSELINT	RSDBRUNT	ZQMI_COA
+	      2	              5	            5	    <0.01	  <0.01	DB Buffer: Fetch TABL FETCH	SAPLMGV_NUMBER_CONVERSION	SAPLMGV_NUMBER_CONVERSION
+	      4	              5	            5	    <0.01	  <0.01	Call C BDC_RUNNING	SAPLSCNT	SAPLSCNT
+	      4	              5	            5	    <0.01	  <0.01	Call C DY_SET_DYNPRO_VARIANT	SAPSHDTV	SAPSHDTV
+	      2	              5	            5	    <0.01	  <0.01	Call C C_GUI_SUPPORT	SAPFSYSCALLS	SAPFSYSCALLS
+	      5	              5	            5	    <0.01	  <0.01	PERFORM (ext) FLUSH_ADDITIONALDATA	SAPFGUICNTL	SAPLOLEA
+	      5	              5	            5	    <0.01	  <0.01	Call C DYNP_GET_SUBSCREEN	SAPMSSYD	SAPMSSYD
+	      2	              5	            5	    <0.01	  <0.01	PERFORM (ext) %_INIT-MOVE S	ZQMI_COA	RSDBRUNT
+	      1	              5	            5	    <0.01	  <0.01	DB: Declare Cursor LIKP	ZQMI_COA	ZQMI_COA
+	      1	              5	            5	    <0.01	  <0.01	PERFORM (ext) %_ROOT S	SAPDB__S	ZQMI_COA
+	      8	              5	            5	    <0.01	  <0.01	DB: Open MSEG	ZQMI_COA	ZQMI_COA
+	      2	              5	            5	    <0.01	  <0.01	PERFORM (ext) FILL_RSSELINT	RSDBRUNT	ZQMI_COA
+	      2	              5	            5	    <0.01	  <0.01	Set Pf-status PF0100	ZQMI_COA	ZQMI_COA
+	      1	              5	            5	    <0.01	  <0.01	Import From Shared Buffer %M6B15F3CF840F0A00E1008000C0A80197 S	CL_GUI_PROPS_CONSUMER=========CP	CL_GUI_PROPS_CONSUMER=========CP
+	      5	             20	            5	    <0.01	  <0.01	Perform CHECK_HTML	SAPLSFES	SAPLSFES
+	      2	             38	            5	    <0.01	  <0.01	PERFORM (ext) %_SHOW_TAB S	RSDBRUNT	ZQMI_COA
+	      1	            970	            5	    <0.01	  <0.01	Perform %_CTL_AT_EXIT S	SAPMSSYD	SAPMSSYD
+	      2	             11	            5	    <0.01	  <0.01	Call Function CAT_IS_ACTIVE	SAPLSTTM	SAPLSGUI
+	      4	              7	            5	    <0.01	  <0.01	Fetch VARID	RSDBRUNT	RSDBRUNT
+	      1	              4	            4	    <0.01	  <0.01	DB: Declare Cursor MKPF	ZQMI_COA	ZQMI_COA
+	      1	              4	            4	    <0.01	  <0.01	DB: Declare Cursor QAMR	ZQMI_COA	ZQMI_COA
+	      2	              4	            4	    <0.01	  <0.01	Call M. CL_ABAP_TABLEDESCR=>CLASS_CONSTRUCTOR	CL_ABAP_TABLEDESCR============CP	CL_ABAP_TYPEDESCR=============CP
+	      1	              4	            4	    <0.01	  <0.01	DB: Declare Cursor ZLOG_COA	ZQMI_COA	ZQMI_COA
+	      1	              4	            4	    <0.01	  <0.01	DB: Declare Cursor AFPO	SAPLZBARRIER	SAPLZBARRIER
+	      1	              4	            4	    <0.01	  <0.01	System Event Module <LIST-PBO>	RSDBRUNT	RSDBRUNT
+	      1	              4	            4	    <0.01	  <0.01	DB: Declare Cursor AUFM	SAPLZBARRIER	SAPLZBARRIER
+	      2	              4	            4	    <0.01	  <0.01	Perform %_PBO_MODIFY_SCREEN S	RSDBRUNT	RSDBRUNT
+	      1	              4	            4	    <0.01	  <0.01	DB Buffer: Get TABL GET	SAPSHDTV	SAPSHDTV
+	      1	              4	            4	    <0.01	  <0.01	DB: Declare Cursor AUFM	SAPLZBARRIER	SAPLZBARRIER
+	      1	              4	            4	    <0.01	  <0.01	Call C DY_GET_TX_VARIANT	SAPSHDTV	SAPSHDTV
+	      2	              4	            4	    <0.01	  <0.01	Call C C_GUI_SUPPORT	SAPLSGUI	SAPLSGUI
+	      2	              4	            4	    <0.01	  <0.01	DB Buffer: Get TABLP GET	/PLMB/CL_RFC_CONNECTOR========CP	/PLMB/CL_RFC_CONNECTOR========CP
+	      2	              4	            4	    <0.01	  <0.01	PERFORM (ext) SET_IS_SELSCREEN	SAPFSPOR	RSDBRUNT
+	      2	              4	            4	    <0.01	  <0.01	PERFORM (ext) FILL_RSSELINT	RSDBRUNT	ZQMI_COA
+	      2	              4	            4	    <0.01	  <0.01	Create ABAP Object LCL_COLOR_CONSUMER	CL_GUI_PROPS_CONSUMER=========CP	CL_GUI_PROPS_CONSUMER=========CP
+	      2	              4	            4	    <0.01	  <0.01	Call C C_GUI_SUPPORT	SAPLSGUI	SAPLSGUI
+	      5	              4	            4	    <0.01	  <0.01	Import From Memory %_KYK_ACTIVE S	SAPMSSYD	SAPMSSYD
+	      1	              4	            4	    <0.01	  <0.01	DB: Declare Cursor MSEG	ZQMI_COA	ZQMI_COA
+	      2	              4	            4	    <0.01	  <0.01	DB: Open DD01L	RADBTDDF	RADBTDDF
+	      2	              4	            4	    <0.01	  <0.01	PERFORM (ext) FILL_RSSELINT	RSDBRUNT	ZQMI_COA
+	      2	              4	            4	    <0.01	  <0.01	Call C C_GUI_SUPPORT	SAPMSSYD	SAPMSSYD
+	      4	              4	            4	    <0.01	  <0.01	Call M. {O:12*CL_GUI_PROPS_CONSUMER}->IF_GUI_DYNAMIC_DATA~ON_EXECUTE_NODE	CL_GUI_PROPS_CONSUMER=========CP	CL_GUI_DATAMANAGER============CP
+	      5	              4	            4	    <0.01	  <0.01	Call C RFCControl	SAPMSSYD	SAPMSSYD
+	      2	              4	            4	    <0.01	  <0.01	Perform POP_BL	RSDBSPBL	RSDBSPBL
+	      2	              4	            4	    <0.01	  <0.01	Call M. CL_ABAP_CHAR_UTILITIES=>CLASS_CONSTRUCTOR	CL_ABAP_CHAR_UTILITIES========CP	CL_GUI_DATAMANAGER============CP
+	      2	              4	            4	    <0.01	  <0.01	Call M. LCL_CONTEXT_MGR=>GET_DATACHANGE_CONSUMER	CL_DYNAMIC_GUI_EXTENSIONS=====CP	CL_DYNAMIC_GUI_EXTENSIONS=====CP
+	      2	              4	            4	    <0.01	  <0.01	Call M. CL_ABAP_CLASSDESCR=>CLASS_CONSTRUCTOR	CL_ABAP_CLASSDESCR============CP	CL_ABAP_TYPEDESCR=============CP
+	      2	             21	            4	    <0.01	  <0.01	Call M. /PLMB/CL_RFC_CONNECTOR=>CLASS_CONSTRUCTOR	/PLMB/CL_RFC_CONNECTOR========CP	SAPLMGV_NUMBER_CONVERSION
+	      1	             18	            4	    <0.01	  <0.01	Module PAI %_S_ERDAT S	ZQMI_COA	ZQMI_COA
+	      2	             77	            4	    <0.01	  <0.01	Module PBO %_PBO_REPORT S	ZQMI_COA	ZQMI_COA
+	      2	              5	            4	    <0.01	  <0.01	PERFORM (ext) END_OF_BLOCK	RSDBSPBL	RSDBRUNT
+	      1	            205	            4	    <0.01	  <0.01	Perform MICFMT	ZQMI_COA	ZQMI_COA
+	      1	            457	            4	    <0.01	  <0.01	Module PAI %_OK_CODE_1000 S	ZQMI_COA	ZQMI_COA
+	      4	             10	            4	    <0.01	  <0.01	Fetch VARID	SAPLSVAR	SAPLSVAR
+	      2	              3	            3	    <0.01	  <0.01	Call M. CL_ABAP_STRUCTDESCR=>CLASS_CONSTRUCTOR	CL_ABAP_STRUCTDESCR===========CP	CL_ABAP_TYPEDESCR=============CP
+	      1	              3	            3	    <0.01	  <0.01	Perform SET_PROG_VARI	RSDBSPVA	RSDBSPVA
+	      1	              3	            3	    <0.01	  <0.01	Perform HAVE_MERCY	RSDBRUNT	RSDBRUNT
+	      4	              3	            3	    <0.01	  <0.01	DB: Open QALS	ZQMI_COA	ZQMI_COA
+	      2	              3	            3	    <0.01	  <0.01	DB Buffer: Fetch TABL FETCH	ZQMI_COA	ZQMI_COA
+	      1	              3	            3	    <0.01	  <0.01	Import From Shared Buffer %C6B15F3CF840F0A00E1008000C0A80197 S	CL_GUI_PROPS_CONSUMER=========CP	CL_GUI_PROPS_CONSUMER=========CP
+	      2	              3	            3	    <0.01	  <0.01	Call M. CL_ABAP_INTFDESCR=>CLASS_CONSTRUCTOR	CL_ABAP_INTFDESCR=============CP	CL_ABAP_TYPEDESCR=============CP
+	      1	              3	            3	    <0.01	  <0.01	Perform IS_EMERGENCY	SAPMSSYD	SAPMSSYD
+	      2	              3	            3	    <0.01	  <0.01	Perform DET_LANGUS	RADBTDDO	RADBTDDO
+	      1	              3	            3	    <0.01	  <0.01	Call C DYNP_GET_SUBSCREEN	SAPMSSYD	SAPMSSYD
+	      5	              3	            3	    <0.01	  <0.01	Perform IS_EMERGENCY	SAPMSSYD	SAPMSSYD
+	      5	              3	            3	    <0.01	  <0.01	Call C DIAG_XMLBLOB_STATUS	SAPMSSYD	SAPMSSYD
+	      1	              3	            3	    <0.01	  <0.01	Perform CHECK_FIELD_VALUES	SAPSHDTV	SAPSHDTV
+	      2	              3	            3	    <0.01	  <0.01	Call M. {O:12*CL_GUI_PROPS_CONSUMER}->IF_GUI_DYNAMIC_DATA~ON_NEW_NODE	CL_GUI_PROPS_CONSUMER=========CP	CL_GUI_DATAMANAGER============CP
+	      1	              3	            3	    <0.01	  <0.01	DB: Declare Cursor AFPO	SAPLZBARRIER	SAPLZBARRIER
+	      5	              3	            3	    <0.01	  <0.01	Perform VALIDATE_CACHES	SAPFGUICNTL	SAPFGUICNTL
+	      1	              3	            3	    <0.01	  <0.01	DB: Declare Cursor ZBATCHISTORY	ZQMI_COA	ZQMI_COA
+	      1	              3	            3	    <0.01	  <0.01	DB: Declare Cursor QAMR	ZQMI_COA	ZQMI_COA
+	      1	              3	            3	    <0.01	  <0.01	DB: Declare Cursor MAPL	ZQMI_COA	ZQMI_COA
+	      1	             31	            3	    <0.01	  <0.01	PERFORM (ext) %_UPD_TAB_PART_1 S	RSDBRUNT	ZQMI_COA
+	      1	              4	            3	    <0.01	  <0.01	Call Function RS_ABAPSUBMIT_AUTH_INTERN	SAPLSABE	RSDBRUNT
+	      1	              8	            3	    <0.01	  <0.01	Module PAI %_P_POSNR S	ZQMI_COA	ZQMI_COA
+	      1	              7	            3	    <0.01	  <0.01	Select Single SHDSTCIU	SAPSHDTV	SAPSHDTV
+	      5	              6	            3	    <0.01	  <0.01	PERFORM (ext) AFTER_FLUSH	SAPFGUICNTL	SAPLOLEA
+	      1	              7	            3	    <0.01	  <0.01	PERFORM (ext) END_OF_BLOCK	RSDBRUNT	ZQMI_COA
+	      1	              6	            3	    <0.01	  <0.01	Module PAI %_BLOCK_1000000 S	ZQMI_COA	ZQMI_COA
+	      2	              2	            2	    <0.01	  <0.01	Call C C_GUI_SUPPORT	SAPLSGUI	SAPLSGUI
+	      2	              2	            2	    <0.01	  <0.01	Call C C_GUI_SUPPORT	SAPLSGUI	SAPLSGUI
+	      4	              2	            2	    <0.01	  <0.01	DB Buffer: Close TABL CLOSE	RSDBRUNT	RSDBRUNT
+	      1	              2	            2	    <0.01	  <0.01	DB: Declare Cursor AUFM	SAPLZBARRIER	SAPLZBARRIER
+	      2	              2	            2	    <0.01	  <0.01	Create ABAP Object CL_GUI_PROPS_CONSUMER	CL_GUI_PROPS_CONSUMER=========CP	CL_GUI_PROPS_CONSUMER=========CP
+	      2	              2	            2	    <0.01	  <0.01	DCO Dynpro ZQMI_COA	ZQMI_COA	ZQMI_COA
+	      1	              2	            2	    <0.01	  <0.01	DB: Declare Cursor ZMAP_COA	ZQMI_COA	ZQMI_COA
+	      4	              2	            2	    <0.01	  <0.01	Close Cursor VARID	SAPLSVAR	SAPLSVAR
+	      1	              2	            2	    <0.01	  <0.01	Perform IS_SEL_SPECIFIC_UCOMM	RSDBRUNT	RSDBRUNT
+	      1	              2	            2	    <0.01	  <0.01	PERFORM (ext) NEW-LINE	SAPMSSY0	ZQMI_COA
+	      2	              2	            2	    <0.01	  <0.01	Call M. {O:17*LCL_MYGENERIC_CTRL_CONSUMER}->CONSTRUCTOR	CL_GUI_DATAMANAGER============CP	CL_GUI_DATAMANAGER============CP
+	      2	              2	            2	    <0.01	  <0.01	PERFORM (ext) INIT	SAPDB__S	RSDBRUNT
+	      1	              2	            2	    <0.01	  <0.01	PERFORM (ext) %_INIT_AUTH_SUBMIT S	ZQMI_COA	RSDBRUNT
+	      2	              2	            2	    <0.01	  <0.01	Create ABAP Object LCL_LIST_DIM_CONSUMER	CL_GUI_PROPS_CONSUMER=========CP	CL_GUI_PROPS_CONSUMER=========CP
+	      8	              2	            2	    <0.01	  <0.01	Close Cursor MSEG	ZQMI_COA	ZQMI_COA
+	      8	              2	            2	    <0.01	  <0.01	Close Cursor MKPF	ZQMI_COA	ZQMI_COA
+	      1	              2	            2	    <0.01	  <0.01	DCO Dynpro SAPMSSY0	ZQMI_COA	ZQMI_COA
+	      4	              2	            2	    <0.01	  <0.01	Close Cursor VARID	RSDBRUNT	RSDBRUNT
+	      4	              2	            2	    <0.01	  <0.01	Call M. {O:18*LCL_MYGENERIC_CTRL_CONSUMER}->CONSTRUCTOR	CL_GUI_DATAMANAGER============CP	CL_GUI_DATAMANAGER============CP
+	      2	              2	            2	    <0.01	  <0.01	Close Cursor MAPL	ZQMI_COA	ZQMI_COA
+	      4	              2	            2	    <0.01	  <0.01	Import From Memory %_HD_SCVARIANT S	SAPSHDTV	SAPSHDTV
+	      2	              2	            2	    <0.01	  <0.01	Create ABAP Object LCL_MYDATAMGRCONSUMER	CL_GUI_DATAMANAGER============CP	CL_GUI_DATAMANAGER============CP
+	      2	              2	            2	    <0.01	  <0.01	Create ABAP Object LCL_MYGENERIC_CTRL_CONSUMER	CL_GUI_DATAMANAGER============CP	CL_GUI_DATAMANAGER============CP
+	      4	              2	            2	    <0.01	  <0.01	Create ABAP Object LCL_MYGENERIC_CTRL_CONSUMER	CL_GUI_DATAMANAGER============CP	CL_GUI_DATAMANAGER============CP
+	      2	              2	            2	    <0.01	  <0.01	Call M. CL_ABAP_REFDESCR=>LOAD_CLASS	CL_ABAP_REFDESCR==============CP	CL_ABAP_TYPEDESCR=============CP
+	      5	              2	            2	    <0.01	  <0.01	Call C BDC_RUNNING	SAPLSCNT	SAPLSCNT
+	      1	              3	            2	    <0.01	  <0.01	PERFORM (ext) END_OF_BLOCK	RSDBRUNT	ZQMI_COA
+	      1	              5	            2	    <0.01	  <0.01	PERFORM (ext) %_UPD_TAB_PART_1 S	RSDBRUNT	ZQMI_COA
+	      1	              6	            2	    <0.01	  <0.01	PERFORM (ext) %_UPD_TAB_PART_1 S	RSDBRUNT	ZQMI_COA
+	      1	              6	            2	    <0.01	  <0.01	PERFORM (ext) %_UPD_TAB_PART_1 S	RSDBRUNT	ZQMI_COA
+	      1	              6	            2	    <0.01	  <0.01	PERFORM (ext) %_UPD_TAB_PART_1 S	RSDBRUNT	ZQMI_COA
+	      1	              7	            2	    <0.01	  <0.01	PERFORM (ext) %_UPD_TAB_PART_1 S	RSDBRUNT	ZQMI_COA
+	      1	              8	            2	    <0.01	  <0.01	Module PAI %_P_ATWRT S	ZQMI_COA	ZQMI_COA
+	      1	              8	            2	    <0.01	  <0.01	Module PAI %_P_CHARG S	ZQMI_COA	ZQMI_COA
+	      1	            150	            2	    <0.01	  <0.01	Fetch ZMAP_TYPE	ZQMI_COA	ZQMI_COA
+	      1	             33	            2	    <0.01	  <0.01	Module PAI %_P_VBELN S	ZQMI_COA	ZQMI_COA
+	      2	              1	            1	    <0.01	  <0.01	PERFORM IF FOUND failed %_INIT_DYN_NODES S	RSDBRUNT	RSDBRUNT
+	      1	              1	            1	    <0.01	  <0.01	Call C DY_SET_TX_VARIANT	SAPSHDTV	SAPSHDTV
+	      1	              1	            1	    <0.01	  <0.01	Perform %_SEL_SCREEN S	ZQMI_COA	ZQMI_COA
+	      1	              1	            1	    <0.01	  <0.01	PERFORM (ext) GET_UCOMM	RSDBRUNT	RSDBSPBL
+	      1	              1	            1	    <0.01	  <0.01	PERFORM (ext) DARK_SUBMIT	SAPMSSYD	RSDBRUNT
+	      1	              1	            1	    <0.01	  <0.01	Perform IS_EMERGENCY	SAPMSSYD	SAPMSSYD
+	      1	              1	            1	    <0.01	  <0.01	PERFORM (ext) PAI	SAPDB__S	ZQMI_COA
+	      1	              1	            1	    <0.01	  <0.01	Perform CHECK_ABAPSUBMIT_AUTH	SAPLSABE	SAPLSABE
+	      2	              1	            1	    <0.01	  <0.01	PERFORM IF FOUND failed %_INIT_FSEL S	RSDBRUNT	RSDBRUNT
+	      1	              1	            1	    <0.01	  <0.01	Set Screen 0000	RSDBRUNT	RSDBRUNT
+	      1	              1	            1	    <0.01	  <0.01	Set Screen 0000	ZQMI_COA	ZQMI_COA
+	      2	              1	            1	    <0.01	  <0.01	Create ABAP Object LCL_MYXML46ACONSUMERCONSUMER	CL_GUI_DATAMANAGER============CP	CL_GUI_DATAMANAGER============CP
+	      2	              1	            1	    <0.01	  <0.01	Call C DYNP_GET_STATUS	SAPFSPOR	SAPFSPOR
+	      2	              1	            1	    <0.01	  <0.01	System Event process SELECTION-SCREEN	ZQMI_COA	ZQMI_COA
+	      2	              1	            1	    <0.01	  <0.01	DB Buffer: Close TABL CLOSE	SAPLMGV_NUMBER_CONVERSION	SAPLMGV_NUMBER_CONVERSION
+	      1	              1	            1	    <0.01	  <0.01	Call C DYNP_GET_STATUS	SAPFSPOR	SAPFSPOR
+	      2	              1	            1	    <0.01	  <0.01	Perform VALIDATE_CACHES	SAPFGUICNTL	SAPFGUICNTL
+	      2	              1	            1	    <0.01	  <0.01	DB: Open MAPL	ZQMI_COA	ZQMI_COA
+	      1	              1	            1	    <0.01	  <0.01	DB: Open ZMAP_COA	ZQMI_COA	ZQMI_COA
+	      1	              1	            1	    <0.01	  <0.01	DB: Open CAWN	ZQMI_COA	ZQMI_COA
+	      1	              1	            1	    <0.01	  <0.01	DB: Open CAWNT	ZQMI_COA	ZQMI_COA
+	      1	              1	            1	    <0.01	  <0.01	DB: Open LIPS	ZQMI_COA	ZQMI_COA
+	      1	              1	            1	    <0.01	  <0.01	DCI Dynpro SAPMSSY0	SAPMSSY0	SAPMSSY0
+	      1	              1	            1	    <0.01	  <0.01	EOD Dynpro ZQMI_COA	ZQMI_COA	ZQMI_COA
+	      2	              1	            1	    <0.01	  <0.01	Call M. {O:16*LCL_COPY_CONSUMER}->IF_GUI_DYNAMIC_DATA~ON_VALUE	CL_DYNAMIC_GUI_EXTENSIONS=====CP	CL_GUI_DATAMANAGER============CP
+	      2	              1	            1	    <0.01	  <0.01	Call M. {O:16*LCL_COPY_CONSUMER}->IF_GUI_DYNAMIC_DATA~ON_EXECUTE_NODE	CL_DYNAMIC_GUI_EXTENSIONS=====CP	CL_GUI_DATAMANAGER============CP
+	      2	              1	            1	    <0.01	  <0.01	Call M. CL_ABAP_INTFDESCR=>LOAD_CLASS	CL_ABAP_INTFDESCR=============CP	CL_ABAP_TYPEDESCR=============CP
+	      2	              1	            1	    <0.01	  <0.01	Call M. CL_ABAP_CLASSDESCR=>LOAD_CLASS	CL_ABAP_CLASSDESCR============CP	CL_ABAP_TYPEDESCR=============CP
+	      2	              1	            1	    <0.01	  <0.01	Call M. CL_ABAP_TABLEDESCR=>LOAD_CLASS	CL_ABAP_TABLEDESCR============CP	CL_ABAP_TYPEDESCR=============CP
+	      2	              1	            1	    <0.01	  <0.01	Call M. CL_ABAP_STRUCTDESCR=>LOAD_CLASS	CL_ABAP_STRUCTDESCR===========CP	CL_ABAP_TYPEDESCR=============CP
+	      1	              8	            1	    <0.01	  <0.01	Module PAI %_P_WERKS S	ZQMI_COA	ZQMI_COA
+	      1	              7	            1	    <0.01	  <0.01	Module PAI %_P_MATNR S	ZQMI_COA	ZQMI_COA
+	      4	              0	            0	     0.00	   0.00	Close Cursor VARID	SAPLSVAR	SAPLSVAR
+	      1	              0	            0	     0.00	   0.00	Close Cursor ZMAP_COA	ZQMI_COA	ZQMI_COA
+	      1	              0	            0	     0.00	   0.00	Close Cursor ZMAP_COA	ZQMI_COA	ZQMI_COA
+	      1	              0	            0	     0.00	   0.00	PERFORM IF FOUND failed BEFORE_EVENT	ZQMI_COA	ZQMI_COA
+	      1	              0	            0	     0.00	   0.00	Close Cursor AUSP	ZQMI_COA	ZQMI_COA
+	      1	              0	            0	     0.00	   0.00	PERFORM IF FOUND failed AFTER_EVENT	ZQMI_COA	ZQMI_COA
+	      1	              0	            0	     0.00	   0.00	Close Cursor INOB	ZQMI_COA	ZQMI_COA
+	      1	              0	            0	     0.00	   0.00	Close Cursor LIPS	ZQMI_COA	ZQMI_COA
+	      8	              0	            0	     0.00	   0.00	Close Cursor MSEG	ZQMI_COA	ZQMI_COA
+	      1	              0	            0	     0.00	   0.00	Close Cursor ZMAP_TYPE	ZQMI_COA	ZQMI_COA
+	      2	              0	            0	     0.00	   0.00	Call M. {O:14*LCL_MYXMLCONSUMER}->ONEXECUTE	CL_GUI_DATAMANAGER============CP	CL_GUI_DATAMANAGER============CP
+	      1	              0	            0	     0.00	   0.00	PERFORM IF FOUND failed %_SEL_SCREEN_%_EXCOM_% S	RSDBRUNT	RSDBRUNT
+	      1	              0	            0	     0.00	   0.00	EOD Dynpro ZQMI_COA	RSDBRUNT	RSDBRUNT
+	      1	              0	            0	     0.00	   0.00	Import From Memory %_HD_TCVARIANT S	SAPSHDTV	SAPSHDTV
+	      1	              0	            0	     0.00	   0.00	EOD Dynpro SAPMSSY0	SAPMSSY0	SAPMSSY0
+	      1	              0	            0	     0.00	   0.00	DB: Open LIKP	ZQMI_COA	ZQMI_COA
+	      1	              0	            0	     0.00	   0.00	EOD Dynpro SAPMSSY0	ZQMI_COA	ZQMI_COA
+	      1	              0	            0	     0.00	   0.00	EOD Dynpro ZQMI_COA	ZQMI_COA	ZQMI_COA
+	      1	              0	            0	     0.00	   0.00	DB: Open ZMAP_COA	ZQMI_COA	ZQMI_COA
+	      2	              0	            0	     0.00	   0.00	Close Cursor DD01L	RADBTDDF	RADBTDDF
+	      1	              0	            0	     0.00	   0.00	DB: Open MARA	ZQMI_COA	ZQMI_COA
+	      2	              0	            0	     0.00	   0.00	Create ABAP Object LCL_COPY_CONSUMER	CL_DYNAMIC_GUI_EXTENSIONS=====CP	CL_DYNAMIC_GUI_EXTENSIONS=====CP
+	      2	              0	            0	     0.00	   0.00	Create ABAP Object LCL_CONTEXT_MGR	CL_DYNAMIC_GUI_EXTENSIONS=====CP	CL_DYNAMIC_GUI_EXTENSIONS=====CP
+	      1	    302,719,347	            0	   100.00	   0.00	Runtime analysis	SAPLS_ABAP_TRACE_DATA	SAPLS_ABAP_TRACE_DATA

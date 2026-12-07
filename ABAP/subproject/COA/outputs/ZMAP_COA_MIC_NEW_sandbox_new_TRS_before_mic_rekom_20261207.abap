@@ -1,0 +1,3627 @@
+*&---------------------------------------------------------------------*
+*& Report     :  ZMAP_COA_MIC_NEW (copy ZMAP_COA_MIC)                   *
+*& Description:  Mapping COA - 2 mode                                 *
+*&  Mode lama : persis ZMAP_COA_MIC / ZQM001A (Upload/Create/Edit/   *
+*&              Display + ALV screen 100)                             *
+*&  Mode baru : 1 layar 3 panel gaya ZQM001B (Material | MIC umum |  *
+*&              Customer khusus), simpan sekaligus. Tabel tetap       *
+*&              ZMAP_COA saja (tidak ada tabel baru).                 *
+*&  Prasyarat : copy ZMAP_COA_MIC via SE38 (screen 100, status        *
+*&              MAIN101-103, text elements) lalu ganti source ini.    *
+*& Appl. Area :  QM / MM                                               *
+*& Created by :  J. Budi                                                *
+*& Created on :  23 Mei 2022 (Updated for COA Mapping)                 *
+*&---------------------------------------------------------------------*
+
+REPORT  ZMAP_COA_MIC_NEW.
+
+TABLES: ZMAP_COA, KNA1, SSCRFIELDS.
+
+TYPE-POOLS: ICON, SLIS.
+
+CLASS LCL_EVENT_RECEIVER DEFINITION DEFERRED.  "for event handling
+
+DATA: OK_CODE             LIKE SY-UCOMM,
+      SAVE_OK             LIKE SY-UCOMM,
+      DIALOG_BOX          TYPE REF TO CL_GUI_DIALOGBOX_CONTAINER,
+      GRID1               TYPE REF TO CL_GUI_ALV_GRID,
+      G_CUSTOM_CONTAINER  TYPE REF TO CL_GUI_CUSTOM_CONTAINER,
+      GS_LAYOUT           TYPE LVC_S_LAYO,
+      G_MAX               TYPE I VALUE 10,
+      GT_FIELDCAT         TYPE LVC_T_FCAT,
+      G_EVENT_RECEIVER    TYPE REF TO LCL_EVENT_RECEIVER,
+      GS_VARIANT          TYPE DISVARIANT,
+      LT_ROW_NO           TYPE LVC_T_ROID WITH HEADER LINE,
+      WA_S_F4             TYPE LVC_S_F4 OCCURS 0,
+      IT_S_F4             TYPE LVC_S_F4,
+      IT_T_F4             TYPE LVC_T_F4.
+
+DATA: GT_STABLE TYPE LVC_S_STBL.
+
+DATA: BEGIN OF ITAB OCCURS 0.
+        INCLUDE STRUCTURE ZMAP_COA.
+DATA: NAME1 LIKE KNA1-NAME1.
+DATA: ATWTB LIKE CAWNT-ATWTB.
+DATA: CREATED1 TYPE C LENGTH 50.
+DATA: CREATED2 TYPE C LENGTH 50.
+DATA: BOX(1).
+DATA: REMARK(100).
+DATA: LINE_COLOR TYPE C LENGTH 4.
+DATA: END OF ITAB.
+
+DATA: IT_CHAR     TYPE STANDARD TABLE OF ZMAP_COA.
+DATA: ITAB_TEMP   LIKE ITAB OCCURS 0 WITH HEADER LINE.
+
+* >>> NEW CODE: Internal table untuk upload notepad
+DATA: BEGIN OF IT_UPLOAD OCCURS 0,
+        MATNR       TYPE ZMAP_COA-MATNR,
+        MIC         TYPE ZMAP_COA-MIC,
+        MIC_DESC    TYPE ZMAP_COA-MIC_DESC,
+        LOWER_LIMIT TYPE ZMAP_COA-LOWER_LIMIT,
+        UPPER_LIMIT TYPE ZMAP_COA-UPPER_LIMIT,
+        UOM         TYPE ZMAP_COA-UOM,
+        KUNNR       TYPE ZMAP_COA-KUNNR,
+        METHOD      TYPE ZMAP_COA-METHOD,
+        MAPPING     TYPE ZMAP_COA-MAPPING,
+        SEQ_NO      TYPE ZMAP_COA-SEQ_NO,
+      END OF IT_UPLOAD.
+* <<< END OF NEW CODE
+
+DATA: V_MSG       TYPE STRING,
+      V_ANS(5)    TYPE C,
+      V_ERR       TYPE C LENGTH 4 VALUE 'C600',
+      V_OK        TYPE C LENGTH 4.
+
+
+*======================================================================*
+* MODE BARU - tipe & data
+*======================================================================*
+TYPES: BEGIN OF TY_NV_ALL.
+        INCLUDE TYPE ZMAP_COA.
+TYPES:   ROWID  TYPE I,
+         NAME1  TYPE KNA1-NAME1,
+         PANEL  TYPE C LENGTH 1,    " I = MIC umum, K = customer khusus
+         STAT   TYPE C LENGTH 1,    " ' ' asli, N baru, U berubah
+         ERR    TYPE C LENGTH 1,
+         REMARK TYPE C LENGTH 100,
+       END OF TY_NV_ALL.
+
+TYPES: BEGIN OF TY_NV_V,
+         ROWID       TYPE I,
+         SEQ_NO      TYPE ZMAP_COA-SEQ_NO,
+         KUNNR       TYPE ZMAP_COA-KUNNR,
+         NAME1       TYPE KNA1-NAME1,
+         MIC         TYPE ZMAP_COA-MIC,
+         MIC_DESC    TYPE ZMAP_COA-MIC_DESC,
+         LOWER_LIMIT TYPE ZMAP_COA-LOWER_LIMIT,
+         UPPER_LIMIT TYPE ZMAP_COA-UPPER_LIMIT,
+         UOM         TYPE ZMAP_COA-UOM,
+         METHOD      TYPE ZMAP_COA-METHOD,
+         MAPPING     TYPE ZMAP_COA-MAPPING,
+         DELETION    TYPE ZMAP_COA-DELETION,
+         STAT        TYPE C LENGTH 1,
+         REMARK      TYPE C LENGTH 100,
+         ROWCOLOR    TYPE C LENGTH 4,
+         CELLSTYLE   TYPE LVC_T_STYL,
+       END OF TY_NV_V.
+
+TYPES: BEGIN OF TY_NV_MAT,
+         MATNR    TYPE ZMAP_COA-MATNR,
+         MAKTX    TYPE MAKT-MAKTX,
+         N_MIC    TYPE I,
+         N_CST    TYPE I,
+         N_DEL    TYPE I,
+         N_CHG    TYPE I,
+         INFO     TYPE C LENGTH 20,
+         ROWCOLOR TYPE C LENGTH 4,
+       END OF TY_NV_MAT.
+
+TYPES: TY_NV_T_V  TYPE STANDARD TABLE OF TY_NV_V WITH DEFAULT KEY,
+       TY_NV_T_ID TYPE STANDARD TABLE OF I WITH DEFAULT KEY.
+
+TYPES: BEGIN OF TY_NV_PICK_CST,
+         SEL   TYPE C LENGTH 1,
+         KUNNR TYPE KNA1-KUNNR,
+         NAME1 TYPE KNA1-NAME1,
+         STRAS TYPE KNA1-STRAS,
+         ORT01 TYPE KNA1-ORT01,
+         LAND1 TYPE KNA1-LAND1,
+       END OF TY_NV_PICK_CST.
+
+TYPES: BEGIN OF TY_NV_PICK_MIC,
+         SEL         TYPE C LENGTH 1,
+         SEQ_NO      TYPE ZMAP_COA-SEQ_NO,
+         MIC         TYPE ZMAP_COA-MIC,
+         MIC_DESC    TYPE ZMAP_COA-MIC_DESC,
+         LOWER_LIMIT TYPE ZMAP_COA-LOWER_LIMIT,
+         UPPER_LIMIT TYPE ZMAP_COA-UPPER_LIMIT,
+         UOM         TYPE ZMAP_COA-UOM,
+         METHOD      TYPE ZMAP_COA-METHOD,
+         MAPPING     TYPE ZMAP_COA-MAPPING,
+       END OF TY_NV_PICK_MIC.
+
+TYPES: BEGIN OF TY_NV_PICK_QPMK,
+         SEL      TYPE C LENGTH 1,
+         MKMNR    TYPE QPMK-MKMNR,
+         KURZTEXT TYPE QPMT-KURZTEXT,
+         ZAEHLER  TYPE QPMK-ZAEHLER,
+       END OF TY_NV_PICK_QPMK.
+
+DATA: GT_NV_ALL   TYPE STANDARD TABLE OF TY_NV_ALL,
+      GT_NV_MAT   TYPE STANDARD TABLE OF TY_NV_MAT,
+      GT_NV_MIC   TYPE TY_NV_T_V,
+      GT_NV_CST   TYPE TY_NV_T_V,
+      GV_NV_MAT   TYPE ZMAP_COA-MATNR,
+      GV_NV_ROWID TYPE I,
+      GV_NV_SELID TYPE I,
+      GV_NV_DIRTY TYPE C LENGTH 1,
+      GV_NV_RO    TYPE C LENGTH 1,
+      GV_NV_LOCKED TYPE C LENGTH 1,
+      GV_NV_LOCKBY TYPE SY-UNAME.
+
+CLASS LCL_NV_HANDLER DEFINITION DEFERRED.
+
+DATA: GO_NV_DOCK   TYPE REF TO CL_GUI_DOCKING_CONTAINER,
+      GO_NV_SPL1   TYPE REF TO CL_GUI_SPLITTER_CONTAINER,
+      GO_NV_SPL2   TYPE REF TO CL_GUI_SPLITTER_CONTAINER,
+      GO_NV_GRID_M TYPE REF TO CL_GUI_ALV_GRID,
+      GO_NV_GRID_I TYPE REF TO CL_GUI_ALV_GRID,
+      GO_NV_GRID_K TYPE REF TO CL_GUI_ALV_GRID,
+      GO_NV_HND    TYPE REF TO LCL_NV_HANDLER.
+
+*----------------------------------------------------------------------*
+* Pilihan mode (lama / baru)
+*----------------------------------------------------------------------*
+SELECTION-SCREEN BEGIN OF BLOCK BLKM WITH FRAME TITLE T_MODE.
+SELECTION-SCREEN BEGIN OF LINE.
+PARAMETERS R_MOLD RADIOBUTTON GROUP MD USER-COMMAND MD DEFAULT 'X'.
+SELECTION-SCREEN COMMENT 3(60) C_MOLD FOR FIELD R_MOLD.
+SELECTION-SCREEN END OF LINE.
+SELECTION-SCREEN BEGIN OF LINE.
+PARAMETERS R_MNEW RADIOBUTTON GROUP MD.
+SELECTION-SCREEN COMMENT 3(60) C_MNEW FOR FIELD R_MNEW.
+SELECTION-SCREEN END OF LINE.
+SELECTION-SCREEN END OF BLOCK BLKM.
+
+SELECTION-SCREEN BEGIN OF BLOCK BLK0 WITH FRAME TITLE TEXT-001.
+
+
+
+PARAMETERS : R_UPL RADIOBUTTON GROUP R_UP USER-COMMAND AC DEFAULT 'X' MODIF ID OLD, " >>> NEW CODE: Radiobutton Upload
+             R_CRT RADIOBUTTON GROUP R_UP MODIF ID OLD,
+             R_EDT RADIOBUTTON GROUP R_UP MODIF ID OLD,
+             R_DSP RADIOBUTTON GROUP R_UP MODIF ID OLD.
+SELECTION-SCREEN END OF BLOCK BLK0.
+
+* >>> NEW CODE: Parameter untuk file upload
+SELECTION-SCREEN BEGIN OF BLOCK BLK_UPL WITH FRAME TITLE TEXT-UPL.
+PARAMETERS : P_FILE TYPE RLGRAP-FILENAME MODIF ID UPL.
+SELECTION-SCREEN SKIP 1.
+SELECTION-SCREEN PUSHBUTTON /33(35) TEMPL USER-COMMAND TEMPL MODIF ID UPL.
+SELECTION-SCREEN END OF BLOCK BLK_UPL.
+* <<< END OF NEW CODE
+
+SELECTION-SCREEN BEGIN OF BLOCK BLK1 WITH FRAME TITLE TEXT-002.
+SELECT-OPTIONS: P_MATNR FOR ZMAP_COA-MATNR  MODIF ID PRM.
+SELECT-OPTIONS: P_MIC   FOR ZMAP_COA-MIC    MODIF ID PRM.
+SELECT-OPTIONS: P_DESC  FOR ZMAP_COA-MIC_DESC MODIF ID PRM.
+SELECT-OPTIONS: P_UOM   FOR ZMAP_COA-UOM    MODIF ID PRM.
+SELECT-OPTIONS: P_KUNNR FOR ZMAP_COA-KUNNR  MODIF ID PRM.
+SELECT-OPTIONS: P_METH  FOR ZMAP_COA-METHOD MODIF ID PRM.
+SELECT-OPTIONS: P_MAP   FOR ZMAP_COA-MAPPING MODIF ID PRM.
+SELECTION-SCREEN END OF BLOCK BLK1.
+
+SELECTION-SCREEN BEGIN OF BLOCK BLK2 WITH FRAME TITLE TEXT-003.
+PARAMETER: R_MATNR RADIOBUTTON GROUP RB DEFAULT 'X' MODIF ID PRM.
+PARAMETER: R_MIC   RADIOBUTTON GROUP RB MODIF ID PRM.
+PARAMETER: R_KUNNR RADIOBUTTON GROUP RB MODIF ID PRM.
+SELECTION-SCREEN END OF BLOCK BLK2.
+
+SELECTION-SCREEN BEGIN OF BLOCK BLK3 WITH FRAME TITLE TEXT-004.
+PARAMETER: R_DEL AS CHECKBOX DEFAULT 'X' MODIF ID DEL.
+SELECTION-SCREEN END OF BLOCK BLK3.
+
+* Mode baru: filter material (opsional, kosong = semua)
+SELECTION-SCREEN BEGIN OF BLOCK BLKN WITH FRAME TITLE T_NEW.
+SELECT-OPTIONS: S_NMAT FOR ZMAP_COA-MATNR MODIF ID NEW.
+SELECTION-SCREEN END OF BLOCK BLKN.
+
+* Mode baru: layar maintenance (container ALV 3 panel)
+SELECTION-SCREEN BEGIN OF SCREEN 9000 TITLE T9000.
+SELECTION-SCREEN FUNCTION KEY 1.
+SELECTION-SCREEN FUNCTION KEY 2.
+SELECTION-SCREEN FUNCTION KEY 3.
+SELECTION-SCREEN FUNCTION KEY 4.
+SELECTION-SCREEN COMMENT /1(79) NVHINT.
+SELECTION-SCREEN END OF SCREEN 9000.
+
+* >>> NEW CODE: F4 Help untuk File Path
+AT SELECTION-SCREEN ON VALUE-REQUEST FOR P_FILE.
+  CALL FUNCTION 'F4_FILENAME'
+    EXPORTING
+      PROGRAM_NAME  = SY-CPROG
+      DYNPRO_NUMBER = SY-DYNNR
+      FIELD_NAME    = 'P_FILE'
+    IMPORTING
+      FILE_NAME     = P_FILE.
+* <<< END OF NEW CODE
+
+AT SELECTION-SCREEN ON VALUE-REQUEST FOR P_MATNR-LOW.
+  PERFORM F_HELP USING 'Material Help List' 'P_MATNR' 'MATNR'.
+
+AT SELECTION-SCREEN ON VALUE-REQUEST FOR P_MIC-LOW.
+  PERFORM F_HELP USING 'MIC Help List' 'P_MIC' 'MIC'.
+
+AT SELECTION-SCREEN ON VALUE-REQUEST FOR P_DESC-LOW.
+  PERFORM F_HELP USING 'MIC Description Help List' 'P_DESC' 'MIC_DESC'.
+
+AT SELECTION-SCREEN ON VALUE-REQUEST FOR P_KUNNR-LOW.
+  PERFORM F_HELP_KUNNR_SEL.
+
+AT SELECTION-SCREEN ON VALUE-REQUEST FOR P_METH-LOW.
+  PERFORM F_HELP USING 'Method Help List' 'P_METH' 'METHOD'.
+
+AT SELECTION-SCREEN ON VALUE-REQUEST FOR P_UOM-LOW.
+  PERFORM F_HELP USING 'UOM Help List' 'P_UOM' 'UOM'.
+
+AT SELECTION-SCREEN ON VALUE-REQUEST FOR P_MAP-LOW.
+  PERFORM F_HELP_MAPPING_SEL.
+
+*----------------------------------------------------------------------*
+* CLASS LCL_EVENT_RECEIVER DEFINITION
+*----------------------------------------------------------------------*
+CLASS LCL_EVENT_RECEIVER DEFINITION.
+  PUBLIC SECTION.
+    METHODS: CATCH_F4
+             FOR EVENT ONF4 OF CL_GUI_ALV_GRID
+             IMPORTING
+                E_FIELDNAME
+                E_FIELDVALUE
+                ES_ROW_NO.
+ENDCLASS.                    "LCL_EVENT_RECEIVER DEFINITION
+
+*----------------------------------------------------------------------*
+* CLASS LCL_EVENT_RECEIVER IMPLEMENTATION
+*----------------------------------------------------------------------*
+CLASS LCL_EVENT_RECEIVER IMPLEMENTATION.
+  METHOD CATCH_F4.
+    IF E_FIELDNAME EQ 'MATNR'.
+      PERFORM F_HELP_MATNR USING ES_ROW_NO-ROW_ID E_FIELDVALUE.
+    ELSEIF E_FIELDNAME EQ 'MIC'.
+      PERFORM F_HELP_MIC USING ES_ROW_NO-ROW_ID E_FIELDVALUE.
+    ELSEIF E_FIELDNAME EQ 'KUNNR'.
+      PERFORM F_HELP_KUNNR USING ES_ROW_NO-ROW_ID E_FIELDVALUE.
+    ELSEIF E_FIELDNAME EQ 'METHOD'.
+      PERFORM F_HELP_METHOD USING ES_ROW_NO-ROW_ID E_FIELDVALUE.
+    ELSEIF E_FIELDNAME EQ 'UOM'.
+      PERFORM F_HELP_UOM USING ES_ROW_NO-ROW_ID E_FIELDVALUE.
+    ENDIF.
+
+    CALL METHOD GRID1->REFRESH_TABLE_DISPLAY.
+  ENDMETHOD.                    "CATCH_F4
+ENDCLASS.                    "LCL_EVENT_RECEIVER IMPLEMENTATION
+
+*----------------------------------------------------------------------*
+* CLASS LCL_NV_HANDLER (mode baru)
+*----------------------------------------------------------------------*
+CLASS LCL_NV_HANDLER DEFINITION.
+  PUBLIC SECTION.
+    METHODS:
+      ON_TOOLBAR FOR EVENT TOOLBAR OF CL_GUI_ALV_GRID
+        IMPORTING E_OBJECT E_INTERACTIVE SENDER,
+      ON_UCOMM FOR EVENT USER_COMMAND OF CL_GUI_ALV_GRID
+        IMPORTING E_UCOMM SENDER,
+      ON_HOTSPOT FOR EVENT HOTSPOT_CLICK OF CL_GUI_ALV_GRID
+        IMPORTING E_ROW_ID,
+      ON_DBLCLICK FOR EVENT DOUBLE_CLICK OF CL_GUI_ALV_GRID
+        IMPORTING E_ROW,
+      ON_CHANGED_FIN FOR EVENT DATA_CHANGED_FINISHED OF CL_GUI_ALV_GRID
+        IMPORTING E_MODIFIED.
+ENDCLASS.                    "LCL_NV_HANDLER DEFINITION
+
+CLASS LCL_NV_HANDLER IMPLEMENTATION.
+  METHOD ON_TOOLBAR.
+    DATA LS_BTN TYPE STB_BUTTON.
+    IF GV_NV_RO = 'X'.
+      RETURN.
+    ENDIF.
+    DEFINE _NV_BTN.
+      CLEAR LS_BTN.
+      LS_BTN-FUNCTION  = &1.
+      LS_BTN-ICON      = &2.
+      LS_BTN-TEXT      = &3.
+      LS_BTN-QUICKINFO = &4.
+      APPEND LS_BTN TO E_OBJECT->MT_TOOLBAR.
+    END-OF-DEFINITION.
+    CLEAR LS_BTN.
+    LS_BTN-BUTN_TYPE = 3.
+    APPEND LS_BTN TO E_OBJECT->MT_TOOLBAR.
+    IF SENDER = GO_NV_GRID_M.
+      _NV_BTN 'M_ADD' ICON_CREATE      'Baru' 'Material baru'.
+      _NV_BTN 'M_CPY' ICON_COPY_OBJECT 'Copy' 'Copy MIC material terpilih ke material lain'.
+      _NV_BTN 'M_DEL' ICON_DELETE      ''     'Tandai hapus semua MIC material'.
+    ELSEIF SENDER = GO_NV_GRID_I.
+      _NV_BTN 'I_ADD' ICON_INSERT_ROW     'Tambah MIC' 'Baris MIC baru'.
+      _NV_BTN 'I_UP'  ICON_PREVIOUS_VALUE 'Naik'       'Geser ke atas'.
+      _NV_BTN 'I_DN'  ICON_NEXT_VALUE     'Turun'      'Geser ke bawah'.
+      _NV_BTN 'I_DEL' ICON_DELETE_ROW     ''           'Tandai hapus'.
+      _NV_BTN 'I_UND' ICON_SYSTEM_UNDO    'Undelete'   'Batal tandai hapus'.
+    ELSEIF SENDER = GO_NV_GRID_K.
+      _NV_BTN 'K_ADD' ICON_INSERT_ROW  'Tambah customer' 'Mapping khusus customer'.
+      _NV_BTN 'K_DEL' ICON_DELETE_ROW  ''                'Tandai hapus'.
+      _NV_BTN 'K_UND' ICON_SYSTEM_UNDO 'Undelete'        'Batal tandai hapus'.
+    ENDIF.
+  ENDMETHOD.                    "ON_TOOLBAR
+
+  METHOD ON_UCOMM.
+    PERFORM NV_UCOMM USING E_UCOMM.
+  ENDMETHOD.                    "ON_UCOMM
+
+  METHOD ON_HOTSPOT.
+    PERFORM NV_PICK_MAT USING E_ROW_ID-INDEX.
+  ENDMETHOD.                    "ON_HOTSPOT
+
+  METHOD ON_DBLCLICK.
+    PERFORM NV_PICK_MAT USING E_ROW-INDEX.
+  ENDMETHOD.                    "ON_DBLCLICK
+
+  METHOD ON_CHANGED_FIN.
+    IF E_MODIFIED = 'X'.
+      PERFORM NV_SYNC_VIEWS.
+      PERFORM NV_REFRESH_MAT.
+    ENDIF.
+  ENDMETHOD.                    "ON_CHANGED_FIN
+ENDCLASS.                    "LCL_NV_HANDLER IMPLEMENTATION
+
+INITIALIZATION.
+  MOVE 'Download Template' TO TEMPL.
+  T_MODE = 'Mode tampilan'.
+  C_MOLD = 'Mode lama (Upload / Create / Edit / Display)'.
+  C_MNEW = 'Mode baru (1 layar: Material | MIC | Customer)'.
+  T_NEW  = 'Filter material (mode baru)'.
+  SSCRFIELDS-FUNCTXT_01 = 'Simpan'.
+  SSCRFIELDS-FUNCTXT_02 = 'Muat ulang'.
+  SSCRFIELDS-FUNCTXT_03 = 'Upload'.
+  SSCRFIELDS-FUNCTXT_04 = 'Download Template'.
+
+AT SELECTION-SCREEN.
+  IF SY-DYNNR = '9000'.
+    IF SSCRFIELDS-UCOMM IS INITIAL.
+      SSCRFIELDS-UCOMM = SY-UCOMM.
+    ENDIF.
+    CASE SSCRFIELDS-UCOMM.
+      WHEN 'FC01'. PERFORM NV_SAVE.
+      WHEN 'FC02'. PERFORM NV_RELOAD.
+      WHEN 'FC03'. PERFORM NV_UPLOAD.
+      WHEN 'FC04'. PERFORM DOWNLOAD_TEMPLATE.
+    ENDCASE.
+    CLEAR SSCRFIELDS-UCOMM.
+  ELSEIF SY-UCOMM = 'TEMPL'.
+    PERFORM DOWNLOAD_TEMPLATE.
+  ENDIF.
+
+AT SELECTION-SCREEN OUTPUT.
+  IF SY-DYNNR = '9000'.
+    PERFORM NV_PBO_9000.
+    RETURN.
+  ENDIF.
+
+* Mode baru: sembunyikan semua field mode lama, tampilkan filter baru
+  LOOP AT SCREEN.
+    IF R_MNEW = 'X'.
+      IF SCREEN-GROUP1 = 'OLD' OR SCREEN-GROUP1 = 'UPL'
+         OR SCREEN-GROUP1 = 'PRM' OR SCREEN-GROUP1 = 'DEL'.
+        SCREEN-INPUT  = 0.
+        SCREEN-ACTIVE = 0.
+        MODIFY SCREEN.
+      ENDIF.
+    ELSEIF SCREEN-GROUP1 = 'NEW'.
+      SCREEN-INPUT  = 0.
+      SCREEN-ACTIVE = 0.
+      MODIFY SCREEN.
+    ENDIF.
+  ENDLOOP.
+  IF R_MNEW = 'X'.
+    RETURN.
+  ENDIF.
+
+* >>> NEW CODE: Hide/Show screen group based on radio button
+  LOOP AT SCREEN.
+    IF SCREEN-GROUP1 = 'UPL'.
+      IF R_UPL = 'X'.
+        SCREEN-INPUT = 1.
+        SCREEN-ACTIVE = 1.
+      ELSE.
+        SCREEN-INPUT = 0.
+        SCREEN-ACTIVE = 0.
+      ENDIF.
+      MODIFY SCREEN.
+    ENDIF.
+
+    IF SCREEN-GROUP1 = 'PRM'.
+      IF R_CRT = 'X' OR R_UPL = 'X'.
+        SCREEN-INPUT = 0.
+        SCREEN-ACTIVE = 0.
+      ELSE.
+        SCREEN-INPUT = 1.
+        SCREEN-ACTIVE = 1.
+      ENDIF.
+      MODIFY SCREEN.
+    ENDIF.
+
+    IF SCREEN-GROUP1 = 'DEL'.
+      IF R_DSP EQ 'X'.
+        SCREEN-INPUT = 1.
+        SCREEN-ACTIVE = 1.
+      ELSE.
+        SCREEN-INPUT = 0.
+        SCREEN-ACTIVE = 0.
+      ENDIF.
+      MODIFY SCREEN.
+    ENDIF.
+  ENDLOOP.
+* <<< END OF NEW CODE
+
+START-OF-SELECTION.
+  IF R_MNEW = 'X'.
+    PERFORM NV_MAIN.
+    RETURN.
+  ENDIF.
+
+  IF R_CRT = 'X'.
+    DO 100 TIMES.
+      APPEND ITAB.
+    ENDDO.
+* >>> NEW CODE: Logic eksekusi saat Upload dipilih
+  ELSEIF R_UPL = 'X'.
+    IF P_FILE IS INITIAL.
+      MESSAGE 'Please select a file to upload!' TYPE 'S' DISPLAY LIKE 'E'.
+      EXIT.
+    ENDIF.
+    PERFORM F_UPLOAD_DATA.
+    PERFORM F_CREATE_DATA. "Langsung run CREATE setelah upload
+* <<< END OF NEW CODE
+  ELSE.
+    PERFORM GET_DATA.
+    IF ITAB[] IS NOT INITIAL.
+    ELSE.
+      MESSAGE 'Data not found...!' TYPE 'S' DISPLAY LIKE 'E'.
+      EXIT.
+    ENDIF.
+  ENDIF.
+
+  CALL SCREEN 100.
+
+END-OF-SELECTION.
+
+*----------------------------------------------------------------------*
+* MODULE awal OUTPUT
+*----------------------------------------------------------------------*
+MODULE AWAL OUTPUT.
+  IF SY-UCOMM = ''.
+    PERFORM DISPLAY_ALV.
+  ENDIF.
+ENDMODULE.                    "awal OUTPUT
+
+*&---------------------------------------------------------------------*
+*&      Form  GET_DATA
+*&---------------------------------------------------------------------*
+FORM GET_DATA.
+  CLEAR ITAB. REFRESH: ITAB.
+
+  SELECT *
+  INTO CORRESPONDING FIELDS OF TABLE ITAB
+  FROM ZMAP_COA
+  LEFT OUTER JOIN KNA1 ON KNA1~KUNNR EQ ZMAP_COA~KUNNR
+ WHERE MATNR    IN P_MATNR
+   AND MIC      IN P_MIC
+   AND MIC_DESC IN P_DESC
+   AND ZMAP_COA~KUNNR IN P_KUNNR
+   AND METHOD   IN P_METH
+   AND UOM      IN P_UOM
+   AND MAPPING  IN P_MAP.
+
+  IF R_EDT EQ 'X'.
+    DELETE ITAB WHERE DELETION EQ 'X'.
+  ELSEIF R_DSP EQ 'X'.
+    IF R_DEL EQ ''.
+      DELETE ITAB WHERE DELETION EQ 'X'.
+    ENDIF.
+  ENDIF.
+
+  LOOP AT ITAB.
+    IF ITAB-USNAM IS NOT INITIAL AND ITAB-TERM1 IS NOT INITIAL.
+      CONCATENATE ITAB-USNAM '-' ITAB-TERM1 INTO ITAB-CREATED1.
+    ELSE.
+      IF ITAB-USNAM IS NOT INITIAL.
+        ITAB-CREATED1 = ITAB-USNAM.
+      ELSEIF ITAB-TERM1 IS NOT INITIAL.
+        ITAB-CREATED1 = ITAB-TERM1.
+      ENDIF.
+    ENDIF.
+
+    IF ITAB-AENAM IS NOT INITIAL AND ITAB-TERM2 IS NOT INITIAL.
+      CONCATENATE ITAB-AENAM '-' ITAB-TERM2 INTO ITAB-CREATED2.
+    ELSE.
+      IF ITAB-AENAM IS NOT INITIAL.
+        ITAB-CREATED2 = ITAB-AENAM.
+      ELSEIF ITAB-TERM1 IS NOT INITIAL.
+        ITAB-CREATED2 = ITAB-TERM2.
+      ENDIF.
+    ENDIF.
+
+    IF ITAB-DELETION EQ 'X'.
+      ITAB-LINE_COLOR = V_ERR.
+    ENDIF.
+
+    MODIFY ITAB.
+  ENDLOOP.
+
+  IF R_MATNR EQ 'X'.
+    SORT ITAB BY MATNR SEQ_NO MIC NAME1 METHOD MAPPING ASCENDING.
+  ELSEIF R_MIC EQ 'X'.
+    SORT ITAB BY MIC MATNR SEQ_NO NAME1 METHOD MAPPING ASCENDING.
+  ELSEIF R_KUNNR EQ 'X'.
+    SORT ITAB BY KUNNR MATNR SEQ_NO MIC METHOD MAPPING ASCENDING.
+  ENDIF.
+
+  ITAB_TEMP[] = ITAB[].
+
+ENDFORM.                    "GET_DATA
+
+*&---------------------------------------------------------------------*
+*&      Module  USER_COMMAND_0100  INPUT
+*&---------------------------------------------------------------------*
+MODULE USER_COMMAND_0100 INPUT.
+
+  CASE SY-UCOMM.
+    WHEN 'EXIT'.
+      SET SCREEN 0.
+
+    WHEN 'CREATE'.
+      PERFORM F_CREATE_DATA.
+      CALL METHOD GRID1->REFRESH_TABLE_DISPLAY.
+
+    WHEN 'CLEAR'.
+      PERFORM F_CLEAR_DATA.
+      CALL METHOD GRID1->REFRESH_TABLE_DISPLAY.
+
+    WHEN 'CHANGE'.
+      PERFORM F_CHANGE_DATA.
+      CALL METHOD GRID1->REFRESH_TABLE_DISPLAY.
+
+    WHEN 'RELOAD'.
+      PERFORM GET_DATA.
+      CALL METHOD GRID1->REFRESH_TABLE_DISPLAY.
+
+    WHEN 'DELETE'.
+      PERFORM F_DELETE_DATA.
+      CALL METHOD GRID1->REFRESH_TABLE_DISPLAY.
+
+    WHEN 'UNDELETE'.
+      PERFORM F_UNDELETE_DATA.
+      CALL METHOD GRID1->REFRESH_TABLE_DISPLAY.
+  ENDCASE.
+
+ENDMODULE.                 " USER_COMMAND_0100  INPUT
+
+*&---------------------------------------------------------------------*
+*&      Form  F_CREATE_DATA
+*&---------------------------------------------------------------------*
+FORM F_CREATE_DATA.
+* >>> NEW CODE: Pengecekan GRID1 IS BOUND untuk menghindari dump
+* saat form dipanggil dari proses Upload (sebelum layar ALV dirender).
+  IF GRID1 IS BOUND.
+    CALL METHOD GRID1->CHECK_CHANGED_DATA.
+  ENDIF.
+* <<< END OF NEW CODE
+
+  DATA: LV_MATNR TYPE MARA-MATNR,
+        LV_KUNNR TYPE KNA1-KUNNR,
+        LV_MIC   TYPE QPMK-MKMNR.  " <--- Variabel tambahan untuk cek MIC
+
+  LOOP AT ITAB.
+    CLEAR: V_MSG, ITAB-REMARK, ITAB-DELETION.
+    ITAB-LINE_COLOR = V_OK.
+    PERFORM NORMALIZE_UOM CHANGING ITAB-UOM.
+
+    "Check empty fill entirely
+    IF ITAB-MATNR IS INITIAL AND ITAB-MIC IS INITIAL AND ITAB-MIC_DESC IS INITIAL AND ITAB-KUNNR IS INITIAL AND ITAB-METHOD IS INITIAL AND ITAB-UOM IS INITIAL AND ITAB-MAPPING IS INITIAL.
+      CONTINUE.
+    ENDIF.
+
+    "Check empty fill mandatory
+    IF ITAB-MATNR IS INITIAL.
+      ITAB-REMARK = 'Please fill Material Number...!'.
+      ITAB-LINE_COLOR = V_ERR.
+      MODIFY ITAB.
+      CONTINUE.
+    ENDIF.
+
+    " -----------------------------------------------------------------
+    " 1. VALIDASI MATERIAL (MARA)
+    " -----------------------------------------------------------------
+    IF ITAB-MATNR IS NOT INITIAL.
+      CLEAR LV_MATNR.
+      " >>> NEW CODE: Formatting leading zero untuk Material saat upload
+      CALL FUNCTION 'CONVERSION_EXIT_MATN1_INPUT'
+        EXPORTING
+          INPUT        = ITAB-MATNR
+        IMPORTING
+          OUTPUT       = ITAB-MATNR
+        EXCEPTIONS
+          LENGTH_ERROR = 1
+          OTHERS       = 2.
+      " <<< END OF NEW CODE
+
+      SELECT SINGLE MATNR INTO LV_MATNR FROM MARA WHERE MATNR EQ ITAB-MATNR.
+      IF SY-SUBRC NE 0.
+        CONCATENATE 'Material: ' ITAB-MATNR 'is not valid/found!' INTO V_MSG SEPARATED BY SPACE.
+        ITAB-REMARK     = V_MSG.
+        ITAB-LINE_COLOR = V_ERR.
+        MODIFY ITAB.
+        CONTINUE.
+      ENDIF.
+    ENDIF.
+
+    " -----------------------------------------------------------------
+    " 2. VALIDASI MIC (Menyesuaikan dengan Material)
+    " -----------------------------------------------------------------
+    IF ITAB-MIC IS NOT INITIAL. " Jika kosong, validasi dilewati (aman)
+      CLEAR LV_MIC.
+
+      " 2a. Cek apakah MIC valid di Master Data (QPMK)
+      " MIC harus ada di plant yang sama dengan material (MARC) & status released (LOEKZ = 2)
+      SELECT SINGLE Q~MKMNR INTO LV_MIC
+        FROM QPMK AS Q INNER JOIN MARC AS M ON M~WERKS EQ Q~ZAEHLER
+        WHERE Q~MKMNR EQ ITAB-MIC
+          AND Q~LOEKZ EQ '2'
+          AND M~MATNR EQ ITAB-MATNR.
+      IF SY-SUBRC NE 0.
+        CONCATENATE 'MIC: ' ITAB-MIC 'is not valid in master data!' INTO V_MSG SEPARATED BY SPACE.
+        ITAB-REMARK     = V_MSG.
+        ITAB-LINE_COLOR = V_ERR.
+        MODIFY ITAB.
+        CONTINUE.
+      ENDIF.
+    ENDIF.
+
+    " -----------------------------------------------------------------
+    " 3. VALIDASI CUSTOMER (KNA1)
+    " -----------------------------------------------------------------
+    IF ITAB-KUNNR IS NOT INITIAL.
+      CLEAR LV_KUNNR.
+
+      CALL FUNCTION 'CONVERSION_EXIT_ALPHA_INPUT'
+        EXPORTING
+          INPUT  = ITAB-KUNNR
+        IMPORTING
+          OUTPUT = ITAB-KUNNR.
+
+      SELECT SINGLE KUNNR NAME1 INTO (LV_KUNNR, ITAB-NAME1)
+        FROM KNA1
+        WHERE KUNNR EQ ITAB-KUNNR.
+
+      IF SY-SUBRC NE 0.
+        CONCATENATE 'Customer Number:' ITAB-KUNNR 'is not valid/found!' INTO V_MSG SEPARATED BY SPACE.
+        ITAB-REMARK     = V_MSG.
+        ITAB-LINE_COLOR = V_ERR.
+        MODIFY ITAB.
+        CONTINUE.
+      ENDIF.
+
+      MODIFY ITAB.
+    ENDIF.
+
+    "Check empty fill mapping
+    IF ITAB-MAPPING IS INITIAL.
+      ITAB-REMARK = 'Please fill the mapping value...!'.
+      ITAB-LINE_COLOR = V_ERR.
+      MODIFY ITAB.
+      CONTINUE.
+    ENDIF.
+
+    "Check valid mapping value
+    CONDENSE ITAB-MAPPING.
+    IF ITAB-MAPPING <> 'JR Base Film'
+       AND ITAB-MAPPING <> 'JR Converting'
+       AND ITAB-MAPPING <> 'SR Base Film'
+       AND ITAB-MAPPING <> 'SR Converting'.
+      ITAB-REMARK     = 'Mapping wajib: JR Base Film / JR Converting / SR Base Film / SR Converting'.
+      ITAB-LINE_COLOR = V_ERR.
+      MODIFY ITAB.
+      CONTINUE.
+    ENDIF.
+
+    CONDENSE: ITAB-LOWER_LIMIT, ITAB-UPPER_LIMIT.
+    IF ITAB-LOWER_LIMIT IS NOT INITIAL
+       AND ( NOT ( ITAB-LOWER_LIMIT CO '0123456789., ' )
+             OR NOT ( ITAB-LOWER_LIMIT CA '0123456789' ) ).
+      ITAB-REMARK     = 'Lower Limit hanya boleh berisi angka, koma, atau titik!'.
+      ITAB-LINE_COLOR = V_ERR.
+      MODIFY ITAB.
+      CONTINUE.
+    ENDIF.
+
+    IF ITAB-UPPER_LIMIT IS NOT INITIAL
+       AND ( NOT ( ITAB-UPPER_LIMIT CO '0123456789., ' )
+             OR NOT ( ITAB-UPPER_LIMIT CA '0123456789' ) ).
+      ITAB-REMARK     = 'Upper Limit hanya boleh berisi angka, koma, atau titik!'.
+      ITAB-LINE_COLOR = V_ERR.
+      MODIFY ITAB.
+      CONTINUE.
+    ENDIF.
+
+    "Check data is exist (menghilangkan simbol @)
+    SELECT SINGLE MATNR DELETION INTO (ITAB-MATNR, ITAB-DELETION)
+      FROM ZMAP_COA
+     WHERE MATNR   = ITAB-MATNR
+       AND MIC     = ITAB-MIC
+       AND KUNNR   = ITAB-KUNNR.
+
+    IF SY-SUBRC EQ 0.
+      IF ITAB-DELETION EQ 'X'.
+        CONCATENATE ITAB-MATNR ': Mapping' ITAB-MAPPING 'is mark for deletion...!' INTO V_MSG SEPARATED BY SPACE.
+        ITAB-REMARK     = V_MSG.
+        ITAB-LINE_COLOR = V_ERR.
+        MODIFY ITAB.
+        CONTINUE.
+      ELSE.
+        CONCATENATE ITAB-MATNR ': Mapping' ITAB-MAPPING 'is exist...!' INTO V_MSG SEPARATED BY SPACE.
+        ITAB-REMARK     = V_MSG.
+        ITAB-LINE_COLOR = V_ERR.
+        MODIFY ITAB.
+        CONTINUE.
+      ENDIF.
+    ENDIF.
+
+    ITAB-CPUDT = SY-DATUM.
+    ITAB-CPUTM = SY-UZEIT.
+    ITAB-USNAM = SY-UNAME.
+
+    CLEAR ITAB-TERM1.
+    CALL FUNCTION 'TERMINAL_ID_GET'
+      EXPORTING
+        USERNAME = SY-UNAME
+      IMPORTING
+        TERMINAL = ITAB-TERM1
+      EXCEPTIONS
+        MULTIPLE_TERMINAL_ID = 1
+        NO_TERMINAL_FOUND    = 2
+        OTHERS               = 3.
+
+    INSERT ZMAP_COA FROM ITAB.
+
+    CONCATENATE ITAB-MATNR ': Mapping' ITAB-MAPPING 'Successfully added...!' INTO V_MSG SEPARATED BY SPACE.
+
+    ITAB-REMARK = V_MSG.
+    MODIFY ITAB.
+
+  ENDLOOP.
+
+  COMMIT WORK AND WAIT.
+  IF SY-SUBRC <> 0.
+    MESSAGE 'Commit gagal!' TYPE 'E'.
+  ENDIF.
+
+ENDFORM.                    "F_CREATE_DATA
+
+* >>> NEW CODE: Form Upload Data
+*&---------------------------------------------------------------------*
+*&      Form  F_UPLOAD_DATA
+*&---------------------------------------------------------------------*
+FORM F_UPLOAD_DATA.
+  DATA: LV_FILENAME TYPE STRING.
+  LV_FILENAME = P_FILE.
+
+  CLEAR IT_UPLOAD[].
+
+  " Upload file TXT/Notepad (Tab-delimited)
+  CALL FUNCTION 'GUI_UPLOAD'
+    EXPORTING
+      FILENAME            = LV_FILENAME
+      FILETYPE            = 'ASC'
+      HAS_FIELD_SEPARATOR = 'X'
+    TABLES
+      DATA_TAB            = IT_UPLOAD
+    EXCEPTIONS
+      FILE_OPEN_ERROR     = 1
+      FILE_READ_ERROR     = 2
+      OTHERS              = 17.
+
+  IF SY-SUBRC <> 0.
+    MESSAGE 'Error saat membaca file upload!' TYPE 'I' DISPLAY LIKE 'E'.
+    EXIT.
+  ENDIF.
+
+  CLEAR ITAB[].
+  LOOP AT IT_UPLOAD.
+    IF IT_UPLOAD-MATNR IS INITIAL AND IT_UPLOAD-MIC IS INITIAL.
+      CONTINUE.
+    ENDIF.
+    CLEAR ITAB.
+    ITAB-MATNR       = IT_UPLOAD-MATNR.
+    ITAB-MIC         = IT_UPLOAD-MIC.
+    ITAB-MIC_DESC    = IT_UPLOAD-MIC_DESC.
+    ITAB-LOWER_LIMIT = IT_UPLOAD-LOWER_LIMIT.
+    ITAB-UPPER_LIMIT = IT_UPLOAD-UPPER_LIMIT.
+    ITAB-UOM         = IT_UPLOAD-UOM.
+    PERFORM NORMALIZE_UOM CHANGING ITAB-UOM.
+    ITAB-KUNNR       = IT_UPLOAD-KUNNR.
+    ITAB-METHOD      = IT_UPLOAD-METHOD.
+    ITAB-MAPPING     = IT_UPLOAD-MAPPING.
+    CONDENSE IT_UPLOAD-SEQ_NO.
+    ITAB-SEQ_NO      = IT_UPLOAD-SEQ_NO.
+    APPEND ITAB.
+  ENDLOOP.
+ENDFORM.                    "F_UPLOAD_DATA
+* <<< END OF NEW CODE
+
+*&---------------------------------------------------------------------*
+*&      Form  NORMALIZE_UOM
+*&---------------------------------------------------------------------*
+FORM NORMALIZE_UOM CHANGING CV_UOM TYPE ANY.
+  CHECK CV_UOM IS NOT INITIAL.
+  " Normalisasi simbol micron (Greek mu, Latin micro, Greek capital Mu) -> 'u'
+  REPLACE ALL OCCURRENCES OF 'μ' IN CV_UOM WITH 'u'.
+  REPLACE ALL OCCURRENCES OF 'µ' IN CV_UOM WITH 'u'.
+  REPLACE ALL OCCURRENCES OF 'Μ' IN CV_UOM WITH 'u'.
+  " Normalisasi superscripts & simbol matematika ke standar ASCII
+  REPLACE ALL OCCURRENCES OF '²' IN CV_UOM WITH '2'.
+  REPLACE ALL OCCURRENCES OF '³' IN CV_UOM WITH '3'.
+  REPLACE ALL OCCURRENCES OF '·' IN CV_UOM WITH '.'.
+  REPLACE ALL OCCURRENCES OF '±' IN CV_UOM WITH '+/-'.
+  " Rapikan variasi micron ('u', 'uM', 'UM', 'micron', 'Micron') -> 'um'
+  IF CV_UOM = 'u' OR CV_UOM = 'uM' OR CV_UOM = 'UM' OR CV_UOM = 'micron' OR CV_UOM = 'Micron'.
+    CV_UOM = 'um'.
+  ENDIF.
+ENDFORM.                    " NORMALIZE_UOM
+
+*&---------------------------------------------------------------------*
+*&      Form  F_CHANGE_DATA (Sisa kode ke bawah sama)
+*&---------------------------------------------------------------------*
+FORM F_CHANGE_DATA.
+  CALL METHOD GRID1->CHECK_CHANGED_DATA.
+
+  LOOP AT ITAB.
+    CLEAR: V_MSG, ITAB-REMARK.
+    ITAB-LINE_COLOR = V_OK.
+    PERFORM NORMALIZE_UOM CHANGING ITAB-UOM.
+
+    "Check empty fill mapping
+    IF ITAB-MAPPING IS INITIAL.
+      ITAB-REMARK = 'Please fill the mapping value...!'.
+      ITAB-LINE_COLOR = V_ERR.
+      MODIFY ITAB.
+      CONTINUE.
+    ENDIF.
+
+    "Check valid mapping value
+    CONDENSE ITAB-MAPPING.
+    IF ITAB-MAPPING <> 'JR Base Film'
+       AND ITAB-MAPPING <> 'JR Converting'
+       AND ITAB-MAPPING <> 'SR Base Film'
+       AND ITAB-MAPPING <> 'SR Converting'.
+      ITAB-REMARK     = 'Mapping wajib: JR Base Film / JR Converting / SR Base Film / SR Converting'.
+      ITAB-LINE_COLOR = V_ERR.
+      MODIFY ITAB.
+      CONTINUE.
+    ENDIF.
+
+    CONDENSE: ITAB-LOWER_LIMIT, ITAB-UPPER_LIMIT.
+    IF ITAB-LOWER_LIMIT IS NOT INITIAL
+       AND ( NOT ( ITAB-LOWER_LIMIT CO '0123456789., ' )
+             OR NOT ( ITAB-LOWER_LIMIT CA '0123456789' ) ).
+      ITAB-REMARK     = 'Lower Limit hanya boleh berisi angka, koma, atau titik!'.
+      ITAB-LINE_COLOR = V_ERR.
+      MODIFY ITAB.
+      CONTINUE.
+    ENDIF.
+
+    IF ITAB-UPPER_LIMIT IS NOT INITIAL
+       AND ( NOT ( ITAB-UPPER_LIMIT CO '0123456789., ' )
+             OR NOT ( ITAB-UPPER_LIMIT CA '0123456789' ) ).
+      ITAB-REMARK     = 'Upper Limit hanya boleh berisi angka, koma, atau titik!'.
+      ITAB-LINE_COLOR = V_ERR.
+      MODIFY ITAB.
+      CONTINUE.
+    ENDIF.
+
+    READ TABLE ITAB_TEMP WITH KEY MATNR = ITAB-MATNR MIC = ITAB-MIC KUNNR = ITAB-KUNNR.
+
+    IF SY-SUBRC EQ 0.
+      IF ITAB_TEMP-MAPPING NE ITAB-MAPPING OR ITAB_TEMP-METHOD NE ITAB-METHOD OR ITAB_TEMP-UOM NE ITAB-UOM OR ITAB_TEMP-MIC_DESC NE ITAB-MIC_DESC
+         OR ITAB_TEMP-LOWER_LIMIT NE ITAB-LOWER_LIMIT OR ITAB_TEMP-UPPER_LIMIT NE ITAB-UPPER_LIMIT OR ITAB_TEMP-SEQ_NO NE ITAB-SEQ_NO.
+        " Ada perubahan -> lanjut ke UPDATE
+      ELSE.
+        CONCATENATE 'No update on Material' ITAB-MATNR 'and MIC' ITAB-MIC INTO V_MSG SEPARATED BY SPACE.
+        ITAB-REMARK = V_MSG.
+        MODIFY ITAB.
+        CONTINUE.
+      ENDIF.
+    ELSE.
+      CONTINUE.
+    ENDIF.
+
+    ITAB-AEDAT = SY-DATUM.
+    ITAB-PSOTM = SY-UZEIT.
+    ITAB-AENAM = SY-UNAME.
+
+    CLEAR ITAB-TERM2.
+    CALL FUNCTION 'TERMINAL_ID_GET'
+      EXPORTING
+        USERNAME = SY-UNAME
+      IMPORTING
+        TERMINAL = ITAB-TERM2
+      EXCEPTIONS
+        MULTIPLE_TERMINAL_ID = 1
+        NO_TERMINAL_FOUND    = 2
+        OTHERS               = 3.
+
+    UPDATE ZMAP_COA
+    SET
+    MIC_DESC    = ITAB-MIC_DESC
+    LOWER_LIMIT = ITAB-LOWER_LIMIT
+    UPPER_LIMIT = ITAB-UPPER_LIMIT
+    UOM         = ITAB-UOM
+    METHOD      = ITAB-METHOD
+    MAPPING     = ITAB-MAPPING
+    SEQ_NO      = ITAB-SEQ_NO
+    AEDAT       = ITAB-AEDAT
+    PSOTM       = ITAB-PSOTM
+    AENAM       = ITAB-AENAM
+    TERM2       = ITAB-TERM2
+    WHERE MATNR = ITAB-MATNR AND MIC = ITAB-MIC AND KUNNR = ITAB-KUNNR.
+
+    IF ITAB_TEMP-MAPPING <> ITAB-MAPPING.
+      CONCATENATE V_MSG 'Mapping' ITAB-MAPPING INTO V_MSG SEPARATED BY SPACE.
+    ENDIF.
+
+    CONCATENATE V_MSG 'Successfully updated on Material' ITAB-MATNR 'and MIC' ITAB-MIC '...!' INTO V_MSG SEPARATED BY SPACE.
+
+    ITAB-REMARK = V_MSG.
+    MODIFY ITAB.
+
+  ENDLOOP.
+
+  COMMIT WORK AND WAIT.
+  IF SY-SUBRC <> 0.
+    MESSAGE 'Commit gagal!' TYPE 'E'.
+  ENDIF.
+
+  SELECT *
+    INTO CORRESPONDING FIELDS OF TABLE ITAB_TEMP
+    FROM ZMAP_COA
+    LEFT OUTER JOIN KNA1 ON KNA1~KUNNR EQ ZMAP_COA~KUNNR
+   WHERE MATNR    IN P_MATNR
+     AND MIC      IN P_MIC
+     AND MIC_DESC IN P_DESC
+     AND ZMAP_COA~KUNNR IN P_KUNNR
+     AND METHOD   IN P_METH
+     AND UOM      IN P_UOM
+     AND MAPPING  IN P_MAP.
+
+ENDFORM.                    "F_CHANGE_DATA
+
+*&---------------------------------------------------------------------*
+*&      Form  F_DELETE_DATA
+*&---------------------------------------------------------------------*
+*       text
+*----------------------------------------------------------------------*
+FORM F_DELETE_DATA.
+  CALL METHOD GRID1->CHECK_CHANGED_DATA.
+
+  PERFORM SELECT_LINES.
+
+  READ TABLE ITAB WITH KEY BOX = 'X'.
+  IF SY-SUBRC NE 0.
+    EXIT.
+  ENDIF.
+
+  CLEAR: V_ANS.
+  CALL FUNCTION 'POPUP_TO_CONFIRM'
+    EXPORTING
+      TITLEBAR              = 'Confirmation'
+      TEXT_QUESTION         = 'Are you sure want to delete data?'
+      TEXT_BUTTON_1         = 'Yes'
+      TEXT_BUTTON_2         = 'No'
+      DEFAULT_BUTTON        = '2'
+      DISPLAY_CANCEL_BUTTON = ''
+    IMPORTING
+      ANSWER                = V_ANS.
+
+  IF V_ANS NE 1.
+    EXIT.
+  ENDIF.
+
+  LOOP AT ITAB WHERE BOX = 'X'.
+    CLEAR: V_MSG, ITAB-REMARK.
+
+    ITAB-AEDAT = SY-DATUM.
+    ITAB-PSOTM = SY-UZEIT.
+    ITAB-AENAM = SY-UNAME.
+    ITAB-DELETION = 'X'.
+
+    CLEAR ITAB-TERM2.
+    CALL FUNCTION 'TERMINAL_ID_GET'
+      EXPORTING
+        USERNAME = SY-UNAME
+      IMPORTING
+        TERMINAL = ITAB-TERM2
+      EXCEPTIONS
+        MULTIPLE_TERMINAL_ID = 1
+        NO_TERMINAL_FOUND    = 2
+        OTHERS               = 3.
+
+    UPDATE ZMAP_COA
+    SET
+    AEDAT    = ITAB-AEDAT
+    PSOTM    = ITAB-PSOTM
+    AENAM    = ITAB-AENAM
+    TERM2    = ITAB-TERM2
+    DELETION = ITAB-DELETION
+    WHERE MATNR = ITAB-MATNR AND MIC = ITAB-MIC AND KUNNR = ITAB-KUNNR AND METHOD = ITAB-METHOD AND MAPPING = ITAB-MAPPING.
+
+    CONCATENATE 'Material' ITAB-MATNR 'and MIC' ITAB-MIC ':' ITAB-MAPPING 'successfully deleted...!' INTO V_MSG SEPARATED BY SPACE.
+
+    ITAB-REMARK = V_MSG.
+    MODIFY ITAB.
+  ENDLOOP.
+
+  COMMIT WORK AND WAIT.
+  IF SY-SUBRC <> 0.
+    MESSAGE 'Commit gagal!' TYPE 'E'.
+  ENDIF.
+
+  SELECT *
+    INTO CORRESPONDING FIELDS OF TABLE ITAB_TEMP
+    FROM ZMAP_COA
+    LEFT OUTER JOIN KNA1 ON KNA1~KUNNR EQ ZMAP_COA~KUNNR
+   WHERE MATNR    IN P_MATNR
+     AND MIC      IN P_MIC
+     AND MIC_DESC IN P_DESC
+     AND ZMAP_COA~KUNNR IN P_KUNNR
+     AND METHOD   IN P_METH
+     AND UOM      IN P_UOM
+     AND MAPPING  IN P_MAP.
+
+ENDFORM.                    "F_DELETE_DATA
+
+*&---------------------------------------------------------------------*
+*&      Form  F_UNDELETE_DATA
+*&---------------------------------------------------------------------*
+*       text
+*----------------------------------------------------------------------*
+FORM F_UNDELETE_DATA.
+  CALL METHOD GRID1->CHECK_CHANGED_DATA.
+
+  PERFORM SELECT_LINES.
+
+  READ TABLE ITAB WITH KEY BOX = 'X'.
+  IF SY-SUBRC NE 0.
+    EXIT.
+  ENDIF.
+
+  READ TABLE ITAB WITH KEY BOX = 'X' DELETION = 'X'.
+  IF SY-SUBRC NE 0.
+    EXIT.
+  ENDIF.
+
+  CLEAR: V_ANS.
+  CALL FUNCTION 'POPUP_TO_CONFIRM'
+    EXPORTING
+      TITLEBAR              = 'Confirmation'
+      TEXT_QUESTION         = 'Are you sure want to undeletion flag?'
+      TEXT_BUTTON_1         = 'Yes'
+      TEXT_BUTTON_2         = 'No'
+      DEFAULT_BUTTON        = '2'
+      DISPLAY_CANCEL_BUTTON = ''
+    IMPORTING
+      ANSWER                = V_ANS.
+
+  IF V_ANS NE 1.
+    EXIT.
+  ENDIF.
+
+  LOOP AT ITAB WHERE BOX = 'X' AND DELETION EQ 'X'.
+    CLEAR: V_MSG, ITAB-REMARK.
+
+    ITAB-AEDAT = SY-DATUM.
+    ITAB-PSOTM = SY-UZEIT.
+    ITAB-AENAM = SY-UNAME.
+    ITAB-DELETION = ''.
+
+    CLEAR ITAB-TERM2.
+    CALL FUNCTION 'TERMINAL_ID_GET'
+      EXPORTING
+        USERNAME = SY-UNAME
+      IMPORTING
+        TERMINAL = ITAB-TERM2
+      EXCEPTIONS
+        MULTIPLE_TERMINAL_ID = 1
+        NO_TERMINAL_FOUND    = 2
+        OTHERS               = 3.
+
+    UPDATE ZMAP_COA
+    SET
+    AEDAT    = ITAB-AEDAT
+    PSOTM    = ITAB-PSOTM
+    AENAM    = ITAB-AENAM
+    TERM2    = ITAB-TERM2
+    DELETION = ITAB-DELETION
+    WHERE MATNR = ITAB-MATNR AND MIC = ITAB-MIC AND KUNNR = ITAB-KUNNR AND METHOD = ITAB-METHOD AND MAPPING = ITAB-MAPPING.
+
+    CONCATENATE 'Material' ITAB-MATNR 'and MIC' ITAB-MIC ':' ITAB-MAPPING 'successfully undeletion flag...!' INTO V_MSG SEPARATED BY SPACE.
+
+    ITAB-REMARK = V_MSG.
+    MODIFY ITAB.
+  ENDLOOP.
+
+  COMMIT WORK AND WAIT.
+  IF SY-SUBRC <> 0.
+    MESSAGE 'Commit gagal!' TYPE 'E'.
+  ENDIF.
+
+  SELECT *
+    INTO CORRESPONDING FIELDS OF TABLE ITAB_TEMP
+    FROM ZMAP_COA
+    LEFT OUTER JOIN KNA1 ON KNA1~KUNNR EQ ZMAP_COA~KUNNR
+   WHERE MATNR    IN P_MATNR
+     AND MIC      IN P_MIC
+     AND MIC_DESC IN P_DESC
+     AND ZMAP_COA~KUNNR IN P_KUNNR
+     AND METHOD   IN P_METH
+     AND UOM      IN P_UOM
+     AND MAPPING  IN P_MAP.
+
+  PERFORM GET_DATA.
+ENDFORM.                    "F_UNDELETE_DATA
+
+*&---------------------------------------------------------------------*
+*&      Form  F_CLEAR_DATA
+*&---------------------------------------------------------------------*
+*       text
+*----------------------------------------------------------------------*
+FORM F_CLEAR_DATA.
+  DELETE ITAB WHERE MATNR IS NOT INITIAL.
+ENDFORM.                    "F_CLEAR_DATA
+
+*&---------------------------------------------------------------------*
+*&      Form  DISPLAY_ALV
+*&---------------------------------------------------------------------*
+*       text
+*----------------------------------------------------------------------*
+FORM DISPLAY_ALV.
+  DATA: LT_EXCLUDE TYPE UI_FUNCTIONS.
+
+  PERFORM PREPARE_LAYOUT CHANGING GS_LAYOUT .
+  PERFORM PREPARE_FIELD_CATALOG CHANGING GT_FIELDCAT .
+* >>> NEW CODE: Sesuaikan ekslusi toolbar ALV agar Upload mirip dengan Create
+  IF R_CRT <> 'X' AND R_UPL <> 'X'.
+    PERFORM EXCLUDE_TB_FUNCTIONS CHANGING LT_EXCLUDE .
+  ENDIF.
+* <<< END OF NEW CODE
+
+  CREATE OBJECT GRID1
+    EXPORTING
+      I_PARENT = DIALOG_BOX.
+
+  PERFORM SET_DROPDOWN.
+
+  PERFORM GET_F4.
+
+  CREATE OBJECT G_EVENT_RECEIVER.
+  SET HANDLER G_EVENT_RECEIVER->CATCH_F4 FOR GRID1.
+
+  CALL METHOD GRID1->REGISTER_F4_FOR_FIELDS
+    EXPORTING
+      IT_F4 = IT_T_F4.
+
+  CALL METHOD GRID1->REGISTER_EDIT_EVENT
+    EXPORTING
+      I_EVENT_ID = CL_GUI_ALV_GRID=>MC_EVT_ENTER.
+
+  CALL METHOD GRID1->REGISTER_EDIT_EVENT
+    EXPORTING
+      I_EVENT_ID = CL_GUI_ALV_GRID=>MC_EVT_MODIFIED.
+
+  CALL METHOD GRID1->SET_TABLE_FOR_FIRST_DISPLAY
+    EXPORTING
+      IS_LAYOUT            = GS_LAYOUT
+      IT_TOOLBAR_EXCLUDING = LT_EXCLUDE
+      IS_VARIANT           = GS_VARIANT
+      I_SAVE               = 'A'
+    CHANGING
+      IT_OUTTAB            = ITAB[]
+      IT_FIELDCATALOG      = GT_FIELDCAT.
+ENDFORM.                    "DISPLAY_ALV
+
+*&---------------------------------------------------------------------*
+*&      Form  SELECT_LINES
+*&---------------------------------------------------------------------*
+*       text
+*----------------------------------------------------------------------*
+FORM SELECT_LINES.
+  ITAB-BOX = ''.
+  MODIFY ITAB TRANSPORTING BOX WHERE BOX NE ''.
+
+  CALL METHOD GRID1->CHECK_CHANGED_DATA.
+
+  CALL METHOD GRID1->GET_SELECTED_ROWS
+    IMPORTING
+      ET_ROW_NO = LT_ROW_NO[].
+
+  LOOP AT LT_ROW_NO.
+    READ TABLE ITAB INDEX LT_ROW_NO-ROW_ID.
+    IF SY-SUBRC = 0.
+      ITAB-BOX = 'X'.
+      MODIFY ITAB INDEX LT_ROW_NO-ROW_ID.
+    ENDIF.
+  ENDLOOP.
+ENDFORM.                    "set_lineselection
+
+*&---------------------------------------------------------------------*
+*&      Form  PREPARE_LAYOUT
+*&---------------------------------------------------------------------*
+*       text
+*----------------------------------------------------------------------*
+*      -->P_GS_LAYOUT  text
+*----------------------------------------------------------------------*
+FORM PREPARE_LAYOUT  CHANGING P_GS_LAYOUT TYPE LVC_S_LAYO.
+  P_GS_LAYOUT-SMALLTITLE  = 'X' .
+  P_GS_LAYOUT-BOX_FNAME   = 'BOX'.
+  P_GS_LAYOUT-EDIT        = ''.
+  P_GS_LAYOUT-SEL_MODE    = 'A'.
+  P_GS_LAYOUT-INFO_FNAME  = 'LINE_COLOR'.
+  P_GS_LAYOUT-CWIDTH_OPT  = 'X'.
+  GS_VARIANT-REPORT       = SY-REPID.
+ENDFORM.                    " prepare_layout
+
+*----------------------------------------------------------------------*
+*  MODULE STATUS_0100 OUTPUT
+*----------------------------------------------------------------------*
+*
+*----------------------------------------------------------------------*
+MODULE STATUS_0100 OUTPUT.
+* >>> NEW CODE: Sesuaikan PF-STATUS agar Upload pakai STATUS MAIN101 (Bisa edit/save)
+  IF R_CRT = 'X' OR R_UPL = 'X'.
+    SET TITLEBAR 'MAIN101'.
+    SET PF-STATUS 'MAIN101'.
+* <<< END OF NEW CODE
+  ELSEIF R_EDT = 'X'.
+    SET TITLEBAR 'MAIN102'.
+    SET PF-STATUS 'MAIN102'.
+  ELSEIF R_DSP = 'X'.
+    SET TITLEBAR 'MAIN103'.
+    SET PF-STATUS 'MAIN103'.
+  ENDIF.
+ENDMODULE.                 " STATUS_0100  OUTPUT
+
+*&---------------------------------------------------------------------*
+*&      Form  PREPARE_FIELD_CATALOG
+*&---------------------------------------------------------------------*
+*       text
+*----------------------------------------------------------------------*
+*      -->P_FCAT     text
+*----------------------------------------------------------------------*
+FORM PREPARE_FIELD_CATALOG  CHANGING P_FCAT TYPE LVC_T_FCAT .
+  DATA: V_POS LIKE SY-TABIX.
+  DATA M_FIELDCAT TYPE LVC_S_FCAT .
+  DATA: V_EDIT TYPE C VALUE 'X'.
+
+  IF R_DSP = 'X'.
+    V_EDIT = ''.
+  ENDIF.
+
+  CLEAR M_FIELDCAT.
+  M_FIELDCAT-COL_POS    = V_POS + 1.
+  M_FIELDCAT-TABNAME    = 'ITAB'.
+  M_FIELDCAT-FIELDNAME  = 'MATNR'.
+  M_FIELDCAT-OUTPUTLEN  = 18.
+  M_FIELDCAT-REPTEXT    = 'Material Number'.
+  M_FIELDCAT-FIX_COLUMN = 'X'.
+  M_FIELDCAT-F4AVAILABL = 'X'.
+* >>> NEW CODE: Buka akses Edit di ALV untuk R_UPL
+  IF R_CRT = 'X' OR R_UPL = 'X'. M_FIELDCAT-EDIT = 'X'. ENDIF.
+  APPEND M_FIELDCAT TO P_FCAT.
+
+  CLEAR M_FIELDCAT.
+  M_FIELDCAT-COL_POS    = V_POS + 1.
+  M_FIELDCAT-TABNAME    = 'ITAB'.
+  M_FIELDCAT-FIELDNAME  = 'MIC'.
+  M_FIELDCAT-OUTPUTLEN  = 12.
+  M_FIELDCAT-REPTEXT    = 'Master Insp. Char'.
+  M_FIELDCAT-FIX_COLUMN = 'X'.
+  M_FIELDCAT-F4AVAILABL = 'X'.
+  IF R_CRT = 'X' OR R_UPL = 'X'. M_FIELDCAT-EDIT = 'X'. ENDIF.
+  APPEND M_FIELDCAT TO P_FCAT.
+
+  CLEAR M_FIELDCAT.
+  M_FIELDCAT-COL_POS    = V_POS + 1.
+  M_FIELDCAT-TABNAME    = 'ITAB'.
+  M_FIELDCAT-FIELDNAME  = 'MIC_DESC'.
+  M_FIELDCAT-REF_TABLE  = 'ZMAP_COA'.
+  M_FIELDCAT-REF_FIELD  = 'MIC_DESC'.
+  M_FIELDCAT-OUTPUTLEN  = 40.
+  M_FIELDCAT-REPTEXT    = 'MIC Description'.
+  M_FIELDCAT-COL_OPT    = 'X'.
+  M_FIELDCAT-LOWERCASE  = 'X'.
+  IF R_CRT = 'X' OR R_EDT = 'X' OR R_UPL = 'X'.
+    M_FIELDCAT-EDIT = 'X'.
+  ENDIF.
+  APPEND M_FIELDCAT TO P_FCAT.
+
+  CLEAR M_FIELDCAT.
+  M_FIELDCAT-COL_POS    = V_POS + 1.
+  M_FIELDCAT-TABNAME    = 'ITAB'.
+  M_FIELDCAT-FIELDNAME  = 'LOWER_LIMIT'.
+  M_FIELDCAT-OUTPUTLEN  = 20.
+  M_FIELDCAT-REPTEXT    = 'Lower Limit'.
+  M_FIELDCAT-COL_OPT    = 'X'.
+  M_FIELDCAT-LOWERCASE  = 'X'.
+  IF R_CRT = 'X' OR R_EDT = 'X' OR R_UPL = 'X'.
+    M_FIELDCAT-EDIT = 'X'.
+  ENDIF.
+  APPEND M_FIELDCAT TO P_FCAT.
+
+  CLEAR M_FIELDCAT.
+  M_FIELDCAT-COL_POS    = V_POS + 1.
+  M_FIELDCAT-TABNAME    = 'ITAB'.
+  M_FIELDCAT-FIELDNAME  = 'UPPER_LIMIT'.
+  M_FIELDCAT-OUTPUTLEN  = 20.
+  M_FIELDCAT-REPTEXT    = 'Upper Limit'.
+  M_FIELDCAT-COL_OPT    = 'X'.
+  M_FIELDCAT-LOWERCASE  = 'X'.
+  IF R_CRT = 'X' OR R_EDT = 'X' OR R_UPL = 'X'.
+    M_FIELDCAT-EDIT = 'X'.
+  ENDIF.
+  APPEND M_FIELDCAT TO P_FCAT.
+
+  CLEAR M_FIELDCAT.
+  M_FIELDCAT-COL_POS    = V_POS + 1.
+  M_FIELDCAT-TABNAME    = 'ITAB'.
+  M_FIELDCAT-FIELDNAME  = 'UOM'.
+  M_FIELDCAT-OUTPUTLEN  = 20.
+  M_FIELDCAT-REPTEXT    = 'Unit of Measure'.
+  M_FIELDCAT-F4AVAILABL = 'X'.
+  M_FIELDCAT-LOWERCASE  = 'X'.
+  IF R_CRT = 'X' OR R_EDT = 'X' OR R_UPL = 'X'.
+    M_FIELDCAT-EDIT = 'X'.
+  ENDIF.
+  APPEND M_FIELDCAT TO P_FCAT.
+
+  CLEAR M_FIELDCAT.
+  M_FIELDCAT-COL_POS    = V_POS + 1.
+  M_FIELDCAT-TABNAME    = 'ITAB'.
+  M_FIELDCAT-FIELDNAME  = 'KUNNR'.
+  M_FIELDCAT-OUTPUTLEN  = 15.
+  M_FIELDCAT-REPTEXT    = 'Customer Number'.
+  M_FIELDCAT-F4AVAILABL = 'X'.
+  IF R_CRT = 'X' OR R_UPL = 'X'. M_FIELDCAT-EDIT = 'X'. ENDIF.
+  APPEND M_FIELDCAT TO P_FCAT.
+
+  CLEAR M_FIELDCAT.
+  M_FIELDCAT-COL_POS    = V_POS + 1.
+  M_FIELDCAT-TABNAME    = 'ITAB'.
+  M_FIELDCAT-FIELDNAME  = 'NAME1'.
+  M_FIELDCAT-OUTPUTLEN  = 30.
+  M_FIELDCAT-REPTEXT    = 'Customer Name'.
+  IF R_CRT <> 'X' AND R_UPL <> 'X'.
+    APPEND M_FIELDCAT TO P_FCAT.
+  ENDIF.
+
+  CLEAR M_FIELDCAT.
+  M_FIELDCAT-COL_POS    = V_POS + 1.
+  M_FIELDCAT-TABNAME    = 'ITAB'.
+  M_FIELDCAT-FIELDNAME  = 'METHOD'.
+  M_FIELDCAT-OUTPUTLEN  = 43.
+  M_FIELDCAT-REPTEXT    = 'Method Testing'.
+  M_FIELDCAT-F4AVAILABL = 'X'.
+  M_FIELDCAT-LOWERCASE  = 'X'.
+  IF R_CRT = 'X' OR R_EDT = 'X' OR R_UPL = 'X'.
+    M_FIELDCAT-EDIT = 'X'.
+  ENDIF.
+  APPEND M_FIELDCAT TO P_FCAT.
+
+  CLEAR M_FIELDCAT.
+  M_FIELDCAT-COL_POS    = V_POS + 1.
+  M_FIELDCAT-TABNAME    = 'ITAB'.
+  M_FIELDCAT-FIELDNAME  = 'MAPPING'.
+  M_FIELDCAT-OUTPUTLEN  = 43.
+  M_FIELDCAT-REPTEXT    = 'Mapping for Get Insp.'.
+  M_FIELDCAT-DRDN_HNDL  = 1.
+  M_FIELDCAT-LOWERCASE  = 'X'.
+  IF R_CRT = 'X' OR R_EDT = 'X' OR R_UPL = 'X'.
+    M_FIELDCAT-EDIT = 'X'.
+  ENDIF.
+  APPEND M_FIELDCAT TO P_FCAT.
+
+  CLEAR M_FIELDCAT.
+  M_FIELDCAT-COL_POS    = V_POS + 1.
+  M_FIELDCAT-TABNAME    = 'ITAB'.
+  M_FIELDCAT-FIELDNAME  = 'SEQ_NO'.
+  M_FIELDCAT-OUTPUTLEN  = 6.
+  M_FIELDCAT-REPTEXT    = 'Sequence'.
+  M_FIELDCAT-COL_OPT    = 'X'.
+  M_FIELDCAT-JUST       = 'C'.
+  IF R_CRT = 'X' OR R_EDT = 'X' OR R_UPL = 'X'.
+    M_FIELDCAT-EDIT = 'X'.
+  ENDIF.
+  APPEND M_FIELDCAT TO P_FCAT.
+* <<< END OF NEW CODE
+
+  IF R_DSP = 'X'.
+    CLEAR M_FIELDCAT.
+    M_FIELDCAT-COL_POS    = V_POS + 1.
+    M_FIELDCAT-TABNAME    = 'ITAB'.
+    M_FIELDCAT-FIELDNAME  = 'DELETION'.
+    M_FIELDCAT-OUTPUTLEN  = 6.
+    M_FIELDCAT-REPTEXT    = 'Del-Flag'.
+    M_FIELDCAT-EDIT       = V_EDIT.
+    M_FIELDCAT-JUST       = 'C'.
+    APPEND M_FIELDCAT TO P_FCAT.
+
+    CLEAR M_FIELDCAT.
+    M_FIELDCAT-COL_POS    = V_POS + 1.
+    M_FIELDCAT-TABNAME    = 'ITAB'.
+    M_FIELDCAT-FIELDNAME  = 'CPUDT'.
+    M_FIELDCAT-OUTPUTLEN  = 8.
+    M_FIELDCAT-COL_OPT    = 'X'.
+    M_FIELDCAT-REPTEXT    = 'Created On'.
+    M_FIELDCAT-EDIT       = V_EDIT.
+    APPEND M_FIELDCAT TO P_FCAT.
+
+    CLEAR M_FIELDCAT.
+    M_FIELDCAT-COL_POS    = V_POS + 1.
+    M_FIELDCAT-TABNAME    = 'ITAB'.
+    M_FIELDCAT-FIELDNAME  = 'CPUTM'.
+    M_FIELDCAT-OUTPUTLEN  = 6.
+    M_FIELDCAT-COL_OPT    = 'X'.
+    M_FIELDCAT-REPTEXT    = 'Created At'.
+    M_FIELDCAT-EDIT       = V_EDIT.
+    APPEND M_FIELDCAT TO P_FCAT.
+
+    CLEAR M_FIELDCAT.
+    M_FIELDCAT-COL_POS    = V_POS + 1.
+    M_FIELDCAT-TABNAME    = 'ITAB'.
+    M_FIELDCAT-FIELDNAME  = 'CREATED1'.
+    M_FIELDCAT-OUTPUTLEN  = 50.
+    M_FIELDCAT-COL_OPT    = 'X'.
+    M_FIELDCAT-REPTEXT    = 'Created By'.
+    M_FIELDCAT-EDIT       = V_EDIT.
+    APPEND M_FIELDCAT TO P_FCAT.
+
+    CLEAR M_FIELDCAT.
+    M_FIELDCAT-COL_POS    = V_POS + 1.
+    M_FIELDCAT-TABNAME    = 'ITAB'.
+    M_FIELDCAT-FIELDNAME  = 'AEDAT'.
+    M_FIELDCAT-OUTPUTLEN  = 8.
+    M_FIELDCAT-COL_OPT    = 'X'.
+    M_FIELDCAT-REPTEXT    = 'Changed On'.
+    M_FIELDCAT-EDIT       = V_EDIT.
+    APPEND M_FIELDCAT TO P_FCAT.
+
+    CLEAR M_FIELDCAT.
+    M_FIELDCAT-COL_POS    = V_POS + 1.
+    M_FIELDCAT-TABNAME    = 'ITAB'.
+    M_FIELDCAT-FIELDNAME  = 'PSOTM'.
+    M_FIELDCAT-OUTPUTLEN  = 6.
+    M_FIELDCAT-COL_OPT    = 'X'.
+    M_FIELDCAT-REPTEXT    = 'Changed At'.
+    M_FIELDCAT-EDIT       = V_EDIT.
+    APPEND M_FIELDCAT TO P_FCAT.
+
+    CLEAR M_FIELDCAT.
+    M_FIELDCAT-COL_POS    = V_POS + 1.
+    M_FIELDCAT-TABNAME    = 'ITAB'.
+    M_FIELDCAT-FIELDNAME  = 'CREATED2'.
+    M_FIELDCAT-OUTPUTLEN  = 50.
+    M_FIELDCAT-COL_OPT    = 'X'.
+    M_FIELDCAT-REPTEXT    = 'Changed By'.
+    M_FIELDCAT-EDIT       = V_EDIT.
+    APPEND M_FIELDCAT TO P_FCAT.
+
+    EXIT.
+  ENDIF.
+
+  CLEAR M_FIELDCAT.
+  M_FIELDCAT-COL_POS    = V_POS + 1.
+  M_FIELDCAT-FIELDNAME  = 'REMARK'.
+  M_FIELDCAT-OUTPUTLEN  = 60.
+  M_FIELDCAT-REPTEXT    = 'Remarks'.
+  APPEND M_FIELDCAT TO P_FCAT.
+ENDFORM.                    "PREPARE_FIELD_CATALOG
+
+*&---------------------------------------------------------------------*
+*&      Form  EXCLUDE_TB_FUNCTIONS
+*&---------------------------------------------------------------------*
+*       text
+*----------------------------------------------------------------------*
+*      -->PT_EXCLUDE text
+*----------------------------------------------------------------------*
+FORM EXCLUDE_TB_FUNCTIONS CHANGING PT_EXCLUDE TYPE UI_FUNCTIONS.
+  DATA LS_EXCLUDE TYPE UI_FUNC.
+  LS_EXCLUDE = CL_GUI_ALV_GRID=>MC_FC_LOC_COPY_ROW.
+  APPEND LS_EXCLUDE TO PT_EXCLUDE.
+  LS_EXCLUDE = CL_GUI_ALV_GRID=>MC_FC_LOC_DELETE_ROW.
+  APPEND LS_EXCLUDE TO PT_EXCLUDE.
+  LS_EXCLUDE = CL_GUI_ALV_GRID=>MC_FC_LOC_APPEND_ROW.
+  APPEND LS_EXCLUDE TO PT_EXCLUDE.
+  LS_EXCLUDE = CL_GUI_ALV_GRID=>MC_FC_LOC_INSERT_ROW.
+  APPEND LS_EXCLUDE TO PT_EXCLUDE.
+  LS_EXCLUDE = CL_GUI_ALV_GRID=>MC_FC_LOC_MOVE_ROW.
+  APPEND LS_EXCLUDE TO PT_EXCLUDE.
+  LS_EXCLUDE = CL_GUI_ALV_GRID=>MC_FC_LOC_COPY.
+  APPEND LS_EXCLUDE TO PT_EXCLUDE.
+  LS_EXCLUDE = CL_GUI_ALV_GRID=>MC_FC_LOC_CUT.
+  APPEND LS_EXCLUDE TO PT_EXCLUDE.
+  LS_EXCLUDE = CL_GUI_ALV_GRID=>MC_FC_LOC_PASTE.
+  APPEND LS_EXCLUDE TO PT_EXCLUDE.
+  LS_EXCLUDE = CL_GUI_ALV_GRID=>MC_FC_LOC_PASTE_NEW_ROW.
+  APPEND LS_EXCLUDE TO PT_EXCLUDE.
+  LS_EXCLUDE = CL_GUI_ALV_GRID=>MC_FC_LOC_UNDO.
+  APPEND LS_EXCLUDE TO PT_EXCLUDE.
+ENDFORM.                                       " EXCLUDE_TB_FUNCTIONS
+
+*&---------------------------------------------------------------------*
+*&      Form  SET_DROPDOWN
+*&---------------------------------------------------------------------*
+FORM SET_DROPDOWN.
+  DATA: LT_DROP TYPE LVC_T_DROP,
+        LS_DROP TYPE LVC_S_DROP.
+
+  CLEAR LS_DROP.
+  LS_DROP-HANDLE = 1.
+  LS_DROP-VALUE  = 'JR Base Film'.   APPEND LS_DROP TO LT_DROP.
+  LS_DROP-VALUE  = 'JR Converting'.  APPEND LS_DROP TO LT_DROP.
+  LS_DROP-VALUE  = 'SR Base Film'.   APPEND LS_DROP TO LT_DROP.
+  LS_DROP-VALUE  = 'SR Converting'.  APPEND LS_DROP TO LT_DROP.
+
+  CALL METHOD GRID1->SET_DROP_DOWN_TABLE
+    EXPORTING
+      IT_DROP_DOWN = LT_DROP.
+ENDFORM.                    "SET_DROPDOWN
+
+*&---------------------------------------------------------------------*
+*&      Form  GET_F4
+*&---------------------------------------------------------------------*
+*       text
+*----------------------------------------------------------------------*
+FORM GET_F4.
+  IT_S_F4-FIELDNAME  = 'MATNR'.
+  IT_S_F4-REGISTER   = 'X'.
+  APPEND IT_S_F4 TO WA_S_F4.
+
+  IT_S_F4-FIELDNAME  = 'MIC'.
+  IT_S_F4-REGISTER   = 'X'.
+  APPEND IT_S_F4 TO WA_S_F4.
+
+  IT_S_F4-FIELDNAME  = 'KUNNR'.
+  IT_S_F4-REGISTER   = 'X'.
+  APPEND IT_S_F4 TO WA_S_F4.
+
+  IT_S_F4-FIELDNAME  = 'METHOD'.
+  IT_S_F4-REGISTER   = 'X'.
+  APPEND IT_S_F4 TO WA_S_F4.
+
+  IT_S_F4-FIELDNAME  = 'UOM'.
+  IT_S_F4-REGISTER   = 'X'.
+  APPEND IT_S_F4 TO WA_S_F4.
+
+  IT_T_F4[] = WA_S_F4[].
+ENDFORM.                    "GET_F4
+
+*&---------------------------------------------------------------------*
+*&      Form  F_HELP
+*&---------------------------------------------------------------------*
+*       text
+*----------------------------------------------------------------------*
+*      -->TITLE      text
+*      -->DYNPRO     text
+*      -->RETFIELD   text
+*----------------------------------------------------------------------*
+FORM F_HELP USING TITLE DYNPRO RETFIELD.
+  DATA: IT_MAPPING LIKE ZMAP_COA OCCURS 0.
+
+  SELECT * INTO CORRESPONDING FIELDS OF TABLE IT_MAPPING FROM ZMAP_COA.
+
+  SORT IT_MAPPING BY (RETFIELD).
+  DELETE ADJACENT DUPLICATES FROM IT_MAPPING COMPARING (RETFIELD).
+
+  IF IT_MAPPING[] IS NOT INITIAL.
+    CALL FUNCTION 'F4IF_INT_TABLE_VALUE_REQUEST'
+      EXPORTING
+        RETFIELD     = RETFIELD
+        WINDOW_TITLE = TITLE
+        VALUE_ORG    = 'S'
+        DYNPPROG     = SY-REPID
+        DYNPNR       = SY-DYNNR
+        DYNPROFIELD  = DYNPRO
+      TABLES
+        VALUE_TAB    = IT_MAPPING.
+  ELSE.
+    MESSAGE 'No values found!' TYPE 'S' DISPLAY LIKE 'E'.
+  ENDIF.
+ENDFORM.                    "F_HELP
+
+*&---------------------------------------------------------------------*
+*&      Form  F_HELP_MATNR
+*&---------------------------------------------------------------------*
+*       text
+*----------------------------------------------------------------------*
+*      -->ROW        text
+*      -->VALUE      text
+*----------------------------------------------------------------------*
+FORM F_HELP_MATNR USING ROW VALUE.
+  DATA: IT_RETURN TYPE STANDARD TABLE OF DDSHRETVAL WITH HEADER LINE.
+
+  CALL FUNCTION 'F4IF_FIELD_VALUE_REQUEST'
+    EXPORTING
+      TABNAME    = 'MARA'
+      FIELDNAME  = 'MATNR'
+    TABLES
+      RETURN_TAB = IT_RETURN[].
+
+  IF SY-SUBRC = 0.
+    READ TABLE IT_RETURN INDEX 1.
+    IF SY-SUBRC EQ 0.
+      READ TABLE ITAB INDEX ROW.
+      IF SY-SUBRC EQ 0.
+        ITAB-MATNR = IT_RETURN-FIELDVAL.
+        MODIFY ITAB INDEX ROW.
+      ENDIF.
+    ENDIF.
+  ENDIF.
+ENDFORM.                    "F_HELP_MATNR
+
+*&---------------------------------------------------------------------*
+*&      Form  F_HELP_MIC
+*&---------------------------------------------------------------------*
+*       text
+*----------------------------------------------------------------------*
+*      -->ROW        text
+*      -->VALUE      text
+*----------------------------------------------------------------------*
+FORM F_HELP_MIC USING ROW VALUE.
+  DATA: IT_RETURN TYPE STANDARD TABLE OF DDSHRETVAL WITH HEADER LINE.
+
+  CALL FUNCTION 'F4IF_FIELD_VALUE_REQUEST'
+    EXPORTING
+      TABNAME    = 'QPMK'
+      FIELDNAME  = 'MKMNR'
+    TABLES
+      RETURN_TAB = IT_RETURN[].
+
+  IF SY-SUBRC = 0.
+    READ TABLE IT_RETURN INDEX 1.
+    IF SY-SUBRC EQ 0.
+      READ TABLE ITAB INDEX ROW.
+      IF SY-SUBRC EQ 0.
+        ITAB-MIC = IT_RETURN-FIELDVAL.
+        MODIFY ITAB INDEX ROW.
+      ENDIF.
+    ENDIF.
+  ENDIF.
+ENDFORM.                    "F_HELP_MIC
+
+*&---------------------------------------------------------------------*
+*&      Form  F_HELP_KUNNR
+*&---------------------------------------------------------------------*
+*       text
+*----------------------------------------------------------------------*
+*      -->ROW        text
+*      -->VALUE      text
+*----------------------------------------------------------------------*
+FORM F_HELP_KUNNR USING ROW VALUE.
+  DATA: IT_RETURN TYPE STANDARD TABLE OF DDSHRETVAL WITH HEADER LINE.
+
+  CALL FUNCTION 'F4IF_FIELD_VALUE_REQUEST'
+    EXPORTING
+      TABNAME    = 'KNA1'
+      FIELDNAME  = 'KUNNR'
+    TABLES
+      RETURN_TAB = IT_RETURN[].
+
+  IF SY-SUBRC = 0.
+    READ TABLE IT_RETURN INDEX 1.
+    IF SY-SUBRC EQ 0.
+      READ TABLE ITAB INDEX ROW.
+      IF SY-SUBRC EQ 0.
+        ITAB-KUNNR = IT_RETURN-FIELDVAL.
+        SELECT SINGLE NAME1 INTO ITAB-NAME1
+          FROM KNA1
+          WHERE KUNNR EQ ITAB-KUNNR.
+        MODIFY ITAB INDEX ROW.
+      ENDIF.
+    ENDIF.
+  ENDIF.
+ENDFORM.                    "F_HELP_KUNNR
+
+*&---------------------------------------------------------------------*
+*&      Form  F_HELP_KUNNR_SEL
+*&---------------------------------------------------------------------*
+FORM F_HELP_KUNNR_SEL.
+  DATA: IT_RETURN TYPE STANDARD TABLE OF DDSHRETVAL WITH HEADER LINE.
+
+  CALL FUNCTION 'F4IF_FIELD_VALUE_REQUEST'
+    EXPORTING
+      TABNAME     = 'KNA1'
+      FIELDNAME   = 'KUNNR'
+      DYNPPROG    = SY-REPID
+      DYNPNR      = SY-DYNNR
+      DYNPROFIELD = 'P_KUNNR-LOW'
+    TABLES
+      RETURN_TAB  = IT_RETURN[].
+ENDFORM.                    "F_HELP_KUNNR_SEL
+
+*&---------------------------------------------------------------------*
+*&      Form  F_HELP_METHOD
+*&---------------------------------------------------------------------*
+*       text
+*----------------------------------------------------------------------*
+*      -->ROW        text
+*      -->VALUE      text
+*----------------------------------------------------------------------*
+FORM F_HELP_METHOD USING ROW VALUE.
+  PERFORM F_HELP USING 'Method Help List' '' 'METHOD'.
+ENDFORM.                    "F_HELP_METHOD
+
+*&---------------------------------------------------------------------*
+*&      Form  F_HELP_UOM
+*&---------------------------------------------------------------------*
+FORM F_HELP_UOM USING ROW VALUE.
+  PERFORM F_HELP USING 'UOM Help List' '' 'UOM'.
+ENDFORM.                    "F_HELP_UOM
+
+
+*&---------------------------------------------------------------------*
+*&      Form  F_HELP_MAPPING_SEL
+*&---------------------------------------------------------------------*
+FORM F_HELP_MAPPING_SEL.
+  DATA: BEGIN OF LT_MAP OCCURS 0,
+          MAPPING TYPE ZMAP_COA-MAPPING,
+        END OF LT_MAP.
+
+  LT_MAP-MAPPING = 'JR Base Film'.   APPEND LT_MAP.
+  LT_MAP-MAPPING = 'JR Converting'.  APPEND LT_MAP.
+  LT_MAP-MAPPING = 'SR Base Film'.   APPEND LT_MAP.
+  LT_MAP-MAPPING = 'SR Converting'.  APPEND LT_MAP.
+
+  CALL FUNCTION 'F4IF_INT_TABLE_VALUE_REQUEST'
+    EXPORTING
+      RETFIELD     = 'MAPPING'
+      WINDOW_TITLE = 'Mapping Help List'
+      VALUE_ORG    = 'S'
+      DYNPPROG     = SY-REPID
+      DYNPNR       = SY-DYNNR
+      DYNPROFIELD  = 'P_MAP-LOW'
+    TABLES
+      VALUE_TAB    = LT_MAP
+    EXCEPTIONS
+      OTHERS       = 1.
+ENDFORM.                    "F_HELP_MAPPING_SEL
+
+*&---------------------------------------------------------------------*
+*&      Form  DOWNLOAD_TEMPLATE
+*&---------------------------------------------------------------------*
+FORM DOWNLOAD_TEMPLATE.
+  DATA: V_ERROR  TYPE CHAR128,
+        LV_TCODE TYPE TCODE.
+
+  " 01/12/2026: file template tetap ZQM001.xlsx walau dibuka dari
+  " ZQM001A (nama file di server tidak berubah)
+  LV_TCODE = 'ZQM001'.
+
+  CALL FUNCTION 'ZBC_DOWNLOAD_TEMPLATE'
+    EXPORTING
+      TCODE  = LV_TCODE
+      FORMAT = 'xlsx'
+    IMPORTING
+      ERROR  = V_ERROR.
+
+  IF V_ERROR IS NOT INITIAL.
+    MESSAGE V_ERROR TYPE 'S' DISPLAY LIKE 'E'.
+  ENDIF.
+ENDFORM.                    " DOWNLOAD_TEMPLATE
+
+*======================================================================*
+* MODE BARU (3 panel, gaya ZQM001B) - FORM
+*======================================================================*
+
+*&---------------------------------------------------------------------*
+*&      Form  NV_MAIN
+*&---------------------------------------------------------------------*
+FORM NV_MAIN.
+  DATA LV_ANS TYPE C LENGTH 1.
+
+  T9000 = 'Mapping COA per Material'.
+  PERFORM NV_LOCK.
+  PERFORM NV_LOAD.
+
+  DO.
+    CALL SELECTION-SCREEN 9000.
+    PERFORM NV_CHECK_GRIDS.
+    IF GV_NV_DIRTY <> 'X' OR GV_NV_RO = 'X'.
+      EXIT.
+    ENDIF.
+    CLEAR LV_ANS.
+    CALL FUNCTION 'POPUP_TO_CONFIRM'
+      EXPORTING
+        TITLEBAR              = 'Perubahan belum disimpan'
+        TEXT_QUESTION         = 'Simpan perubahan sebelum keluar?'
+        TEXT_BUTTON_1         = 'Simpan'
+        ICON_BUTTON_1         = 'ICON_SYSTEM_SAVE'
+        TEXT_BUTTON_2         = 'Buang'
+        ICON_BUTTON_2         = 'ICON_DELETE'
+        DEFAULT_BUTTON        = '1'
+        DISPLAY_CANCEL_BUTTON = 'X'
+      IMPORTING
+        ANSWER                = LV_ANS
+      EXCEPTIONS
+        OTHERS                = 1.
+    CASE LV_ANS.
+      WHEN '1'.
+        PERFORM NV_SAVE.
+        IF GV_NV_DIRTY <> 'X'.
+          EXIT.
+        ENDIF.
+      WHEN '2'.
+        EXIT.
+      WHEN OTHERS.
+        " kembali ke layar maintenance
+    ENDCASE.
+  ENDDO.
+
+  PERFORM NV_FREE.
+  PERFORM NV_UNLOCK.
+ENDFORM.                    "NV_MAIN
+
+*&---------------------------------------------------------------------*
+*&      Form  NV_LOCK / NV_UNLOCK
+*&---------------------------------------------------------------------*
+FORM NV_LOCK.
+  CLEAR: GV_NV_RO, GV_NV_LOCKED, GV_NV_LOCKBY.
+  CALL FUNCTION 'ENQUEUE_E_TABLE'
+    EXPORTING
+      MODE_RSTABLE   = 'E'
+      TABNAME        = 'ZMAP_COA'
+    EXCEPTIONS
+      FOREIGN_LOCK   = 1
+      SYSTEM_FAILURE = 2
+      OTHERS         = 3.
+  IF SY-SUBRC <> 0.
+    GV_NV_RO     = 'X'.
+    GV_NV_LOCKBY = SY-MSGV1.
+    RETURN.
+  ENDIF.
+  GV_NV_LOCKED = 'X'.
+ENDFORM.                    "NV_LOCK
+
+FORM NV_UNLOCK.
+  IF GV_NV_LOCKED <> 'X'.
+    RETURN.
+  ENDIF.
+  CALL FUNCTION 'DEQUEUE_E_TABLE'
+    EXPORTING
+      MODE_RSTABLE = 'E'
+      TABNAME      = 'ZMAP_COA'.
+  CLEAR GV_NV_LOCKED.
+ENDFORM.                    "NV_UNLOCK
+
+*&---------------------------------------------------------------------*
+*&      Form  NV_LOAD
+*&---------------------------------------------------------------------*
+FORM NV_LOAD.
+  DATA: LT_DB  TYPE STANDARD TABLE OF ZMAP_COA,
+        LS_DB  TYPE ZMAP_COA,
+        LS_A   TYPE TY_NV_ALL,
+        LS_M   TYPE TY_NV_MAT.
+
+  SELECT * FROM ZMAP_COA INTO TABLE LT_DB
+    WHERE MATNR IN S_NMAT.
+
+  REFRESH: GT_NV_ALL, GT_NV_MAT.
+  CLEAR GV_NV_ROWID.
+  LOOP AT LT_DB INTO LS_DB.
+    CLEAR LS_A.
+    MOVE-CORRESPONDING LS_DB TO LS_A.
+    ADD 1 TO GV_NV_ROWID.
+    LS_A-ROWID = GV_NV_ROWID.
+    IF LS_A-KUNNR IS INITIAL.
+      LS_A-PANEL = 'I'.
+    ELSE.
+      LS_A-PANEL = 'K'.
+    ENDIF.
+    APPEND LS_A TO GT_NV_ALL.
+  ENDLOOP.
+
+  PERFORM NV_FILL_NAME1.
+
+  LOOP AT GT_NV_ALL INTO LS_A.
+    READ TABLE GT_NV_MAT TRANSPORTING NO FIELDS
+      WITH KEY MATNR = LS_A-MATNR.
+    IF SY-SUBRC <> 0.
+      CLEAR LS_M.
+      LS_M-MATNR = LS_A-MATNR.
+      APPEND LS_M TO GT_NV_MAT.
+    ENDIF.
+  ENDLOOP.
+  PERFORM NV_FILL_MAKTX.
+  SORT GT_NV_MAT BY MATNR.
+
+  READ TABLE GT_NV_MAT TRANSPORTING NO FIELDS
+    WITH KEY MATNR = GV_NV_MAT.
+  IF SY-SUBRC <> 0.
+    CLEAR GV_NV_MAT.
+    READ TABLE GT_NV_MAT INTO LS_M INDEX 1.
+    IF SY-SUBRC = 0.
+      GV_NV_MAT = LS_M-MATNR.
+    ENDIF.
+  ENDIF.
+
+  CLEAR GV_NV_DIRTY.
+  PERFORM NV_REFRESH_MAT.
+  PERFORM NV_REFRESH_VIEWS.
+ENDFORM.                    "NV_LOAD
+
+*&---------------------------------------------------------------------*
+*&      Form  NV_FILL_NAME1
+*&---------------------------------------------------------------------*
+FORM NV_FILL_NAME1.
+  TYPES: BEGIN OF LTY_K,
+           KUNNR TYPE KNA1-KUNNR,
+           NAME1 TYPE KNA1-NAME1,
+         END OF LTY_K.
+  DATA: LT_KEY TYPE STANDARD TABLE OF LTY_K,
+        LT_K   TYPE SORTED TABLE OF LTY_K WITH UNIQUE KEY KUNNR,
+        LS_K   TYPE LTY_K.
+  FIELD-SYMBOLS <A> TYPE TY_NV_ALL.
+
+  LOOP AT GT_NV_ALL ASSIGNING <A> WHERE KUNNR IS NOT INITIAL.
+    LS_K-KUNNR = <A>-KUNNR.
+    APPEND LS_K TO LT_KEY.
+  ENDLOOP.
+  IF LT_KEY IS INITIAL.
+    RETURN.
+  ENDIF.
+  SORT LT_KEY BY KUNNR.
+  DELETE ADJACENT DUPLICATES FROM LT_KEY COMPARING KUNNR.
+  SELECT KUNNR NAME1 FROM KNA1 INTO TABLE LT_K
+    FOR ALL ENTRIES IN LT_KEY
+    WHERE KUNNR = LT_KEY-KUNNR.
+  LOOP AT GT_NV_ALL ASSIGNING <A> WHERE KUNNR IS NOT INITIAL.
+    READ TABLE LT_K INTO LS_K WITH TABLE KEY KUNNR = <A>-KUNNR.
+    IF SY-SUBRC = 0.
+      <A>-NAME1 = LS_K-NAME1.
+    ENDIF.
+  ENDLOOP.
+ENDFORM.                    "NV_FILL_NAME1
+
+*&---------------------------------------------------------------------*
+*&      Form  NV_FILL_MAKTX
+*&---------------------------------------------------------------------*
+FORM NV_FILL_MAKTX.
+  TYPES: BEGIN OF LTY_T,
+           MATNR TYPE MAKT-MATNR,
+           MAKTX TYPE MAKT-MAKTX,
+         END OF LTY_T.
+  DATA: LT_T TYPE SORTED TABLE OF LTY_T WITH UNIQUE KEY MATNR,
+        LS_T TYPE LTY_T.
+  FIELD-SYMBOLS <M> TYPE TY_NV_MAT.
+
+  IF GT_NV_MAT IS INITIAL.
+    RETURN.
+  ENDIF.
+  SELECT MATNR MAKTX FROM MAKT INTO TABLE LT_T
+    FOR ALL ENTRIES IN GT_NV_MAT
+    WHERE MATNR = GT_NV_MAT-MATNR
+      AND SPRAS = SY-LANGU.
+  LOOP AT GT_NV_MAT ASSIGNING <M> WHERE MAKTX IS INITIAL.
+    READ TABLE LT_T INTO LS_T WITH TABLE KEY MATNR = <M>-MATNR.
+    IF SY-SUBRC = 0.
+      <M>-MAKTX = LS_T-MAKTX.
+    ENDIF.
+  ENDLOOP.
+ENDFORM.                    "NV_FILL_MAKTX
+
+*&---------------------------------------------------------------------*
+*&      Form  NV_REFRESH_MAT : hitung jumlah & warna panel material
+*&---------------------------------------------------------------------*
+FORM NV_REFRESH_MAT.
+  DATA LS_STBL TYPE LVC_S_STBL.
+  FIELD-SYMBOLS: <M> TYPE TY_NV_MAT,
+                 <A> TYPE TY_NV_ALL.
+
+  LOOP AT GT_NV_MAT ASSIGNING <M>.
+    CLEAR: <M>-N_MIC, <M>-N_CST, <M>-N_DEL, <M>-N_CHG, <M>-INFO,
+           <M>-ROWCOLOR.
+    LOOP AT GT_NV_ALL ASSIGNING <A> WHERE MATNR = <M>-MATNR.
+      IF <A>-DELETION = 'X'.
+        ADD 1 TO <M>-N_DEL.
+      ELSEIF <A>-PANEL = 'K'.
+        ADD 1 TO <M>-N_CST.
+      ELSE.
+        ADD 1 TO <M>-N_MIC.
+      ENDIF.
+      IF <A>-STAT <> SPACE.
+        ADD 1 TO <M>-N_CHG.
+      ENDIF.
+    ENDLOOP.
+    IF <M>-N_CHG > 0.
+      <M>-INFO = 'Belum disimpan'.
+      <M>-ROWCOLOR = 'C300'.
+    ENDIF.
+    IF <M>-MATNR = GV_NV_MAT.
+      <M>-ROWCOLOR = 'C510'.
+    ENDIF.
+  ENDLOOP.
+
+  IF GO_NV_GRID_M IS BOUND.
+    LS_STBL-ROW = 'X'.
+    LS_STBL-COL = 'X'.
+    GO_NV_GRID_M->REFRESH_TABLE_DISPLAY( IS_STABLE = LS_STBL ).
+  ENDIF.
+ENDFORM.                    "NV_REFRESH_MAT
+
+*&---------------------------------------------------------------------*
+*&      Form  NV_BUILD_VIEWS : isi panel MIC & customer dari GT_NV_ALL
+*&---------------------------------------------------------------------*
+FORM NV_BUILD_VIEWS.
+  DATA: LS_V   TYPE TY_NV_V,
+        LS_STY TYPE LVC_S_STYL.
+  FIELD-SYMBOLS <A> TYPE TY_NV_ALL.
+
+  REFRESH: GT_NV_MIC, GT_NV_CST.
+  LOOP AT GT_NV_ALL ASSIGNING <A> WHERE MATNR = GV_NV_MAT.
+    CLEAR LS_V.
+    MOVE-CORRESPONDING <A> TO LS_V.
+    IF <A>-ERR = 'X'.
+      LS_V-ROWCOLOR = 'C610'.
+    ELSEIF <A>-DELETION = 'X'.
+      LS_V-ROWCOLOR = 'C600'.
+    ELSEIF <A>-STAT <> SPACE.
+      LS_V-ROWCOLOR = 'C300'.
+    ENDIF.
+*   Key (Customer, MIC) hanya bisa diisi di baris baru
+    IF <A>-STAT <> 'N'.
+      LS_STY-FIELDNAME = 'KUNNR'.
+      LS_STY-STYLE     = CL_GUI_ALV_GRID=>MC_STYLE_DISABLED.
+      INSERT LS_STY INTO TABLE LS_V-CELLSTYLE.
+      LS_STY-FIELDNAME = 'MIC'.
+      INSERT LS_STY INTO TABLE LS_V-CELLSTYLE.
+    ENDIF.
+    IF <A>-PANEL = 'K'.
+      APPEND LS_V TO GT_NV_CST.
+    ELSE.
+      APPEND LS_V TO GT_NV_MIC.
+    ENDIF.
+  ENDLOOP.
+  SORT GT_NV_MIC BY SEQ_NO MIC.
+  SORT GT_NV_CST BY KUNNR SEQ_NO MIC.
+ENDFORM.                    "NV_BUILD_VIEWS
+
+*&---------------------------------------------------------------------*
+*&      Form  NV_REFRESH_VIEWS
+*&---------------------------------------------------------------------*
+FORM NV_REFRESH_VIEWS.
+  DATA: LS_STBL TYPE LVC_S_STBL,
+        LS_V    TYPE TY_NV_V,
+        LT_ROW  TYPE LVC_T_ROW,
+        LS_ROW  TYPE LVC_S_ROW.
+
+  PERFORM NV_BUILD_VIEWS.
+  IF GO_NV_GRID_I IS NOT BOUND.
+    RETURN.
+  ENDIF.
+  LS_STBL-ROW = 'X'.
+  LS_STBL-COL = 'X'.
+  GO_NV_GRID_I->REFRESH_TABLE_DISPLAY( IS_STABLE = LS_STBL ).
+  GO_NV_GRID_K->REFRESH_TABLE_DISPLAY( IS_STABLE = LS_STBL ).
+
+  IF GV_NV_SELID IS NOT INITIAL.
+    READ TABLE GT_NV_MIC INTO LS_V WITH KEY ROWID = GV_NV_SELID.
+    IF SY-SUBRC = 0.
+      LS_ROW-INDEX = SY-TABIX.
+      APPEND LS_ROW TO LT_ROW.
+      GO_NV_GRID_I->SET_SELECTED_ROWS( IT_INDEX_ROWS = LT_ROW ).
+      GO_NV_GRID_I->SET_CURRENT_CELL_VIA_ID( IS_ROW_ID = LS_ROW ).
+    ENDIF.
+    CLEAR GV_NV_SELID.
+  ENDIF.
+  PERFORM NV_SET_TITLES.
+ENDFORM.                    "NV_REFRESH_VIEWS
+
+*&---------------------------------------------------------------------*
+*&      Form  NV_SET_TITLES
+*&---------------------------------------------------------------------*
+FORM NV_SET_TITLES.
+  DATA: LV_T   TYPE LVC_TITLE,
+        LV_MAT TYPE C LENGTH 40,
+        LV_N   TYPE C LENGTH 10,
+        LV_D   TYPE C LENGTH 10,
+        LS_V   TYPE TY_NV_V,
+        LV_ACT TYPE I,
+        LV_DEL TYPE I.
+
+  IF GO_NV_GRID_I IS NOT BOUND.
+    RETURN.
+  ENDIF.
+  PERFORM NV_MAT_OUT USING GV_NV_MAT CHANGING LV_MAT.
+
+  LV_ACT = 0. LV_DEL = 0.
+  LOOP AT GT_NV_MIC INTO LS_V.
+    IF LS_V-DELETION = 'X'. ADD 1 TO LV_DEL. ELSE. ADD 1 TO LV_ACT. ENDIF.
+  ENDLOOP.
+  WRITE LV_ACT TO LV_N LEFT-JUSTIFIED.
+  WRITE LV_DEL TO LV_D LEFT-JUSTIFIED.
+  CONCATENATE 'MIC' LV_MAT '-' LV_N 'aktif,' LV_D
+              'ditandai hapus (umum, semua customer)'
+    INTO LV_T SEPARATED BY SPACE.
+  GO_NV_GRID_I->SET_GRIDTITLE( LV_T ).
+
+  LV_ACT = 0.
+  LOOP AT GT_NV_CST INTO LS_V WHERE DELETION <> 'X'.
+    ADD 1 TO LV_ACT.
+  ENDLOOP.
+  WRITE LV_ACT TO LV_N LEFT-JUSTIFIED.
+  CONCATENATE 'Customer khusus' LV_MAT '-' LV_N
+              'baris (menimpa mapping umum per MIC)'
+    INTO LV_T SEPARATED BY SPACE.
+  GO_NV_GRID_K->SET_GRIDTITLE( LV_T ).
+
+  LV_ACT = LINES( GT_NV_MAT ).
+  WRITE LV_ACT TO LV_N LEFT-JUSTIFIED.
+  CONCATENATE 'Material (' LV_N ')' INTO LV_T SEPARATED BY SPACE.
+  GO_NV_GRID_M->SET_GRIDTITLE( LV_T ).
+ENDFORM.                    "NV_SET_TITLES
+
+*&---------------------------------------------------------------------*
+*&      Form  NV_MAT_OUT
+*&---------------------------------------------------------------------*
+FORM NV_MAT_OUT USING PV_MAT TYPE ZMAP_COA-MATNR
+                CHANGING CV_OUT TYPE C.
+  CLEAR CV_OUT.
+  CALL FUNCTION 'CONVERSION_EXIT_MATN1_OUTPUT'
+    EXPORTING
+      INPUT  = PV_MAT
+    IMPORTING
+      OUTPUT = CV_OUT
+    EXCEPTIONS
+      OTHERS = 1.
+  IF SY-SUBRC <> 0.
+    CV_OUT = PV_MAT.
+  ENDIF.
+ENDFORM.                    "NV_MAT_OUT
+
+*&---------------------------------------------------------------------*
+*&      Form  NV_CHECK_GRIDS : ambil input grid lalu salin ke GT_NV_ALL
+*&---------------------------------------------------------------------*
+FORM NV_CHECK_GRIDS.
+  IF GO_NV_GRID_I IS BOUND.
+    GO_NV_GRID_I->CHECK_CHANGED_DATA( ).
+  ENDIF.
+  IF GO_NV_GRID_K IS BOUND.
+    GO_NV_GRID_K->CHECK_CHANGED_DATA( ).
+  ENDIF.
+  PERFORM NV_SYNC_VIEWS.
+ENDFORM.                    "NV_CHECK_GRIDS
+
+*&---------------------------------------------------------------------*
+*&      Form  NV_SYNC_VIEWS
+*&---------------------------------------------------------------------*
+FORM NV_SYNC_VIEWS.
+  DATA LS_V TYPE TY_NV_V.
+  LOOP AT GT_NV_MIC INTO LS_V.
+    PERFORM NV_SYNC_ROW USING LS_V.
+  ENDLOOP.
+  LOOP AT GT_NV_CST INTO LS_V.
+    PERFORM NV_SYNC_ROW USING LS_V.
+  ENDLOOP.
+ENDFORM.                    "NV_SYNC_VIEWS
+
+*&---------------------------------------------------------------------*
+*&      Form  NV_SYNC_ROW
+*&---------------------------------------------------------------------*
+FORM NV_SYNC_ROW USING PS_V TYPE TY_NV_V.
+  FIELD-SYMBOLS <A> TYPE TY_NV_ALL.
+
+  READ TABLE GT_NV_ALL ASSIGNING <A> WITH KEY ROWID = PS_V-ROWID.
+  IF SY-SUBRC <> 0.
+    RETURN.
+  ENDIF.
+  IF <A>-SEQ_NO      = PS_V-SEQ_NO
+     AND <A>-MIC_DESC    = PS_V-MIC_DESC
+     AND <A>-LOWER_LIMIT = PS_V-LOWER_LIMIT
+     AND <A>-UPPER_LIMIT = PS_V-UPPER_LIMIT
+     AND <A>-UOM         = PS_V-UOM
+     AND <A>-METHOD      = PS_V-METHOD
+     AND <A>-MAPPING     = PS_V-MAPPING
+     AND <A>-MIC         = PS_V-MIC
+     AND <A>-KUNNR       = PS_V-KUNNR.
+    RETURN.
+  ENDIF.
+  <A>-SEQ_NO      = PS_V-SEQ_NO.
+  <A>-MIC_DESC    = PS_V-MIC_DESC.
+  <A>-LOWER_LIMIT = PS_V-LOWER_LIMIT.
+  <A>-UPPER_LIMIT = PS_V-UPPER_LIMIT.
+  <A>-UOM         = PS_V-UOM.
+  <A>-METHOD      = PS_V-METHOD.
+  <A>-MAPPING     = PS_V-MAPPING.
+  IF <A>-STAT = 'N'.
+    <A>-MIC   = PS_V-MIC.
+    <A>-KUNNR = PS_V-KUNNR.
+  ELSE.
+    <A>-STAT = 'U'.
+  ENDIF.
+  CLEAR: <A>-ERR, <A>-REMARK.
+  GV_NV_DIRTY = 'X'.
+ENDFORM.                    "NV_SYNC_ROW
+
+*&---------------------------------------------------------------------*
+*&      Form  NV_PICK_MAT
+*&---------------------------------------------------------------------*
+FORM NV_PICK_MAT USING PV_IDX.
+  DATA LS_M TYPE TY_NV_MAT.
+  PERFORM NV_CHECK_GRIDS.
+  READ TABLE GT_NV_MAT INTO LS_M INDEX PV_IDX.
+  IF SY-SUBRC <> 0.
+    RETURN.
+  ENDIF.
+  GV_NV_MAT = LS_M-MATNR.
+  PERFORM NV_REFRESH_MAT.
+  PERFORM NV_REFRESH_VIEWS.
+ENDFORM.                    "NV_PICK_MAT
+
+*&---------------------------------------------------------------------*
+*&      Form  NV_UCOMM : tombol toolbar ketiga grid
+*&---------------------------------------------------------------------*
+FORM NV_UCOMM USING PV_UCOMM TYPE SY-UCOMM.
+  PERFORM NV_CHECK_GRIDS.
+  CASE PV_UCOMM.
+    WHEN 'M_ADD'. PERFORM NV_MAT_ADD USING SPACE.
+    WHEN 'M_CPY'. PERFORM NV_MAT_ADD USING 'X'.
+    WHEN 'M_DEL'. PERFORM NV_MAT_DEL.
+    WHEN 'I_ADD'. PERFORM NV_MIC_ADD.
+    WHEN 'I_UP'.  PERFORM NV_MOVE USING -1.
+    WHEN 'I_DN'.  PERFORM NV_MOVE USING 1.
+    WHEN 'I_DEL'. PERFORM NV_ROW_DEL USING GO_NV_GRID_I GT_NV_MIC 'X'.
+    WHEN 'I_UND'. PERFORM NV_ROW_DEL USING GO_NV_GRID_I GT_NV_MIC SPACE.
+    WHEN 'K_ADD'. PERFORM NV_CST_ADD.
+    WHEN 'K_DEL'. PERFORM NV_ROW_DEL USING GO_NV_GRID_K GT_NV_CST 'X'.
+    WHEN 'K_UND'. PERFORM NV_ROW_DEL USING GO_NV_GRID_K GT_NV_CST SPACE.
+  ENDCASE.
+  PERFORM NV_REFRESH_MAT.
+  PERFORM NV_REFRESH_VIEWS.
+ENDFORM.                    "NV_UCOMM
+
+*&---------------------------------------------------------------------*
+*&      Form  NV_GET_SEL : ROWID baris terpilih di grid
+*&---------------------------------------------------------------------*
+FORM NV_GET_SEL USING PO_GRID TYPE REF TO CL_GUI_ALV_GRID
+                      PT_VIEW TYPE TY_NV_T_V
+                CHANGING PT_ID TYPE TY_NV_T_ID.
+  DATA: LT_ROW     TYPE LVC_T_ROW,
+        LS_ROW     TYPE LVC_S_ROW,
+        LS_V       TYPE TY_NV_V,
+        LV_CUR_ROW TYPE I.
+
+  REFRESH PT_ID.
+  PO_GRID->GET_SELECTED_ROWS( IMPORTING ET_INDEX_ROWS = LT_ROW ).
+  IF LT_ROW IS INITIAL.
+    PO_GRID->GET_CURRENT_CELL( IMPORTING E_ROW = LV_CUR_ROW ).
+    IF LV_CUR_ROW > 0.
+      CLEAR LS_ROW.
+      LS_ROW-INDEX = LV_CUR_ROW.
+      APPEND LS_ROW TO LT_ROW.
+    ENDIF.
+  ENDIF.
+  LOOP AT LT_ROW INTO LS_ROW WHERE ROWTYPE IS INITIAL.
+    READ TABLE PT_VIEW INTO LS_V INDEX LS_ROW-INDEX.
+    IF SY-SUBRC = 0.
+      APPEND LS_V-ROWID TO PT_ID.
+    ENDIF.
+  ENDLOOP.
+  IF PT_ID IS INITIAL.
+    MESSAGE 'Pilih baris dulu' TYPE 'S' DISPLAY LIKE 'W'.
+  ENDIF.
+ENDFORM.                    "NV_GET_SEL
+
+*&---------------------------------------------------------------------*
+*&      Form  NV_MAT_ADD : material baru / copy MIC dari material terpilih
+*&---------------------------------------------------------------------*
+FORM NV_MAT_ADD USING PV_COPY TYPE C.
+  DATA: LT_FLD  TYPE STANDARD TABLE OF SVAL,
+        LS_FLD  TYPE SVAL,
+        LV_RC   TYPE C LENGTH 1,
+        LV_MAT  TYPE ZMAP_COA-MATNR,
+        LV_CHK  TYPE MARA-MATNR,
+        LV_TTL  TYPE C LENGTH 60,
+        LV_OUT  TYPE C LENGTH 40,
+        LS_M    TYPE TY_NV_MAT,
+        LS_A    TYPE TY_NV_ALL,
+        LT_NEW  TYPE STANDARD TABLE OF TY_NV_ALL,
+        LT_DB   TYPE STANDARD TABLE OF ZMAP_COA,
+        LS_DB   TYPE ZMAP_COA.
+
+  IF PV_COPY = 'X'.
+    IF GV_NV_MAT IS INITIAL.
+      MESSAGE 'Pilih material sumber dulu' TYPE 'S' DISPLAY LIKE 'W'.
+      RETURN.
+    ENDIF.
+    PERFORM NV_MAT_OUT USING GV_NV_MAT CHANGING LV_OUT.
+    CONCATENATE 'Copy MIC dari' LV_OUT 'ke material'
+      INTO LV_TTL SEPARATED BY SPACE.
+  ELSE.
+    LV_TTL = 'Material baru'.
+  ENDIF.
+
+  LS_FLD-TABNAME   = 'MARA'.
+  LS_FLD-FIELDNAME = 'MATNR'.
+  LS_FLD-FIELD_OBL = 'X'.
+  APPEND LS_FLD TO LT_FLD.
+  CALL FUNCTION 'POPUP_GET_VALUES'
+    EXPORTING
+      POPUP_TITLE     = LV_TTL
+    IMPORTING
+      RETURNCODE      = LV_RC
+    TABLES
+      FIELDS          = LT_FLD
+    EXCEPTIONS
+      ERROR_IN_FIELDS = 1
+      OTHERS          = 2.
+  IF SY-SUBRC <> 0 OR LV_RC = 'A'.
+    RETURN.
+  ENDIF.
+  READ TABLE LT_FLD INTO LS_FLD INDEX 1.
+  CALL FUNCTION 'CONVERSION_EXIT_MATN1_INPUT'
+    EXPORTING
+      INPUT        = LS_FLD-VALUE
+    IMPORTING
+      OUTPUT       = LV_MAT
+    EXCEPTIONS
+      LENGTH_ERROR = 1
+      OTHERS       = 2.
+  SELECT SINGLE MATNR INTO LV_CHK FROM MARA WHERE MATNR = LV_MAT.
+  IF SY-SUBRC <> 0.
+    MESSAGE 'Material tidak ditemukan di MARA' TYPE 'S' DISPLAY LIKE 'E'.
+    RETURN.
+  ENDIF.
+
+* Material sudah ada (di layar atau di DB tapi tersaring filter)
+  READ TABLE GT_NV_MAT TRANSPORTING NO FIELDS WITH KEY MATNR = LV_MAT.
+  IF SY-SUBRC <> 0.
+    SELECT * FROM ZMAP_COA INTO TABLE LT_DB WHERE MATNR = LV_MAT.
+    LOOP AT LT_DB INTO LS_DB.
+      CLEAR LS_A.
+      MOVE-CORRESPONDING LS_DB TO LS_A.
+      ADD 1 TO GV_NV_ROWID.
+      LS_A-ROWID = GV_NV_ROWID.
+      IF LS_A-KUNNR IS INITIAL.
+        LS_A-PANEL = 'I'.
+      ELSE.
+        LS_A-PANEL = 'K'.
+      ENDIF.
+      APPEND LS_A TO GT_NV_ALL.
+    ENDLOOP.
+    IF LT_DB IS NOT INITIAL.
+      PERFORM NV_FILL_NAME1.
+    ENDIF.
+    CLEAR LS_M.
+    LS_M-MATNR = LV_MAT.
+    APPEND LS_M TO GT_NV_MAT.
+    PERFORM NV_FILL_MAKTX.
+    SORT GT_NV_MAT BY MATNR.
+  ENDIF.
+
+  IF PV_COPY = 'X'.
+    READ TABLE GT_NV_ALL TRANSPORTING NO FIELDS
+      WITH KEY MATNR = LV_MAT.
+    IF SY-SUBRC = 0.
+      GV_NV_MAT = LV_MAT.
+      MESSAGE 'Material tujuan sudah punya mapping, copy dibatalkan'
+        TYPE 'S' DISPLAY LIKE 'E'.
+      RETURN.
+    ENDIF.
+    LOOP AT GT_NV_ALL INTO LS_A
+      WHERE MATNR = GV_NV_MAT AND DELETION <> 'X'.
+      LS_A-MATNR = LV_MAT.
+      ADD 1 TO GV_NV_ROWID.
+      LS_A-ROWID = GV_NV_ROWID.
+      LS_A-STAT  = 'N'.
+      CLEAR: LS_A-CPUDT, LS_A-CPUTM, LS_A-USNAM, LS_A-TERM1,
+             LS_A-AEDAT, LS_A-PSOTM, LS_A-AENAM, LS_A-TERM2,
+             LS_A-ERR, LS_A-REMARK.
+      APPEND LS_A TO LT_NEW.
+    ENDLOOP.
+    APPEND LINES OF LT_NEW TO GT_NV_ALL.
+    IF LT_NEW IS NOT INITIAL.
+      GV_NV_DIRTY = 'X'.
+    ENDIF.
+  ENDIF.
+  GV_NV_MAT = LV_MAT.
+ENDFORM.                    "NV_MAT_ADD
+
+*&---------------------------------------------------------------------*
+*&      Form  NV_MAT_DEL : tandai hapus semua baris material terpilih
+*&---------------------------------------------------------------------*
+FORM NV_MAT_DEL.
+  DATA: LV_ANS TYPE C LENGTH 1,
+        LV_OUT TYPE C LENGTH 40,
+        LV_Q   TYPE C LENGTH 200.
+  FIELD-SYMBOLS <A> TYPE TY_NV_ALL.
+
+  IF GV_NV_MAT IS INITIAL.
+    RETURN.
+  ENDIF.
+  PERFORM NV_MAT_OUT USING GV_NV_MAT CHANGING LV_OUT.
+  CONCATENATE 'Tandai hapus semua MIC & customer khusus material'
+              LV_OUT '? (berlaku setelah Simpan)'
+    INTO LV_Q SEPARATED BY SPACE.
+  CALL FUNCTION 'POPUP_TO_CONFIRM'
+    EXPORTING
+      TITLEBAR              = 'Hapus material'
+      TEXT_QUESTION         = LV_Q
+      TEXT_BUTTON_1         = 'Hapus'
+      TEXT_BUTTON_2         = 'Batal'
+      DEFAULT_BUTTON        = '2'
+      DISPLAY_CANCEL_BUTTON = SPACE
+    IMPORTING
+      ANSWER                = LV_ANS
+    EXCEPTIONS
+      OTHERS                = 1.
+  IF LV_ANS <> '1'.
+    RETURN.
+  ENDIF.
+  DELETE GT_NV_ALL WHERE MATNR = GV_NV_MAT AND STAT = 'N'.
+  LOOP AT GT_NV_ALL ASSIGNING <A>
+    WHERE MATNR = GV_NV_MAT AND DELETION <> 'X'.
+    <A>-DELETION = 'X'.
+    <A>-STAT     = 'U'.
+  ENDLOOP.
+  GV_NV_DIRTY = 'X'.
+ENDFORM.                    "NV_MAT_DEL
+
+*&---------------------------------------------------------------------*
+*&      Form  NV_ROW_ADD : baris kosong di panel MIC (I) / customer (K)
+*&---------------------------------------------------------------------*
+FORM NV_ROW_ADD USING PV_PANEL TYPE C.
+  DATA: LS_A   TYPE TY_NV_ALL,
+        LV_MAX TYPE ZMAP_COA-SEQ_NO.
+  FIELD-SYMBOLS <A> TYPE TY_NV_ALL.
+
+  IF GV_NV_MAT IS INITIAL.
+    MESSAGE 'Pilih atau buat material dulu' TYPE 'S' DISPLAY LIKE 'W'.
+    RETURN.
+  ENDIF.
+  CLEAR LS_A.
+  LS_A-MATNR = GV_NV_MAT.
+  LS_A-PANEL = PV_PANEL.
+  LS_A-STAT  = 'N'.
+  ADD 1 TO GV_NV_ROWID.
+  LS_A-ROWID = GV_NV_ROWID.
+  IF PV_PANEL = 'I'.
+    LV_MAX = 0.
+    LOOP AT GT_NV_ALL ASSIGNING <A>
+      WHERE MATNR = GV_NV_MAT AND PANEL = 'I'.
+      IF <A>-SEQ_NO > LV_MAX.
+        LV_MAX = <A>-SEQ_NO.
+      ENDIF.
+    ENDLOOP.
+    LS_A-SEQ_NO = LV_MAX + 1.
+  ENDIF.
+  APPEND LS_A TO GT_NV_ALL.
+  GV_NV_DIRTY = 'X'.
+ENDFORM.                    "NV_ROW_ADD
+
+*&---------------------------------------------------------------------*
+*&      Form  NV_MIC_ADD : popup pilih MIC QPMK valid (gaya ZQM001B)
+*&---------------------------------------------------------------------*
+FORM NV_MIC_ADD.
+  DATA: LT_QPMK  TYPE STANDARD TABLE OF TY_NV_PICK_QPMK,
+        LS_QPMK  TYPE TY_NV_PICK_QPMK,
+        LT_SEL   TYPE STANDARD TABLE OF TY_NV_PICK_QPMK,
+        LT_FC    TYPE LVC_T_FCAT,
+        LS_FC    TYPE LVC_S_FCAT,
+        LV_OK    TYPE C LENGTH 1,
+        LV_MAT   TYPE C LENGTH 40,
+        LV_TITLE TYPE LVC_TITLE,
+        LV_MAX   TYPE ZMAP_COA-SEQ_NO,
+        LS_A     TYPE TY_NV_ALL,
+        LV_ADD   TYPE I,
+        LV_N     TYPE C LENGTH 10,
+        LV_MSG   TYPE C LENGTH 120.
+  FIELD-SYMBOLS <A> TYPE TY_NV_ALL.
+
+  IF GV_NV_MAT IS INITIAL.
+    MESSAGE 'Pilih atau buat material dulu' TYPE 'S' DISPLAY LIKE 'W'.
+    RETURN.
+  ENDIF.
+
+  SELECT DISTINCT Q~MKMNR T~KURZTEXT Q~ZAEHLER
+    FROM QPMK AS Q
+    INNER JOIN MARC AS M ON M~WERKS = Q~ZAEHLER
+    LEFT OUTER JOIN QPMT AS T
+      ON T~ZAEHLER = Q~ZAEHLER
+     AND T~MKMNR   = Q~MKMNR
+     AND T~VERSION = Q~VERSION
+     AND T~SPRACHE = SY-LANGU
+    INTO CORRESPONDING FIELDS OF TABLE LT_QPMK
+    WHERE Q~LOEKZ = '2'
+      AND M~MATNR = GV_NV_MAT.
+  SORT LT_QPMK BY MKMNR ZAEHLER.
+  DELETE ADJACENT DUPLICATES FROM LT_QPMK COMPARING MKMNR.
+
+  LOOP AT GT_NV_ALL ASSIGNING <A>
+    WHERE MATNR = GV_NV_MAT AND PANEL = 'I'.
+    DELETE LT_QPMK WHERE MKMNR = <A>-MIC.
+  ENDLOOP.
+
+  IF LT_QPMK IS INITIAL.
+    MESSAGE 'Semua MIC valid untuk material ini sudah ada (atau belum ada di QPMK)'
+      TYPE 'S' DISPLAY LIKE 'W'.
+    RETURN.
+  ENDIF.
+
+  DEFINE _NV_PFQ.
+    CLEAR LS_FC.
+    LS_FC-FIELDNAME = &1.
+    LS_FC-COLTEXT   = &2.
+    LS_FC-OUTPUTLEN = &3.
+    APPEND LS_FC TO LT_FC.
+  END-OF-DEFINITION.
+
+  REFRESH LT_FC.
+  _NV_PFQ 'SEL'      'Pilih'          5.
+  _NV_PFQ 'MKMNR'    'MIC'           10.
+  _NV_PFQ 'KURZTEXT' 'Deskripsi MIC' 40.
+  _NV_PFQ 'ZAEHLER'  'Plant'          6.
+
+  PERFORM NV_MAT_OUT USING GV_NV_MAT CHANGING LV_MAT.
+  CONCATENATE 'Pilih MIC untuk material' LV_MAT
+    INTO LV_TITLE SEPARATED BY SPACE.
+  PERFORM NV_POPUP_GRID_PICK USING LV_TITLE LT_FC
+                             CHANGING LT_QPMK LV_OK.
+  IF LV_OK IS INITIAL.
+    RETURN.
+  ENDIF.
+
+  LOOP AT LT_QPMK INTO LS_QPMK WHERE SEL = 'X'.
+    APPEND LS_QPMK TO LT_SEL.
+  ENDLOOP.
+  IF LT_SEL IS INITIAL.
+    MESSAGE 'Tidak ada MIC yang dicentang' TYPE 'S' DISPLAY LIKE 'W'.
+    RETURN.
+  ENDIF.
+
+  LV_MAX = 0.
+  LOOP AT GT_NV_ALL ASSIGNING <A>
+    WHERE MATNR = GV_NV_MAT AND PANEL = 'I'.
+    IF <A>-SEQ_NO > LV_MAX.
+      LV_MAX = <A>-SEQ_NO.
+    ENDIF.
+  ENDLOOP.
+
+  LOOP AT LT_SEL INTO LS_QPMK.
+    LV_MAX = LV_MAX + 1.
+    CLEAR LS_A.
+    LS_A-MATNR    = GV_NV_MAT.
+    LS_A-PANEL    = 'I'.
+    LS_A-STAT     = 'N'.
+    ADD 1 TO GV_NV_ROWID.
+    LS_A-ROWID    = GV_NV_ROWID.
+    LS_A-SEQ_NO   = LV_MAX.
+    LS_A-MIC      = LS_QPMK-MKMNR.
+    LS_A-MIC_DESC = LS_QPMK-KURZTEXT.
+    APPEND LS_A TO GT_NV_ALL.
+    GV_NV_SELID = LS_A-ROWID.
+    ADD 1 TO LV_ADD.
+  ENDLOOP.
+
+  IF LV_ADD > 0.
+    GV_NV_DIRTY = 'X'.
+    WRITE LV_ADD TO LV_N LEFT-JUSTIFIED.
+    CONCATENATE LV_N 'MIC ditambah. Lengkapi Limit/UoM/Method/Mapping lalu klik Simpan.'
+      INTO LV_MSG SEPARATED BY SPACE.
+    MESSAGE LV_MSG TYPE 'S'.
+  ENDIF.
+ENDFORM.                    "NV_MIC_ADD
+
+*&---------------------------------------------------------------------*
+*&      Form  NV_CST_ADD : popup pilih customer & MIC (gaya ZQM001B)
+*&---------------------------------------------------------------------*
+FORM NV_CST_ADD.
+  DATA: LT_KNA1     TYPE STANDARD TABLE OF TY_NV_PICK_CST,
+        LS_KNA1     TYPE TY_NV_PICK_CST,
+        LT_CST_PICK TYPE STANDARD TABLE OF TY_NV_PICK_CST,
+        LT_MIC_PICK TYPE STANDARD TABLE OF TY_NV_PICK_MIC,
+        LS_MIC_PICK TYPE TY_NV_PICK_MIC,
+        LT_SEL_MIC  TYPE STANDARD TABLE OF TY_NV_PICK_MIC,
+        LT_FC       TYPE LVC_T_FCAT,
+        LS_FC       TYPE LVC_S_FCAT,
+        LV_OK       TYPE C LENGTH 1,
+        LV_MAT      TYPE C LENGTH 40,
+        LV_TITLE    TYPE LVC_TITLE,
+        LS_A        TYPE TY_NV_ALL,
+        LV_ADD      TYPE I,
+        LV_SKIP     TYPE I,
+        LV_N1       TYPE C LENGTH 10,
+        LV_N2       TYPE C LENGTH 10,
+        LV_MSG      TYPE C LENGTH 120.
+  FIELD-SYMBOLS <A> TYPE TY_NV_ALL.
+
+  IF GV_NV_MAT IS INITIAL.
+    MESSAGE 'Pilih atau buat material dulu' TYPE 'S' DISPLAY LIKE 'W'.
+    RETURN.
+  ENDIF.
+
+  SELECT KUNNR NAME1 STRAS ORT01 LAND1
+    FROM KNA1
+    INTO CORRESPONDING FIELDS OF TABLE LT_KNA1
+    WHERE LOEVM = SPACE.
+  SORT LT_KNA1 BY NAME1 KUNNR.
+  IF LT_KNA1 IS INITIAL.
+    MESSAGE 'Tidak ada data customer aktif di KNA1' TYPE 'S'
+      DISPLAY LIKE 'W'.
+    RETURN.
+  ENDIF.
+
+  DEFINE _NV_PFC.
+    CLEAR LS_FC.
+    LS_FC-FIELDNAME = &1.
+    LS_FC-COLTEXT   = &2.
+    LS_FC-OUTPUTLEN = &3.
+    APPEND LS_FC TO LT_FC.
+  END-OF-DEFINITION.
+
+  REFRESH LT_FC.
+  _NV_PFC 'SEL'   'Pilih'     5.
+  _NV_PFC 'KUNNR' 'Customer' 11.
+  _NV_PFC 'NAME1' 'Nama'     35.
+  _NV_PFC 'STRAS' 'Alamat'   35.
+  _NV_PFC 'ORT01' 'Kota'     20.
+  _NV_PFC 'LAND1' 'Negara'    6.
+
+  PERFORM NV_MAT_OUT USING GV_NV_MAT CHANGING LV_MAT.
+  CONCATENATE 'Pilih customer untuk mapping khusus' LV_MAT
+    INTO LV_TITLE SEPARATED BY SPACE.
+  PERFORM NV_POPUP_GRID_PICK USING LV_TITLE LT_FC
+                             CHANGING LT_KNA1 LV_OK.
+  IF LV_OK IS INITIAL.
+    RETURN.
+  ENDIF.
+
+  LOOP AT LT_KNA1 INTO LS_KNA1 WHERE SEL = 'X'.
+    APPEND LS_KNA1 TO LT_CST_PICK.
+  ENDLOOP.
+  IF LT_CST_PICK IS INITIAL.
+    MESSAGE 'Tidak ada customer yang dicentang' TYPE 'S'
+      DISPLAY LIKE 'W'.
+    RETURN.
+  ENDIF.
+
+* Kumpulkan MIC umum aktif milik material GV_NV_MAT
+  REFRESH LT_MIC_PICK.
+  LOOP AT GT_NV_ALL ASSIGNING <A>
+    WHERE MATNR = GV_NV_MAT AND PANEL = 'I' AND DELETION <> 'X'.
+    CLEAR LS_MIC_PICK.
+    MOVE-CORRESPONDING <A> TO LS_MIC_PICK.
+    APPEND LS_MIC_PICK TO LT_MIC_PICK.
+  ENDLOOP.
+  SORT LT_MIC_PICK BY SEQ_NO MIC.
+
+  IF LT_MIC_PICK IS NOT INITIAL.
+    REFRESH LT_FC.
+    _NV_PFC 'SEL'         'Pilih'          5.
+    _NV_PFC 'SEQ_NO'      'Urut'           4.
+    _NV_PFC 'MIC'         'MIC'           10.
+    _NV_PFC 'MIC_DESC'    'Deskripsi MIC' 30.
+    _NV_PFC 'LOWER_LIMIT' 'Lower'         10.
+    _NV_PFC 'UPPER_LIMIT' 'Upper'         10.
+    _NV_PFC 'UOM'         'UoM'           10.
+    _NV_PFC 'METHOD'      'Method'        16.
+    _NV_PFC 'MAPPING'     'Mapping'       14.
+
+    CONCATENATE 'Pilih MIC yang dioverride untuk customer ('
+                LV_MAT ')'
+      INTO LV_TITLE SEPARATED BY SPACE.
+    PERFORM NV_POPUP_GRID_PICK USING LV_TITLE LT_FC
+                               CHANGING LT_MIC_PICK LV_OK.
+    IF LV_OK IS INITIAL.
+      RETURN.
+    ENDIF.
+    LOOP AT LT_MIC_PICK INTO LS_MIC_PICK WHERE SEL = 'X'.
+      APPEND LS_MIC_PICK TO LT_SEL_MIC.
+    ENDLOOP.
+    IF LT_SEL_MIC IS INITIAL.
+      MESSAGE 'Tidak ada MIC yang dicentang' TYPE 'S'
+        DISPLAY LIKE 'W'.
+      RETURN.
+    ENDIF.
+
+    LOOP AT LT_CST_PICK INTO LS_KNA1.
+      LOOP AT LT_SEL_MIC INTO LS_MIC_PICK.
+        READ TABLE GT_NV_ALL TRANSPORTING NO FIELDS
+          WITH KEY MATNR = GV_NV_MAT
+                   MIC   = LS_MIC_PICK-MIC
+                   KUNNR = LS_KNA1-KUNNR.
+        IF SY-SUBRC = 0.
+          ADD 1 TO LV_SKIP.
+          CONTINUE.
+        ENDIF.
+        CLEAR LS_A.
+        LS_A-MATNR       = GV_NV_MAT.
+        LS_A-PANEL       = 'K'.
+        LS_A-STAT        = 'N'.
+        ADD 1 TO GV_NV_ROWID.
+        LS_A-ROWID       = GV_NV_ROWID.
+        LS_A-KUNNR       = LS_KNA1-KUNNR.
+        LS_A-NAME1       = LS_KNA1-NAME1.
+        LS_A-MIC         = LS_MIC_PICK-MIC.
+        LS_A-SEQ_NO      = LS_MIC_PICK-SEQ_NO.
+        LS_A-MIC_DESC    = LS_MIC_PICK-MIC_DESC.
+        LS_A-LOWER_LIMIT = LS_MIC_PICK-LOWER_LIMIT.
+        LS_A-UPPER_LIMIT = LS_MIC_PICK-UPPER_LIMIT.
+        LS_A-UOM         = LS_MIC_PICK-UOM.
+        LS_A-METHOD      = LS_MIC_PICK-METHOD.
+        LS_A-MAPPING     = LS_MIC_PICK-MAPPING.
+        APPEND LS_A TO GT_NV_ALL.
+        ADD 1 TO LV_ADD.
+      ENDLOOP.
+    ENDLOOP.
+  ELSE.
+    LOOP AT LT_CST_PICK INTO LS_KNA1.
+      CLEAR LS_A.
+      LS_A-MATNR = GV_NV_MAT.
+      LS_A-PANEL = 'K'.
+      LS_A-STAT  = 'N'.
+      ADD 1 TO GV_NV_ROWID.
+      LS_A-ROWID = GV_NV_ROWID.
+      LS_A-KUNNR = LS_KNA1-KUNNR.
+      LS_A-NAME1 = LS_KNA1-NAME1.
+      APPEND LS_A TO GT_NV_ALL.
+      ADD 1 TO LV_ADD.
+    ENDLOOP.
+  ENDIF.
+
+  IF LV_ADD > 0.
+    GV_NV_DIRTY = 'X'.
+  ENDIF.
+  WRITE LV_ADD  TO LV_N1 LEFT-JUSTIFIED.
+  WRITE LV_SKIP TO LV_N2 LEFT-JUSTIFIED.
+  IF LV_SKIP > 0.
+    CONCATENATE LV_N1 'baris customer ditambah,' LV_N2
+                'dilewati (sudah ada).'
+      INTO LV_MSG SEPARATED BY SPACE.
+  ELSE.
+    CONCATENATE LV_N1 'baris customer ditambah. Cek lalu klik Simpan.'
+      INTO LV_MSG SEPARATED BY SPACE.
+  ENDIF.
+  MESSAGE LV_MSG TYPE 'S'.
+ENDFORM.                    "NV_CST_ADD
+
+*&---------------------------------------------------------------------*
+*&      Form  NV_POPUP_GRID_PICK : popup ALV Grid checkbox SEL (gaya ZQM001B)
+*&---------------------------------------------------------------------*
+FORM NV_POPUP_GRID_PICK USING    PV_TITLE TYPE LVC_TITLE
+                                 PT_FC    TYPE LVC_T_FCAT
+                        CHANGING PT_DATA  TYPE STANDARD TABLE
+                                 PV_OK    TYPE C.
+  DATA: LT_FC   TYPE LVC_T_FCAT,
+        LS_LAYO TYPE LVC_S_LAYO,
+        LS_GLAY TYPE LVC_S_GLAY,
+        LS_EXIT TYPE SLIS_EXIT_BY_USER.
+  FIELD-SYMBOLS <FC> TYPE LVC_S_FCAT.
+
+  CLEAR PV_OK.
+  LT_FC = PT_FC.
+  LOOP AT LT_FC ASSIGNING <FC>.
+    IF <FC>-FIELDNAME = 'SEL'.
+      <FC>-CHECKBOX = 'X'.
+      <FC>-EDIT     = 'X'.
+    ENDIF.
+  ENDLOOP.
+  LS_LAYO-ZEBRA      = 'X'.
+  LS_LAYO-GRID_TITLE = PV_TITLE.
+  LS_LAYO-NO_ROWMARK = 'X'.
+  LS_LAYO-CWIDTH_OPT = 'X'.
+  LS_GLAY-EDT_CLL_CB = 'X'.
+
+  CALL FUNCTION 'REUSE_ALV_GRID_DISPLAY_LVC'
+    EXPORTING
+      I_CALLBACK_PROGRAM     = SY-REPID
+      I_GRID_TITLE           = PV_TITLE
+      I_GRID_SETTINGS        = LS_GLAY
+      IS_LAYOUT_LVC          = LS_LAYO
+      IT_FIELDCAT_LVC        = LT_FC
+      I_SCREEN_START_COLUMN  = 2
+      I_SCREEN_START_LINE    = 2
+      I_SCREEN_END_COLUMN    = 150
+      I_SCREEN_END_LINE      = 30
+    IMPORTING
+      ES_EXIT_CAUSED_BY_USER = LS_EXIT
+    TABLES
+      T_OUTTAB               = PT_DATA
+    EXCEPTIONS
+      OTHERS                 = 1.
+  IF SY-SUBRC <> 0.
+    RETURN.
+  ENDIF.
+  IF LS_EXIT-CANCEL = 'X' OR LS_EXIT-EXIT = 'X' OR LS_EXIT-BACK = 'X'.
+    RETURN.
+  ENDIF.
+  PV_OK = 'X'.
+ENDFORM.                    "NV_POPUP_GRID_PICK
+
+*&---------------------------------------------------------------------*
+*&      Form  NV_ROW_DEL : PV_DEL = X tandai hapus, SPACE = undelete
+*&---------------------------------------------------------------------*
+FORM NV_ROW_DEL USING PO_GRID TYPE REF TO CL_GUI_ALV_GRID
+                      PT_VIEW TYPE TY_NV_T_V
+                      PV_DEL  TYPE C.
+  DATA: LT_ID TYPE TY_NV_T_ID,
+        LV_ID TYPE I.
+  FIELD-SYMBOLS <A> TYPE TY_NV_ALL.
+
+  PERFORM NV_GET_SEL USING PO_GRID PT_VIEW CHANGING LT_ID.
+  LOOP AT LT_ID INTO LV_ID.
+    READ TABLE GT_NV_ALL ASSIGNING <A> WITH KEY ROWID = LV_ID.
+    IF SY-SUBRC <> 0.
+      CONTINUE.
+    ENDIF.
+    IF PV_DEL = 'X'.
+      IF <A>-STAT = 'N'.
+        DELETE GT_NV_ALL WHERE ROWID = LV_ID.
+      ELSEIF <A>-DELETION <> 'X'.
+        <A>-DELETION = 'X'.
+        <A>-STAT     = 'U'.
+      ENDIF.
+    ELSEIF <A>-DELETION = 'X'.
+      CLEAR <A>-DELETION.
+      <A>-STAT = 'U'.
+    ENDIF.
+    GV_NV_DIRTY = 'X'.
+  ENDLOOP.
+ENDFORM.                    "NV_ROW_DEL
+
+*&---------------------------------------------------------------------*
+*&      Form  NV_MOVE : geser urutan (SEQ_NO) MIC umum
+*&---------------------------------------------------------------------*
+FORM NV_MOVE USING PV_DIR TYPE I.
+  DATA: LT_ID   TYPE TY_NV_T_ID,
+        LT_ORD  TYPE TY_NV_T_ID,
+        LV_ID   TYPE I,
+        LV_NB   TYPE I,
+        LV_POS  TYPE I,
+        LV_NPOS TYPE I,
+        LV_SEQ  TYPE ZMAP_COA-SEQ_NO,
+        LV_I    TYPE I,
+        LS_V    TYPE TY_NV_V.
+  FIELD-SYMBOLS: <A> TYPE TY_NV_ALL,
+                 <B> TYPE TY_NV_ALL.
+
+  PERFORM NV_GET_SEL USING GO_NV_GRID_I GT_NV_MIC CHANGING LT_ID.
+  IF LINES( LT_ID ) <> 1.
+    IF LT_ID IS NOT INITIAL.
+      MESSAGE 'Pilih satu baris saja untuk digeser' TYPE 'S'
+        DISPLAY LIKE 'W'.
+    ENDIF.
+    RETURN.
+  ENDIF.
+  READ TABLE LT_ID INTO LV_ID INDEX 1.
+
+* Urutan tampil MIC aktif (yang ditandai hapus tidak ikut)
+  LOOP AT GT_NV_MIC INTO LS_V WHERE DELETION <> 'X'.
+    APPEND LS_V-ROWID TO LT_ORD.
+    IF LS_V-ROWID = LV_ID.
+      LV_POS = LINES( LT_ORD ).
+    ENDIF.
+  ENDLOOP.
+  IF LV_POS = 0.
+    RETURN.
+  ENDIF.
+  LV_NPOS = LV_POS + PV_DIR.
+  IF LV_NPOS < 1 OR LV_NPOS > LINES( LT_ORD ).
+    RETURN.
+  ENDIF.
+  READ TABLE LT_ORD INTO LV_NB INDEX LV_NPOS.
+
+  READ TABLE GT_NV_ALL ASSIGNING <A> WITH KEY ROWID = LV_ID.
+  READ TABLE GT_NV_ALL ASSIGNING <B> WITH KEY ROWID = LV_NB.
+  IF <A>-SEQ_NO <> <B>-SEQ_NO.
+*   Tukar nilai urutan dua baris
+    LV_SEQ      = <A>-SEQ_NO.
+    <A>-SEQ_NO  = <B>-SEQ_NO.
+    <B>-SEQ_NO  = LV_SEQ.
+    IF <A>-STAT = SPACE. <A>-STAT = 'U'. ENDIF.
+    IF <B>-STAT = SPACE. <B>-STAT = 'U'. ENDIF.
+  ELSE.
+*   Urutan kembar: nomori ulang 1..n sesuai urutan baru
+    DELETE LT_ORD INDEX LV_POS.
+    INSERT LV_ID INTO LT_ORD INDEX LV_NPOS.
+    LOOP AT LT_ORD INTO LV_NB.
+      LV_I = SY-TABIX.
+      READ TABLE GT_NV_ALL ASSIGNING <B> WITH KEY ROWID = LV_NB.
+      IF <B>-SEQ_NO <> LV_I.
+        <B>-SEQ_NO = LV_I.
+        IF <B>-STAT = SPACE. <B>-STAT = 'U'. ENDIF.
+      ENDIF.
+    ENDLOOP.
+  ENDIF.
+  GV_NV_SELID = LV_ID.
+  GV_NV_DIRTY = 'X'.
+ENDFORM.                    "NV_MOVE
+
+*&---------------------------------------------------------------------*
+*&      Form  NV_VALIDATE : aturan sama dengan mode lama
+*&---------------------------------------------------------------------*
+FORM NV_VALIDATE CHANGING PS_A TYPE TY_NV_ALL.
+  DATA: LV_MATNR TYPE MARA-MATNR,
+        LV_KUNNR TYPE KNA1-KUNNR,
+        LV_MIC   TYPE QPMK-MKMNR,
+        LV_DEL   TYPE ZMAP_COA-DELETION.
+
+  CLEAR: PS_A-ERR, PS_A-REMARK.
+  PERFORM NORMALIZE_UOM CHANGING PS_A-UOM.
+
+  IF PS_A-STAT = 'N'.
+    SELECT SINGLE MATNR INTO LV_MATNR FROM MARA
+      WHERE MATNR = PS_A-MATNR.
+    IF SY-SUBRC <> 0.
+      PS_A-ERR = 'X'.
+      CONCATENATE 'Material:' PS_A-MATNR 'is not valid/found!'
+        INTO PS_A-REMARK SEPARATED BY SPACE.
+      RETURN.
+    ENDIF.
+
+    IF PS_A-MIC IS NOT INITIAL.
+      SELECT SINGLE Q~MKMNR INTO LV_MIC
+        FROM QPMK AS Q INNER JOIN MARC AS M ON M~WERKS EQ Q~ZAEHLER
+        WHERE Q~MKMNR EQ PS_A-MIC
+          AND Q~LOEKZ EQ '2'
+          AND M~MATNR EQ PS_A-MATNR.
+      IF SY-SUBRC <> 0.
+        PS_A-ERR = 'X'.
+        CONCATENATE 'MIC:' PS_A-MIC 'is not valid in master data!'
+          INTO PS_A-REMARK SEPARATED BY SPACE.
+        RETURN.
+      ENDIF.
+    ENDIF.
+
+    IF PS_A-PANEL = 'K'.
+      IF PS_A-KUNNR IS INITIAL.
+        PS_A-ERR = 'X'.
+        PS_A-REMARK = 'Isi Customer untuk mapping khusus customer'.
+        RETURN.
+      ENDIF.
+      CALL FUNCTION 'CONVERSION_EXIT_ALPHA_INPUT'
+        EXPORTING
+          INPUT  = PS_A-KUNNR
+        IMPORTING
+          OUTPUT = PS_A-KUNNR.
+      SELECT SINGLE KUNNR NAME1 INTO (LV_KUNNR, PS_A-NAME1)
+        FROM KNA1 WHERE KUNNR = PS_A-KUNNR.
+      IF SY-SUBRC <> 0.
+        PS_A-ERR = 'X'.
+        CONCATENATE 'Customer Number:' PS_A-KUNNR 'is not valid/found!'
+          INTO PS_A-REMARK SEPARATED BY SPACE.
+        RETURN.
+      ENDIF.
+    ENDIF.
+
+    SELECT SINGLE DELETION INTO LV_DEL FROM ZMAP_COA
+      WHERE MATNR = PS_A-MATNR
+        AND MIC   = PS_A-MIC
+        AND KUNNR = PS_A-KUNNR.
+    IF SY-SUBRC = 0.
+      PS_A-ERR = 'X'.
+      IF LV_DEL = 'X'.
+        PS_A-REMARK = 'Sudah ada di ZMAP_COA tapi ditandai hapus, pakai Undelete'.
+      ELSE.
+        PS_A-REMARK = 'Sudah ada di ZMAP_COA (Material + MIC + Customer)'.
+      ENDIF.
+      RETURN.
+    ENDIF.
+  ENDIF.
+
+  IF PS_A-MAPPING IS INITIAL.
+    PS_A-ERR = 'X'.
+    PS_A-REMARK = 'Please fill the mapping value...!'.
+    RETURN.
+  ENDIF.
+  CONDENSE PS_A-MAPPING.
+  IF PS_A-MAPPING <> 'JR Base Film'
+     AND PS_A-MAPPING <> 'JR Converting'
+     AND PS_A-MAPPING <> 'SR Base Film'
+     AND PS_A-MAPPING <> 'SR Converting'.
+    PS_A-ERR = 'X'.
+    PS_A-REMARK = 'Mapping wajib: JR Base Film / JR Converting / SR Base Film / SR Converting'.
+    RETURN.
+  ENDIF.
+
+  CONDENSE: PS_A-LOWER_LIMIT, PS_A-UPPER_LIMIT.
+  IF PS_A-LOWER_LIMIT IS NOT INITIAL
+     AND ( NOT ( PS_A-LOWER_LIMIT CO '0123456789., ' )
+           OR NOT ( PS_A-LOWER_LIMIT CA '0123456789' ) ).
+    PS_A-ERR = 'X'.
+    PS_A-REMARK = 'Lower Limit hanya boleh berisi angka, koma, atau titik!'.
+    RETURN.
+  ENDIF.
+  IF PS_A-UPPER_LIMIT IS NOT INITIAL
+     AND ( NOT ( PS_A-UPPER_LIMIT CO '0123456789., ' )
+           OR NOT ( PS_A-UPPER_LIMIT CA '0123456789' ) ).
+    PS_A-ERR = 'X'.
+    PS_A-REMARK = 'Upper Limit hanya boleh berisi angka, koma, atau titik!'.
+    RETURN.
+  ENDIF.
+ENDFORM.                    "NV_VALIDATE
+
+*&---------------------------------------------------------------------*
+*&      Form  NV_SAVE : validasi semua, lalu tulis sekaligus (all or nothing)
+*&---------------------------------------------------------------------*
+FORM NV_SAVE.
+  DATA: LV_ERR  TYPE I,
+        LV_CNT  TYPE I,
+        LV_N    TYPE C LENGTH 10,
+        LV_MSG  TYPE C LENGTH 100,
+        LV_TERM TYPE ZMAP_COA-TERM1,
+        LS_DB   TYPE ZMAP_COA.
+  FIELD-SYMBOLS: <A> TYPE TY_NV_ALL,
+                 <B> TYPE TY_NV_ALL.
+
+  IF GV_NV_RO = 'X'.
+    RETURN.
+  ENDIF.
+  PERFORM NV_CHECK_GRIDS.
+  IF GV_NV_DIRTY <> 'X'.
+    MESSAGE 'Tidak ada perubahan' TYPE 'S'.
+    RETURN.
+  ENDIF.
+
+* Baris baru yang dibiarkan kosong dibuang (sama seperti mode lama)
+  DELETE GT_NV_ALL WHERE STAT = 'N'
+                     AND MIC IS INITIAL AND MIC_DESC IS INITIAL
+                     AND KUNNR IS INITIAL AND METHOD IS INITIAL
+                     AND UOM IS INITIAL AND MAPPING IS INITIAL
+                     AND LOWER_LIMIT IS INITIAL
+                     AND UPPER_LIMIT IS INITIAL.
+
+  READ TABLE GT_NV_ALL TRANSPORTING NO FIELDS WITH KEY STAT = 'N'.
+  IF SY-SUBRC <> 0.
+    READ TABLE GT_NV_ALL TRANSPORTING NO FIELDS WITH KEY STAT = 'U'.
+    IF SY-SUBRC <> 0.
+      CLEAR GV_NV_DIRTY.
+      PERFORM NV_REFRESH_MAT.
+      PERFORM NV_REFRESH_VIEWS.
+      MESSAGE 'Baris kosong dibersihkan, tidak ada data disimpan' TYPE 'S'.
+      RETURN.
+    ENDIF.
+  ENDIF.
+
+  LOOP AT GT_NV_ALL ASSIGNING <A> WHERE STAT <> SPACE.
+    IF <A>-STAT = 'U' AND <A>-DELETION = 'X'.
+      CLEAR: <A>-ERR, <A>-REMARK.
+      CONTINUE.
+    ENDIF.
+    PERFORM NV_VALIDATE CHANGING <A>.
+    IF <A>-ERR = 'X'.
+      ADD 1 TO LV_ERR.
+    ENDIF.
+  ENDLOOP.
+
+* Key kembar di antara baris baru
+  LOOP AT GT_NV_ALL ASSIGNING <A> WHERE STAT = 'N' AND ERR <> 'X'.
+    LOOP AT GT_NV_ALL ASSIGNING <B>
+      WHERE MATNR = <A>-MATNR AND MIC = <A>-MIC
+        AND KUNNR = <A>-KUNNR AND ROWID <> <A>-ROWID.
+      <A>-ERR = 'X'.
+      <A>-REMARK = 'Kembar: Material + MIC + Customer sudah ada di layar'.
+      ADD 1 TO LV_ERR.
+      EXIT.
+    ENDLOOP.
+  ENDLOOP.
+
+  IF LV_ERR > 0.
+    PERFORM NV_REFRESH_MAT.
+    PERFORM NV_REFRESH_VIEWS.
+    WRITE LV_ERR TO LV_N LEFT-JUSTIFIED.
+    CONCATENATE LV_N 'baris error, belum ada yang disimpan. Lihat kolom Remark'
+                '(material berwarna kuning).'
+      INTO LV_MSG SEPARATED BY SPACE.
+    MESSAGE LV_MSG TYPE 'S' DISPLAY LIKE 'E'.
+    RETURN.
+  ENDIF.
+
+  CALL FUNCTION 'TERMINAL_ID_GET'
+    EXPORTING
+      USERNAME             = SY-UNAME
+    IMPORTING
+      TERMINAL             = LV_TERM
+    EXCEPTIONS
+      MULTIPLE_TERMINAL_ID = 1
+      NO_TERMINAL_FOUND    = 2
+      OTHERS               = 3.
+
+  LOOP AT GT_NV_ALL ASSIGNING <A> WHERE STAT <> SPACE.
+    CLEAR LS_DB.
+    MOVE-CORRESPONDING <A> TO LS_DB.
+    IF <A>-STAT = 'N'.
+      LS_DB-CPUDT = SY-DATUM.
+      LS_DB-CPUTM = SY-UZEIT.
+      LS_DB-USNAM = SY-UNAME.
+      LS_DB-TERM1 = LV_TERM.
+      INSERT ZMAP_COA FROM LS_DB.
+    ELSE.
+      LS_DB-AEDAT = SY-DATUM.
+      LS_DB-PSOTM = SY-UZEIT.
+      LS_DB-AENAM = SY-UNAME.
+      LS_DB-TERM2 = LV_TERM.
+      UPDATE ZMAP_COA FROM LS_DB.
+    ENDIF.
+    IF SY-SUBRC <> 0.
+      ROLLBACK WORK.
+      <A>-ERR = 'X'.
+      <A>-REMARK = 'Gagal tulis ke ZMAP_COA, semua perubahan dibatalkan'.
+      PERFORM NV_REFRESH_MAT.
+      PERFORM NV_REFRESH_VIEWS.
+      MESSAGE 'Gagal simpan, tidak ada data yang berubah' TYPE 'S'
+        DISPLAY LIKE 'E'.
+      RETURN.
+    ENDIF.
+    ADD 1 TO LV_CNT.
+  ENDLOOP.
+
+  COMMIT WORK AND WAIT.
+  PERFORM NV_LOAD.
+  WRITE LV_CNT TO LV_N LEFT-JUSTIFIED.
+  CONCATENATE LV_N 'baris tersimpan ke ZMAP_COA' INTO LV_MSG
+    SEPARATED BY SPACE.
+  MESSAGE LV_MSG TYPE 'S'.
+ENDFORM.                    "NV_SAVE
+
+*&---------------------------------------------------------------------*
+*&      Form  NV_RELOAD
+*&---------------------------------------------------------------------*
+FORM NV_RELOAD.
+  DATA LV_ANS TYPE C LENGTH 1.
+  PERFORM NV_CHECK_GRIDS.
+  IF GV_NV_DIRTY = 'X'.
+    CALL FUNCTION 'POPUP_TO_CONFIRM'
+      EXPORTING
+        TITLEBAR              = 'Muat ulang'
+        TEXT_QUESTION         = 'Perubahan yang belum disimpan akan dibuang. Lanjut?'
+        TEXT_BUTTON_1         = 'Ya'
+        TEXT_BUTTON_2         = 'Tidak'
+        DEFAULT_BUTTON        = '2'
+        DISPLAY_CANCEL_BUTTON = SPACE
+      IMPORTING
+        ANSWER                = LV_ANS
+      EXCEPTIONS
+        OTHERS                = 1.
+    IF LV_ANS <> '1'.
+      RETURN.
+    ENDIF.
+  ENDIF.
+  PERFORM NV_LOAD.
+ENDFORM.                    "NV_RELOAD
+
+*&---------------------------------------------------------------------*
+*&      Form  NV_UPLOAD : file template ZQM001 -> baris baru (belum simpan)
+*&---------------------------------------------------------------------*
+FORM NV_UPLOAD.
+  DATA: LT_FILE  TYPE FILETABLE,
+        LS_FILE  TYPE FILE_TABLE,
+        LV_RC    TYPE I,
+        LV_UACT  TYPE I,
+        LV_FNAME TYPE STRING,
+        LS_A     TYPE TY_NV_ALL,
+        LS_M     TYPE TY_NV_MAT,
+        LV_DEL   TYPE ZMAP_COA-DELETION,
+        LV_ADD   TYPE I,
+        LV_SKIP  TYPE I,
+        LV_N1    TYPE C LENGTH 10,
+        LV_N2    TYPE C LENGTH 10,
+        LV_MSG   TYPE C LENGTH 120,
+        LV_FIRST TYPE ZMAP_COA-MATNR.
+
+  PERFORM NV_CHECK_GRIDS.
+  CL_GUI_FRONTEND_SERVICES=>FILE_OPEN_DIALOG(
+    EXPORTING  WINDOW_TITLE = 'Upload Mapping COA (txt tab-delimited)'
+    CHANGING   FILE_TABLE   = LT_FILE
+               RC           = LV_RC
+               USER_ACTION  = LV_UACT
+    EXCEPTIONS OTHERS       = 1 ).
+  IF SY-SUBRC <> 0
+     OR LV_UACT <> CL_GUI_FRONTEND_SERVICES=>ACTION_OK.
+    RETURN.
+  ENDIF.
+  READ TABLE LT_FILE INTO LS_FILE INDEX 1.
+  IF SY-SUBRC <> 0.
+    RETURN.
+  ENDIF.
+  LV_FNAME = LS_FILE-FILENAME.
+
+  CLEAR IT_UPLOAD[].
+  CALL FUNCTION 'GUI_UPLOAD'
+    EXPORTING
+      FILENAME            = LV_FNAME
+      FILETYPE            = 'ASC'
+      HAS_FIELD_SEPARATOR = 'X'
+    TABLES
+      DATA_TAB            = IT_UPLOAD
+    EXCEPTIONS
+      OTHERS              = 17.
+  IF SY-SUBRC <> 0.
+    MESSAGE 'Error saat membaca file upload!' TYPE 'S' DISPLAY LIKE 'E'.
+    RETURN.
+  ENDIF.
+
+  LOOP AT IT_UPLOAD.
+    IF IT_UPLOAD-MATNR IS INITIAL AND IT_UPLOAD-MIC IS INITIAL.
+      CONTINUE.
+    ENDIF.
+    CLEAR LS_A.
+    CALL FUNCTION 'CONVERSION_EXIT_MATN1_INPUT'
+      EXPORTING
+        INPUT        = IT_UPLOAD-MATNR
+      IMPORTING
+        OUTPUT       = LS_A-MATNR
+      EXCEPTIONS
+        LENGTH_ERROR = 1
+        OTHERS       = 2.
+    LS_A-MIC = IT_UPLOAD-MIC.
+    IF IT_UPLOAD-KUNNR IS NOT INITIAL.
+      CALL FUNCTION 'CONVERSION_EXIT_ALPHA_INPUT'
+        EXPORTING
+          INPUT  = IT_UPLOAD-KUNNR
+        IMPORTING
+          OUTPUT = LS_A-KUNNR.
+    ENDIF.
+
+*   Key sudah ada (di layar / di DB) -> dilewati, sama seperti mode lama
+    READ TABLE GT_NV_ALL TRANSPORTING NO FIELDS
+      WITH KEY MATNR = LS_A-MATNR MIC = LS_A-MIC KUNNR = LS_A-KUNNR.
+    IF SY-SUBRC = 0.
+      ADD 1 TO LV_SKIP.
+      CONTINUE.
+    ENDIF.
+    SELECT SINGLE DELETION INTO LV_DEL FROM ZMAP_COA
+      WHERE MATNR = LS_A-MATNR AND MIC = LS_A-MIC AND KUNNR = LS_A-KUNNR.
+    IF SY-SUBRC = 0.
+      ADD 1 TO LV_SKIP.
+      CONTINUE.
+    ENDIF.
+
+    LS_A-MIC_DESC    = IT_UPLOAD-MIC_DESC.
+    LS_A-LOWER_LIMIT = IT_UPLOAD-LOWER_LIMIT.
+    LS_A-UPPER_LIMIT = IT_UPLOAD-UPPER_LIMIT.
+    LS_A-UOM         = IT_UPLOAD-UOM.
+    PERFORM NORMALIZE_UOM CHANGING LS_A-UOM.
+    LS_A-METHOD      = IT_UPLOAD-METHOD.
+    LS_A-MAPPING     = IT_UPLOAD-MAPPING.
+    LS_A-SEQ_NO      = IT_UPLOAD-SEQ_NO.
+    LS_A-STAT        = 'N'.
+    IF LS_A-KUNNR IS INITIAL.
+      LS_A-PANEL = 'I'.
+    ELSE.
+      LS_A-PANEL = 'K'.
+    ENDIF.
+    ADD 1 TO GV_NV_ROWID.
+    LS_A-ROWID = GV_NV_ROWID.
+    APPEND LS_A TO GT_NV_ALL.
+    ADD 1 TO LV_ADD.
+    IF LV_FIRST IS INITIAL.
+      LV_FIRST = LS_A-MATNR.
+    ENDIF.
+
+    READ TABLE GT_NV_MAT TRANSPORTING NO FIELDS
+      WITH KEY MATNR = LS_A-MATNR.
+    IF SY-SUBRC <> 0.
+      CLEAR LS_M.
+      LS_M-MATNR = LS_A-MATNR.
+      APPEND LS_M TO GT_NV_MAT.
+    ENDIF.
+  ENDLOOP.
+
+  IF LV_ADD > 0.
+    PERFORM NV_FILL_MAKTX.
+    SORT GT_NV_MAT BY MATNR.
+    GV_NV_MAT   = LV_FIRST.
+    GV_NV_DIRTY = 'X'.
+  ENDIF.
+  PERFORM NV_REFRESH_MAT.
+  PERFORM NV_REFRESH_VIEWS.
+
+  WRITE LV_ADD  TO LV_N1 LEFT-JUSTIFIED.
+  WRITE LV_SKIP TO LV_N2 LEFT-JUSTIFIED.
+  CONCATENATE LV_N1 'baris ditambah,' LV_N2
+              'dilewati (sudah ada). Cek lalu klik Simpan.'
+    INTO LV_MSG SEPARATED BY SPACE.
+  MESSAGE LV_MSG TYPE 'S'.
+ENDFORM.                    "NV_UPLOAD
+
+*&---------------------------------------------------------------------*
+*&      Form  NV_PBO_9000
+*&---------------------------------------------------------------------*
+FORM NV_PBO_9000.
+  DATA LT_EXCL TYPE STANDARD TABLE OF SY-UCOMM.
+
+  APPEND 'ONLI' TO LT_EXCL.
+  APPEND 'PRIN' TO LT_EXCL.
+  APPEND 'SPOS' TO LT_EXCL.
+  APPEND 'GET'  TO LT_EXCL.
+  APPEND 'VDEL' TO LT_EXCL.
+  APPEND 'VSHO' TO LT_EXCL.
+  APPEND 'LVUV' TO LT_EXCL.
+  IF GV_NV_RO = 'X'.
+    APPEND 'FC01' TO LT_EXCL.
+    APPEND 'FC03' TO LT_EXCL.
+  ENDIF.
+  CALL FUNCTION 'RS_SET_SELSCREEN_STATUS'
+    EXPORTING
+      P_STATUS  = '%_00'
+      P_PROGRAM = 'RSSYSTDB'
+    TABLES
+      P_EXCLUDE = LT_EXCL.
+
+  IF GV_NV_RO = 'X'.
+    CONCATENATE 'Mode tampilan: ZMAP_COA sedang diedit oleh' GV_NV_LOCKBY
+      INTO NVHINT SEPARATED BY SPACE.
+  ELSE.
+    NVHINT = 'Klik material untuk lihat MIC & customer khusus. Simpan di toolbar atas.'.
+  ENDIF.
+
+  IF GO_NV_DOCK IS INITIAL.
+    PERFORM NV_CREATE_CONTROLS.
+  ENDIF.
+ENDFORM.                    "NV_PBO_9000
+
+*&---------------------------------------------------------------------*
+*&      Form  NV_CREATE_CONTROLS
+*&---------------------------------------------------------------------*
+FORM NV_CREATE_CONTROLS.
+  DATA: LO_C_LEFT  TYPE REF TO CL_GUI_CONTAINER,
+        LO_C_RIGHT TYPE REF TO CL_GUI_CONTAINER,
+        LO_C_TOP   TYPE REF TO CL_GUI_CONTAINER,
+        LO_C_BOT   TYPE REF TO CL_GUI_CONTAINER,
+        LT_FCAT    TYPE LVC_T_FCAT,
+        LS_LAYO    TYPE LVC_S_LAYO,
+        LT_EXCL    TYPE UI_FUNCTIONS,
+        LT_DROP    TYPE LVC_T_DROP,
+        LS_DROP    TYPE LVC_S_DROP.
+
+  CREATE OBJECT GO_NV_DOCK
+    EXPORTING
+      REPID = SY-REPID
+      DYNNR = '9000'
+      SIDE  = CL_GUI_DOCKING_CONTAINER=>DOCK_AT_BOTTOM
+      RATIO = 92
+    EXCEPTIONS
+      OTHERS = 1.
+  IF SY-SUBRC <> 0.
+    MESSAGE 'Container tidak bisa dibuat' TYPE 'E'.
+  ENDIF.
+
+  CREATE OBJECT GO_NV_SPL1
+    EXPORTING
+      PARENT  = GO_NV_DOCK
+      ROWS    = 1
+      COLUMNS = 2.
+  GO_NV_SPL1->SET_COLUMN_WIDTH( ID = 1 WIDTH = 28 ).
+  LO_C_LEFT  = GO_NV_SPL1->GET_CONTAINER( ROW = 1 COLUMN = 1 ).
+  LO_C_RIGHT = GO_NV_SPL1->GET_CONTAINER( ROW = 1 COLUMN = 2 ).
+
+  CREATE OBJECT GO_NV_SPL2
+    EXPORTING
+      PARENT  = LO_C_RIGHT
+      ROWS    = 2
+      COLUMNS = 1.
+  GO_NV_SPL2->SET_ROW_HEIGHT( ID = 1 HEIGHT = 60 ).
+  LO_C_TOP = GO_NV_SPL2->GET_CONTAINER( ROW = 1 COLUMN = 1 ).
+  LO_C_BOT = GO_NV_SPL2->GET_CONTAINER( ROW = 2 COLUMN = 1 ).
+
+  CREATE OBJECT GO_NV_HND.
+  PERFORM NV_TB_EXCL CHANGING LT_EXCL.
+
+  CLEAR LS_DROP.
+  LS_DROP-HANDLE = 1.
+  LS_DROP-VALUE  = 'JR Base Film'.   APPEND LS_DROP TO LT_DROP.
+  LS_DROP-VALUE  = 'JR Converting'.  APPEND LS_DROP TO LT_DROP.
+  LS_DROP-VALUE  = 'SR Base Film'.   APPEND LS_DROP TO LT_DROP.
+  LS_DROP-VALUE  = 'SR Converting'.  APPEND LS_DROP TO LT_DROP.
+
+*-- Grid Material
+  CREATE OBJECT GO_NV_GRID_M EXPORTING I_PARENT = LO_C_LEFT.
+  PERFORM NV_FCAT_MAT CHANGING LT_FCAT.
+  CLEAR LS_LAYO.
+  LS_LAYO-GRID_TITLE = 'Material'.
+  LS_LAYO-INFO_FNAME = 'ROWCOLOR'.
+  LS_LAYO-SEL_MODE   = 'B'.
+  LS_LAYO-NO_ROWMARK = 'X'.
+  SET HANDLER GO_NV_HND->ON_TOOLBAR  FOR GO_NV_GRID_M.
+  SET HANDLER GO_NV_HND->ON_UCOMM    FOR GO_NV_GRID_M.
+  SET HANDLER GO_NV_HND->ON_HOTSPOT  FOR GO_NV_GRID_M.
+  SET HANDLER GO_NV_HND->ON_DBLCLICK FOR GO_NV_GRID_M.
+  GO_NV_GRID_M->SET_TABLE_FOR_FIRST_DISPLAY(
+    EXPORTING IS_LAYOUT            = LS_LAYO
+              IT_TOOLBAR_EXCLUDING = LT_EXCL
+    CHANGING  IT_OUTTAB            = GT_NV_MAT
+              IT_FIELDCATALOG      = LT_FCAT ).
+  GO_NV_GRID_M->SET_TOOLBAR_INTERACTIVE( ).
+
+*-- Grid MIC umum (KUNNR kosong)
+  CREATE OBJECT GO_NV_GRID_I EXPORTING I_PARENT = LO_C_TOP.
+  PERFORM NV_FCAT_ROW USING 'I' CHANGING LT_FCAT.
+  CLEAR LS_LAYO.
+  LS_LAYO-SEL_MODE   = 'A'.
+  LS_LAYO-INFO_FNAME = 'ROWCOLOR'.
+  LS_LAYO-STYLEFNAME = 'CELLSTYLE'.
+  GO_NV_GRID_I->SET_DROP_DOWN_TABLE( IT_DROP_DOWN = LT_DROP ).
+  SET HANDLER GO_NV_HND->ON_TOOLBAR     FOR GO_NV_GRID_I.
+  SET HANDLER GO_NV_HND->ON_UCOMM       FOR GO_NV_GRID_I.
+  SET HANDLER GO_NV_HND->ON_CHANGED_FIN FOR GO_NV_GRID_I.
+  GO_NV_GRID_I->SET_TABLE_FOR_FIRST_DISPLAY(
+    EXPORTING IS_LAYOUT            = LS_LAYO
+              IT_TOOLBAR_EXCLUDING = LT_EXCL
+    CHANGING  IT_OUTTAB            = GT_NV_MIC
+              IT_FIELDCATALOG      = LT_FCAT ).
+  GO_NV_GRID_I->REGISTER_EDIT_EVENT(
+    I_EVENT_ID = CL_GUI_ALV_GRID=>MC_EVT_MODIFIED ).
+  GO_NV_GRID_I->REGISTER_EDIT_EVENT(
+    I_EVENT_ID = CL_GUI_ALV_GRID=>MC_EVT_ENTER ).
+  GO_NV_GRID_I->SET_TOOLBAR_INTERACTIVE( ).
+
+*-- Grid customer khusus (KUNNR terisi)
+  CREATE OBJECT GO_NV_GRID_K EXPORTING I_PARENT = LO_C_BOT.
+  PERFORM NV_FCAT_ROW USING 'K' CHANGING LT_FCAT.
+  GO_NV_GRID_K->SET_DROP_DOWN_TABLE( IT_DROP_DOWN = LT_DROP ).
+  SET HANDLER GO_NV_HND->ON_TOOLBAR     FOR GO_NV_GRID_K.
+  SET HANDLER GO_NV_HND->ON_UCOMM       FOR GO_NV_GRID_K.
+  SET HANDLER GO_NV_HND->ON_CHANGED_FIN FOR GO_NV_GRID_K.
+  GO_NV_GRID_K->SET_TABLE_FOR_FIRST_DISPLAY(
+    EXPORTING IS_LAYOUT            = LS_LAYO
+              IT_TOOLBAR_EXCLUDING = LT_EXCL
+    CHANGING  IT_OUTTAB            = GT_NV_CST
+              IT_FIELDCATALOG      = LT_FCAT ).
+  GO_NV_GRID_K->REGISTER_EDIT_EVENT(
+    I_EVENT_ID = CL_GUI_ALV_GRID=>MC_EVT_MODIFIED ).
+  GO_NV_GRID_K->REGISTER_EDIT_EVENT(
+    I_EVENT_ID = CL_GUI_ALV_GRID=>MC_EVT_ENTER ).
+  GO_NV_GRID_K->SET_TOOLBAR_INTERACTIVE( ).
+
+  IF GV_NV_RO = 'X'.
+    GO_NV_GRID_I->SET_READY_FOR_INPUT( I_READY_FOR_INPUT = 0 ).
+    GO_NV_GRID_K->SET_READY_FOR_INPUT( I_READY_FOR_INPUT = 0 ).
+  ELSE.
+    GO_NV_GRID_I->SET_READY_FOR_INPUT( I_READY_FOR_INPUT = 1 ).
+    GO_NV_GRID_K->SET_READY_FOR_INPUT( I_READY_FOR_INPUT = 1 ).
+  ENDIF.
+
+  PERFORM NV_SET_TITLES.
+ENDFORM.                    "NV_CREATE_CONTROLS
+
+*&---------------------------------------------------------------------*
+*&      Form  NV_TB_EXCL
+*&---------------------------------------------------------------------*
+FORM NV_TB_EXCL CHANGING PT_EXCL TYPE UI_FUNCTIONS.
+  REFRESH PT_EXCL.
+  APPEND CL_GUI_ALV_GRID=>MC_FC_LOC_COPY_ROW      TO PT_EXCL.
+  APPEND CL_GUI_ALV_GRID=>MC_FC_LOC_DELETE_ROW    TO PT_EXCL.
+  APPEND CL_GUI_ALV_GRID=>MC_FC_LOC_APPEND_ROW    TO PT_EXCL.
+  APPEND CL_GUI_ALV_GRID=>MC_FC_LOC_INSERT_ROW    TO PT_EXCL.
+  APPEND CL_GUI_ALV_GRID=>MC_FC_LOC_MOVE_ROW      TO PT_EXCL.
+  APPEND CL_GUI_ALV_GRID=>MC_FC_LOC_COPY          TO PT_EXCL.
+  APPEND CL_GUI_ALV_GRID=>MC_FC_LOC_CUT           TO PT_EXCL.
+  APPEND CL_GUI_ALV_GRID=>MC_FC_LOC_PASTE         TO PT_EXCL.
+  APPEND CL_GUI_ALV_GRID=>MC_FC_LOC_PASTE_NEW_ROW TO PT_EXCL.
+  APPEND CL_GUI_ALV_GRID=>MC_FC_LOC_UNDO          TO PT_EXCL.
+  APPEND CL_GUI_ALV_GRID=>MC_FC_GRAPH             TO PT_EXCL.
+  APPEND CL_GUI_ALV_GRID=>MC_FC_INFO              TO PT_EXCL.
+  APPEND CL_GUI_ALV_GRID=>MC_FC_PRINT             TO PT_EXCL.
+  APPEND CL_GUI_ALV_GRID=>MC_FC_VIEWS             TO PT_EXCL.
+  APPEND CL_GUI_ALV_GRID=>MC_FC_DETAIL            TO PT_EXCL.
+  APPEND CL_GUI_ALV_GRID=>MC_FC_CHECK             TO PT_EXCL.
+  APPEND CL_GUI_ALV_GRID=>MC_FC_REFRESH           TO PT_EXCL.
+  APPEND CL_GUI_ALV_GRID=>MC_FC_SUM               TO PT_EXCL.
+  APPEND CL_GUI_ALV_GRID=>MC_FC_SUBTOT            TO PT_EXCL.
+  APPEND CL_GUI_ALV_GRID=>MC_MB_SUM               TO PT_EXCL.
+  APPEND CL_GUI_ALV_GRID=>MC_MB_SUBTOT            TO PT_EXCL.
+  APPEND CL_GUI_ALV_GRID=>MC_MB_VIEW              TO PT_EXCL.
+  APPEND CL_GUI_ALV_GRID=>MC_MB_VARIANT           TO PT_EXCL.
+  APPEND CL_GUI_ALV_GRID=>MC_FC_SORT              TO PT_EXCL.
+  APPEND CL_GUI_ALV_GRID=>MC_FC_SORT_ASC          TO PT_EXCL.
+  APPEND CL_GUI_ALV_GRID=>MC_FC_SORT_DSC          TO PT_EXCL.
+ENDFORM.                    "NV_TB_EXCL
+
+*&---------------------------------------------------------------------*
+*&      Form  NV_FCAT_MAT
+*&---------------------------------------------------------------------*
+FORM NV_FCAT_MAT CHANGING PT_FCAT TYPE LVC_T_FCAT.
+  DATA LS_FC TYPE LVC_S_FCAT.
+  REFRESH PT_FCAT.
+  DEFINE _NV_FC.
+    CLEAR LS_FC.
+    LS_FC-FIELDNAME = &1.
+    LS_FC-COLTEXT   = &2.
+    LS_FC-SCRTEXT_M = &2.
+    LS_FC-OUTPUTLEN = &3.
+    APPEND LS_FC TO PT_FCAT.
+  END-OF-DEFINITION.
+  _NV_FC 'MATNR' 'Material'     18.
+  _NV_FC 'MAKTX' 'Deskripsi'    20.
+  _NV_FC 'N_MIC' 'MIC'           4.
+  _NV_FC 'N_CST' 'Cust.'         4.
+  _NV_FC 'N_DEL' 'Hapus'         4.
+  _NV_FC 'INFO'  'Keterangan'   14.
+  LOOP AT PT_FCAT INTO LS_FC WHERE FIELDNAME = 'MATNR'.
+    LS_FC-HOTSPOT  = 'X'.
+    LS_FC-CONVEXIT = 'MATN1'.
+    MODIFY PT_FCAT FROM LS_FC.
+  ENDLOOP.
+ENDFORM.                    "NV_FCAT_MAT
+
+*&---------------------------------------------------------------------*
+*&      Form  NV_FCAT_ROW : PV_PANEL I = MIC umum, K = customer khusus
+*&---------------------------------------------------------------------*
+FORM NV_FCAT_ROW USING PV_PANEL TYPE C
+                 CHANGING PT_FCAT TYPE LVC_T_FCAT.
+  DATA LS_FC TYPE LVC_S_FCAT.
+  REFRESH PT_FCAT.
+* &1 field, &2 judul, &3 panjang, &4 edit, &5 ref tabel, &6 ref field
+  DEFINE _NV_FR.
+    CLEAR LS_FC.
+    LS_FC-FIELDNAME = &1.
+    LS_FC-COLTEXT   = &2.
+    LS_FC-SCRTEXT_M = &2.
+    LS_FC-OUTPUTLEN = &3.
+    LS_FC-EDIT      = &4.
+    LS_FC-REF_TABLE = &5.
+    LS_FC-REF_FIELD = &6.
+    LS_FC-LOWERCASE = 'X'.
+    APPEND LS_FC TO PT_FCAT.
+  END-OF-DEFINITION.
+
+  IF PV_PANEL = 'K'.
+    _NV_FR 'KUNNR' 'Customer'  10 'X' 'KNA1' 'KUNNR'.
+    _NV_FR 'NAME1' 'Nama'      25 ' ' ''     ''.
+    _NV_FR 'MIC'   'MIC'        8 'X' 'QPMK' 'MKMNR'.
+    _NV_FR 'SEQ_NO' 'Urut'      4 'X' 'ZMAP_COA' 'SEQ_NO'.
+  ELSE.
+    _NV_FR 'SEQ_NO' 'Urut'      4 'X' 'ZMAP_COA' 'SEQ_NO'.
+    _NV_FR 'MIC'   'MIC'        8 'X' 'QPMK' 'MKMNR'.
+  ENDIF.
+  _NV_FR 'MIC_DESC'    'Deskripsi MIC' 30 'X' 'ZMAP_COA' 'MIC_DESC'.
+  _NV_FR 'LOWER_LIMIT' 'Lower'         10 'X' 'ZMAP_COA' 'LOWER_LIMIT'.
+  _NV_FR 'UPPER_LIMIT' 'Upper'         10 'X' 'ZMAP_COA' 'UPPER_LIMIT'.
+  _NV_FR 'UOM'         'UoM'           10 'X' 'ZMAP_COA' 'UOM'.
+  _NV_FR 'METHOD'      'Method'        16 'X' 'ZMAP_COA' 'METHOD'.
+  _NV_FR 'MAPPING'     'Mapping'       14 'X' 'ZMAP_COA' 'MAPPING'.
+  _NV_FR 'DELETION'    'Del'            3 ' ' ''         ''.
+  _NV_FR 'REMARK'      'Remark'        40 ' ' ''         ''.
+
+  LOOP AT PT_FCAT INTO LS_FC.
+    CASE LS_FC-FIELDNAME.
+      WHEN 'MAPPING'.
+        LS_FC-DRDN_HNDL = 1.
+      WHEN 'SEQ_NO' OR 'DELETION'.
+        LS_FC-JUST = 'C'.
+      WHEN 'KUNNR' OR 'MIC'.
+        CLEAR LS_FC-LOWERCASE.
+    ENDCASE.
+    MODIFY PT_FCAT FROM LS_FC.
+  ENDLOOP.
+ENDFORM.                    "NV_FCAT_ROW
+
+*&---------------------------------------------------------------------*
+*&      Form  NV_FREE
+*&---------------------------------------------------------------------*
+FORM NV_FREE.
+  IF GO_NV_GRID_M IS BOUND. GO_NV_GRID_M->FREE( ). ENDIF.
+  IF GO_NV_GRID_I IS BOUND. GO_NV_GRID_I->FREE( ). ENDIF.
+  IF GO_NV_GRID_K IS BOUND. GO_NV_GRID_K->FREE( ). ENDIF.
+  IF GO_NV_SPL2   IS BOUND. GO_NV_SPL2->FREE( ).   ENDIF.
+  IF GO_NV_SPL1   IS BOUND. GO_NV_SPL1->FREE( ).   ENDIF.
+  IF GO_NV_DOCK   IS BOUND. GO_NV_DOCK->FREE( ).   ENDIF.
+  CLEAR: GO_NV_GRID_M, GO_NV_GRID_I, GO_NV_GRID_K,
+         GO_NV_SPL1, GO_NV_SPL2, GO_NV_DOCK, GO_NV_HND.
+  CL_GUI_CFW=>FLUSH( ).
+ENDFORM.                    "NV_FREE

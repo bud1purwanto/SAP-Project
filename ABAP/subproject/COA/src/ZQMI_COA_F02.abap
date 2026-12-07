@@ -1,5 +1,5 @@
 *&---------------------------------------------------------------------*
-*&  Include           ZQMI_CERTIFICATE_F02
+*&  Include           ZQMI_COA_F02
 *&---------------------------------------------------------------------*
 *&---------------------------------------------------------------------*
 *&      Module  STATUS_0100  OUTPUT
@@ -8,7 +8,7 @@
 *----------------------------------------------------------------------*
 MODULE STATUS_0100 OUTPUT.
   SET PF-STATUS 'PF0100'.
-*  SET TITLEBAR 'xxx'.
+  SET TITLEBAR 'T0100'.
 
 ENDMODULE.                 " STATUS_0100  OUTPUT
 *&---------------------------------------------------------------------*
@@ -29,8 +29,15 @@ MODULE USER_COMMAND_0100 INPUT.
          MSTAT TYPE I,
          MAX TYPE C LENGTH 6,
          HTYPE  LIKE  DD01V-DATATYPE,
-         LV_ZZALIAS TYPE C LENGTH 30,
-         LV_ZZCODE  TYPE C LENGTH 30.
+         LV_PRODUCT_MATNR TYPE MCH1-MATNR,
+         LV_PRODUCT_CHARG TYPE MCH1-CHARG,
+         LV_PRODUCT_WERKS TYPE MCHA-WERKS,
+         LV_CUOBJ_BM TYPE MCH1-CUOBJ_BM,
+         LV_KLART TYPE AUSP-KLART,
+         LV_ATINN_ALIAS TYPE CABN-ATINN,
+         LV_ATWRT TYPE AUSP-ATWRT,
+         LV_PRODUCT_COAMAT TYPE MARA-MATNR,
+         LV_PRODUCT_PATH TYPE C LENGTH 7.
   CASE SY-UCOMM.
     WHEN 'BACK'.
       LEAVE TO SCREEN 0.
@@ -40,6 +47,8 @@ MODULE USER_COMMAND_0100 INPUT.
       PERFORM SELALL.
     WHEN 'DESALL'.
       PERFORM DESALL.
+    WHEN 'GRPCHK'.
+      PERFORM TOGGLE_DO_ITEM_CHECK.
     WHEN 'SELMAP'.
       PERFORM SELMAPPING.
     WHEN 'SAVE'.
@@ -54,16 +63,34 @@ MODULE USER_COMMAND_0100 INPUT.
         ENDLOOP.
       ENDIF.
 
-      CLEAR:CSTAT, TBATCH, IT_DETAIL, T_DETAIL1, IT_DETAIL1, T_DETAIL,IT_WIDTH,WIDTH,CLENG,HTYPE,CMIT,PRODUCT,LV_ZZALIAS,LV_ZZCODE.
+      CLEAR:CSTAT, TBATCH, IT_DETAIL, T_DETAIL1, IT_DETAIL1, T_DETAIL,IT_WIDTH,WIDTH,CLENG,HTYPE,CMIT.
       REFRESH: TBATCH, IT_DETAIL, T_DETAIL1, IT_DETAIL1, T_DETAIL,IT_WIDTH.
+      DATA: LV_EX_TOT TYPE I,
+            LV_EX_IDX TYPE I.
+      CLEAR: PRODUCT, LV_PRODUCT_MATNR, LV_PRODUCT_CHARG,
+             LV_PRODUCT_WERKS, LV_CUOBJ_BM, LV_KLART,
+             LV_ATINN_ALIAS, LV_ATWRT,
+             LV_PRODUCT_COAMAT, LV_PRODUCT_PATH,
+             LV_EX_TOT, LV_EX_IDX.
+      LOOP AT IT_DATA WHERE CHK EQ 'X'.
+        LV_EX_TOT = LV_EX_TOT + 1.
+      ENDLOOP.
 
       LOOP AT IT_DATA WHERE CHK EQ 'X'.
+        LV_EX_IDX = LV_EX_IDX + 1.
+        PERFORM SET_INDICATOR USING LV_EX_IDX LV_EX_TOT 1 3 'Preparing COA Detail...'.
         CLEAR : MAX, IT_DETAIL.
         VBELN = IT_DATA-VBELN.
+        LV_PRODUCT_MATNR = IT_DATA-MATNR.
+        LV_PRODUCT_COAMAT = IT_DATA-COA_MAT.
+        LV_PRODUCT_PATH = IT_DATA-COA_PATH.
+        LV_PRODUCT_CHARG = IT_DATA-CHARG.
+        LV_PRODUCT_WERKS = IT_DATA-WERKS.
         IT_DETAIL-MIC = IT_DATA-MIC.
         IT_DETAIL-NUM = IT_DATA-NUM.
         IT_DETAIL-NUMMIC = IT_DATA-NUMMIC.
         IT_DETAIL-MICDES = IT_DATA-MICDES.
+        IT_DETAIL-RANGE_FLAG = IT_DATA-RANGE_FLAG.
         IT_DETAIL-UOM = IT_DATA-UOM.
         IT_DETAIL-METHOD = IT_DATA-METHOD.
         SELECT MAX( VERSION ) INTO MAX
@@ -77,7 +104,7 @@ MODULE USER_COMMAND_0100 INPUT.
         IT_DETAIL-RAW_MICMAX = IT_DATA-RAW_MICMAX.
         IT_DETAIL-CMICMIT = IT_DATA-CMICMIT.
         IT_DETAIL-CHK = IT_DATA-CHK.
-        CONDENSE IT_DETAIL-CMICMIT.
+        CONDENSE: IT_DETAIL-MICMIN, IT_DETAIL-MICMAX, IT_DETAIL-CMICMIT.
         CLEAR IT_WIDTH.
         CALL FUNCTION 'VB_INIT'
           EXPORTING
@@ -111,19 +138,6 @@ MODULE USER_COMMAND_0100 INPUT.
           IT_WIDTH-CLENG = STRLEN( IT_WIDTH-WIDTH ) + 1.
           APPEND IT_WIDTH.
         ENDIF.
-        " Ambil ZZALIAS & ZZCODE dari TBATCH hasil VB_BATCH_GET_DETAIL
-        IF LV_ZZALIAS IS INITIAL.
-          READ TABLE TBATCH WITH KEY ATNAM = 'ZZALIAS'.
-          IF SY-SUBRC EQ 0 AND TBATCH-ATWTB IS NOT INITIAL.
-            LV_ZZALIAS = TBATCH-ATWTB.
-          ENDIF.
-        ENDIF.
-        IF LV_ZZCODE IS INITIAL.
-          READ TABLE TBATCH WITH KEY ATNAM = 'ZZCODE'.
-          IF SY-SUBRC EQ 0 AND TBATCH-ATWTB IS NOT INITIAL.
-            LV_ZZCODE = TBATCH-ATWTB.
-          ENDIF.
-        ENDIF.
         CMIT = IT_DETAIL-CMICMIT.
         REPLACE ALL OCCURRENCES OF '.' IN CMIT WITH ' '.
         CALL FUNCTION 'NUMERIC_CHECK'
@@ -139,11 +153,114 @@ MODULE USER_COMMAND_0100 INPUT.
         APPEND IT_DETAIL.
       ENDLOOP.
 
-      " Ketika ada ZZALIAS gunakan ZZALIAS, ketika tidak ada gunakan ZZCODE
-      IF LV_ZZALIAS IS NOT INITIAL.
-        PRODUCT = LV_ZZALIAS.
-      ELSE.
-        PRODUCT = LV_ZZCODE.
+      " Teks ZZCODE sudah tersedia di detail batch.
+      READ TABLE TBATCH WITH KEY ATNAM = 'ZZCODE'.
+      IF SY-SUBRC = 0.
+        PRODUCT = TBATCH-ATWTB.
+      ENDIF.
+
+      " Alias COA: lebar (ZZWIDTH) dari semua roll kelompok alias
+      IF LV_PRODUCT_PATH = 'ALIAS'.
+        DATA: LT_AW_ROLL LIKE TABLE OF IT_DATA WITH HEADER LINE,
+              LV_AW_VBELN TYPE LIPS-VBELN.
+        REFRESH: IT_WIDTH, LT_AW_ROLL.
+        LV_AW_VBELN = VBELN.
+        LT_AW_ROLL[] = IT_LOT[].
+        DELETE LT_AW_ROLL WHERE VBELN <> LV_AW_VBELN
+                             OR COA_MAT <> LV_PRODUCT_COAMAT.
+        SORT LT_AW_ROLL BY MATNR CHARG.
+        DELETE ADJACENT DUPLICATES FROM LT_AW_ROLL COMPARING MATNR CHARG.
+        DESCRIBE TABLE LT_AW_ROLL LINES LV_EX_TOT.
+        LOOP AT LT_AW_ROLL.
+          LV_EX_IDX = SY-TABIX.
+          PERFORM SET_INDICATOR USING LV_EX_IDX LV_EX_TOT 2 3 'Reading Batch Width...'.
+          CLEAR IT_WIDTH.
+          REFRESH TBATCH.
+          CALL FUNCTION 'VB_INIT'
+            EXPORTING
+              INIT_RESET = 'X'.
+          CALL FUNCTION 'VB_BATCH_GET_DETAIL'
+            EXPORTING
+              MATNR              = LT_AW_ROLL-MATNR
+              CHARG              = LT_AW_ROLL-CHARG
+              WERKS              = LT_AW_ROLL-WERKS
+              GET_CLASSIFICATION = 'X'
+            TABLES
+              CHAR_OF_BATCH      = TBATCH
+            EXCEPTIONS
+              OTHERS             = 9.
+          IF SY-SUBRC = 0.
+            READ TABLE TBATCH WITH KEY ATNAM = 'ZZWIDTH'.
+            IF SY-SUBRC EQ 0.
+              WRITE TBATCH-ATWTB TO IT_WIDTH-WIDTH DECIMALS 2.
+              IT_WIDTH-CLENG = STRLEN( IT_WIDTH-WIDTH ) + 1.
+              APPEND IT_WIDTH.
+            ENDIF.
+          ENDIF.
+        ENDLOOP.
+      ENDIF.
+
+      " Kumpulkan semua alias unik dari batch-batch yang dipilih (IT_LOT / IT_DATA)
+      DATA: BEGIN OF LT_SEL_ALIASES OCCURS 0,
+              ALIAS TYPE C LENGTH 40,
+            END OF LT_SEL_ALIASES.
+      DATA: LT_DIST_BATCHES LIKE TABLE OF IT_DATA WITH HEADER LINE,
+            LV_AL_CUOBJ TYPE INOB-CUOBJ,
+            LV_AL_KLART TYPE AUSP-KLART,
+            LV_AL_ATWRT TYPE AUSP-ATWRT,
+            LV_AL_PROD_STR TYPE STRING.
+
+      CLEAR: LT_SEL_ALIASES, LT_DIST_BATCHES, LV_AL_PROD_STR.
+      REFRESH: LT_SEL_ALIASES, LT_DIST_BATCHES.
+
+      SELECT SINGLE ATINN INTO LV_ATINN_ALIAS FROM CABN
+        WHERE ATNAM = 'ZZALIAS'.
+
+      IF LV_ATINN_ALIAS IS NOT INITIAL.
+        IF IT_LOT[] IS NOT INITIAL.
+          LT_DIST_BATCHES[] = IT_LOT[].
+        ELSE.
+          LT_DIST_BATCHES[] = IT_DATA[].
+        ENDIF.
+        SORT LT_DIST_BATCHES BY MATNR CHARG.
+        DELETE ADJACENT DUPLICATES FROM LT_DIST_BATCHES COMPARING MATNR CHARG.
+
+        " Alias COA: alias header dari semua roll material COA yang sama
+        DESCRIBE TABLE LT_DIST_BATCHES LINES LV_EX_TOT.
+        LOOP AT LT_DIST_BATCHES WHERE COA_MAT = LV_PRODUCT_COAMAT.
+          LV_EX_IDX = SY-TABIX.
+          PERFORM SET_INDICATOR USING LV_EX_IDX LV_EX_TOT 2 3 'Reading Batch Alias...'.
+          CLEAR: LV_AL_CUOBJ, LV_AL_ATWRT.
+          SELECT SINGLE CUOBJ_BM INTO LV_AL_CUOBJ FROM MCH1
+            WHERE MATNR = LT_DIST_BATCHES-MATNR
+              AND CHARG = LT_DIST_BATCHES-CHARG.
+
+          IF LV_AL_CUOBJ IS NOT INITIAL.
+            SELECT SINGLE ATWRT INTO LV_AL_ATWRT FROM AUSP
+              WHERE OBJEK = LV_AL_CUOBJ
+                AND ATINN = LV_ATINN_ALIAS
+                AND KLART = '023'
+                AND MAFID = 'O'
+                AND ATWRT <> SPACE.
+            IF SY-SUBRC = 0 AND LV_AL_ATWRT IS NOT INITIAL.
+              LT_SEL_ALIASES-ALIAS = LV_AL_ATWRT.
+              COLLECT LT_SEL_ALIASES.
+            ENDIF.
+          ENDIF.
+        ENDLOOP.
+
+        " Gabungkan seluruh alias unik dengan koma (contoh: HSP-18, HSS-18)
+        LOOP AT LT_SEL_ALIASES.
+          IF LV_AL_PROD_STR IS INITIAL.
+            LV_AL_PROD_STR = LT_SEL_ALIASES-ALIAS.
+          ELSE.
+            CONCATENATE LV_AL_PROD_STR LT_SEL_ALIASES-ALIAS INTO LV_AL_PROD_STR SEPARATED BY ', '.
+          ENDIF.
+        ENDLOOP.
+
+        IF LV_AL_PROD_STR IS NOT INITIAL.
+          PRODUCT = LV_AL_PROD_STR.
+        ENDIF.
       ENDIF.
       SORT IT_WIDTH BY WIDTH ASCENDING.
       DELETE ADJACENT DUPLICATES FROM IT_WIDTH COMPARING WIDTH.
@@ -171,8 +288,9 @@ MODULE USER_COMMAND_0100 INPUT.
         T_DETAIL1[] = T_DETAIL[].
         SORT T_DETAIL BY VBELN ASCENDING.
         DELETE ADJACENT DUPLICATES FROM T_DETAIL COMPARING VBELN.
-        SORT T_DETAIL1 BY MATNR ASCENDING.
-        DELETE ADJACENT DUPLICATES FROM T_DETAIL1 COMPARING MATNR.
+        " Alias COA: 1 kelompok alias = 1 material COA
+        SORT T_DETAIL1 BY COA_MAT ASCENDING.
+        DELETE ADJACENT DUPLICATES FROM T_DETAIL1 COMPARING COA_MAT.
         CLEAR : CSTAT,MSTAT.
         CSTAT = LINES( T_DETAIL ).
         MSTAT = LINES( T_DETAIL1 ).
@@ -192,7 +310,10 @@ MODULE USER_COMMAND_0100 INPUT.
           DELETE IT_DETAIL2 WHERE CMICMIT IS INITIAL.
           SORT IT_DETAIL2 BY MIC TYPE ASCENDING.
           DELETE ADJACENT DUPLICATES FROM IT_DETAIL2 COMPARING MIC TYPE.
+          DESCRIBE TABLE IT_DETAIL LINES LV_EX_TOT.
           LOOP AT IT_DETAIL.
+            LV_EX_IDX = SY-TABIX.
+            PERFORM SET_INDICATOR USING LV_EX_IDX LV_EX_TOT 3 3 'Formatting & Validating COA...'.
             CTR = 0.
             LOOP AT IT_DETAIL2 WHERE MIC = IT_DETAIL-MIC.
               CTR = CTR + 1.
@@ -210,25 +331,105 @@ MODULE USER_COMMAND_0100 INPUT.
                 MICMIT = MICMIT + IT_DETAIL1-CMICMIT.
                 CTR = CTR + 1.
               ENDLOOP.
-              IF CTR NE 0.
+              IF CTR > 1.
                 MICMITV = MICMIT / CTR.
-*              IT_DETAIL-CMICMIT = MICMITV.
-                WRITE MICMITV TO IT_DETAIL-CMICMIT DECIMALS 2.
+                PERFORM MICFMT USING IT_DETAIL-MIC LV_PRODUCT_WERKS
+                        CHANGING GV_DEC GV_UOM.
+                WRITE MICMITV TO IT_DETAIL-CMICMIT EXPONENT 0 DECIMALS GV_DEC LEFT-JUSTIFIED.
                 CONDENSE IT_DETAIL-CMICMIT.
                 MODIFY IT_DETAIL.
               ENDIF.
             ENDLOOP.
+            LOOP AT IT_DETAIL.
+              PERFORM SET_COA_RANGE_FLAG
+                USING IT_DETAIL-TYPE IT_DETAIL-MICMIN
+                      IT_DETAIL-MICMAX IT_DETAIL-RAW_MICMIN
+                      IT_DETAIL-RAW_MICMAX IT_DETAIL-CMICMIT
+                CHANGING IT_DETAIL-RANGE_FLAG.
+              MODIFY IT_DETAIL TRANSPORTING RANGE_FLAG.
+            ENDLOOP.
             SHIFT VBELN LEFT DELETING LEADING '0'.
             SORT IT_DETAIL BY NUMMIC NUM ASCENDING MIC ASCENDING.
-            CALL SCREEN 0200.
+            " 03/12/2026 (QA manager): validasi sama dgn Print screen
+            " 0200, data tidak valid tidak boleh masuk screen 0200.
+            DATA: LV_EXEC_EMPTY TYPE C,
+                  LV_EXEC_RANGE TYPE C.
+            PERFORM CHECK_DETAIL_PRINT
+              CHANGING LV_EXEC_EMPTY LV_EXEC_RANGE.
+            IF LV_EXEC_EMPTY = 'X'.
+              MESSAGE 'Ada hasil MIC yang belum di-record, COA tidak bisa dicetak. Silakan hubungi Tim QA.' TYPE 'I' DISPLAY LIKE 'E'.
+            ELSEIF LV_EXEC_RANGE = 'X'.
+              MESSAGE 'Ada value MIC di luar Lower/Upper Limit. Ubah value & Save sebelum Print, atau hubungi Tim QA.' TYPE 'I' DISPLAY LIKE 'E'.
+            ELSE.
+              CALL SCREEN 0200.
+            ENDIF.
           ELSE.
-            MESSAGE 'Value mic tidak dapat qualitatif dan quantitatif!' TYPE 'I'.
+            MESSAGE 'Nilai MIC tercampur kualitatif dan kuantitatif. Silakan hubungi Tim QA.' TYPE 'I'.
           ENDIF.
         ENDIF.
       ENDIF.
   ENDCASE.
   CLEAR SY-UCOMM.
 ENDMODULE.                 " USER_COMMAND_0100  INPUT
+
+FORM SET_COA_RANGE_FLAG
+  USING P_TYPE TYPE C
+        P_MIN LIKE IT_DATA-MICMIN
+        P_MAX LIKE IT_DATA-MICMAX
+        P_RAW_MIN TYPE F
+        P_RAW_MAX TYPE F
+        P_VALUE LIKE IT_DATA-CMICMIT
+  CHANGING P_FLAG TYPE C.
+  DATA: LV_CHK_STR TYPE C LENGTH 17,
+        LV_CHK_VAL TYPE QAMR-MITTELWERT.
+
+  CLEAR P_FLAG.
+  IF P_TYPE = 'Y' OR
+     ( P_MIN IS INITIAL AND P_MAX IS INITIAL ).
+    RETURN.
+  ENDIF.
+  LV_CHK_STR = P_VALUE.
+  REPLACE ALL OCCURRENCES OF ',' IN LV_CHK_STR WITH '.'.
+  CONDENSE LV_CHK_STR NO-GAPS.
+  TRY.
+      LV_CHK_VAL = LV_CHK_STR.
+    CATCH CX_ROOT.
+      RETURN.
+  ENDTRY.
+  IF ( P_MIN IS NOT INITIAL AND
+       LV_CHK_VAL < P_RAW_MIN ) OR
+     ( P_MAX IS NOT INITIAL AND
+       LV_CHK_VAL > P_RAW_MAX ).
+    P_FLAG = 'X'.
+  ENDIF.
+ENDFORM.
+
+FORM TOGGLE_DO_ITEM_CHECK.
+  DATA: LV_ROW TYPE I,
+        LV_INDEX TYPE I,
+        LV_VBELN TYPE LIPS-VBELN,
+        LV_UECHA TYPE LIPS-UECHA,
+        LV_CHK TYPE C.
+
+  GET CURSOR LINE LV_ROW.
+  IF SY-SUBRC <> 0 OR LV_ROW < 1.
+    RETURN.
+  ENDIF.
+  LV_INDEX = TCERTI-TOP_LINE + LV_ROW - 1.
+  READ TABLE IT_DATA INDEX LV_INDEX.
+  IF SY-SUBRC <> 0.
+    RETURN.
+  ENDIF.
+
+  LV_VBELN = IT_DATA-VBELN.
+  LV_UECHA = IT_DATA-UECHA.
+  LV_CHK = IT_DATA-CHK.
+  LOOP AT IT_DATA WHERE VBELN = LV_VBELN
+                    AND UECHA = LV_UECHA.
+    IT_DATA-CHK = LV_CHK.
+    MODIFY IT_DATA TRANSPORTING CHK.
+  ENDLOOP.
+ENDFORM.
 
 *&SPWIZARD: OUTPUT MODULE FOR TC 'TCERTI'. DO NOT CHANGE THIS LINE!
 *&SPWIZARD: UPDATE LINES FOR EQUIVALENT SCROLLBAR
@@ -567,9 +768,15 @@ ENDFORM.                                          "fcode_tc_mark_lines
 *       text
 *----------------------------------------------------------------------*
 MODULE TCTIMB_MODIFY INPUT.
+  CONDENSE IT_DATA-CMICMIT.
+  PERFORM SET_COA_RANGE_FLAG
+    USING IT_DATA-TYPE IT_DATA-MICMIN IT_DATA-MICMAX
+          IT_DATA-RAW_MICMIN IT_DATA-RAW_MICMAX
+          IT_DATA-CMICMIT
+    CHANGING IT_DATA-RANGE_FLAG.
   MODIFY IT_DATA
-*    FROM WA_TIMBANG
-    INDEX TCERTI-CURRENT_LINE.
+    INDEX TCERTI-CURRENT_LINE
+    TRANSPORTING CHK CMICMIT RANGE_FLAG.
 ENDMODULE.                 " TCTIMB_MODIFY  INPUT
 
 *&SPWIZARD: OUTPUT MODULE FOR TC 'TDETAIL'. DO NOT CHANGE THIS LINE!
@@ -583,6 +790,30 @@ ENDMODULE.                    "TDETAIL_CHANGE_TC_ATTR OUTPUT
 MODULE TDETAIL_GET_LINES OUTPUT.
   G_TDETAIL_LINES = SY-LOOPC.
 ENDMODULE.                    "TDETAIL_GET_LINES OUTPUT
+
+*&---------------------------------------------------------------------*
+*&      Module  TDETAIL_SET_ICON  OUTPUT
+*&---------------------------------------------------------------------*
+* 26/11/2026: kolom Out Limit tampil ikon merah bila value di luar
+* Lower/Upper Limit (RANGE_FLAG = 'X').
+MODULE TDETAIL_SET_ICON OUTPUT.
+  CLEAR IT_DETAIL-OUT_ICON.
+  IF IT_DETAIL-RANGE_FLAG = 'X'.
+    IT_DETAIL-OUT_ICON = ICON_LED_RED.
+  ENDIF.
+ENDMODULE.                    "TDETAIL_SET_ICON OUTPUT
+
+*&---------------------------------------------------------------------*
+*&      Module  TCERTI_SET_ICON  OUTPUT
+*&---------------------------------------------------------------------*
+* 26/11/2026: kolom Out Limit screen 0100 tampil ikon merah bila value
+* di luar Lower/Upper Limit (RANGE_FLAG = 'X').
+MODULE TCERTI_SET_ICON OUTPUT.
+  CLEAR IT_DATA-OUT_ICON.
+  IF IT_DATA-RANGE_FLAG = 'X'.
+    IT_DATA-OUT_ICON = ICON_LED_RED.
+  ENDIF.
+ENDMODULE.                    "TCERTI_SET_ICON OUTPUT
 
 *&SPWIZARD: INPUT MODULE FOR TC 'TDETAIL'. DO NOT CHANGE THIS LINE!
 *&SPWIZARD: PROCESS USER COMMAND
@@ -605,38 +836,13 @@ MODULE TDETAIL_USER_COMMAND INPUT.
       DATA: LV_RANGE_FOUND TYPE C.
       DATA: LV_CHK_STR TYPE C LENGTH 17.
       DATA: LV_CHK_VAL TYPE QAMR-MITTELWERT.
-      CLEAR: LV_EMPTY_FOUND, LV_RANGE_FOUND.
-      LOOP AT IT_DETAIL WHERE CMICMIT EQ '-' OR CMICMIT IS INITIAL OR CMICMIT EQ '00000000' OR CMICMIT EQ '0' OR CMICMIT EQ '0.00' OR CMICMIT EQ '0.000'.
-        LV_EMPTY_FOUND = 'X'.
-        EXIT.
-      ENDLOOP.
-
-      IF LV_EMPTY_FOUND IS INITIAL.
-        LOOP AT IT_DETAIL WHERE TYPE EQ 'X'.
-          IF IT_DETAIL-MICMIN IS INITIAL AND IT_DETAIL-MICMAX IS INITIAL.
-            CONTINUE.
-          ENDIF.
-          CLEAR: LV_CHK_STR, LV_CHK_VAL.
-          LV_CHK_STR = IT_DETAIL-CMICMIT.
-          REPLACE ALL OCCURRENCES OF ',' IN LV_CHK_STR WITH '.'.
-          CONDENSE LV_CHK_STR NO-GAPS.
-          TRY.
-              LV_CHK_VAL = LV_CHK_STR.
-            CATCH CX_ROOT.
-              CONTINUE.
-          ENDTRY.
-          IF ( IT_DETAIL-RAW_MICMIN IS NOT INITIAL AND LV_CHK_VAL < IT_DETAIL-RAW_MICMIN ) OR
-             ( IT_DETAIL-RAW_MICMAX IS NOT INITIAL AND LV_CHK_VAL > IT_DETAIL-RAW_MICMAX ).
-            LV_RANGE_FOUND = 'X'.
-            EXIT.
-          ENDIF.
-        ENDLOOP.
-      ENDIF.
+      " 03/12/2026: validasi cetak dipakai bersama screen 0100 (EXEC)
+      PERFORM CHECK_DETAIL_PRINT CHANGING LV_EMPTY_FOUND LV_RANGE_FOUND.
 
       IF LV_EMPTY_FOUND = 'X'.
-        MESSAGE 'Ada data MIC yang belum di-record (kosong), tidak bisa cetak COA!' TYPE 'I' DISPLAY LIKE 'E'.
+        MESSAGE 'Ada hasil MIC yang belum di-record, COA tidak bisa dicetak. Silakan hubungi Tim QA.' TYPE 'I' DISPLAY LIKE 'E'.
       ELSEIF LV_RANGE_FOUND = 'X'.
-        MESSAGE 'Ada value MIC yang keluar dari Lower/Upper Limit. Ubah value & Save (kembali ke layar sebelumnya) sebelum Print!' TYPE 'I' DISPLAY LIKE 'E'.
+        MESSAGE 'Ada value MIC di luar Lower/Upper Limit. Ubah value & Save sebelum Print, atau hubungi Tim QA.' TYPE 'I' DISPLAY LIKE 'E'.
       ELSE.
         PERFORM F_PRINT.
       ENDIF.
@@ -650,7 +856,7 @@ ENDMODULE.                    "TDETAIL_USER_COMMAND INPUT
 *----------------------------------------------------------------------*
 MODULE STATUS_0200 OUTPUT.
   SET PF-STATUS 'PF0200'.
-*  SET TITLEBAR 'xxx'.
+  SET TITLEBAR 'T0100'.
 
 ENDMODULE.                 " STATUS_0200  OUTPUT
 *&---------------------------------------------------------------------*
@@ -659,9 +865,14 @@ ENDMODULE.                 " STATUS_0200  OUTPUT
 *       text
 *----------------------------------------------------------------------*
 MODULE TDETAIL_MODIFY INPUT.
+  PERFORM SET_COA_RANGE_FLAG
+    USING IT_DETAIL-TYPE IT_DETAIL-MICMIN
+          IT_DETAIL-MICMAX IT_DETAIL-RAW_MICMIN
+          IT_DETAIL-RAW_MICMAX IT_DETAIL-CMICMIT
+    CHANGING IT_DETAIL-RANGE_FLAG.
   MODIFY IT_DETAIL
-*    FROM WA_TIMBANG
-    INDEX TDETAIL-CURRENT_LINE.
+    INDEX TDETAIL-CURRENT_LINE
+    TRANSPORTING CHK CMICMIT RANGE_FLAG.
 ENDMODULE.                 " TDETAIL_MODIFY  INPUT
 
 *&---------------------------------------------------------------------*
@@ -738,9 +949,10 @@ FORM SAVE_ADD_INFO.
     " Check existing in ZLOG_COA
     CLEAR WA_ZLOG.
     SELECT SINGLE * INTO WA_ZLOG FROM ZLOG_COA
-      WHERE PRUEFLOS = LT_DATA-INSLOT
-        AND MIC = LT_DATA-MIC
-        AND KUNNR = LV_KUNNR
+      WHERE VBELN    = LT_DATA-VBELN
+        AND PRUEFLOS = LT_DATA-INSLOT
+        AND MIC      = LT_DATA-MIC
+        AND KUNNR    = LV_KUNNR
         AND DELETION <> 'X'.
 
     DATA: LV_SAVE_REQUIRED TYPE C.
@@ -755,6 +967,7 @@ FORM SAVE_ADD_INFO.
       ELSEIF WA_ZLOG-VALUE1 IS NOT INITIAL.
         WRITE WA_ZLOG-VALUE1 TO LV_ZLOG_STR EXPONENT 0 DECIMALS 3 LEFT-JUSTIFIED.
       ENDIF.
+      CONDENSE: LV_ZLOG_STR, LT_DATA-CMICMIT.
 
       IF LT_DATA-CMICMIT <> LV_ZLOG_STR.
         LV_SAVE_REQUIRED = 'X'.
@@ -770,17 +983,21 @@ FORM SAVE_ADD_INFO.
 
         " Create new record
         CLEAR WA_ZLOG.
+        WA_ZLOG-VBELN    = LT_DATA-VBELN.
         WA_ZLOG-PRUEFLOS = LT_DATA-INSLOT.
-        WA_ZLOG-MIC = LT_DATA-MIC.
-        WA_ZLOG-KUNNR = LV_KUNNR.
-        WA_ZLOG-CPUDT = SY-DATUM.
-        WA_ZLOG-CPUTM = SY-UZEIT.
-        WA_ZLOG-USNAM = SY-UNAME.
-        WA_ZLOG-TERM1 = LV_TERMINAL.
+        WA_ZLOG-MIC      = LT_DATA-MIC.
+        WA_ZLOG-KUNNR    = LV_KUNNR.
+        WA_ZLOG-CPUDT    = SY-DATUM.
+        WA_ZLOG-CPUTM    = SY-UZEIT.
+        WA_ZLOG-USNAM    = SY-UNAME.
+        WA_ZLOG-TERM1    = LV_TERMINAL.
 
         " Get next SEQ
         SELECT SINGLE MAX( SEQ ) INTO LV_MAX_SEQ FROM ZLOG_COA
-          WHERE PRUEFLOS = LT_DATA-INSLOT AND MIC = LT_DATA-MIC AND KUNNR = LV_KUNNR.
+          WHERE VBELN    = LT_DATA-VBELN
+            AND PRUEFLOS = LT_DATA-INSLOT
+            AND MIC      = LT_DATA-MIC
+            AND KUNNR    = LV_KUNNR.
         WA_ZLOG-SEQ = LV_MAX_SEQ + 1.
       ENDIF.
     ELSE.
@@ -788,17 +1005,21 @@ FORM SAVE_ADD_INFO.
       IF LT_DATA-CMICMIT <> LT_DATA-ORIG_CMICMIT.
         LV_SAVE_REQUIRED = 'X'.
         CLEAR WA_ZLOG.
+        WA_ZLOG-VBELN    = LT_DATA-VBELN.
         WA_ZLOG-PRUEFLOS = LT_DATA-INSLOT.
-        WA_ZLOG-MIC = LT_DATA-MIC.
-        WA_ZLOG-KUNNR = LV_KUNNR.
-        WA_ZLOG-CPUDT = SY-DATUM.
-        WA_ZLOG-CPUTM = SY-UZEIT.
-        WA_ZLOG-USNAM = SY-UNAME.
-        WA_ZLOG-TERM1 = LV_TERMINAL.
+        WA_ZLOG-MIC      = LT_DATA-MIC.
+        WA_ZLOG-KUNNR    = LV_KUNNR.
+        WA_ZLOG-CPUDT    = SY-DATUM.
+        WA_ZLOG-CPUTM    = SY-UZEIT.
+        WA_ZLOG-USNAM    = SY-UNAME.
+        WA_ZLOG-TERM1    = LV_TERMINAL.
 
         " Get next SEQ
         SELECT SINGLE MAX( SEQ ) INTO LV_MAX_SEQ FROM ZLOG_COA
-          WHERE PRUEFLOS = LT_DATA-INSLOT AND MIC = LT_DATA-MIC AND KUNNR = LV_KUNNR.
+          WHERE VBELN    = LT_DATA-VBELN
+            AND PRUEFLOS = LT_DATA-INSLOT
+            AND MIC      = LT_DATA-MIC
+            AND KUNNR    = LV_KUNNR.
         WA_ZLOG-SEQ = LV_MAX_SEQ + 1.
       ENDIF.
     ENDIF.
@@ -851,7 +1072,9 @@ FORM SAVE_ADD_INFO.
         IT_DATA-ORIG_CMICMIT = LT_IT_DATA_UPDATE-CMICMIT.
         IT_DATA-SAVED_CMICMIT = LT_IT_DATA_UPDATE-CMICMIT.
         MODIFY IT_DATA TRANSPORTING ORIG_CMICMIT SAVED_CMICMIT
-          WHERE INSLOT = LT_IT_DATA_UPDATE-INSLOT AND MIC = LT_IT_DATA_UPDATE-MIC.
+          WHERE VBELN = LT_IT_DATA_UPDATE-VBELN
+            AND INSLOT = LT_IT_DATA_UPDATE-INSLOT
+            AND MIC = LT_IT_DATA_UPDATE-MIC.
       ENDLOOP.
 
       COMMIT WORK AND WAIT.
@@ -950,11 +1173,130 @@ ENDFORM.
 *&      Form  SET_INDICATOR
 *&---------------------------------------------------------------------*
 FORM SET_INDICATOR USING INDEX COUNT_INDEX PROCESS COUNT_PROCESS TEXT.
-  DATA: PERCENT TYPE P.
-  CLEAR: PERCENT.
-  PERCENT =  ( ( INDEX + ( COUNT_INDEX * PROCESS ) - COUNT_INDEX ) / ( COUNT_INDEX * COUNT_PROCESS ) )  * 100.
+  DATA: PERCENT    TYPE P,
+        LV_IDX     TYPE I,
+        LV_CNT     TYPE I,
+        LV_PRC     TYPE I,
+        LV_CPROC   TYPE I,
+        LV_F_IDX   TYPE F,
+        LV_F_CNT   TYPE F,
+        LV_F_PRC   TYPE F,
+        LV_F_CPRC  TYPE F,
+        LV_NUM     TYPE F,
+        LV_DEN     TYPE F,
+        LV_PCT_INT TYPE I.
+  STATICS: SV_LAST_PCT TYPE I VALUE -1,
+           SV_LAST_TXT TYPE CHAR80.
+
+  CHECK SY-BATCH IS INITIAL.
+
+  LV_IDX   = INDEX.
+  LV_CNT   = COUNT_INDEX.
+  LV_PRC   = PROCESS.
+  LV_CPROC = COUNT_PROCESS.
+
+  IF LV_IDX = 1 AND LV_PRC = 1.
+    SV_LAST_PCT = -1.
+    CLEAR SV_LAST_TXT.
+  ENDIF.
+
+  IF LV_CNT <= 0 OR LV_CPROC <= 0.
+    LV_PCT_INT = 0.
+  ELSE.
+    IF LV_IDX < 1.
+      LV_IDX = 1.
+    ELSEIF LV_IDX > LV_CNT.
+      LV_IDX = LV_CNT.
+    ENDIF.
+    IF LV_PRC < 1.
+      LV_PRC = 1.
+    ELSEIF LV_PRC > LV_CPROC.
+      LV_PRC = LV_CPROC.
+    ENDIF.
+    LV_F_IDX  = LV_IDX.
+    LV_F_CNT  = LV_CNT.
+    LV_F_PRC  = LV_PRC.
+    LV_F_CPRC = LV_CPROC.
+    LV_NUM = LV_F_IDX + ( LV_F_CNT * LV_F_PRC ) - LV_F_CNT.
+    LV_DEN = LV_F_CNT * LV_F_CPRC.
+    IF LV_DEN > 0.
+      LV_PCT_INT = ( LV_NUM / LV_DEN ) * 100.
+    ELSE.
+      LV_PCT_INT = 0.
+    ENDIF.
+    IF LV_PCT_INT < 0.
+      LV_PCT_INT = 0.
+    ELSEIF LV_PCT_INT > 100.
+      LV_PCT_INT = 100.
+    ENDIF.
+  ENDIF.
+
+  IF LV_PCT_INT = SV_LAST_PCT AND TEXT = SV_LAST_TXT.
+    RETURN.
+  ENDIF.
+  SV_LAST_PCT = LV_PCT_INT.
+  SV_LAST_TXT = TEXT.
+  PERCENT     = LV_PCT_INT.
+
   CALL FUNCTION 'SAPGUI_PROGRESS_INDICATOR'
     EXPORTING
       PERCENTAGE = PERCENT
       TEXT       = TEXT.
 ENDFORM.
+*&---------------------------------------------------------------------*
+*&      Form  CHECK_DETAIL_PRINT
+*&---------------------------------------------------------------------*
+*       Validasi cetak COA atas IT_DETAIL (baris dicentang):
+*       P_EMPTY = ada hasil MIC belum di-record,
+*       P_RANGE = ada value di luar Lower/Upper Limit.
+*       Dipakai tombol Print screen 0100 (EXEC) dan screen 0200 (PRNT).
+*----------------------------------------------------------------------*
+FORM CHECK_DETAIL_PRINT CHANGING P_EMPTY TYPE C
+                                 P_RANGE TYPE C.
+  DATA: LV_CHK_STR TYPE C LENGTH 17.
+  DATA: LV_CHK_VAL TYPE QAMR-MITTELWERT.
+  CLEAR: P_EMPTY, P_RANGE.
+  LOOP AT IT_DETAIL.
+    PERFORM SET_COA_RANGE_FLAG
+      USING IT_DETAIL-TYPE IT_DETAIL-MICMIN
+            IT_DETAIL-MICMAX IT_DETAIL-RAW_MICMIN
+            IT_DETAIL-RAW_MICMAX IT_DETAIL-CMICMIT
+      CHANGING IT_DETAIL-RANGE_FLAG.
+    MODIFY IT_DETAIL TRANSPORTING RANGE_FLAG.
+  ENDLOOP.
+  " Fix 19/11/2026: baris yang tidak dicentang (tidak dicetak) tidak ikut dicek
+  " Fix 03/12/2026: nilai 0/0.00/0.000 valid jika kuantitatif, punya limit, dan dalam limit
+  LOOP AT IT_DETAIL WHERE CHK EQ 'X' AND ( CMICMIT EQ '-' OR CMICMIT IS INITIAL OR CMICMIT EQ '00000000'
+                          OR CMICMIT EQ '0' OR CMICMIT EQ '0.00' OR CMICMIT EQ '0.000' ).
+    IF ( IT_DETAIL-CMICMIT EQ '0' OR IT_DETAIL-CMICMIT EQ '0.00' OR IT_DETAIL-CMICMIT EQ '0.000' )
+       AND IT_DETAIL-TYPE EQ 'X'
+       AND ( IT_DETAIL-MICMIN IS NOT INITIAL OR IT_DETAIL-MICMAX IS NOT INITIAL )
+       AND IT_DETAIL-RANGE_FLAG IS INITIAL.
+      CONTINUE.
+    ENDIF.
+    P_EMPTY = 'X'.
+    EXIT.
+  ENDLOOP.
+
+  IF P_EMPTY IS INITIAL.
+    LOOP AT IT_DETAIL WHERE CHK EQ 'X' AND TYPE EQ 'X'.
+      IF IT_DETAIL-MICMIN IS INITIAL AND IT_DETAIL-MICMAX IS INITIAL.
+        CONTINUE.
+      ENDIF.
+      CLEAR: LV_CHK_STR, LV_CHK_VAL.
+      LV_CHK_STR = IT_DETAIL-CMICMIT.
+      REPLACE ALL OCCURRENCES OF ',' IN LV_CHK_STR WITH '.'.
+      CONDENSE LV_CHK_STR NO-GAPS.
+      TRY.
+          LV_CHK_VAL = LV_CHK_STR.
+        CATCH CX_ROOT.
+          CONTINUE.
+      ENDTRY.
+      IF ( IT_DETAIL-MICMIN IS NOT INITIAL AND LV_CHK_VAL < IT_DETAIL-RAW_MICMIN ) OR
+         ( IT_DETAIL-MICMAX IS NOT INITIAL AND LV_CHK_VAL > IT_DETAIL-RAW_MICMAX ).
+        P_RANGE = 'X'.
+        EXIT.
+      ENDIF.
+    ENDLOOP.
+  ENDIF.
+ENDFORM.                    " CHECK_DETAIL_PRINT

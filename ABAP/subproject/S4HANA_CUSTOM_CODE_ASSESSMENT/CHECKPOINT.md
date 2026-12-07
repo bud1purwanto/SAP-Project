@@ -2,13 +2,15 @@
 
 | Atribut | Isi |
 |---|---|
-| Tanggal | 2026-11-26 |
-| Status | Analisa (persiapan pilot) |
-| Server source terakhir | Development AIX (read-only) |
+| Tanggal | 2026-12-07 |
+| Status | Analisa CO Substitution ZTR01 & ZRGGBS000 selesai (M20 CO-PA / W3) |
+| Server source terakhir | Production Windows TRP (read-only) & Development AIX (read-only) |
 
 ## Log Sesi (terbaru di atas, wajib — lihat [08](../../00_RULES/08_Checkpoint_Wajib.md))
 | Waktu | AI / device | Pekerjaan | Status | Next step |
 |---|---|---|---|---|
+| 2026-12-07 | Claude Code / server | Rencana port + estimasi ZPP001 (`ZPPI_SR_PROCESS`, varian ZPP001N/L/C, ±42 rb baris) ke ADB 130 untuk W4 slitting: daftar tabel/objek Z + status ADB (DD02L/DD03L/TADIR, read-only PRD & ADB), risiko S/4, langkah ATC lokal, estimasi 14,5 hari (inti) / 27,5 hari (semua varian). `docs/2026-12-07_RENCANA_PORT_ZPP001_ZPPI_SR_PROCESS.md`. Spec v2 tidak ditemukan | Draft | Lead putuskan scope varian & label; Basis perbaiki INCL_EEW_AUFK_PS + TADIR 6 tabel |
+| 2026-12-07 09:13 | Antigravity / Linux | Analisa CO Substitution `ZTR01` (`TSCO` / `OKC9` / `GGB1`) & user exit `U001`, `U002`, Step `003` di `ZRGGBS000` (ECC `TRP` 999 read-only) untuk M20 CO-PA Fase C & uji billing `ZDIN` W3; backup `outputs/ZRGGBS000_TRP_20261207.abap` + laporan `docs/2026-12-07_ANALISA_SUBSTITUTION_CO_ZTR01_ZRGGBS000.md` | Selesai | Serahkan ringkasan ke Baginda & Yunita (Fase C / W3) |
 | 2026-11-26 | Claude Code / server | Permintaan manager "Timeframe Conversion Migrasi, Fase 1 5 zprogram". File Alfa (ekstraksi 50 T-code, 24 Nov, dari folder manager) disalin ke `src/alfa_20261124/`: 11 T-code memanggil program standar, sisa 39 Z. Fase 1 disetujui Baginda: ZFI103, ZSD008, ZQM014, ZMM056, ZPP005. Timeframe 30 Nov–30 Des 2026: `docs/Timeframe_Konversi_S4_Fase1_v1.xlsx` (script `scripts/build_timeframe_fase1.py`) | Draft | Baginda review lalu kirim ke manager |
 | 2026-11-26 | Claude Code / server | ZMMI_PO_EMAIL_ECC6 tertulis di ADB (PROGDIR A, $TMP, 26 blok S4MIG KONV→V_KONV_CDS) tapi belum di-generate. Tambah lcl_fixer->activate: setelah tulis salinan (non-simulasi, status bukan PERLU MANUAL/GAGAL TULIS) cek syntax salinan nyata di ADB lalu GENERATE REPORT; lolos → status SIAP/TIDAK PERLU UBAH. CORE 2102 dikirim, pull cocok. Backup outputs/ZS4CCA_CORE_ADB_before_generate_20261126.abap | Terkirim, belum diuji | Baginda aktivasi ZS4CCA_MAIN, jalankan ulang ZMMI_PO_EMAIL tanpa simulasi |
 | 2026-11-25 | Claude Code / server | Uji konversi pertama jalan (simulasi ZPPI_JR_EXEC): 0 perubahan (benar, dicek dari ECC: tanpa hint/KONV/VBUK/VBUP; AUFK 297x, tabel Z 27x). Status 'TIDAK PERLU UBAH' menyesatkan karena kompilasi terhenti di INCL_EEW_AUFK_PS (ADB). Logika status diperbaiki: tambah BELUM VERIFIKASI + catatan struktur DDIC rusak. CORE 2054 dikirim, pull cocok | Diperbaiki | Baginda perbaiki INCL_EEW_AUFK_PS di SE11 ADB; uji ZMMI_PO_EMAIL / ZQMI_BARRIER_APPROVAL |

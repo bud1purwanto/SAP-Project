@@ -1,8 +1,31 @@
 *&---------------------------------------------------------------------*
-*&  Include           ZQMI_CERTIFICATE_F01
+*&  Include           ZQMI_COA_F01
 *&---------------------------------------------------------------------*
 INITIALIZATION.
   MOVE 'Program Information' TO INFO.
+  GV_POPT = 'Export COA Header'.
+  GV_LCUS = 'Customer Name'.
+  GV_LPO = 'PO Number'.
+  GV_LPI = 'PI Number'.
+  GV_LPRD = 'Product'.
+  GV_LQTY = 'Quantity'.
+  GV_LCONT = 'Container Number'.
+  GV_LDDAT = 'Delivery Date'.
+  GV_LTHK = 'Thickness'.
+  GV_LGRM = 'Grammage'.
+  GV_LRAW = 'Raw Material Code'.
+  GV_LLC = 'LC Number'.
+  GV_LWID = 'Width'.
+  GV_LSHP = 'Date Goods Shipped'.
+  GV_LPRT = '#Part'.
+  GV_LMFR = 'Manufacturer'.
+  GV_LLIF = 'Shelf Life'.
+  GV_BLT = 'Batch List'.
+  GV_BLQ = 'Pilih proses Batch List Excel:'.
+  GV_BLO = 'Open'.
+  GV_BLS = 'Save As'.
+  GV_BLB = 'Open And Save'.
+  GV_BLH = 'Tampilkan Header'.
 
 * Cache format MIC dari master QPMK: decimal places (STELLEN) + unit, per MIC
 * dan per plant. Dibaca sekali per kombinasi lalu dilayani dari memori.
@@ -42,10 +65,61 @@ INITIALIZATION.
              MERKNR     TYPE QAMR-MERKNR,
              MITTELWERT TYPE QAMR-MITTELWERT,
              ANZWERTG   TYPE QAMR-ANZWERTG,
+             REPLOT     TYPE QALS-PRUEFLOS,  " lot perwakilan grup JR
            END OF TY_LOT_AVG.
   DATA: GT_LOT_AVG TYPE TABLE OF TY_LOT_AVG,
         GS_LOT_AVG TYPE TY_LOT_AVG.
+* Fix 19/10/2026 (QM04): kunci rata-rata per DO utk roll yg nilainya
+* dari rata-rata sibling SR (1 grup JR = 1 kunci). INSLOT tidak diubah.
+  TYPES: BEGIN OF TY_AVGKEY,
+           VBELN  TYPE LIPS-VBELN,
+           CHARG  TYPE LIPS-CHARG,
+           MIC    TYPE QAMV-VERWMERKM,
+           KEYLOT TYPE QALS-PRUEFLOS,
+         END OF TY_AVGKEY.
+  DATA: GT_AVGKEY TYPE STANDARD TABLE OF TY_AVGKEY,
+        GS_AVGKEY TYPE TY_AVGKEY.
   DATA: LOT_SR_CONV2 TYPE QALS-PRUEFLOS.
+* Multi-level converting (16/10/2026): lot silsilah penuh per roll DO
+* bila JR Base hasil trace 2 tingkat ternyata JR Converting juga.
+  TYPES: BEGIN OF TY_MT_LOT,
+           STAGE TYPE C LENGTH 2,          " 'SR' / 'JR'
+           LOT   TYPE QALS-PRUEFLOS,
+         END OF TY_MT_LOT.
+  DATA: GT_MT_LOT TYPE STANDARD TABLE OF TY_MT_LOT,
+        GS_MT_LOT TYPE TY_MT_LOT.
+* Perf 07/12/2026 (DO PRD 85462027/28, SS multi-level): cache hasil
+* ZQM_GET_BATCH_JR_BY_SR / ZQM_GET_BATCH_SR_BY_JR per batch, CABN untuk
+* T_CABN (dibaca sekali, diteruskan ke rekursi FM), dan blok rata-rata
+* SR sibling GET_MIC per pasangan lot SR Conv. Di-reset tiap GET_DATA.
+  TYPES: BEGIN OF TY_JRBYSR,
+           CHARG_S TYPE CHARG_D,
+           CHARG_J TYPE CHARG_D,
+         END OF TY_JRBYSR.
+  DATA: GT_JRBYSR TYPE HASHED TABLE OF TY_JRBYSR
+          WITH UNIQUE KEY CHARG_S,
+        GS_JRBYSR TYPE TY_JRBYSR.
+  TYPES: TY_SR_TAB TYPE STANDARD TABLE OF ZQM_GET_BATCH_SR
+           WITH DEFAULT KEY.
+  TYPES: BEGIN OF TY_SRBYJR,
+           CHARGJR TYPE CHARG_D,
+           SR      TYPE TY_SR_TAB,
+         END OF TY_SRBYJR.
+  DATA: GT_SRBYJR TYPE HASHED TABLE OF TY_SRBYJR
+          WITH UNIQUE KEY CHARGJR,
+        GS_SRBYJR TYPE TY_SRBYJR.
+  DATA: GT_SRJR_CABN TYPE STANDARD TABLE OF CABN.
+  TYPES: BEGIN OF TY_SRAVG_DONE,
+           LOT1 TYPE QALS-PRUEFLOS,
+           LOT2 TYPE QALS-PRUEFLOS,
+         END OF TY_SRAVG_DONE.
+  DATA: GT_SRAVG_DONE TYPE HASHED TABLE OF TY_SRAVG_DONE
+          WITH UNIQUE KEY LOT1 LOT2,
+        GS_SRAVG_DONE TYPE TY_SRAVG_DONE.
+  DATA: GT_MT_SNGL TYPE SORTED TABLE OF CHARG_D
+          WITH UNIQUE KEY TABLE_LINE.     " JR Base non multi-level
+  DATA: GV_IND_OFF TYPE I,
+        GV_IND_TOT TYPE I.
 
 AT SELECTION-SCREEN.
   IF SY-UCOMM = 'INFO'.
@@ -53,6 +127,12 @@ AT SELECTION-SCREEN.
   ENDIF.
 
 INITIALIZATION.
+  " Perf 07/12/2026: CABN untuk T_CABN ZQM_GET_BATCH_SR_BY_JR, sekali
+  " per transaksi (contoh ZQMI_BARRIER_PASS_FAIL).
+  SELECT * FROM CABN INTO TABLE GT_SRJR_CABN
+    WHERE ATNAM IN ('ZZDERIVATIVEMS', 'ZZPOSITIONMS',
+                    'ZZDERIVATIVESS', 'ZZPOSITIONSS',
+                    'ZZCRITERIA', 'ZZWIDTH').
   CALL FUNCTION 'CONVERSION_EXIT_ATINN_INPUT'
     EXPORTING
       INPUT  = 'ZZNOMORROLL'
@@ -77,6 +157,33 @@ INITIALIZATION.
       OUTPUT = ATINN_LENGTH.
 
 AT SELECTION-SCREEN OUTPUT.
+  " 01/12/2026: judul layar seleksi sesuai tcode (program dipakai 2 tcode)
+  IF SY-DYNNR = '1000'.
+    IF SY-TCODE = 'ZQM003'.
+      SY-TITLE = 'Report COA'.
+    ELSE.
+      SY-TITLE = 'Print Certificate of Analysis & Batch List'.
+    ENDIF.
+  ENDIF.
+
+  IF SY-DYNNR = '9000' OR SY-DYNNR = '9001'.
+    DATA: LT_EXCL_9000 TYPE TABLE OF SY-UCOMM,
+          LV_EXCL_UCOMM TYPE SY-UCOMM.
+    CLEAR LT_EXCL_9000.
+    LV_EXCL_UCOMM = 'NONE'. APPEND LV_EXCL_UCOMM TO LT_EXCL_9000. " Tombol Check
+    LV_EXCL_UCOMM = 'SPOS'. APPEND LV_EXCL_UCOMM TO LT_EXCL_9000. " Tombol Save Variant (Disket)
+    LV_EXCL_UCOMM = 'GET '. APPEND LV_EXCL_UCOMM TO LT_EXCL_9000. " Tombol Get Variant
+    LV_EXCL_UCOMM = 'PRIN'. APPEND LV_EXCL_UCOMM TO LT_EXCL_9000. " Tombol Print
+    LV_EXCL_UCOMM = 'SJOB'. APPEND LV_EXCL_UCOMM TO LT_EXCL_9000. " Tombol Background Job (Jam centang)
+    LV_EXCL_UCOMM = 'VDEL'. APPEND LV_EXCL_UCOMM TO LT_EXCL_9000. " Tombol Delete Variant
+    LV_EXCL_UCOMM = 'VSHO'. APPEND LV_EXCL_UCOMM TO LT_EXCL_9000. " Tombol Show Variant
+    CALL FUNCTION 'RS_SET_SELSCREEN_STATUS'
+      EXPORTING
+        P_STATUS  = '%_CSP'
+      TABLES
+        P_EXCLUDE = LT_EXCL_9000.
+  ENDIF.
+
   LOOP AT SCREEN.
     IF SCREEN-GROUP1 = 'R03'.
       IF SY-TCODE = 'ZQM003' OR SY-TCODE = 'SE38'.
@@ -87,10 +194,7 @@ AT SELECTION-SCREEN OUTPUT.
       MODIFY SCREEN.
     ENDIF.
     IF SY-TCODE = 'ZQM003'.
-      IF SCREEN-NAME = 'S_ERDAT-LOW'.
-        SCREEN-REQUIRED = '1'.
-        MODIFY SCREEN.
-      ENDIF.
+      " ZQM003: DO atau Delivery Date wajib salah satu (cek di START-OF-SELECTION)
     ELSE.
       IF SCREEN-NAME = 'P_VBELN-LOW'.
         SCREEN-REQUIRED = '1'.
@@ -101,10 +205,12 @@ AT SELECTION-SCREEN OUTPUT.
 
 START-OF-SELECTION.
   IF SY-TCODE = 'ZQM003'.
-    IF S_ERDAT IS INITIAL.
-      MESSAGE 'Delivery Date WAJIB diisi!' TYPE 'S' DISPLAY LIKE 'E'.
+    IF S_ERDAT[] IS INITIAL AND P_VBELN[] IS INITIAL.
+      MESSAGE 'Isi Nomor ODO atau Delivery Date!' TYPE 'S' DISPLAY LIKE 'E'.
       EXIT.
     ENDIF.
+    GV_IND_OFF = 1.
+    GV_IND_TOT = 8.
     PERFORM RPT_PRESELECT.
     PERFORM GET_DATA.
     PERFORM RPT_FILTER.
@@ -113,13 +219,16 @@ START-OF-SELECTION.
   ELSEIF P_VBELN IS INITIAL.
     MESSAGE 'Nomor ODO (Delivery) WAJIB diisi! Meski ingin filter by Batch/Roll, ODO tetap wajib diisi agar SAP tidak Time-Out.' TYPE 'I'.
   ELSE.
+    GV_IND_OFF = 0.
+    GV_IND_TOT = 6.
     CLEAR IT_DATA. REFRESH IT_DATA.
     PERFORM GET_DATA.
     IF IT_DATA[] IS INITIAL.
       MESSAGE 'DO tidak ditemukan atau tidak ada item sesuai filter.' TYPE 'S' DISPLAY LIKE 'E'.
       RETURN.
     ENDIF.
-    SORT IT_DATA BY VBELN CHARG NUMMIC NUM ASCENDING MIC ASCENDING CHK DESCENDING.
+    SORT IT_DATA BY VBELN ITEM_SORT COA_MAT NUMMIC NUM ASCENDING
+                    MIC ASCENDING CHK DESCENDING.
     CALL SCREEN 0100.
   ENDIF.
 
@@ -129,11 +238,31 @@ START-OF-SELECTION.
 *       text
 *----------------------------------------------------------------------*
 FORM GET_DATA.
+  DATA: LV_IND_TOT TYPE I,
+        LV_IND_IDX TYPE I,
+        LV_IND_PRC TYPE I.
+  IF GV_IND_TOT <= 0.
+    GV_IND_OFF = 0.
+    GV_IND_TOT = 6.
+  ENDIF.
+  LV_IND_PRC = GV_IND_OFF + 1.
+  PERFORM SET_INDICATOR USING 1 1 LV_IND_PRC GV_IND_TOT 'Getting Delivery & Batch Data...'.
   DATA : TEXT1 TYPE C LENGTH 25,
          TEXT2 TYPE C LENGTH 30,
          INSPOPER TYPE BAPI2045L2-INSPOPER,
          ROLL TYPE C LENGTH 10,
          LV_KUNNR LIKE ZMAP_COA-KUNNR.
+
+  TYPES: BEGIN OF TY_COA_MAP,
+           VBELN       TYPE LIPS-VBELN,
+           MATNR       TYPE ZMAP_COA-MATNR,
+           MIC         TYPE ZMAP_COA-MIC,
+           LOWER_LIMIT TYPE ZMAP_COA-LOWER_LIMIT,
+           UPPER_LIMIT TYPE ZMAP_COA-UPPER_LIMIT,
+           SEQ_NO      TYPE ZMAP_COA-SEQ_NO,
+         END OF TY_COA_MAP.
+  DATA: LT_COA_MAP TYPE STANDARD TABLE OF TY_COA_MAP,
+        LS_COA_MAP TYPE TY_COA_MAP.
 
 
   DATA : R_PSTYV TYPE RANGE OF LIPS-PSTYV,
@@ -279,13 +408,21 @@ FORM GET_DATA.
     SORT IT_INOB BY MATNR CHARG.
   ENDIF.
 
+  IF GV_ATINN_ALIAS IS INITIAL.
+    CALL FUNCTION 'CONVERSION_EXIT_ATINN_INPUT'
+      EXPORTING
+        INPUT  = 'ZZALIAS'
+      IMPORTING
+        OUTPUT = GV_ATINN_ALIAS.
+  ENDIF.
   IF IT_INOB[] IS NOT INITIAL.
     SELECT OBJEK ATINN ATWRT ATFLV INTO TABLE IT_AUSP
       FROM AUSP
       FOR ALL ENTRIES IN IT_INOB
       WHERE OBJEK = IT_INOB-OBJEK
         AND ( ATINN = ATINN_ROLL OR ATINN = ATINN_CODE OR
-              ATINN = ATINN_WIDTH OR ATINN = ATINN_LENGTH )
+              ATINN = ATINN_WIDTH OR ATINN = ATINN_LENGTH OR
+              ATINN = GV_ATINN_ALIAS )
         AND KLART = '023'.
     SORT IT_AUSP BY OBJEK ATINN.
   ENDIF.
@@ -294,7 +431,19 @@ FORM GET_DATA.
   " PHASE 3: ALV POPULATION
   " ----------------------------------------------------------------------
   REFRESH GT_LOT_AVG.
+  REFRESH GT_AVGKEY.
+  " Perf 07/12/2026: cache trace JR/SR + rata-rata SR per run
+  REFRESH: GT_JRBYSR, GT_SRBYJR, GT_SRAVG_DONE.
+  " Alias COA: tentukan jalur per roll (ALIAS / as-is / fallback)
+  REFRESH GT_TTAMIC.
+  LV_IND_PRC = GV_IND_OFF + 2.
+  PERFORM SET_INDICATOR USING 1 1 LV_IND_PRC GV_IND_TOT 'Resolving Alias & Mapping COA...'.
+  PERFORM ALIAS_RESOLVE.
+  LV_IND_PRC = GV_IND_OFF + 3.
+  DESCRIBE TABLE IT_DATA LINES LV_IND_TOT.
   LOOP AT IT_DATA.
+    LV_IND_IDX = SY-TABIX.
+    PERFORM SET_INDICATOR USING LV_IND_IDX LV_IND_TOT LV_IND_PRC GV_IND_TOT 'Tracing Inspection Lot & MIC...'.
     CLEAR: IT_DATA-NOMSR, IT_DATA-ZZTYPE, IT_DATA-ZZWIDTH,
            IT_DATA-ZZLENGTH.
     DATA: L_SUBRC TYPE SY-SUBRC.
@@ -325,7 +474,32 @@ FORM GET_DATA.
       L_SUBRC = 4.
     ENDIF.
 
-    IF L_SUBRC EQ 0.
+    " Alias COA: label COA per roll (as-is: COA_MAT = MATNR)
+    CLEAR GS_AROLL.
+    READ TABLE GT_AROLL INTO GS_AROLL
+      WITH TABLE KEY VBELN = IT_DATA-VBELN
+                     POSNR = IT_DATA-POSNR
+                     CHARG = IT_DATA-CHARG.
+    IT_DATA-ALIAS = GS_AROLL-ALIAS.
+    IF GS_AROLL-PATH = 'ALIAS'.
+      IT_DATA-COA_MAT  = GS_AROLL-AMAT.
+      IT_DATA-COA_PATH = 'ALIAS'.
+    ELSE.
+      IT_DATA-COA_MAT  = IT_DATA-MATNR.
+      IT_DATA-COA_PATH = GS_AROLL-PATH.
+      IF IT_DATA-COA_PATH IS INITIAL.
+        IT_DATA-COA_PATH = 'ASIS'.
+      ENDIF.
+    ENDIF.
+
+    IF IT_DATA-COA_PATH = 'ALIAS'.
+      CLEAR LV_KUNNR.
+      SELECT SINGLE KUNAG INTO LV_KUNNR
+        FROM LIKP
+        WHERE VBELN = IT_DATA-VBELN.
+      PERFORM ALIAS_FILL_ZMAP USING IT_DATA-VBELN IT_DATA-COA_MAT
+                                    IT_DATA-MATNR.
+    ELSEIF L_SUBRC EQ 0.
       " Edited by J. Budi (Antigravity) on 28.06.2026
       DATA: IT_ZMAP_GEN LIKE TABLE OF IT_ZMAP WITH HEADER LINE,
             IT_ZMAP_CUS LIKE TABLE OF IT_ZMAP WITH HEADER LINE.
@@ -381,26 +555,77 @@ FORM GET_DATA.
       DELETE ADJACENT DUPLICATES FROM IT_ZMAP COMPARING MIC.
 
       IF IT_ZMAP[] IS INITIAL.
-        MESSAGE 'Material belum dimapping di ZMAP_COA. Harap lengkapi mapping terlebih dahulu!' TYPE 'S' DISPLAY LIKE 'E'.
+        " 30/11/2026: sebut tcode ZQM001 (bukan nama tabel) + nomor material
+        DATA: LV_NOMAP_MAT TYPE C LENGTH 40,
+              LV_NOMAP_MSG TYPE C LENGTH 200.
+        WRITE IT_DATA-MATNR TO LV_NOMAP_MAT.
+        CONDENSE LV_NOMAP_MAT.
+        CONCATENATE 'Material' LV_NOMAP_MAT
+                    'belum ada di Mapping COA (ZQM001A).'
+                    'Silakan hubungi Tim QA.'
+          INTO LV_NOMAP_MSG SEPARATED BY SPACE.
+        MESSAGE LV_NOMAP_MSG TYPE 'S' DISPLAY LIKE 'E'.
         STOP.
       ENDIF.
     ENDIF.
     " Edited by J. Budi (Antigravity) on 28.06.2026
     PERFORM GET_TRACED_LOTS.
     PERFORM GET_MIC.
+    IF IT_DATA-COA_PATH = 'ALIAS'.
+      " Mapping material alias: MIC alias, limit & SEQ alias
+      LOOP AT GT_AMAP WHERE VBELN = IT_DATA-VBELN
+                        AND MATNR = IT_DATA-COA_MAT.
+        CLEAR LS_COA_MAP.
+        MOVE-CORRESPONDING GT_AMAP TO LS_COA_MAP.
+        APPEND LS_COA_MAP TO LT_COA_MAP.
+      ENDLOOP.
+    ELSE.
+      LOOP AT IT_ZMAP.
+        CLEAR LS_COA_MAP.
+        LS_COA_MAP-VBELN = IT_DATA-VBELN.
+        MOVE-CORRESPONDING IT_ZMAP TO LS_COA_MAP.
+        APPEND LS_COA_MAP TO LT_COA_MAP.
+      ENDLOOP.
+    ENDIF.
 
     IF IT_DATA-UECHA IS INITIAL.
       IT_DATA-UECHA = IT_DATA-POSNR.
     ENDIF.
     MODIFY IT_DATA.
   ENDLOOP.
+  SORT LT_COA_MAP BY VBELN MATNR MIC.
+  DELETE ADJACENT DUPLICATES FROM LT_COA_MAP
+    COMPARING VBELN MATNR MIC.
   IT_LOT[] = IT_DATA[].
   CLEAR IT_DATA. REFRESH IT_DATA.
   SORT IT_MIC1 BY VBELN POSNR CHARG.
+  LV_IND_PRC = GV_IND_OFF + 4.
+  DESCRIBE TABLE IT_LOT LINES LV_IND_TOT.
   LOOP AT IT_LOT.
+    " Fix 03/12/2026: index roll disimpan; GET_BAR_AVG me-LOOP IT_LOT
+    " sehingga header (COA_MAT/MATNR/WERKS dst) harus dipulihkan.
+    DATA LV_LOT_IX TYPE SY-TABIX.
+    LV_LOT_IX = SY-TABIX.
+    PERFORM SET_INDICATOR USING LV_LOT_IX LV_IND_TOT LV_IND_PRC GV_IND_TOT 'Collecting Inspection Results...'.
     READ TABLE IT_MIC1 WITH KEY VBELN = IT_LOT-VBELN POSNR = IT_LOT-POSNR CHARG = IT_LOT-CHARG BINARY SEARCH.
     IF SY-SUBRC EQ 0.
-      LOOP AT IT_MIC1 WHERE VBELN = IT_LOT-VBELN AND POSNR = IT_LOT-POSNR AND CHARG = IT_LOT-CHARG.
+      " Perf 30/11/2026: mulai dari index binary search, berhenti saat
+      " roll berganti (dulu LOOP WHERE scan seluruh IT_MIC1 per roll).
+      " Kunci roll disimpan dulu: GET_BAR_AVG me-LOOP IT_LOT sehingga
+      " header IT_LOT bisa berubah di tengah loop (sama dgn LOOP WHERE).
+      DATA: LV_MIC1_IX TYPE SY-TABIX,
+            LV_K_VBELN LIKE IT_LOT-VBELN,
+            LV_K_POSNR LIKE IT_LOT-POSNR,
+            LV_K_CHARG LIKE IT_LOT-CHARG.
+      LV_MIC1_IX = SY-TABIX.
+      LV_K_VBELN = IT_LOT-VBELN.
+      LV_K_POSNR = IT_LOT-POSNR.
+      LV_K_CHARG = IT_LOT-CHARG.
+      LOOP AT IT_MIC1 FROM LV_MIC1_IX.
+        IF IT_MIC1-VBELN <> LV_K_VBELN OR IT_MIC1-POSNR <> LV_K_POSNR
+           OR IT_MIC1-CHARG <> LV_K_CHARG.
+          EXIT.
+        ENDIF.
         " Enhancement (user 18/07/2026): untuk MIC mapping JR (Conv/Base),
         " nilai = rata-rata sibling roll 1 mother roll (lihat GET_JR_AVG).
         DATA: LV_ISJR TYPE C, LV_JRVAL TYPE QAMR-MITTELWERT.
@@ -422,10 +647,43 @@ FORM GET_DATA.
             IT_MIC1-MICMIT = 0.
           ENDIF.
         ELSE.
-          SELECT SINGLE CODE1 VORGLFNR INTO (IT_MIC1-CMICMIT, IT_MIC1-VORGLFNR)
-            FROM QAMR
-            WHERE QAMR~PRUEFLOS = IT_MIC1-INSLOT
-            AND QAMR~MERKNR = IT_MIC1-MERKNR.
+          " Perf 30/11/2026: QAMR dibaca sekali per lot+MIC (cache lokal),
+          " dulu 3x SELECT SINGLE per roll x MIC.
+          TYPES: BEGIN OF TY_QRC,
+                   PRUEFLOS   TYPE QAMR-PRUEFLOS,
+                   MERKNR     TYPE QAMR-MERKNR,
+                   FOUND      TYPE C LENGTH 1,
+                   CODE1      TYPE QAMR-CODE1,
+                   VORGLFNR   TYPE QAMR-VORGLFNR,
+                   MITTELWERT TYPE QAMR-MITTELWERT,
+                   ANZWERTG   TYPE QAMR-ANZWERTG,
+                 END OF TY_QRC.
+          DATA: LT_QRC TYPE HASHED TABLE OF TY_QRC
+                  WITH UNIQUE KEY PRUEFLOS MERKNR,
+                LS_QRC TYPE TY_QRC,
+                LV_QR_RC TYPE SY-SUBRC.
+          READ TABLE LT_QRC INTO LS_QRC
+            WITH TABLE KEY PRUEFLOS = IT_MIC1-INSLOT
+                           MERKNR   = IT_MIC1-MERKNR.
+          IF SY-SUBRC <> 0.
+            CLEAR LS_QRC.
+            LS_QRC-PRUEFLOS = IT_MIC1-INSLOT.
+            LS_QRC-MERKNR   = IT_MIC1-MERKNR.
+            SELECT SINGLE CODE1 VORGLFNR MITTELWERT ANZWERTG
+              INTO (LS_QRC-CODE1, LS_QRC-VORGLFNR,
+                    LS_QRC-MITTELWERT, LS_QRC-ANZWERTG)
+              FROM QAMR
+              WHERE QAMR~PRUEFLOS = IT_MIC1-INSLOT
+              AND QAMR~MERKNR = IT_MIC1-MERKNR.
+            IF SY-SUBRC = 0.
+              LS_QRC-FOUND = 'X'.
+            ENDIF.
+            INSERT LS_QRC INTO TABLE LT_QRC.
+          ENDIF.
+          IF LS_QRC-FOUND = 'X'.
+            IT_MIC1-CMICMIT  = LS_QRC-CODE1.
+            IT_MIC1-VORGLFNR = LS_QRC-VORGLFNR.
+          ENDIF.
 
           IF IT_MIC1-CMICMIT IS INITIAL.
             " Ambil nilai single result (cycle) terakhir dari QASE untuk MVTR/OTR
@@ -444,6 +702,7 @@ FORM GET_DATA.
               PERFORM GET_BAR_AVG USING IT_MIC1-VBELN
                       IT_MIC1-MIC
                       CHANGING LV_BARVAL LV_BARCNT.
+              READ TABLE IT_LOT INDEX LV_LOT_IX.
               IF LV_BARCNT > 0.
                 PERFORM MICFMT USING IT_MIC1-MIC IT_LOT-WERKS
                         CHANGING GV_DEC GV_UOM.
@@ -477,11 +736,10 @@ FORM GET_DATA.
                 LV_MITTEL = GS_LOT_AVG-MITTELWERT.
                 IT_MIC1-VORGLFNR = '0001'. " dummy
               ELSE.
-                SELECT SINGLE MITTELWERT VORGLFNR
-                  INTO (LV_MITTEL, IT_MIC1-VORGLFNR)
-                  FROM QAMR
-                  WHERE QAMR~PRUEFLOS = IT_MIC1-INSLOT
-                  AND QAMR~MERKNR = IT_MIC1-MERKNR.
+                IF LS_QRC-FOUND = 'X'.
+                  LV_MITTEL        = LS_QRC-MITTELWERT.
+                  IT_MIC1-VORGLFNR = LS_QRC-VORGLFNR.
+                ENDIF.
               ENDIF.
 
               IF LV_MITTEL IS NOT INITIAL.
@@ -499,14 +757,17 @@ FORM GET_DATA.
               IF SY-SUBRC = 0.
                 IT_MIC1-MICMIT = GS_LOT_AVG-MITTELWERT.
                 LV_ANZWERTG = GS_LOT_AVG-ANZWERTG.
+                LV_QR_RC = 0.
               ELSE.
-                SELECT SINGLE MITTELWERT ANZWERTG INTO (IT_MIC1-MICMIT, LV_ANZWERTG)
-                  FROM QAMR
-                  WHERE QAMR~PRUEFLOS = IT_MIC1-INSLOT
-                  AND QAMR~MERKNR = IT_MIC1-MERKNR.
+                LV_QR_RC = 4.
+                IF LS_QRC-FOUND = 'X'.
+                  IT_MIC1-MICMIT = LS_QRC-MITTELWERT.
+                  LV_ANZWERTG    = LS_QRC-ANZWERTG.
+                  LV_QR_RC = 0.
+                ENDIF.
               ENDIF.
 
-              IF SY-SUBRC = 0 AND LV_ANZWERTG > 0.
+              IF LV_QR_RC = 0 AND LV_ANZWERTG > 0.
                 PERFORM MICFMT USING IT_MIC1-MIC IT_LOT-WERKS
                         CHANGING GV_DEC GV_UOM.
                 WRITE IT_MIC1-MICMIT TO IT_MIC1-CMICMIT EXPONENT 0 DECIMALS GV_DEC LEFT-JUSTIFIED.
@@ -518,23 +779,72 @@ FORM GET_DATA.
           ENDIF.
         ENDIF.
         CLEAR IT_MIC1-METHOD.
+        " Alias COA: label COA (as-is: COA_MIC = MIC)
+        IT_MIC1-COA_MAT  = IT_LOT-COA_MAT.
+        IT_MIC1-COA_PATH = IT_LOT-COA_PATH.
+        IT_MIC1-COA_MIC  = IT_MIC1-MIC.
+        " Outsource TTA: tampil dengan MIC mapping, baca dengan MIC lot
+        READ TABLE GT_TTAMIC INTO GS_TTAMIC
+          WITH KEY VBELN = IT_LOT-VBELN CHARG = IT_LOT-CHARG
+                   LMIC  = IT_MIC1-MIC.
+        IF SY-SUBRC = 0.
+          IT_MIC1-COA_MIC = GS_TTAMIC-MMIC.
+        ENDIF.
+        IF IT_LOT-COA_PATH = 'ALIAS'.
+          READ TABLE GT_AMIC_B INTO GS_AMIC
+            WITH KEY VBELN = IT_LOT-VBELN
+                     MATNR = IT_LOT-MATNR
+                     BMIC  = IT_MIC1-COA_MIC.
+          IF SY-SUBRC = 0.
+            IT_MIC1-COA_MIC = GS_AMIC-AMIC.
+          ENDIF.
+          READ TABLE GT_AMAP WITH KEY VBELN = IT_LOT-VBELN
+                                      MATNR = IT_LOT-COA_MAT
+                                      MIC   = IT_MIC1-COA_MIC.
+          IF SY-SUBRC = 0.
+            IT_MIC1-METHOD = GT_AMAP-METHOD.
+          ENDIF.
+        ELSE.
+        " Perf 30/11/2026: METHOD ZMAP_COA di-cache per material+MIC+customer
+        TYPES: BEGIN OF TY_ZMC,
+                 MATNR  TYPE ZMAP_COA-MATNR,
+                 MIC    TYPE ZMAP_COA-MIC,
+                 KUNNR  TYPE ZMAP_COA-KUNNR,
+                 METHOD TYPE ZMAP_COA-METHOD,
+               END OF TY_ZMC.
+        DATA: LT_ZMC TYPE HASHED TABLE OF TY_ZMC
+                WITH UNIQUE KEY MATNR MIC KUNNR,
+              LS_ZMC TYPE TY_ZMC.
+        READ TABLE LT_ZMC INTO LS_ZMC
+          WITH TABLE KEY MATNR = IT_LOT-MATNR
+                         MIC   = IT_MIC1-COA_MIC
+                         KUNNR = LV_KUNNR.
+        IF SY-SUBRC <> 0.
+          CLEAR LS_ZMC.
+          LS_ZMC-MATNR = IT_LOT-MATNR.
+          LS_ZMC-MIC   = IT_MIC1-COA_MIC.
+          LS_ZMC-KUNNR = LV_KUNNR.
         IF LV_KUNNR IS NOT INITIAL.
           SELECT SINGLE METHOD
-            INTO IT_MIC1-METHOD
+            INTO LS_ZMC-METHOD
             FROM ZMAP_COA
             WHERE MATNR = IT_LOT-MATNR
-              AND MIC   = IT_MIC1-MIC
+              AND MIC   = IT_MIC1-COA_MIC
               AND KUNNR = LV_KUNNR
               AND DELETION NE 'X'.
         ENDIF.
-        IF IT_MIC1-METHOD IS INITIAL.
+        IF LS_ZMC-METHOD IS INITIAL.
           SELECT SINGLE METHOD
-            INTO IT_MIC1-METHOD
+            INTO LS_ZMC-METHOD
             FROM ZMAP_COA
             WHERE MATNR = IT_LOT-MATNR
-              AND MIC   = IT_MIC1-MIC
+              AND MIC   = IT_MIC1-COA_MIC
               AND KUNNR = ' '
               AND DELETION NE 'X'.
+        ENDIF.
+          INSERT LS_ZMC INTO TABLE LT_ZMC.
+        ENDIF.
+        IT_MIC1-METHOD = LS_ZMC-METHOD.
         ENDIF.
         PERFORM MICFMT USING IT_MIC1-MIC IT_LOT-WERKS
                 CHANGING GV_DEC GV_UOM.
@@ -544,6 +854,10 @@ FORM GET_DATA.
         " Simpan hasil final agar ZQM003 memakai nilai yg sama dgn ZQM002.
         MODIFY IT_MIC1.
         MOVE-CORRESPONDING IT_MIC1 TO WA_DATA.
+        " Alias COA: baca dengan MIC batch, tampilkan dengan MIC alias
+        WA_DATA-BATCH_MIC = IT_MIC1-MIC.
+        WA_DATA-MIC       = IT_MIC1-COA_MIC.
+        WA_DATA-ALIAS     = IT_LOT-ALIAS.
         " Format FLTP tolerance directly without packed decimals to avoid ,. issue
         WRITE IT_MIC1-MICMIN TO WA_DATA-MICMIN EXPONENT 0 DECIMALS GV_DEC LEFT-JUSTIFIED.
         WRITE IT_MIC1-MICMAX TO WA_DATA-MICMAX EXPONENT 0 DECIMALS GV_DEC LEFT-JUSTIFIED.
@@ -566,35 +880,54 @@ FORM GET_DATA.
   DELETE IT_DATA WHERE MIC IS INITIAL.
 
   " Enhancement: Aggregate/Average MIC results for identical Material
-  " Fix: Deduplicate by MICMIT to ensure we average unique JR values, not weighted by SR
+  " Fix: Deduplicate by INSLOT to ensure we average unique sample inspection lots, not duplicate SR batches
   DATA: IT_DATA_UNIQUE LIKE IT_DATA OCCURS 0 WITH HEADER LINE.
   IT_DATA_UNIQUE[] = IT_DATA[].
-  SORT IT_DATA_UNIQUE BY VBELN MATNR MIC MICMIT.
-  DELETE ADJACENT DUPLICATES FROM IT_DATA_UNIQUE COMPARING VBELN MATNR MIC MICMIT.
+  SORT IT_DATA_UNIQUE BY VBELN COA_MAT MIC INSLOT DESCENDING CHARG ASCENDING.
+  DELETE ADJACENT DUPLICATES FROM IT_DATA_UNIQUE COMPARING VBELN COA_MAT MIC INSLOT.
 
   DATA: IT_DATA_AVG LIKE IT_DATA OCCURS 0 WITH HEADER LINE,
         LV_SUM TYPE QAMR-MITTELWERT,
         LV_COUNT TYPE I.
+  " Fix 19/10/2026 (QM04): 1 grup JR SR dihitung 1x (lihat GT_AVGKEY)
+  DATA: LT_AVG_SEEN TYPE SORTED TABLE OF QALS-PRUEFLOS
+          WITH UNIQUE KEY TABLE_LINE,
+        LV_AVG_KEY TYPE QALS-PRUEFLOS.
 
-  SORT IT_DATA_UNIQUE BY VBELN MATNR MIC.
+  SORT IT_DATA_UNIQUE BY VBELN COA_MAT MIC INSLOT DESCENDING CHARG ASCENDING.
+  LV_IND_PRC = GV_IND_OFF + 5.
+  DESCRIBE TABLE IT_DATA_UNIQUE LINES LV_IND_TOT.
   LOOP AT IT_DATA_UNIQUE.
+    LV_IND_IDX = SY-TABIX.
+    PERFORM SET_INDICATOR USING LV_IND_IDX LV_IND_TOT LV_IND_PRC GV_IND_TOT 'Calculating Average Values...'.
     IF IT_DATA_AVG IS INITIAL.
       IT_DATA_AVG = IT_DATA_UNIQUE.
+      REFRESH LT_AVG_SEEN.
       IF IT_DATA_UNIQUE-CMICMIT = '0'.
         LV_SUM = 0.
         LV_COUNT = 0.
       ELSE.
         LV_SUM = IT_DATA_UNIQUE-MICMIT.
         LV_COUNT = 1.
+        PERFORM GET_AVG_KEY USING IT_DATA_UNIQUE-VBELN
+                IT_DATA_UNIQUE-CHARG IT_DATA_UNIQUE-BATCH_MIC
+                IT_DATA_UNIQUE-INSLOT CHANGING LV_AVG_KEY.
+        INSERT LV_AVG_KEY INTO TABLE LT_AVG_SEEN.
       ENDIF.
     ELSEIF IT_DATA_AVG-VBELN = IT_DATA_UNIQUE-VBELN AND
-           IT_DATA_AVG-MATNR = IT_DATA_UNIQUE-MATNR AND
+           IT_DATA_AVG-COA_MAT = IT_DATA_UNIQUE-COA_MAT AND
            IT_DATA_AVG-MIC   = IT_DATA_UNIQUE-MIC.
       IF IT_DATA_UNIQUE-CMICMIT <> '0'.
-        LV_SUM = LV_SUM + IT_DATA_UNIQUE-MICMIT.
-        LV_COUNT = LV_COUNT + 1.
-        IF IT_DATA_AVG-CMICMIT = '0'.
-          IT_DATA_AVG-CMICMIT = IT_DATA_UNIQUE-CMICMIT.
+        PERFORM GET_AVG_KEY USING IT_DATA_UNIQUE-VBELN
+                IT_DATA_UNIQUE-CHARG IT_DATA_UNIQUE-BATCH_MIC
+                IT_DATA_UNIQUE-INSLOT CHANGING LV_AVG_KEY.
+        INSERT LV_AVG_KEY INTO TABLE LT_AVG_SEEN.
+        IF SY-SUBRC = 0.
+          LV_SUM = LV_SUM + IT_DATA_UNIQUE-MICMIT.
+          LV_COUNT = LV_COUNT + 1.
+          IF IT_DATA_AVG-CMICMIT = '0'.
+            IT_DATA_AVG-CMICMIT = IT_DATA_UNIQUE-CMICMIT.
+          ENDIF.
         ENDIF.
       ENDIF.
     ELSE.
@@ -613,12 +946,17 @@ FORM GET_DATA.
       APPEND IT_DATA_AVG.
 
       IT_DATA_AVG = IT_DATA_UNIQUE.
+      REFRESH LT_AVG_SEEN.
       IF IT_DATA_UNIQUE-CMICMIT = '0'.
         LV_SUM = 0.
         LV_COUNT = 0.
       ELSE.
         LV_SUM = IT_DATA_UNIQUE-MICMIT.
         LV_COUNT = 1.
+        PERFORM GET_AVG_KEY USING IT_DATA_UNIQUE-VBELN
+                IT_DATA_UNIQUE-CHARG IT_DATA_UNIQUE-BATCH_MIC
+                IT_DATA_UNIQUE-INSLOT CHANGING LV_AVG_KEY.
+        INSERT LV_AVG_KEY INTO TABLE LT_AVG_SEEN.
       ENDIF.
     ENDIF.
   ENDLOOP.
@@ -639,7 +977,11 @@ FORM GET_DATA.
 
   IT_DATA[] = IT_DATA_AVG[].
 
+  LV_IND_PRC = GV_IND_OFF + 6.
+  DESCRIBE TABLE IT_DATA LINES LV_IND_TOT.
   LOOP AT IT_DATA.
+    LV_IND_IDX = SY-TABIX.
+    PERFORM SET_INDICATOR USING LV_IND_IDX LV_IND_TOT LV_IND_PRC GV_IND_TOT 'Applying Limits, Logs & Sorting...'.
     IF IT_DATA-CMICMIT IS INITIAL OR IT_DATA-CMICMIT EQ '-' OR IT_DATA-CMICMIT EQ ' '.
       IT_DATA-CMICMIT = '0'.
     ENDIF.
@@ -654,28 +996,47 @@ FORM GET_DATA.
 
     IT_DATA-CHK = ''.
     IT_DATA-NUMMIC = 2.
-    READ TABLE IT_ZMAP WITH KEY MIC = IT_DATA-MIC BINARY SEARCH.
+    CLEAR LS_COA_MAP.
+    READ TABLE LT_COA_MAP INTO LS_COA_MAP
+      WITH KEY VBELN = IT_DATA-VBELN
+               MATNR = IT_DATA-COA_MAT
+               MIC   = IT_DATA-MIC BINARY SEARCH.
     IF SY-SUBRC EQ 0.
       IT_DATA-CHK = 'X'.
       IT_DATA-NUMMIC = 1.
-      IF IT_ZMAP-SEQ_NO IS NOT INITIAL.
-        IT_DATA-NUM = IT_ZMAP-SEQ_NO.
+      IF LS_COA_MAP-SEQ_NO IS NOT INITIAL.
+        IT_DATA-NUM = LS_COA_MAP-SEQ_NO.
       ELSE.
         IT_DATA-NUM = '999'.
       ENDIF.
 
+      " Alias COA (Opsi D): limit dari master data material asli
+      " (ALIAS_APPLY_LIMIT), limit mapping material alias tidak dipakai
+      IF IT_DATA-COA_PATH <> 'ALIAS'.
       " Replace lower limit if custom mapping exists in ZMAP_COA
-      IF IT_ZMAP-LOWER_LIMIT IS NOT INITIAL.
-        IT_DATA-MICMIN = IT_ZMAP-LOWER_LIMIT.
-        PERFORM PARSE_LIMIT_TO_RAW USING IT_ZMAP-LOWER_LIMIT CHANGING IT_DATA-RAW_MICMIN.
+      IF LS_COA_MAP-LOWER_LIMIT IS NOT INITIAL.
+        IT_DATA-MICMIN = LS_COA_MAP-LOWER_LIMIT.
+        PERFORM PARSE_LIMIT_TO_RAW USING LS_COA_MAP-LOWER_LIMIT
+          CHANGING IT_DATA-RAW_MICMIN.
       ENDIF.
 
       " Replace upper limit if custom mapping exists in ZMAP_COA
-      IF IT_ZMAP-UPPER_LIMIT IS NOT INITIAL.
-        IT_DATA-MICMAX = IT_ZMAP-UPPER_LIMIT.
-        PERFORM PARSE_LIMIT_TO_RAW USING IT_ZMAP-UPPER_LIMIT CHANGING IT_DATA-RAW_MICMAX.
+      IF LS_COA_MAP-UPPER_LIMIT IS NOT INITIAL.
+        IT_DATA-MICMAX = LS_COA_MAP-UPPER_LIMIT.
+        PERFORM PARSE_LIMIT_TO_RAW USING LS_COA_MAP-UPPER_LIMIT
+          CHANGING IT_DATA-RAW_MICMAX.
+      ENDIF.
       ENDIF.
     ENDIF.
+
+    " Alias COA: limit dari master data material asli (Opsi D)
+    IF IT_DATA-COA_PATH = 'ALIAS'.
+      PERFORM ALIAS_APPLY_LIMIT CHANGING IT_DATA.
+    ENDIF.
+
+    " Nilai final sebelum override ZLOG_COA, dipakai ZQM003
+    IT_DATA-QM_CMICMIT = IT_DATA-CMICMIT.
+    CONDENSE IT_DATA-QM_CMICMIT.
 
     " --- BEGIN ZLOG_COA CHECK ---
     DATA: WA_ZLOG TYPE ZLOG_COA,
@@ -686,9 +1047,10 @@ FORM GET_DATA.
 
     CLEAR WA_ZLOG.
     SELECT SINGLE VALUE1 VALUE2 INTO (WA_ZLOG-VALUE1, WA_ZLOG-VALUE2) FROM ZLOG_COA
-      WHERE PRUEFLOS = IT_DATA-INSLOT
-        AND MIC = IT_DATA-MIC
-        AND KUNNR = LV_KUNNR_LOG
+      WHERE VBELN    = IT_DATA-VBELN
+        AND PRUEFLOS = IT_DATA-INSLOT
+        AND MIC      = IT_DATA-MIC
+        AND KUNNR    = LV_KUNNR_LOG
         AND DELETION <> 'X'.
 
     IF SY-SUBRC = 0.
@@ -705,6 +1067,7 @@ FORM GET_DATA.
     " --- END ZLOG_COA CHECK ---
 
     " Backup original aggregated QM value
+    CONDENSE: IT_DATA-MICMIN, IT_DATA-MICMAX, IT_DATA-CMICMIT.
     IT_DATA-ORIG_CMICMIT = IT_DATA-CMICMIT.
 
     " Menyimpan status tersimpan saat ini untuk keperluan validasi sebelum EXEC
@@ -717,7 +1080,11 @@ FORM GET_DATA.
 
     MODIFY IT_DATA.
   ENDLOOP.
-  SORT IT_DATA BY VBELN CHK DESCENDING.
+  " Urut per item DO (item terkecil per material COA), lalu material
+  PERFORM SET_ITEM_SORT.
+  SORT IT_DATA BY VBELN ITEM_SORT COA_MAT CHK DESCENDING NUMMIC NUM
+                  ASCENDING MIC ASCENDING.
+  PERFORM ALIAS_MESSAGE.
 ENDFORM.                    "get_data
 *&---------------------------------------------------------------------*
 *&      Form  GET_MIC
@@ -728,11 +1095,20 @@ ENDFORM.                    "get_data
 *  <--  p2        text
 *----------------------------------------------------------------------*
 FORM GET_MIC .
-  DATA : INS  LIKE QALS-PRUEFLOS,
-         CTR TYPE I.
+  DATA : INS    LIKE QALS-PRUEFLOS,
+         CTR    TYPE I,
+         LV_MIN TYPE QPMK-TOLERANZUN,
+         LV_MAX TYPE QPMK-TOLERANZOB.
+  DATA : LV_MT_STG TYPE C LENGTH 2,
+         LV_MT_MK  TYPE QAMV-MERKNR.
+  DATA : LV_QMIC   TYPE QPMK-MKMNR,
+         LV_TTABF  TYPE C LENGTH 1.
 
   CLEAR IT_MIC. REFRESH IT_MIC.
   CLEAR IT_MIC2. REFRESH IT_MIC2.
+
+  " Multi-level converting: isi GT_MT_LOT (kosong bila bukan multi-level)
+  PERFORM GET_MT_LOTS.
 
   " Rata-rata SR Conv lintas SEMUA sibling
   " se-JR (fix): kumpulkan semua lot,
@@ -755,23 +1131,30 @@ FORM GET_MIC .
     DATA: L_ASUM TYPE QAMR-MITTELWERT.
     DATA: L_ACNT TYPE I.
     REFRESH: LT_SRX, LT_SRLOTS, LT_QALL, LT_QU.
+    " Perf 07/12/2026: hasil blok ini hanya bergantung pada
+    " LOT_SR_CONV + LOT_SR_CONV2; GT_LOT_AVG dibaca per kunci (baris
+    " pertama), jadi pasangan yang sama cukup dihitung sekali.
+    DATA: LV_SRAVG_RUN TYPE C LENGTH 1.
+    CLEAR LV_SRAVG_RUN.
+    GS_SRAVG_DONE-LOT1 = LOT_SR_CONV.
+    GS_SRAVG_DONE-LOT2 = LOT_SR_CONV2.
+    INSERT GS_SRAVG_DONE INTO TABLE GT_SRAVG_DONE.
+    IF SY-SUBRC = 0.
+      LV_SRAVG_RUN = 'X'.
+    ENDIF.
+  ENDIF.
+  IF LOT_SR_CONV IS NOT INITIAL AND LV_SRAVG_RUN = 'X'.
     CLEAR LV_C0.
     SELECT SINGLE CHARG INTO LV_C0 FROM QALS
       WHERE PRUEFLOS = LOT_SR_CONV.
     PERFORM GET_ORIGINAL_BATCH USING LV_C0
                                CHANGING LV_SR0.
     CLEAR LV_JRC.
-    CALL FUNCTION 'ZQM_GET_BATCH_JR_BY_SR'
-      EXPORTING
-        CHARG_S = LV_SR0
-      IMPORTING
-        CHARG_J = LV_JRC.
+    PERFORM CACHED_JR_BY_SR USING LV_SR0
+                             CHANGING LV_JRC.
     IF LV_JRC IS NOT INITIAL.
-      CALL FUNCTION 'ZQM_GET_BATCH_SR_BY_JR'
-        EXPORTING
-          CHARGJR = LV_JRC
-        TABLES
-          T_SR    = LT_SRX.
+      PERFORM CACHED_SR_BY_JR TABLES LT_SRX
+                             USING LV_JRC.
       LOOP AT LT_SRX.
         PERFORM GET_NEWEST_BATCH
           USING LT_SRX-CHARG CHANGING LV_NEWB.
@@ -799,12 +1182,17 @@ FORM GET_MIC .
     SORT LT_QU BY MERKNR.
     DELETE ADJACENT DUPLICATES FROM LT_QU
       COMPARING MERKNR.
+    DATA: L_REPLOT TYPE QALS-PRUEFLOS.
     LOOP AT LT_QU.
-      CLEAR: L_ASUM, L_ACNT.
+      CLEAR: L_ASUM, L_ACNT, L_REPLOT.
       LOOP AT LT_QALL WHERE MERKNR = LT_QU-MERKNR
         AND ANZWERTG > 0.
         L_ASUM = L_ASUM + LT_QALL-MITTELWERT.
         L_ACNT = L_ACNT + 1.
+        " Lot perwakilan grup = lot terkecil yang punya hasil
+        IF L_REPLOT IS INITIAL OR LT_QALL-PRUEFLOS < L_REPLOT.
+          L_REPLOT = LT_QALL-PRUEFLOS.
+        ENDIF.
       ENDLOOP.
       IF L_ACNT > 0.
         CLEAR GS_LOT_AVG.
@@ -812,6 +1200,7 @@ FORM GET_MIC .
         GS_LOT_AVG-MERKNR = LT_QU-MERKNR.
         GS_LOT_AVG-MITTELWERT = L_ASUM / L_ACNT.
         GS_LOT_AVG-ANZWERTG = 1.
+        GS_LOT_AVG-REPLOT = L_REPLOT.
         APPEND GS_LOT_AVG TO GT_LOT_AVG.
       ENDIF.
     ENDLOOP.
@@ -833,15 +1222,66 @@ FORM GET_MIC .
       INS = LOT_SR_CONV.
     ENDIF.
 
+    " Outsource TTA: MIC mapping -> MIC lot TTA (base film saja)
+    LV_QMIC = IT_ZMAP-MIC.
+    CLEAR LV_TTABF.
+    IF GV_TTA = 'X'.
+      IF IT_ZMAP-MAPPING CS 'SR Base Film'.
+        LV_TTABF = 'X'.
+        PERFORM TTA_MAP_MIC USING IT_ZMAP-MIC GV_TTA_SRMAT INS
+                            CHANGING LV_QMIC.
+      ELSEIF IT_ZMAP-MAPPING CS 'JR Base Film'.
+        LV_TTABF = 'X'.
+        PERFORM TTA_MAP_MIC USING IT_ZMAP-MIC GV_TTA_JRMAT INS
+                            CHANGING LV_QMIC.
+      ENDIF.
+    ENDIF.
+
+    " Multi-level converting (16/10/2026): MIC tidak ada di lot hasil
+    " trace 2 tingkat -> cari lot silsilah lebih dalam, stage sama.
+    IF GT_MT_LOT[] IS NOT INITIAL AND LV_TTABF IS INITIAL.
+      CLEAR LV_MT_MK.
+      IF INS IS NOT INITIAL.
+        SELECT SINGLE MERKNR INTO LV_MT_MK FROM QAMV
+          WHERE PRUEFLOS  = INS
+            AND VERWMERKM = IT_ZMAP-MIC.
+      ENDIF.
+      IF INS IS INITIAL OR SY-SUBRC <> 0.
+        IF IT_ZMAP-MAPPING CS 'JR'.
+          LV_MT_STG = 'JR'.
+        ELSE.
+          LV_MT_STG = 'SR'.
+        ENDIF.
+        LOOP AT GT_MT_LOT INTO GS_MT_LOT WHERE STAGE = LV_MT_STG.
+          SELECT SINGLE MERKNR INTO LV_MT_MK FROM QAMV
+            WHERE PRUEFLOS  = GS_MT_LOT-LOT
+              AND VERWMERKM = IT_ZMAP-MIC.
+          IF SY-SUBRC = 0.
+            INS = GS_MT_LOT-LOT.
+            EXIT.
+          ENDIF.
+        ENDLOOP.
+      ENDIF.
+    ENDIF.
+
     IF INS IS NOT INITIAL.
       SELECT SINGLE VERWMERKM KURZTEXT TOLERANZUN TOLERANZOB MERKNR STELLEN
         INTO (IT_MIC-MIC,IT_MIC-MICDES,IT_MIC-MICMIN,IT_MIC-MICMAX,IT_MIC-MERKNR,IT_MIC-STELLEN)
         FROM QAMV
         WHERE PRUEFLOS = INS
-          AND VERWMERKM = IT_ZMAP-MIC.
+          AND VERWMERKM = LV_QMIC.
 
       IF SY-SUBRC EQ 0.
         PERFORM COPY.
+        " Outsource TTA: catat MIC lot -> MIC mapping (relabel GET_DATA)
+        IF LV_QMIC <> IT_ZMAP-MIC.
+          CLEAR GS_TTAMIC.
+          GS_TTAMIC-VBELN = IT_DATA-VBELN.
+          GS_TTAMIC-CHARG = IT_DATA-CHARG.
+          GS_TTAMIC-LMIC  = LV_QMIC.
+          GS_TTAMIC-MMIC  = IT_ZMAP-MIC.
+          APPEND GS_TTAMIC TO GT_TTAMIC.
+        ENDIF.
         IF IT_ZMAP-MIC_DESC IS NOT INITIAL.
           IT_MIC-MICDES = IT_ZMAP-MIC_DESC.
         ENDIF.
@@ -849,6 +1289,20 @@ FORM GET_MIC .
         IT_MIC-SEQ = 1.
         IT_MIC-INSLOT = INS.
         APPEND IT_MIC TO IT_MIC2.
+        " Fix 19/10/2026 (QM04): roll yg nilainya rata-rata sibling SR
+        " -> kunci rata-rata per DO = lot perwakilan grup JR.
+        IF INS = LOT_SR_CONV.
+          READ TABLE GT_LOT_AVG INTO GS_LOT_AVG
+               WITH KEY INSLOT = INS MERKNR = IT_MIC-MERKNR.
+          IF SY-SUBRC = 0 AND GS_LOT_AVG-REPLOT IS NOT INITIAL.
+            CLEAR GS_AVGKEY.
+            GS_AVGKEY-VBELN  = IT_MIC-VBELN.
+            GS_AVGKEY-CHARG  = IT_MIC-CHARG.
+            GS_AVGKEY-MIC    = IT_MIC-MIC.
+            GS_AVGKEY-KEYLOT = GS_LOT_AVG-REPLOT.
+            APPEND GS_AVGKEY TO GT_AVGKEY.
+          ENDIF.
+        ENDIF.
       ELSE.
         " Pengecualian untuk MVTR/OTR Barrier yang MIC-nya bisa berbeda (seperti WVTR/O2TR)
         IF IT_ZMAP-MIC CS 'MVTR' OR IT_ZMAP-MIC CS 'OTR'.
@@ -890,7 +1344,16 @@ FORM GET_MIC .
   " Pastikan semua MIC dari ZMAP_COA tetap masuk ke list meskipun tidak ada di Inspection Lot
   SORT IT_MIC2 BY MIC.
   LOOP AT IT_ZMAP.
-    READ TABLE IT_MIC2 WITH KEY MIC = IT_ZMAP-MIC BINARY SEARCH.
+    " Outsource TTA: MIC mapping yang terbaca lewat MIC lot dianggap ada
+    LV_QMIC = IT_ZMAP-MIC.
+    READ TABLE GT_TTAMIC INTO GS_TTAMIC
+      WITH KEY VBELN = IT_DATA-VBELN CHARG = IT_DATA-CHARG
+               MMIC  = IT_ZMAP-MIC.
+    IF SY-SUBRC = 0.
+      LV_QMIC = GS_TTAMIC-LMIC.
+    ENDIF.
+    " Tanpa BINARY SEARCH: APPEND di loop ini merusak urutan IT_MIC2
+    READ TABLE IT_MIC2 WITH KEY MIC = LV_QMIC.
     IF SY-SUBRC <> 0.
       CLEAR IT_MIC.
       PERFORM COPY. " Fix: isi VBELN/POSNR/CHARG/MATNR dst agar match balik di GET_DATA
@@ -907,6 +1370,26 @@ FORM GET_MIC .
       IT_MIC-UOM = IT_ZMAP-UOM.
       IF IT_MIC-UOM IS INITIAL.
         SELECT SINGLE MASSEINHSW INTO IT_MIC-UOM FROM QPMK WHERE MKMNR = IT_ZMAP-MIC.
+      ENDIF.
+      IF IT_ZMAP-LOWER_LIMIT IS INITIAL OR IT_ZMAP-UPPER_LIMIT IS INITIAL.
+        CLEAR: LV_MIN, LV_MAX.
+        SELECT SINGLE TOLERANZUN TOLERANZOB
+          INTO (LV_MIN, LV_MAX)
+          FROM QPMK
+          WHERE MKMNR = IT_ZMAP-MIC
+            AND WERKS = IT_DATA-WERKS.
+        IF SY-SUBRC <> 0.
+          SELECT SINGLE TOLERANZUN TOLERANZOB
+            INTO (LV_MIN, LV_MAX)
+            FROM QPMK
+            WHERE MKMNR = IT_ZMAP-MIC.
+        ENDIF.
+        IF IT_ZMAP-LOWER_LIMIT IS INITIAL.
+          IT_MIC-MICMIN = LV_MIN.
+        ENDIF.
+        IF IT_ZMAP-UPPER_LIMIT IS INITIAL.
+          IT_MIC-MICMAX = LV_MAX.
+        ENDIF.
       ENDIF.
       IT_MIC-SEQ = 99. " Penanda tidak ada di Inspection Lot
       IT_MIC-INSLOT = ''.
@@ -962,16 +1445,10 @@ FORM DOWNLOAD .
 
   REFRESH IT_FIELDNAMES.
   CLEAR IT_FIELDNAMES.
-  IT_FIELDNAMES-FIELD = 'Nomor ODO'.
+  IT_FIELDNAMES-FIELD = 'Delivery'.
   APPEND IT_FIELDNAMES.
 
   IT_FIELDNAMES-FIELD = 'Item'.
-  APPEND IT_FIELDNAMES.
-
-  IT_FIELDNAMES-FIELD = 'Batch'.
-  APPEND IT_FIELDNAMES.
-
-  IT_FIELDNAMES-FIELD = 'Nomor SR'.
   APPEND IT_FIELDNAMES.
 
   IT_FIELDNAMES-FIELD = 'Material'.
@@ -1004,8 +1481,6 @@ FORM DOWNLOAD .
     CLEAR IT_EXPORT.
     IT_EXPORT-VBELN = IT_DATA-VBELN.
     IT_EXPORT-UECHA = IT_DATA-UECHA.
-    IT_EXPORT-CHARG = IT_DATA-CHARG.
-    IT_EXPORT-NOMSR = IT_DATA-NOMSR.
     IT_EXPORT-MATNR = IT_DATA-MATNR.
     IT_EXPORT-MIC = IT_DATA-MIC.
     IT_EXPORT-MICDES = IT_DATA-MICDES.
@@ -1169,8 +1644,7 @@ ENDFORM.                    " DOWNLOAD_DETAIL
 *&      Form  DOWNLOAD_BATCH_LIST_XLSX
 *&---------------------------------------------------------------------*
 FORM DOWNLOAD_BATCH_LIST_XLSX.
-  DATA: LT_CFG TYPE TABLE OF ZQM_COA_CUST_COL WITH HEADER LINE,
-        LT_OPTIONS TYPE TABLE OF SPOPLI WITH HEADER LINE,
+  DATA: LT_CFG TYPE TABLE OF ZMAP_COA_GRP_COL WITH HEADER LINE,
         LV_VALUE TYPE STRING,
         LV_FIELD_NAME TYPE STRING,
         LV_DEFAULT_FILENAME TYPE STRING,
@@ -1178,7 +1652,6 @@ FORM DOWNLOAD_BATCH_LIST_XLSX.
         LV_FILENAME_OLE TYPE C LENGTH 255,
         LV_PATH TYPE STRING,
         LV_PATH_MEMORY TYPE C LENGTH 255,
-        LV_KUNNR TYPE KUNNR,
         LV_VBELN_PAD TYPE LIKP-VBELN,
         LV_COL_COUNT TYPE I,
         LV_COL_WIDTH TYPE P LENGTH 8 DECIMALS 2,
@@ -1206,7 +1679,41 @@ FORM DOWNLOAD_BATCH_LIST_XLSX.
         LO_FONT TYPE OLE2_OBJECT,
         LO_COLUMNS TYPE OLE2_OBJECT,
         LO_HEADER_ROW TYPE OLE2_OBJECT,
-        LO_PAGE_SETUP TYPE OLE2_OBJECT.
+        LO_PAGE_SETUP TYPE OLE2_OBJECT,
+        LO_HDR_START TYPE OLE2_OBJECT,
+        LO_HDR_END TYPE OLE2_OBJECT,
+        LO_HDR_RANGE TYPE OLE2_OBJECT,
+        LV_LFART TYPE LIKP-LFART,
+        LV_EXP_KUNNR TYPE LIKP-KUNAG,
+        LV_EXP_QTY TYPE CHAR12,
+        LV_EXP_PROD TYPE CHAR80,
+        LT_HDR TYPE TT_EXP_HDR_LINE,
+        LS_HDR TYPE TY_EXP_HDR_LINE,
+        LV_TBL_ROW TYPE I,
+        LV_LBL_LEN TYPE I,
+        LV_CUR_WIDTH TYPE P LENGTH 8 DECIMALS 2,
+        LV_POP_X1 TYPE I,
+        LV_POP_Y1 TYPE I,
+        LV_POP_X2 TYPE I,
+        LV_POP_Y2 TYPE I,
+* AutoFit lebar kolom Batch List (lebar ikut isi data).
+        LO_RNG TYPE OLE2_OBJECT,
+        LO_RNG_COLS TYPE OLE2_OBJECT,
+        LO_C1 TYPE OLE2_OBJECT,
+        LO_C2 TYPE OLE2_OBJECT,
+        LV_HROW TYPE I,
+        LV_K TYPE I,
+        LV_K1 TYPE I,
+        LV_R1 TYPE I,
+        LV_NEED TYPE P LENGTH 8 DECIMALS 2,
+        LV_LW TYPE I,
+        LV_W TYPE P LENGTH 8 DECIMALS 2,
+        LV_SUMW TYPE P LENGTH 8 DECIMALS 2,
+        LV_PT TYPE P LENGTH 8 DECIMALS 2,
+        LV_SUM_PT TYPE P LENGTH 8 DECIMALS 2,
+        LV_WORD TYPE STRING,
+        LT_WORDS TYPE STANDARD TABLE OF STRING,
+        LT_HWORD TYPE STANDARD TABLE OF I.
   FIELD-SYMBOLS: <FS_VALUE> TYPE ANY.
 
   PERFORM PREPARE_DYNAMIC_ROLL_COLUMNS USING VBELN.
@@ -1220,66 +1727,64 @@ FORM DOWNLOAD_BATCH_LIST_XLSX.
       INPUT  = VBELN
     IMPORTING
       OUTPUT = LV_VBELN_PAD.
-  SELECT SINGLE KUNAG INTO LV_KUNNR FROM LIKP
-    WHERE VBELN = LV_VBELN_PAD.
-  IF LV_KUNNR IS INITIAL.
-    SELECT SINGLE KUNNR INTO LV_KUNNR FROM LIKP
-      WHERE VBELN = LV_VBELN_PAD.
-  ENDIF.
-  IF LV_KUNNR IS INITIAL.
-    LV_KUNNR = 'DOM_DEFAUL'.
-  ENDIF.
-  SELECT KUNNR FIELD_NAME FIELD_LABEL SEQ_NO COL_SIZE ACTIVE
-    INTO CORRESPONDING FIELDS OF TABLE LT_CFG
-    FROM ZQM_COA_CUST_COL
-    WHERE KUNNR = LV_KUNNR
-      AND ACTIVE = 'X'
-    ORDER BY SEQ_NO ASCENDING.
-  IF LT_CFG[] IS INITIAL.
-    SELECT KUNNR FIELD_NAME FIELD_LABEL SEQ_NO COL_SIZE ACTIVE
-      INTO CORRESPONDING FIELDS OF TABLE LT_CFG
-      FROM ZQM_COA_CUST_COL
-      WHERE KUNNR = 'DOM_DEFAUL'
-        AND ACTIVE = 'X'
-      ORDER BY SEQ_NO ASCENDING.
-  ENDIF.
+  " Kolom Batch List: customer -> group (ZMAP_COA_GRP_CST) -> kolom
+  PERFORM GET_BATCH_COL_CFG USING LV_VBELN_PAD CHANGING LT_CFG[].
 
   DESCRIBE TABLE LT_CFG LINES LV_COL_COUNT.
   IF LV_COL_COUNT = 0.
-    MESSAGE 'Konfigurasi kolom Batch List tidak ditemukan' TYPE 'I'.
+    MESSAGE 'Kolom Batch List untuk customer ini belum diatur. Silakan hubungi Tim QA.' TYPE 'I'.
     RETURN.
   ENDIF.
 
-  CLEAR LV_TOTAL_WIDTH.
-  LOOP AT LT_CFG.
-    CASE LT_CFG-COL_SIZE.
-      WHEN 'L'.
-        LV_TOTAL_WIDTH = LV_TOTAL_WIDTH + 24.
-      WHEN 'M'.
-        LV_TOTAL_WIDTH = LV_TOTAL_WIDTH + 18.
-      WHEN OTHERS.
-        LV_TOTAL_WIDTH = LV_TOTAL_WIDTH + 12.
-    ENDCASE.
-  ENDLOOP.
-
-  LT_OPTIONS-VAROPTION = 'Open'.
-  APPEND LT_OPTIONS.
-  LT_OPTIONS-VAROPTION = 'Save As'.
-  APPEND LT_OPTIONS.
-  LT_OPTIONS-VAROPTION = 'Open And Save'.
-  APPEND LT_OPTIONS.
-  CALL FUNCTION 'POPUP_TO_DECIDE_LIST'
-    EXPORTING
-      TEXTLINE1 = 'Pilih proses Batch List Excel:'
-      TITEL     = 'Batch List'
-    IMPORTING
-      ANSWER    = LV_ACTION
-    TABLES
-      T_SPOPLI  = LT_OPTIONS
-    EXCEPTIONS
-      OTHERS    = 1.
-  IF SY-SUBRC <> 0 OR LV_ACTION < '1' OR LV_ACTION > '3'.
+* Popup Batch List: Open / Save As / Open And Save + opsi header.
+  SELECT SINGLE LFART INTO LV_LFART
+    FROM LIKP WHERE VBELN = LV_VBELN_PAD.
+  IF LV_LFART = 'ZELF'.
+    GV_BL_EXPORT = ABAP_TRUE.
+  ELSE.
+    GV_BL_EXPORT = ABAP_FALSE.
+  ENDIF.
+  P_BLHDR = 'X'.
+* Popup di tengah jendela SAP (lebar 50, tinggi 8).
+  LV_POP_X1 = ( SY-SCOLS - 50 ) / 2.
+  IF LV_POP_X1 < 1.
+    LV_POP_X1 = 1.
+  ENDIF.
+  LV_POP_Y1 = ( SY-SROWS - 8 ) / 2.
+  IF LV_POP_Y1 < 1.
+    LV_POP_Y1 = 1.
+  ENDIF.
+  LV_POP_X2 = LV_POP_X1 + 50.
+  LV_POP_Y2 = LV_POP_Y1 + 8.
+  CALL SELECTION-SCREEN 9001 STARTING AT LV_POP_X1 LV_POP_Y1
+                             ENDING AT LV_POP_X2 LV_POP_Y2.
+  IF SY-SUBRC <> 0.
     RETURN.
+  ENDIF.
+  IF P_BLOPN = 'X'.
+    LV_ACTION = '1'.
+  ELSEIF P_BLSAV = 'X'.
+    LV_ACTION = '2'.
+  ELSE.
+    LV_ACTION = '3'.
+  ENDIF.
+
+* Header Batch List (opsi Tampilkan Header):
+* - DO export: ikut centangan tersimpan customer; nilai manual
+*   diambil dari isian popup Export COA Header untuk DO yang sama.
+* - DO domestik: header tetap seperti COA domestik (ZQMF_COA).
+  IF P_BLHDR = 'X'.
+    IF GV_BL_EXPORT = ABAP_TRUE.
+      WRITE NTGEW TO LV_EXP_QTY DECIMALS 2.
+      CONDENSE LV_EXP_QTY.
+      LV_EXP_PROD = PRODUCT.
+      PERFORM FILL_EXP_HDR_VALUES
+        USING LV_VBELN_PAD LV_EXP_QTY LV_EXP_PROD
+        CHANGING LV_EXP_KUNNR.
+      PERFORM GET_EXP_HDR_LINES CHANGING LT_HDR.
+    ELSE.
+      PERFORM GET_DOM_HDR_LINES CHANGING LT_HDR.
+    ENDIF.
   ENDIF.
 
   IF LV_ACTION <> '1'.
@@ -1335,6 +1840,14 @@ FORM DOWNLOAD_BATCH_LIST_XLSX.
   SET PROPERTY OF LO_FONT 'Bold' = 1.
   SET PROPERTY OF LO_FONT 'Size' = 16.
 
+* Header export di bawah judul; tabel bergeser ke bawah.
+* Isi header ditulis setelah lebar kolom data di-AutoFit.
+  LV_TBL_ROW = 3.
+  IF LT_HDR IS NOT INITIAL.
+    DESCRIBE TABLE LT_HDR LINES LV_TBL_ROW.
+    LV_TBL_ROW = LV_TBL_ROW + 4.
+  ENDIF.
+
   LOOP AT LT_CFG.
     LV_COLUMN = SY-TABIX.
     LV_INDEX_TEXT = LV_COLUMN.
@@ -1346,7 +1859,7 @@ FORM DOWNLOAD_BATCH_LIST_XLSX.
       LV_VALUE = <FS_VALUE>.
     ENDIF.
     CALL METHOD OF LO_SHEET 'Cells' = LO_CELL
-      EXPORTING #1 = 3 #2 = LV_COLUMN.
+      EXPORTING #1 = LV_TBL_ROW #2 = LV_COLUMN.
     SET PROPERTY OF LO_CELL 'Value' = LV_VALUE.
     SET PROPERTY OF LO_CELL 'HorizontalAlignment' = -4108.
     SET PROPERTY OF LO_CELL 'VerticalAlignment' = -4108.
@@ -1357,43 +1870,52 @@ FORM DOWNLOAD_BATCH_LIST_XLSX.
     GET PROPERTY OF LO_CELL 'Font' = LO_FONT.
     SET PROPERTY OF LO_FONT 'Bold' = 1.
 
-    CASE LT_CFG-COL_SIZE.
-      WHEN 'L'.
-        LV_COL_WIDTH = 24.
-      WHEN 'M'.
-        LV_COL_WIDTH = 18.
-      WHEN OTHERS.
-        LV_COL_WIDTH = 12.
-    ENDCASE.
-    IF LV_TOTAL_WIDTH > 120.
-      LV_COL_WIDTH = LV_COL_WIDTH * 120 / LV_TOTAL_WIDTH.
-    ENDIF.
+* Kata terpanjang label kolom: batas minimal lebar (label boleh 2 baris).
+    CLEAR: LV_LW, LT_WORDS.
+    SPLIT LV_VALUE AT SPACE INTO TABLE LT_WORDS.
+    LOOP AT LT_WORDS INTO LV_WORD.
+      IF STRLEN( LV_WORD ) > LV_LW.
+        LV_LW = STRLEN( LV_WORD ).
+      ENDIF.
+    ENDLOOP.
+    APPEND LV_LW TO LT_HWORD.
     CALL METHOD OF LO_SHEET 'Columns' = LO_COLUMNS
       EXPORTING #1 = LV_COLUMN.
-    SET PROPERTY OF LO_COLUMNS 'ColumnWidth' = LV_COL_WIDTH.
     IF LT_CFG-FIELD_NAME = 'BATCH_NUMBER' OR
-       LT_CFG-FIELD_NAME = 'TEXT_BARCODE'  OR
-       LT_CFG-FIELD_NAME = 'TXT_BARCODE'   OR
        LT_CFG-FIELD_NAME = 'ROLL_NUMBER'   OR
-       LT_CFG-FIELD_NAME = 'ROLL_NUM'      OR
-       LT_CFG-FIELD_NAME = 'LOT_NUMBER'    OR
-       LT_CFG-FIELD_NAME = 'LOT_NUM'       OR
        LT_CFG-FIELD_NAME = 'DO_NUMBER'     OR
        LT_CFG-FIELD_NAME = 'PO_NUMBER'     OR
-       LT_CFG-FIELD_NAME = 'SO_NUMBER'     OR
        LT_CFG-FIELD_NAME = 'HU_NUMBER'     OR
        LT_CFG-FIELD_NAME = 'NO_PALET'      OR
-       LT_CFG-FIELD_NAME = 'NO_PALET_TRIAS' OR
-       LT_CFG-FIELD_NAME = 'GG_PART_NUMBER' OR
-       LT_CFG-FIELD_NAME = 'GG_PART_NO'.
+       LT_CFG-FIELD_NAME = 'GG_PART_NUMBER'.
       SET PROPERTY OF LO_COLUMNS 'NumberFormat' = '@'.
     ENDIF.
   ENDLOOP.
-  CALL METHOD OF LO_SHEET 'Rows' = LO_HEADER_ROW
-    EXPORTING #1 = 3.
-  CALL METHOD OF LO_HEADER_ROW 'AutoFit'.
-
-  LV_ROW = 3.
+* 04/12/2026: Batch List DO besar (2.300 roll) lambat. Dulu tiap sel
+* 7-8 perintah OLE (format, value, rata, border), dikirim satu per
+* satu ke GUI. Sekarang per sel hanya Value (+ format teks bila perlu),
+* diantre NO FLUSH dan dikirim per 200 baris. Format teks kolom sudah
+* dipasang di loop header; rata tengah + border dipasang sekali untuk
+* seluruh area data (hasil sama).
+  DATA: LT_TXTCOL TYPE STANDARD TABLE OF CHAR1 WITH DEFAULT KEY,
+        LV_TXTCOL TYPE CHAR1,
+        LV_NROW   TYPE I.
+* Handle sel untuk antrean NO FLUSH tidak boleh variabel lokal.
+  STATICS SO_CELL TYPE OLE2_OBJECT.
+  LOOP AT LT_CFG.
+    IF LT_CFG-FIELD_NAME = 'BATCH_NUMBER' OR
+       LT_CFG-FIELD_NAME = 'ROLL_NUMBER'   OR
+       LT_CFG-FIELD_NAME = 'DO_NUMBER'     OR
+       LT_CFG-FIELD_NAME = 'PO_NUMBER'     OR
+       LT_CFG-FIELD_NAME = 'HU_NUMBER'     OR
+       LT_CFG-FIELD_NAME = 'NO_PALET'      OR
+       LT_CFG-FIELD_NAME = 'GG_PART_NUMBER'.
+      APPEND 'X' TO LT_TXTCOL.
+    ELSE.
+      APPEND ' ' TO LT_TXTCOL.
+    ENDIF.
+  ENDLOOP.
+  LV_ROW = LV_TBL_ROW.
   LOOP AT GT_DYN_ROLL.
     LV_ROW = LV_ROW + 1.
     DO LV_COL_COUNT TIMES.
@@ -1406,46 +1928,186 @@ FORM DOWNLOAD_BATCH_LIST_XLSX.
       IF <FS_VALUE> IS ASSIGNED.
         LV_VALUE = <FS_VALUE>.
       ENDIF.
-      CALL METHOD OF LO_SHEET 'Cells' = LO_CELL
+      CALL METHOD OF LO_SHEET 'Cells' = SO_CELL NO FLUSH
         EXPORTING #1 = LV_ROW #2 = LV_COLUMN.
-      READ TABLE LT_CFG INDEX LV_COLUMN.
-      IF LT_CFG-FIELD_NAME = 'BATCH_NUMBER' OR
-         LT_CFG-FIELD_NAME = 'TEXT_BARCODE'  OR
-         LT_CFG-FIELD_NAME = 'TXT_BARCODE'   OR
-         LT_CFG-FIELD_NAME = 'ROLL_NUMBER'   OR
-         LT_CFG-FIELD_NAME = 'ROLL_NUM'      OR
-         LT_CFG-FIELD_NAME = 'LOT_NUMBER'    OR
-         LT_CFG-FIELD_NAME = 'LOT_NUM'       OR
-         LT_CFG-FIELD_NAME = 'DO_NUMBER'     OR
-         LT_CFG-FIELD_NAME = 'PO_NUMBER'     OR
-         LT_CFG-FIELD_NAME = 'SO_NUMBER'     OR
-         LT_CFG-FIELD_NAME = 'HU_NUMBER'     OR
-         LT_CFG-FIELD_NAME = 'NO_PALET'      OR
-         LT_CFG-FIELD_NAME = 'NO_PALET_TRIAS' OR
-         LT_CFG-FIELD_NAME = 'GG_PART_NUMBER' OR
-         LT_CFG-FIELD_NAME = 'GG_PART_NO'.
-        SET PROPERTY OF LO_CELL 'NumberFormat' = '@'.
-      ELSEIF LV_VALUE IS NOT INITIAL AND LV_VALUE(1) = '0' AND LV_VALUE CO '0123456789 '.
-        SET PROPERTY OF LO_CELL 'NumberFormat' = '@'.
+      CLEAR LV_TXTCOL.
+      READ TABLE LT_TXTCOL INTO LV_TXTCOL INDEX LV_COLUMN.
+      IF LV_TXTCOL IS INITIAL AND LV_VALUE IS NOT INITIAL AND
+         LV_VALUE(1) = '0' AND LV_VALUE CO '0123456789 '.
+        SET PROPERTY OF SO_CELL 'NumberFormat' = '@' NO FLUSH.
       ENDIF.
-      IF LT_CFG-FIELD_NAME = 'BARCODE' AND LV_VALUE IS NOT INITIAL.
-        CALL METHOD OF LO_SHEET 'Rows' = LO_HEADER_ROW EXPORTING #1 = LV_ROW.
-        SET PROPERTY OF LO_HEADER_ROW 'RowHeight' = 35.
-        SET PROPERTY OF LO_CELL 'Value' = ''.
-        PERFORM INSERT_EXCEL_BARCODE_IMAGE USING LO_SHEET LO_CELL LV_VALUE.
+      SET PROPERTY OF SO_CELL 'Value' = LV_VALUE NO FLUSH.
+    ENDDO.
+    LV_NROW = LV_NROW + 1.
+    IF LV_NROW >= 200.
+      CALL METHOD CL_GUI_CFW=>FLUSH
+        EXCEPTIONS
+          OTHERS = 1.
+      CLEAR LV_NROW.
+    ENDIF.
+  ENDLOOP.
+  IF LV_ROW > LV_TBL_ROW.
+    LV_R1 = LV_TBL_ROW + 1.
+    CALL METHOD OF LO_SHEET 'Cells' = LO_C1
+      EXPORTING #1 = LV_R1 #2 = 1.
+    CALL METHOD OF LO_SHEET 'Cells' = LO_C2
+      EXPORTING #1 = LV_ROW #2 = LV_COL_COUNT.
+    CALL METHOD OF LO_SHEET 'Range' = LO_RNG
+      EXPORTING #1 = LO_C1 #2 = LO_C2.
+    SET PROPERTY OF LO_RNG 'HorizontalAlignment' = -4108.
+    SET PROPERTY OF LO_RNG 'VerticalAlignment' = -4108.
+    GET PROPERTY OF LO_RNG 'Borders' = LO_BORDERS.
+    SET PROPERTY OF LO_BORDERS 'LineStyle' = 1.
+    SET PROPERTY OF LO_BORDERS 'Weight' = 2.
+  ENDIF.
+* Lebar kolom = AutoFit isi data + ruang 2, maksimal sesuai Size
+* mapping (S = 12, M = 18, L = 24). Bila isi lebih panjang dari batas,
+* sel data kolom itu dibuat Wrap Text (turun baris, tidak terpotong).
+* Minimal: kata terpanjang label kolom + 3, dan minimal 6.
+  LV_R1 = LV_TBL_ROW + 1.
+  DO LV_COL_COUNT TIMES.
+    LV_COLUMN = SY-INDEX.
+    CALL METHOD OF LO_SHEET 'Columns' = LO_COLUMNS
+      EXPORTING #1 = LV_COLUMN.
+    IF LV_ROW > LV_TBL_ROW.
+      CALL METHOD OF LO_SHEET 'Cells' = LO_C1
+        EXPORTING #1 = LV_R1 #2 = LV_COLUMN.
+      CALL METHOD OF LO_SHEET 'Cells' = LO_C2
+        EXPORTING #1 = LV_ROW #2 = LV_COLUMN.
+      CALL METHOD OF LO_SHEET 'Range' = LO_RNG
+        EXPORTING #1 = LO_C1 #2 = LO_C2.
+      GET PROPERTY OF LO_RNG 'Columns' = LO_RNG_COLS.
+      CALL METHOD OF LO_RNG_COLS 'AutoFit'.
+    ENDIF.
+    GET PROPERTY OF LO_COLUMNS 'ColumnWidth' = LV_W.
+    READ TABLE LT_CFG INDEX LV_COLUMN.
+    CASE LT_CFG-COL_SIZE.
+      WHEN 'L'.
+        LV_NEED = 24.
+      WHEN 'M'.
+        LV_NEED = 18.
+      WHEN OTHERS.
+        LV_NEED = 12.
+    ENDCASE.
+    IF LV_W > LV_NEED AND LV_ROW > LV_TBL_ROW.
+      SET PROPERTY OF LO_RNG 'WrapText' = -1.
+    ENDIF.
+    LV_W = LV_W + 2.
+    IF LV_W > LV_NEED.
+      LV_W = LV_NEED.
+    ENDIF.
+    CLEAR LV_LW.
+    READ TABLE LT_HWORD INTO LV_LW INDEX LV_COLUMN.
+    LV_NEED = LV_LW + 3.
+    IF LV_W < LV_NEED.
+      LV_W = LV_NEED.
+    ENDIF.
+    IF LV_W < 6.
+      LV_W = 6.
+    ENDIF.
+    SET PROPERTY OF LO_COLUMNS 'ColumnWidth' = LV_W.
+  ENDDO.
+* Tinggi baris data menyesuaikan isi yang turun baris.
+  IF LV_ROW > LV_TBL_ROW.
+    CALL METHOD OF LO_SHEET 'Cells' = LO_C1
+      EXPORTING #1 = LV_R1 #2 = 1.
+    CALL METHOD OF LO_SHEET 'Cells' = LO_C2
+      EXPORTING #1 = LV_ROW #2 = LV_COL_COUNT.
+    CALL METHOD OF LO_SHEET 'Range' = LO_RNG
+      EXPORTING #1 = LO_C1 #2 = LO_C2.
+    GET PROPERTY OF LO_RNG 'Rows' = LO_RNG_COLS.
+    CALL METHOD OF LO_RNG_COLS 'AutoFit'.
+  ENDIF.
+
+* Header export: label digabung di kolom A..K (K = kolom terkecil yang
+* cukup untuk label terpanjang), nilai digabung di kolom K+1..terakhir.
+  IF LT_HDR IS NOT INITIAL.
+    CLEAR LV_LBL_LEN.
+    LOOP AT LT_HDR INTO LS_HDR.
+      LV_VALUE = LS_HDR-LABEL.
+      IF STRLEN( LV_VALUE ) > LV_LBL_LEN.
+        LV_LBL_LEN = STRLEN( LV_VALUE ).
+      ENDIF.
+    ENDLOOP.
+    CLEAR: LV_K, LV_SUMW.
+    LV_NEED = LV_LBL_LEN + 2.
+    LV_K1 = LV_COL_COUNT - 1.
+    WHILE LV_K < LV_K1 AND LV_SUMW < LV_NEED.
+      LV_K = LV_K + 1.
+      CALL METHOD OF LO_SHEET 'Columns' = LO_COLUMNS
+        EXPORTING #1 = LV_K.
+      GET PROPERTY OF LO_COLUMNS 'ColumnWidth' = LV_W.
+      LV_SUMW = LV_SUMW + LV_W.
+    ENDWHILE.
+    IF LV_K > 0 AND LV_SUMW < LV_NEED.
+* Kolom data terlalu sedikit/sempit: lebarkan kolom label terakhir.
+      CALL METHOD OF LO_SHEET 'Columns' = LO_COLUMNS
+        EXPORTING #1 = LV_K.
+      GET PROPERTY OF LO_COLUMNS 'ColumnWidth' = LV_W.
+      LV_W = LV_W + LV_NEED - LV_SUMW.
+      SET PROPERTY OF LO_COLUMNS 'ColumnWidth' = LV_W.
+    ENDIF.
+    LV_HROW = 2.
+    LOOP AT LT_HDR INTO LS_HDR.
+      LV_HROW = LV_HROW + 1.
+      IF LV_COL_COUNT > 1.
+        CALL METHOD OF LO_SHEET 'Cells' = LO_C1
+          EXPORTING #1 = LV_HROW #2 = 1.
+        CALL METHOD OF LO_SHEET 'Cells' = LO_C2
+          EXPORTING #1 = LV_HROW #2 = LV_K.
+        CALL METHOD OF LO_SHEET 'Range' = LO_RNG
+          EXPORTING #1 = LO_C1 #2 = LO_C2.
+        IF LV_K > 1.
+          CALL METHOD OF LO_RNG 'Merge'.
+        ENDIF.
+        SET PROPERTY OF LO_RNG 'NumberFormat' = '@'.
+        SET PROPERTY OF LO_RNG 'Value' = LS_HDR-LABEL.
+        SET PROPERTY OF LO_RNG 'HorizontalAlignment' = -4131.
+        GET PROPERTY OF LO_RNG 'Font' = LO_FONT.
+        SET PROPERTY OF LO_FONT 'Bold' = 1.
+        LV_K1 = LV_K + 1.
+        CALL METHOD OF LO_SHEET 'Cells' = LO_HDR_START
+          EXPORTING #1 = LV_HROW #2 = LV_K1.
+        CALL METHOD OF LO_SHEET 'Cells' = LO_HDR_END
+          EXPORTING #1 = LV_HROW #2 = LV_COL_COUNT.
+        CALL METHOD OF LO_SHEET 'Range' = LO_HDR_RANGE
+          EXPORTING #1 = LO_HDR_START #2 = LO_HDR_END.
+        IF LV_K1 < LV_COL_COUNT.
+          CALL METHOD OF LO_HDR_RANGE 'Merge'.
+        ENDIF.
+        SET PROPERTY OF LO_HDR_RANGE 'NumberFormat' = '@'.
+        CONCATENATE ':' LS_HDR-VALUE INTO LV_VALUE
+          SEPARATED BY SPACE.
+        SET PROPERTY OF LO_HDR_RANGE 'Value' = LV_VALUE.
+        SET PROPERTY OF LO_HDR_RANGE 'HorizontalAlignment' = -4131.
       ELSE.
+        CALL METHOD OF LO_SHEET 'Cells' = LO_CELL
+          EXPORTING #1 = LV_HROW #2 = 1.
+        SET PROPERTY OF LO_CELL 'NumberFormat' = '@'.
+        CONCATENATE LS_HDR-LABEL ':' LS_HDR-VALUE INTO LV_VALUE
+          SEPARATED BY SPACE.
         SET PROPERTY OF LO_CELL 'Value' = LV_VALUE.
       ENDIF.
-      SET PROPERTY OF LO_CELL 'HorizontalAlignment' = -4108.
-      SET PROPERTY OF LO_CELL 'VerticalAlignment' = -4108.
-      GET PROPERTY OF LO_CELL 'Borders' = LO_BORDERS.
-      SET PROPERTY OF LO_BORDERS 'LineStyle' = 1.
-      SET PROPERTY OF LO_BORDERS 'Weight' = 2.
-    ENDDO.
-  ENDLOOP.
+    ENDLOOP.
+  ENDIF.
+
+  CALL METHOD OF LO_SHEET 'Rows' = LO_HEADER_ROW
+    EXPORTING #1 = LV_TBL_ROW.
+  CALL METHOD OF LO_HEADER_ROW 'AutoFit'.
+
+* Orientasi: total lebar kolom (point) dibanding lebar cetak A4 portrait
+* (595 pt - margin kiri/kanan 18 pt = 559 pt).
+  CLEAR LV_SUM_PT.
+  DO LV_COL_COUNT TIMES.
+    LV_COLUMN = SY-INDEX.
+    CALL METHOD OF LO_SHEET 'Columns' = LO_COLUMNS
+      EXPORTING #1 = LV_COLUMN.
+    GET PROPERTY OF LO_COLUMNS 'Width' = LV_PT.
+    LV_SUM_PT = LV_SUM_PT + LV_PT.
+  ENDDO.
 
   GET PROPERTY OF LO_SHEET 'PageSetup' = LO_PAGE_SETUP.
-  IF LV_TOTAL_WIDTH > 80.
+  IF LV_SUM_PT > 559.
     LV_ORIENTATION = 2.
   ELSE.
     LV_ORIENTATION = 1.
@@ -1503,6 +2165,7 @@ FORM DOWNLOAD_BATCH_LIST_XLSX.
     ENDIF.
   ENDIF.
   FREE OBJECT: LO_PAGE_SETUP, LO_HEADER_ROW, LO_COLUMNS, LO_FONT,
+               LO_HDR_RANGE, LO_HDR_END, LO_HDR_START,
                LO_BORDERS, LO_CELL,
                LO_TITLE_RANGE, LO_TITLE_END, LO_TITLE_START,
                LO_SHEET, LO_WORKBOOK, LO_WORKBOOKS, LO_EXCEL.
@@ -1519,13 +2182,20 @@ ENDFORM.                    " DOWNLOAD_BATCH_LIST_XLSX
 FORM SELMAPPING .
   LOOP AT IT_DATA.
     IT_DATA-CHK = ''.
-    READ TABLE IT_ZMAP WITH KEY MIC = IT_DATA-MIC BINARY SEARCH.
+    IF IT_DATA-COA_PATH = 'ALIAS'.
+      READ TABLE GT_AMAP WITH KEY VBELN = IT_DATA-VBELN
+                                  MATNR = IT_DATA-COA_MAT
+                                  MIC   = IT_DATA-MIC.
+    ELSE.
+      READ TABLE IT_ZMAP WITH KEY MIC = IT_DATA-MIC BINARY SEARCH.
+    ENDIF.
     IF SY-SUBRC EQ 0.
       IT_DATA-CHK = 'X'.
     ENDIF.
     MODIFY IT_DATA.
   ENDLOOP.
-  SORT IT_DATA BY VBELN CHK DESCENDING.
+  SORT IT_DATA BY VBELN ITEM_SORT COA_MAT CHK DESCENDING NUMMIC NUM
+                  ASCENDING MIC ASCENDING.
 ENDFORM.                    " SELMAPPING
 *&---------------------------------------------------------------------*
 *&      Form  F_PRINT
@@ -1545,7 +2215,56 @@ FORM F_PRINT .
         IT_QAMV       TYPE QAMV OCCURS 0 WITH HEADER LINE,
         LV_VALUE10(10) TYPE C,
         QUANTITY      TYPE CHAR12,
-        LV_BATCH_FM   TYPE RS38L_FNAM.
+        LV_LFART      TYPE LIKP-LFART,
+        LV_FORM_NAME  TYPE TDSFNAME,
+        LV_CANCEL     TYPE C,
+        LV_EXP_CUST   TYPE CHAR80,
+        LV_EXP_PO     TYPE CHAR80,
+        LV_EXP_PI     TYPE CHAR80,
+        LV_EXP_PROD   TYPE CHAR80,
+        LV_EXP_QTY    TYPE CHAR80,
+        LV_EXP_EXTRA  TYPE STRING,
+        LV_EXTRA1     TYPE CHAR100,
+        LV_EXTRA2     TYPE CHAR100,
+        LV_EXTRA3     TYPE CHAR100,
+        LV_EXTRA4     TYPE CHAR100,
+        LV_EXTRA5     TYPE CHAR100,
+        LV_EXTRA6     TYPE CHAR100,
+        LV_EXTRA7     TYPE CHAR100,
+        LV_EXTRA8     TYPE CHAR100,
+        LV_EXTRA9     TYPE CHAR100,
+        LV_EXTRA10    TYPE CHAR100,
+        LV_EXTRA11    TYPE CHAR100,
+        LV_LABEL1     TYPE CHAR30,
+        LV_LABEL2     TYPE CHAR30,
+        LV_LABEL3     TYPE CHAR30,
+        LV_LABEL4     TYPE CHAR30,
+        LV_LABEL5     TYPE CHAR30,
+        LV_LABEL6     TYPE CHAR30,
+        LV_LABEL7     TYPE CHAR30,
+        LV_LABEL8     TYPE CHAR30,
+        LV_LABEL9     TYPE CHAR30,
+        LV_LABEL10    TYPE CHAR30,
+        LV_LABEL11    TYPE CHAR30,
+        LV_XVALUE1    TYPE CHAR80,
+        LV_XVALUE2    TYPE CHAR80,
+        LV_XVALUE3    TYPE CHAR80,
+        LV_XVALUE4    TYPE CHAR80,
+        LV_XVALUE5    TYPE CHAR80,
+        LV_XVALUE6    TYPE CHAR80,
+        LV_XVALUE7    TYPE CHAR80,
+        LV_XVALUE8    TYPE CHAR80,
+        LV_XVALUE9    TYPE CHAR80,
+        LV_XVALUE10   TYPE CHAR80,
+        LV_XVALUE11   TYPE CHAR80,
+        LV_H1         TYPE CHAR30,
+        LV_H2         TYPE CHAR30,
+        LV_H3         TYPE CHAR30,
+        LV_H4         TYPE CHAR30,
+        LV_H5         TYPE CHAR30,
+        LV_HEADER_PRODUCT TYPE CHAR80,
+        LV_BATCH_PRODUCT TYPE CHAR80,
+        LV_PRT_PERNR  TYPE PERSNO.
 
   PERFORM GET_COMPANY_NAME.
 
@@ -1553,9 +2272,12 @@ FORM F_PRINT .
   CONDENSE QUANTITY.
   SORT IT_DETAIL BY NUMMIC NUM ASCENDING MIC ASCENDING.
   LOOP AT IT_DETAIL WHERE CHK EQ 'X'.
+    CONDENSE: IT_DETAIL-MICMIN, IT_DETAIL-MICMAX, IT_DETAIL-CMICMIT.
     IT_QAMV-KURZTEXT   = IT_DETAIL-MICDES.
     IT_QAMV-STEUERKZ   = IT_DETAIL-UOM.
     IT_QAMV-DUMMY40    = IT_DETAIL-METHOD.
+    IT_QAMV-FORMEL1    = IT_DETAIL-MICMIN.
+    IT_QAMV-FORMEL2    = IT_DETAIL-MICMAX.
     IT_QAMV-TOLERANZOB = IT_DETAIL-MICMIN.
     IT_QAMV-TOLERANZUN = IT_DETAIL-MICMAX.
     CLEAR LV_VALUE10.
@@ -1564,16 +2286,7 @@ FORM F_PRINT .
     APPEND IT_QAMV.
   ENDLOOP.
 
-  DATA: LT_ROLL_LOT LIKE IT_LOT OCCURS 0 WITH HEADER LINE,
-        IT_ROLL     TYPE TABLE OF ZQMSAP WITH HEADER LINE,
-        LT_ROLL_PORTRAIT TYPE TABLE OF ZQMSAP WITH HEADER LINE,
-        LT_DYN_PORTRAIT  TYPE TABLE OF ZQM_COA_DYN_ROLL WITH HEADER LINE,
-        BEGIN OF LT_LIPS OCCURS 0,
-          VBELN LIKE LIPS-VBELN,
-          POSNR LIKE LIPS-POSNR,
-          CHARG LIKE LIPS-CHARG,
-          NTGEW LIKE LIPS-NTGEW,
-        END OF LT_LIPS.
+  DATA: LT_ROLL_LOT LIKE IT_LOT OCCURS 0 WITH HEADER LINE.
 
   LT_ROLL_LOT[] = IT_LOT[].
   SORT LT_ROLL_LOT BY VBELN POSNR CHARG.
@@ -1587,40 +2300,36 @@ FORM F_PRINT .
         INPUT  = VBELN
       IMPORTING
         OUTPUT = LV_VBELN_PAD.
-  ENDIF.
-
-  REFRESH LT_LIPS.
-  IF LV_VBELN_PAD IS NOT INITIAL.
-    SELECT VBELN POSNR CHARG NTGEW
-      INTO TABLE LT_LIPS
-      FROM LIPS
+    SELECT SINGLE LFART INTO LV_LFART FROM LIKP
       WHERE VBELN = LV_VBELN_PAD.
-    SORT LT_LIPS BY CHARG.
   ENDIF.
 
-  REFRESH IT_ROLL.
-  LOOP AT LT_ROLL_LOT.
-    CLEAR IT_ROLL.
-    IT_ROLL-ZZNOMORROLL = LT_ROLL_LOT-NOMSR.
-    IT_ROLL-ZZWIDTH     = LT_ROLL_LOT-ZZWIDTH.
-    IT_ROLL-ZZLENGTH    = LT_ROLL_LOT-ZZLENGTH.
-    READ TABLE LT_LIPS WITH KEY
-      CHARG = LT_ROLL_LOT-CHARG
-      BINARY SEARCH.
-    IF SY-SUBRC = 0.
-      IT_ROLL-PVALUE = LT_LIPS-NTGEW.
-      WRITE LT_LIPS-NTGEW TO IT_ROLL-CVALUE DECIMALS 2.
-      CONDENSE IT_ROLL-CVALUE.
-    ENDIF.
-    APPEND IT_ROLL.
-  ENDLOOP.
+  " 01/12/2026: Log cetak COA - NIK wajib (resource QA-Z02 plant DO)
+  PERFORM ASK_PRT_NIK USING LV_VBELN_PAD
+                      CHANGING LV_PRT_PERNR LV_CANCEL.
+  IF LV_CANCEL = 'X'.
+    MESSAGE 'Pencetakan dibatalkan (NIK tidak diisi).' TYPE 'S'.
+    EXIT.
+  ENDIF.
 
-  SORT IT_ROLL BY ZZNOMORROLL ZZWIDTH ZZLENGTH PVALUE.
-  DELETE ADJACENT DUPLICATES FROM IT_ROLL
-    COMPARING ZZNOMORROLL ZZWIDTH ZZLENGTH PVALUE.
-
-  " Prepare dynamic roll columns and orientation based on ZQM_COA_CUST_COL
+  " Prepare dynamic roll columns and orientation based on ZMAP_COA_GRP_COL
   PERFORM PREPARE_DYNAMIC_ROLL_COLUMNS USING VBELN.
+
+* PRODUCT from EXEC prioritizes ZZALIAS over ZZCODE-ATWTB.
+  LV_HEADER_PRODUCT = PRODUCT.
+  IF LV_HEADER_PRODUCT IS INITIAL.
+    LOOP AT LT_ROLL_LOT.
+      CLEAR LV_BATCH_PRODUCT.
+      PERFORM GET_COA_COL_VALUE
+        USING 'TYPE' LT_ROLL_LOT SY-TABIX
+        CHANGING LV_BATCH_PRODUCT.
+      IF LV_BATCH_PRODUCT IS NOT INITIAL.
+        LV_HEADER_PRODUCT = LV_BATCH_PRODUCT.
+        EXIT.
+      ENDIF.
+    ENDLOOP.
+  ENDIF.
+  PRODUCT = LV_HEADER_PRODUCT.
 
   CLEAR I_SSFCTRLOP.
   CLEAR I_SSFCOMPOP.
@@ -1628,13 +2337,49 @@ FORM F_PRINT .
   I_SSFCOMPOP-TDIMMED   = 'X'.
   I_SSFCOMPOP-TDNEWID   = 'X'.
 
-  IF GV_TIER = 'LANDSCAPE'.
-    " I_SSFCTRLOP-STARTPAGE = 'LPAGE'.
+  LV_FORM_NAME = 'ZQMF_COA'.
+  IF LV_LFART = 'ZELF'.
+    PERFORM PREPARE_EXPORT_HEADER
+      USING LV_VBELN_PAD QUANTITY LV_HEADER_PRODUCT
+      CHANGING LV_CANCEL LV_EXP_CUST LV_EXP_PO LV_EXP_PI
+               LV_EXP_PROD LV_EXP_QTY LV_EXP_EXTRA
+               LV_H1 LV_H2 LV_H3 LV_H4 LV_H5.
+    IF LV_CANCEL = 'X'.
+      MESSAGE 'Pencetakan Export dibatalkan.' TYPE 'S'.
+      EXIT.
+    ENDIF.
+    LV_FORM_NAME = 'ZQMF_COA_EXPORT'.
+    SPLIT LV_EXP_EXTRA AT CL_ABAP_CHAR_UTILITIES=>NEWLINE
+      INTO LV_EXTRA1 LV_EXTRA2 LV_EXTRA3 LV_EXTRA4 LV_EXTRA5
+           LV_EXTRA6 LV_EXTRA7 LV_EXTRA8 LV_EXTRA9 LV_EXTRA10
+           LV_EXTRA11.
+    SPLIT LV_EXTRA1 AT CL_ABAP_CHAR_UTILITIES=>HORIZONTAL_TAB
+      INTO LV_LABEL1 LV_XVALUE1.
+    SPLIT LV_EXTRA2 AT CL_ABAP_CHAR_UTILITIES=>HORIZONTAL_TAB
+      INTO LV_LABEL2 LV_XVALUE2.
+    SPLIT LV_EXTRA3 AT CL_ABAP_CHAR_UTILITIES=>HORIZONTAL_TAB
+      INTO LV_LABEL3 LV_XVALUE3.
+    SPLIT LV_EXTRA4 AT CL_ABAP_CHAR_UTILITIES=>HORIZONTAL_TAB
+      INTO LV_LABEL4 LV_XVALUE4.
+    SPLIT LV_EXTRA5 AT CL_ABAP_CHAR_UTILITIES=>HORIZONTAL_TAB
+      INTO LV_LABEL5 LV_XVALUE5.
+    SPLIT LV_EXTRA6 AT CL_ABAP_CHAR_UTILITIES=>HORIZONTAL_TAB
+      INTO LV_LABEL6 LV_XVALUE6.
+    SPLIT LV_EXTRA7 AT CL_ABAP_CHAR_UTILITIES=>HORIZONTAL_TAB
+      INTO LV_LABEL7 LV_XVALUE7.
+    SPLIT LV_EXTRA8 AT CL_ABAP_CHAR_UTILITIES=>HORIZONTAL_TAB
+      INTO LV_LABEL8 LV_XVALUE8.
+    SPLIT LV_EXTRA9 AT CL_ABAP_CHAR_UTILITIES=>HORIZONTAL_TAB
+      INTO LV_LABEL9 LV_XVALUE9.
+    SPLIT LV_EXTRA10 AT CL_ABAP_CHAR_UTILITIES=>HORIZONTAL_TAB
+      INTO LV_LABEL10 LV_XVALUE10.
+    SPLIT LV_EXTRA11 AT CL_ABAP_CHAR_UTILITIES=>HORIZONTAL_TAB
+      INTO LV_LABEL11 LV_XVALUE11.
   ENDIF.
 
   CALL FUNCTION 'SSF_FUNCTION_MODULE_NAME'
     EXPORTING
-      FORMNAME           = 'ZQMF_COA'
+      FORMNAME           = LV_FORM_NAME
     IMPORTING
       FM_NAME            = LF_FM_NAME
     EXCEPTIONS
@@ -1646,24 +2391,7 @@ FORM F_PRINT .
     EXIT.
   ENDIF.
 
-  CLEAR LV_BATCH_FM.
-*--------------------- DISABLED for BATCH LIST ------------------------*
-* IF GV_BATCH_FORM IS NOT INITIAL AND GT_DYN_ROLL[] IS NOT INITIAL.
-*   CALL FUNCTION 'SSF_FUNCTION_MODULE_NAME'
-*     EXPORTING
-*       FORMNAME           = GV_BATCH_FORM
-*     IMPORTING
-*       FM_NAME            = LV_BATCH_FM
-*     EXCEPTIONS
-*       NO_FORM            = 1
-*       NO_FUNCTION_MODULE = 2
-*       OTHERS             = 3.
-*   IF SY-SUBRC <> 0 OR LV_BATCH_FM IS INITIAL.
-*     MESSAGE 'Smartform Lampiran Batch List belum aktif' TYPE 'E'.
-*     EXIT.
-*   ENDIF.
-* ENDIF.
-*----------------------------------------------------------------------*
+  " 25/11/2026: Batch List hanya lewat Excel (tombol Batch List); lampiran smartform ZQMF_COA_BATCH tidak dicetak.
 
   CONDENSE NAME1.
   CONDENSE VBELN.
@@ -1694,67 +2422,81 @@ FORM F_PRINT .
   I_SSFCTRLOP-NO_CLOSE  = 'X'.
   I_SSFCTRLOP-NO_DIALOG = 'X'.
 
-  " 1. Cetak Halaman 1: Sertifikat COA (ZQMF_COA - Portrait MIC)
-  CALL FUNCTION LF_FM_NAME
-    EXPORTING
-      CONTROL_PARAMETERS = I_SSFCTRLOP
-      OUTPUT_OPTIONS      = I_SSFCOMPOP
-      USER_SETTINGS       = ' '
-      CUSTOMER            = NAME1
-      DELIVERY            = VBELN
-      PRODUCT             = PRODUCT
-      QUANTITY            = QUANTITY
-      WIDTH               = WIDTH
-      COMPANYTXT          = COMPANYTXT
-      GS_DYN_HDR          = GS_DYN_HDR
-    TABLES
-      IT_QAMV             = IT_QAMV
-      IT_ROLL             = IT_ROLL
-      GT_DYN_ROLL         = GT_DYN_ROLL
-    EXCEPTIONS
-      FORMATTING_ERROR    = 1
-      INTERNAL_ERROR      = 2
-      SEND_ERROR          = 3
-      USER_CANCELED       = 4
-      OTHERS              = 5.
+  " 1. Cetak sertifikat: form Domestic tetap, form Export terpisah.
+  IF LV_LFART = 'ZELF'.
+    CALL FUNCTION LF_FM_NAME
+      EXPORTING
+        CONTROL_PARAMETERS = I_SSFCTRLOP
+        OUTPUT_OPTIONS      = I_SSFCOMPOP
+        USER_SETTINGS       = ' '
+        CUSTOMER            = LV_EXP_CUST
+        DELIVERY            = LV_EXP_PO
+        PRODUCT             = LV_EXP_PI
+        QUANTITY            = LV_EXP_PROD
+        WIDTH               = LV_EXP_QTY
+        COMPANYTXT          = COMPANYTXT
+        H_LABEL1            = LV_H1
+        H_LABEL2            = LV_H2
+        H_LABEL3            = LV_H3
+        H_LABEL4            = LV_H4
+        H_LABEL5            = LV_H5
+        EXTRA_LABEL1        = LV_LABEL1
+        EXTRA_LABEL2        = LV_LABEL2
+        EXTRA_LABEL3        = LV_LABEL3
+        EXTRA_LABEL4        = LV_LABEL4
+        EXTRA_LABEL5        = LV_LABEL5
+        EXTRA_LABEL6        = LV_LABEL6
+        EXTRA_LABEL7        = LV_LABEL7
+        EXTRA_LABEL8        = LV_LABEL8
+        EXTRA_LABEL9        = LV_LABEL9
+        EXTRA_LABEL10       = LV_LABEL10
+        EXTRA_LABEL11       = LV_LABEL11
+        EXTRA_VALUE1        = LV_XVALUE1
+        EXTRA_VALUE2        = LV_XVALUE2
+        EXTRA_VALUE3        = LV_XVALUE3
+        EXTRA_VALUE4        = LV_XVALUE4
+        EXTRA_VALUE5        = LV_XVALUE5
+        EXTRA_VALUE6        = LV_XVALUE6
+        EXTRA_VALUE7        = LV_XVALUE7
+        EXTRA_VALUE8        = LV_XVALUE8
+        EXTRA_VALUE9        = LV_XVALUE9
+        EXTRA_VALUE10       = LV_XVALUE10
+        EXTRA_VALUE11       = LV_XVALUE11
+      TABLES
+        IT_QAMV             = IT_QAMV
+      EXCEPTIONS
+        FORMATTING_ERROR    = 1
+        INTERNAL_ERROR      = 2
+        SEND_ERROR          = 3
+        USER_CANCELED       = 4
+        OTHERS              = 5.
+  ELSE.
+    CALL FUNCTION LF_FM_NAME
+      EXPORTING
+        CONTROL_PARAMETERS = I_SSFCTRLOP
+        OUTPUT_OPTIONS      = I_SSFCOMPOP
+        USER_SETTINGS       = ' '
+        CUSTOMER            = NAME1
+        DELIVERY            = VBELN
+        PRODUCT             = PRODUCT
+        QUANTITY            = QUANTITY
+        WIDTH               = WIDTH
+        COMPANYTXT          = COMPANYTXT
+      TABLES
+        IT_QAMV             = IT_QAMV
+      EXCEPTIONS
+        FORMATTING_ERROR    = 1
+        INTERNAL_ERROR      = 2
+        SEND_ERROR          = 3
+        USER_CANCELED       = 4
+        OTHERS              = 5.
+  ENDIF.
   IF SY-SUBRC <> 0.
     CALL FUNCTION 'SSF_CLOSE'.
     MESSAGE 'Gagal mencetak halaman utama COA' TYPE 'E'.
     EXIT.
   ENDIF.
 
-*--------------------- DISABLED for BATCH LIST ------------------------*
-* " 2. Cetak Halaman 2: Lampiran Batch List (ZQMF_COA_BATCH_POTRAIT / ZQMF_COA_BATCH_LANDSCAPE)
-* IF LV_BATCH_FM IS NOT INITIAL AND GT_DYN_ROLL[] IS NOT INITIAL.
-*   CALL FUNCTION LV_BATCH_FM
-*     EXPORTING
-*       CONTROL_PARAMETERS = I_SSFCTRLOP
-*       OUTPUT_OPTIONS      = I_SSFCOMPOP
-*       USER_SETTINGS       = ' '
-*       CUSTOMER            = NAME1
-*       DELIVERY            = VBELN
-*       PRODUCT             = PRODUCT
-*       QUANTITY            = QUANTITY
-*       WIDTH               = WIDTH
-*       COMPANYTXT          = COMPANYTXT
-*       GS_DYN_HDR          = GS_DYN_HDR
-*     TABLES
-*       IT_QAMV             = IT_QAMV
-*       IT_ROLL             = IT_ROLL
-*       GT_DYN_ROLL         = GT_DYN_ROLL
-*     EXCEPTIONS
-*       FORMATTING_ERROR    = 1
-*       INTERNAL_ERROR      = 2
-*       SEND_ERROR          = 3
-*       USER_CANCELED       = 4
-*       OTHERS              = 5.
-*   IF SY-SUBRC <> 0.
-*     CALL FUNCTION 'SSF_CLOSE'.
-*     MESSAGE 'Gagal mencetak lampiran Batch List' TYPE 'E'.
-*     EXIT.
-*   ENDIF.
-* ENDIF.
-*----------------------------------------------------------------------*
 
   CALL FUNCTION 'SSF_CLOSE'
     EXCEPTIONS
@@ -1764,8 +2506,670 @@ FORM F_PRINT .
       OTHERS           = 4.
   IF SY-SUBRC <> 0.
     MESSAGE 'Gagal menutup Smart Forms print job' TYPE 'E'.
+  ELSE.
+    " Cetak & Print Preview sama-sama dicatat (preview bisa cetak)
+    PERFORM SAVE_PRT_LOG USING LV_VBELN_PAD LV_PRT_PERNR.
   ENDIF.
 ENDFORM.                    " F_PRINT
+
+*&---------------------------------------------------------------------*
+*&      Form  ASK_PRT_NIK
+*&---------------------------------------------------------------------*
+*       Popup NIK sebelum cetak COA. NIK harus terdaftar di resource
+*       QA-Z02 pada salah satu plant item DO (pola ZEQM039).
+*----------------------------------------------------------------------*
+FORM ASK_PRT_NIK USING    PV_VBELN  TYPE LIPS-VBELN
+                 CHANGING CV_PERNR  TYPE PERSNO
+                          CV_CANCEL TYPE C.
+  DATA: LT_WERKS  TYPE TABLE OF LIPS-WERKS,
+        LV_WERKS  TYPE LIPS-WERKS,
+        LT_PERS   TYPE TABLE OF OBJECT_PERSON_ASSIGNMENT,
+        LT_PERS1  TYPE TABLE OF OBJECT_PERSON_ASSIGNMENT,
+        LS_PERS   TYPE OBJECT_PERSON_ASSIGNMENT,
+        LT_SVAL   TYPE TABLE OF SVAL,
+        LS_SVAL   TYPE SVAL,
+        LV_RC     TYPE C,
+        LV_PERNR  TYPE PERSNO,
+        LV_COL    TYPE I,
+        LV_ROW    TYPE I.
+
+  CLEAR: CV_PERNR, CV_CANCEL.
+
+  SELECT DISTINCT WERKS INTO TABLE LT_WERKS FROM LIPS
+    WHERE VBELN = PV_VBELN.
+
+  LOOP AT LT_WERKS INTO LV_WERKS.
+    REFRESH LT_PERS1.
+    CALL FUNCTION 'CR_PERSONS_OF_WORKCENTER'
+      EXPORTING
+        ARBPL                       = 'QA-Z02'
+        WERKS                       = LV_WERKS
+        DATE                        = SY-DATUM
+      TABLES
+        OUT_PERSONS                 = LT_PERS1
+      EXCEPTIONS
+        INVALID_HR_PLANNING_VARIANT = 1
+        INVALID_OBJECT              = 2
+        OTHER_ERROR                 = 3
+        OTHERS                      = 4.
+    IF SY-SUBRC = 0.
+      APPEND LINES OF LT_PERS1 TO LT_PERS.
+    ENDIF.
+  ENDLOOP.
+  SORT LT_PERS BY PERNR.
+
+  CLEAR LS_SVAL.
+  LS_SVAL-TABNAME   = 'PA0001'.
+  LS_SVAL-FIELDNAME = 'PERNR'.
+  LS_SVAL-FIELDTEXT = 'NIK'.
+  APPEND LS_SVAL TO LT_SVAL.
+
+* Popup di tengah jendela SAP (perkiraan lebar 36, tinggi 6).
+  LV_COL = ( SY-SCOLS - 36 ) / 2.
+  IF LV_COL < 1.
+    LV_COL = 1.
+  ENDIF.
+  LV_ROW = ( SY-SROWS - 6 ) / 2.
+  IF LV_ROW < 1.
+    LV_ROW = 1.
+  ENDIF.
+
+  DO.
+    CALL FUNCTION 'POPUP_GET_VALUES'
+      EXPORTING
+        NO_VALUE_CHECK  = 'X'
+        POPUP_TITLE     = 'Enter Employee Number (NIK)'
+        START_COLUMN    = LV_COL
+        START_ROW       = LV_ROW
+      IMPORTING
+        RETURNCODE      = LV_RC
+      TABLES
+        FIELDS          = LT_SVAL
+      EXCEPTIONS
+        ERROR_IN_FIELDS = 1
+        OTHERS          = 2.
+    IF SY-SUBRC <> 0 OR LV_RC = 'A'.
+      CV_CANCEL = 'X'.
+      RETURN.
+    ENDIF.
+
+    READ TABLE LT_SVAL INTO LS_SVAL INDEX 1.
+    CLEAR LV_PERNR.
+    IF LS_SVAL-VALUE CO ' 0123456789'.
+      LV_PERNR = LS_SVAL-VALUE.
+    ENDIF.
+    IF LV_PERNR IS INITIAL.
+      MESSAGE 'NIK wajib diisi.' TYPE 'I' DISPLAY LIKE 'E'.
+      CONTINUE.
+    ENDIF.
+
+    READ TABLE LT_PERS INTO LS_PERS WITH KEY PERNR = LV_PERNR
+      BINARY SEARCH.
+    IF SY-SUBRC <> 0.
+      MESSAGE 'NIK tidak terdaftar di resource QA-Z02.'
+        TYPE 'I' DISPLAY LIKE 'E'.
+      CONTINUE.
+    ENDIF.
+
+    CV_PERNR = LV_PERNR.
+    EXIT.
+  ENDDO.
+ENDFORM.                    " ASK_PRT_NIK
+
+*&---------------------------------------------------------------------*
+*&      Form  SAVE_PRT_LOG
+*&---------------------------------------------------------------------*
+*       Simpan log cetak COA ke ZLOG_PRT_COA, sequence baru per DO.
+*       Nama tidak disimpan; report baca PA0001 sesuai tanggal cetak.
+*----------------------------------------------------------------------*
+FORM SAVE_PRT_LOG USING PV_VBELN TYPE LIPS-VBELN
+                        PV_PERNR TYPE PERSNO.
+  DATA: LS_LOG    TYPE ZLOG_PRT_COA,
+        LV_VARKEY TYPE RSTABLE-VARKEY,
+        LV_OK     TYPE C,
+        LV_SEQ    TYPE C LENGTH 4,
+        LV_MSG    TYPE STRING.
+
+  CHECK PV_VBELN IS NOT INITIAL.
+
+  CONCATENATE SY-MANDT PV_VBELN INTO LV_VARKEY.
+  CALL FUNCTION 'ENQUEUE_E_TABLE'
+    EXPORTING
+      TABNAME        = 'ZLOG_PRT_COA'
+      VARKEY         = LV_VARKEY
+      _WAIT          = 'X'
+    EXCEPTIONS
+      FOREIGN_LOCK   = 1
+      SYSTEM_FAILURE = 2
+      OTHERS         = 3.
+
+  CLEAR LS_LOG.
+  LS_LOG-MANDT = SY-MANDT.
+  LS_LOG-VBELN = PV_VBELN.
+  LS_LOG-PERNR = PV_PERNR.
+  LS_LOG-USNAM = SY-UNAME.
+  LS_LOG-CPUDT = SY-DATUM.
+  LS_LOG-CPUTM = SY-UZEIT.
+  CALL FUNCTION 'TERMINAL_ID_GET'
+    EXPORTING
+      USERNAME             = SY-UNAME
+    IMPORTING
+      TERMINAL             = LS_LOG-TERMINAL
+    EXCEPTIONS
+      MULTIPLE_TERMINAL_ID = 1
+      NO_TERMINAL_FOUND    = 2
+      OTHERS               = 3.
+
+  " Bila lock gagal dan seq bentrok, ulangi dengan seq berikutnya
+  DO 5 TIMES.
+    CLEAR LS_LOG-PRT_SEQ.
+    SELECT MAX( PRT_SEQ ) INTO LS_LOG-PRT_SEQ FROM ZLOG_PRT_COA
+      WHERE VBELN = PV_VBELN.
+    LS_LOG-PRT_SEQ = LS_LOG-PRT_SEQ + 1.
+    INSERT ZLOG_PRT_COA FROM LS_LOG.
+    IF SY-SUBRC = 0.
+      LV_OK = 'X'.
+      EXIT.
+    ENDIF.
+  ENDDO.
+
+  IF LV_OK = 'X'.
+    COMMIT WORK.
+    LV_SEQ = LS_LOG-PRT_SEQ.
+    SHIFT LV_SEQ LEFT DELETING LEADING '0'.
+    CONCATENATE 'Log cetak COA tersimpan, sequence' LV_SEQ
+      INTO LV_MSG SEPARATED BY SPACE.
+    MESSAGE LV_MSG TYPE 'S'.
+  ELSE.
+    ROLLBACK WORK.
+    MESSAGE 'Log cetak COA gagal disimpan.' TYPE 'S' DISPLAY LIKE 'E'.
+  ENDIF.
+
+  CALL FUNCTION 'DEQUEUE_E_TABLE'
+    EXPORTING
+      TABNAME = 'ZLOG_PRT_COA'
+      VARKEY  = LV_VARKEY.
+ENDFORM.                    " SAVE_PRT_LOG
+
+FORM PREPARE_EXPORT_HEADER
+  USING P_DELIVERY TYPE LIKP-VBELN
+        P_QUANTITY TYPE CHAR12
+        P_DEFAULT_PRODUCT TYPE CHAR80
+  CHANGING P_CANCEL TYPE C
+           P_CUST TYPE CHAR80
+           P_PO TYPE CHAR80
+           P_PI TYPE CHAR80
+           P_PROD TYPE CHAR80
+           P_QTY TYPE CHAR80
+           P_EXTRA TYPE STRING
+           P_L1 TYPE CHAR30
+           P_L2 TYPE CHAR30
+           P_L3 TYPE CHAR30
+           P_L4 TYPE CHAR30
+           P_L5 TYPE CHAR30.
+  DATA: LV_EXP_KUNNR TYPE LIKP-KUNAG,
+        LS_FLD       TYPE TY_EXP_FLD,
+        LV_FLAG      TYPE CHAR1,
+        LV_VALUE     TYPE CHAR80.
+
+  CLEAR: P_CANCEL, P_CUST, P_PO, P_PI, P_PROD, P_QTY,
+         P_EXTRA, P_L1, P_L2, P_L3, P_L4, P_L5.
+  PERFORM FILL_EXP_HDR_VALUES
+    USING P_DELIVERY P_QUANTITY P_DEFAULT_PRODUCT
+    CHANGING LV_EXP_KUNNR.
+
+  CALL SELECTION-SCREEN 9000 STARTING AT 5 2 ENDING AT 105 22.
+  IF SY-SUBRC <> 0.
+    P_CANCEL = 'X'.
+    RETURN.
+  ENDIF.
+
+* 5 field utama punya slot tetap di Smart Form; label dari mapping.
+  PERFORM GET_EXP_MAIN USING 'CUS' CHANGING P_L1 P_CUST.
+  PERFORM GET_EXP_MAIN USING 'PO'  CHANGING P_L2 P_PO.
+  PERFORM GET_EXP_MAIN USING 'PI'  CHANGING P_L3 P_PI.
+  PERFORM GET_EXP_MAIN USING 'PRD' CHANGING P_L4 P_PROD.
+  PERFORM GET_EXP_MAIN USING 'QTY' CHANGING P_L5 P_QTY.
+
+* Field tambahan: urutan sesuai mapping (SEQ_NO).
+  LOOP AT GT_EXP_FLD INTO LS_FLD WHERE MAIN IS INITIAL.
+    PERFORM GET_EXP_FLAG_VALUE USING LS_FLD-SUFFIX
+      CHANGING LV_FLAG LV_VALUE.
+    PERFORM APPEND_EXPORT_INFO USING LV_FLAG LS_FLD-LABEL LV_VALUE
+      CHANGING P_EXTRA.
+  ENDLOOP.
+ENDFORM.
+
+*&---------------------------------------------------------------------*
+*&      Form  LOAD_EXP_HDR_MAP
+*&---------------------------------------------------------------------*
+*       Field header COA Export per customer dari mapping ZQM001:
+*       ZMAP_COA_HDR_CST (customer -> group), ZMAP_COA_HDR_COL
+*       (field per group). Customer tanpa group = EXP-G.
+*       Isi centangan popup 9000, label, dan urutan field tambahan.
+*----------------------------------------------------------------------*
+*      -->PV_KUNNR   Customer (Sold-To, fallback Ship-To)
+*----------------------------------------------------------------------*
+FORM LOAD_EXP_HDR_MAP USING PV_KUNNR TYPE KUNNR.
+  TYPES: BEGIN OF LTY_MAP,
+           FIELD_NAME  TYPE ZMAP_COA_HDR_COL-FIELD_NAME,
+           FIELD_LABEL TYPE ZMAP_COA_HDR_COL-FIELD_LABEL,
+           SEQ_NO      TYPE ZMAP_COA_HDR_COL-SEQ_NO,
+         END OF LTY_MAP.
+  DATA: LT_MAP  TYPE STANDARD TABLE OF LTY_MAP,
+        LS_MAP  TYPE LTY_MAP,
+        LV_IDX  TYPE I,
+        LV_NAME TYPE CHAR30.
+  FIELD-SYMBOLS: <F> TYPE TY_EXP_FLD,
+                 <X> TYPE ANY,
+                 <L> TYPE ANY.
+
+  PERFORM INIT_EXP_FLD.
+
+  CLEAR GV_EXP_GRP.
+  IF PV_KUNNR IS NOT INITIAL.
+    SELECT SINGLE COA_GRP INTO GV_EXP_GRP
+      FROM ZMAP_COA_HDR_CST WHERE KUNNR = PV_KUNNR.
+  ENDIF.
+  IF GV_EXP_GRP IS NOT INITIAL.
+    SELECT FIELD_NAME FIELD_LABEL SEQ_NO INTO TABLE LT_MAP
+      FROM ZMAP_COA_HDR_COL
+      WHERE COA_GRP = GV_EXP_GRP AND ACTIVE = 'X'.
+  ENDIF.
+  IF LT_MAP IS INITIAL.
+    GV_EXP_GRP = 'EXP-G'.
+    SELECT FIELD_NAME FIELD_LABEL SEQ_NO INTO TABLE LT_MAP
+      FROM ZMAP_COA_HDR_COL
+      WHERE COA_GRP = GV_EXP_GRP AND ACTIVE = 'X'.
+  ENDIF.
+
+  IF LT_MAP IS INITIAL.
+* Mapping belum diisi: 5 field utama tercentang.
+    CLEAR GV_EXP_GRP.
+    LOOP AT GT_EXP_FLD ASSIGNING <F>.
+      CONCATENATE 'P_X' <F>-SUFFIX INTO LV_NAME.
+      ASSIGN (LV_NAME) TO <X>.
+      IF SY-SUBRC = 0.
+        IF <F>-MAIN = 'X'.
+          <X> = 'X'.
+        ELSE.
+          CLEAR <X>.
+        ENDIF.
+      ENDIF.
+    ENDLOOP.
+  ELSE.
+    LOOP AT GT_EXP_FLD ASSIGNING <F>.
+      LV_IDX = SY-TABIX.
+      CONCATENATE 'P_X' <F>-SUFFIX INTO LV_NAME.
+      ASSIGN (LV_NAME) TO <X>.
+      CHECK SY-SUBRC = 0.
+      READ TABLE LT_MAP INTO LS_MAP
+        WITH KEY FIELD_NAME = <F>-FIELD_NAME.
+      IF SY-SUBRC = 0.
+        <X> = 'X'.
+        IF LS_MAP-FIELD_LABEL IS NOT INITIAL.
+          <F>-LABEL = LS_MAP-FIELD_LABEL.
+        ENDIF.
+        IF <F>-MAIN IS INITIAL.
+          <F>-SORTK = 100 + LS_MAP-SEQ_NO.
+        ENDIF.
+      ELSE.
+        CLEAR <X>.
+        IF <F>-MAIN IS INITIAL.
+          <F>-SORTK = 300 + LV_IDX.
+        ENDIF.
+      ENDIF.
+    ENDLOOP.
+  ENDIF.
+  SORT GT_EXP_FLD BY SORTK.
+
+* Label popup 9000 ikut mapping.
+  LOOP AT GT_EXP_FLD ASSIGNING <F>.
+    CONCATENATE 'GV_L' <F>-SUFFIX INTO LV_NAME.
+    ASSIGN (LV_NAME) TO <L>.
+    IF SY-SUBRC = 0.
+      <L> = <F>-LABEL.
+    ENDIF.
+  ENDLOOP.
+ENDFORM.                    "LOAD_EXP_HDR_MAP
+
+*&---------------------------------------------------------------------*
+*&      Form  INIT_EXP_FLD
+*&---------------------------------------------------------------------*
+*       Katalog 16 field header COA Export (FIELD_NAME = isi
+*       ZMAP_COA_HDR_COL-FIELD_NAME), label default, 5 field utama
+*----------------------------------------------------------------------*
+FORM INIT_EXP_FLD.
+  DATA LS_F TYPE TY_EXP_FLD.
+  REFRESH GT_EXP_FLD.
+  DEFINE _EXP_FLD.
+    CLEAR LS_F.
+    LS_F-SORTK      = &1.
+    LS_F-FIELD_NAME = &2.
+    LS_F-SUFFIX     = &3.
+    LS_F-LABEL      = &4.
+    LS_F-MAIN       = &5.
+    APPEND LS_F TO GT_EXP_FLD.
+  END-OF-DEFINITION.
+  _EXP_FLD   1 'CUSTOMER_NAME'     'CUS'  'Customer Name'      'X'.
+  _EXP_FLD   2 'PO_NUMBER'         'PO'   'PO Number'          'X'.
+  _EXP_FLD   3 'PI_NUMBER'         'PI'   'PI Number'          'X'.
+  _EXP_FLD   4 'PRODUCT'           'PRD'  'Product'            'X'.
+  _EXP_FLD   5 'QUANTITY'          'QTY'  'Quantity'           'X'.
+  _EXP_FLD 301 'CONTAINER_NUMBER'  'CONT' 'Container Number'   ' '.
+  _EXP_FLD 302 'DELIVERY_DATE'     'DDAT' 'Delivery Date'      ' '.
+  _EXP_FLD 303 'THICKNESS'         'THK'  'Thickness'          ' '.
+  _EXP_FLD 304 'GRAMMAGE'          'GRM'  'Grammage'           ' '.
+  _EXP_FLD 305 'RAW_MATERIAL_CODE' 'RAW'  'Raw Material Code'  ' '.
+  _EXP_FLD 306 'LC_NUMBER'         'LC'   'LC Number'          ' '.
+  _EXP_FLD 307 'WIDTH'             'WID'  'Width'              ' '.
+  _EXP_FLD 308 'DATE_SHIPPED'      'SHP'  'Date Goods Shipped' ' '.
+  _EXP_FLD 309 'PART_NUMBER'       'PRT'  '#Part'              ' '.
+  _EXP_FLD 310 'MANUFACTURER'      'MFR'  'Manufacturer'       ' '.
+  _EXP_FLD 311 'SHELF_LIFE'        'LIF'  'Shelf Life'         ' '.
+ENDFORM.                    "INIT_EXP_FLD
+
+*&---------------------------------------------------------------------*
+*&      Form  GET_EXP_FLAG_VALUE
+*&---------------------------------------------------------------------*
+*       Baca centang (P_X...) dan isian (P_V...) popup 9000
+*----------------------------------------------------------------------*
+FORM GET_EXP_FLAG_VALUE USING PV_SUFFIX TYPE CHAR4
+                        CHANGING PV_FLAG TYPE CHAR1
+                                 PV_VALUE TYPE CHAR80.
+  DATA LV_NAME TYPE CHAR30.
+  FIELD-SYMBOLS <A> TYPE ANY.
+  CLEAR: PV_FLAG, PV_VALUE.
+  CONCATENATE 'P_X' PV_SUFFIX INTO LV_NAME.
+  ASSIGN (LV_NAME) TO <A>.
+  IF SY-SUBRC = 0.
+    PV_FLAG = <A>.
+  ENDIF.
+  CONCATENATE 'P_V' PV_SUFFIX INTO LV_NAME.
+  ASSIGN (LV_NAME) TO <A>.
+  IF SY-SUBRC = 0.
+    PV_VALUE = <A>.
+  ENDIF.
+ENDFORM.                    "GET_EXP_FLAG_VALUE
+
+*&---------------------------------------------------------------------*
+*&      Form  GET_EXP_MAIN
+*&---------------------------------------------------------------------*
+*       Label + nilai field utama bila dicentang
+*----------------------------------------------------------------------*
+FORM GET_EXP_MAIN USING PV_SUFFIX TYPE CHAR4
+                  CHANGING PV_LABEL TYPE CHAR30
+                           PV_VALUE TYPE CHAR80.
+  DATA: LS_F    TYPE TY_EXP_FLD,
+        LV_FLAG TYPE CHAR1,
+        LV_VAL  TYPE CHAR80.
+  CLEAR: PV_LABEL, PV_VALUE.
+  PERFORM GET_EXP_FLAG_VALUE USING PV_SUFFIX CHANGING LV_FLAG LV_VAL.
+  CHECK LV_FLAG = 'X'.
+  READ TABLE GT_EXP_FLD INTO LS_F WITH KEY SUFFIX = PV_SUFFIX.
+  PV_LABEL = LS_F-LABEL.
+  PV_VALUE = LV_VAL.
+ENDFORM.                    "GET_EXP_MAIN
+
+FORM APPEND_EXPORT_INFO
+  USING P_FLAG P_LABEL P_VALUE
+  CHANGING P_INFO TYPE STRING.
+  DATA LV_LINE TYPE STRING.
+  CHECK P_FLAG = 'X'.
+  CONCATENATE P_LABEL P_VALUE INTO LV_LINE
+    SEPARATED BY CL_ABAP_CHAR_UTILITIES=>HORIZONTAL_TAB.
+  IF P_INFO IS INITIAL.
+    P_INFO = LV_LINE.
+  ELSE.
+    CONCATENATE P_INFO CL_ABAP_CHAR_UTILITIES=>NEWLINE LV_LINE
+      INTO P_INFO.
+  ENDIF.
+ENDFORM.
+
+*&---------------------------------------------------------------------*
+*&      Form  FILL_EXP_HDR_VALUES
+*&---------------------------------------------------------------------*
+*       Isi nilai header export (P_V...) dan mapping customer
+*       Dipakai popup Export COA Header dan header Batch List
+*----------------------------------------------------------------------*
+*      -->P_DELIVERY         Nomor DO
+*      -->P_QUANTITY         Quantity terformat
+*      -->P_DEFAULT_PRODUCT  Product default
+*      <--PV_KUNNR           Customer (Sold-To, fallback Ship-To)
+*----------------------------------------------------------------------*
+FORM FILL_EXP_HDR_VALUES
+  USING P_DELIVERY TYPE LIKP-VBELN
+        P_QUANTITY TYPE CHAR12
+        P_DEFAULT_PRODUCT TYPE CHAR80
+  CHANGING PV_KUNNR TYPE LIKP-KUNAG.
+  DATA: LV_SO TYPE VBAK-VBELN,
+        LV_POS TYPE VBAP-POSNR,
+        LV_TDNAME TYPE THEAD-TDNAME,
+        LV_BSTNK TYPE VBAK-BSTNK,
+        LV_LFDAT TYPE LIKP-LFDAT,
+        LT_TEXT TYPE STANDARD TABLE OF TLINE,
+        LS_TEXT TYPE TLINE,
+        LV_THICK TYPE AUSP-ATFLV,
+        LV_GRAMMAGE TYPE AUSP-ATFLV,
+        LV_THICK_MIX TYPE C,
+        LV_GRAMMAGE_MIX TYPE C,
+        LV_THICK_NUM TYPE P DECIMALS 1,
+        LV_THICK_TEXT TYPE STRING,
+        LV_GRAMMAGE_NUM TYPE P DECIMALS 2.
+
+* Ganti DO: kosongkan isian teks agar nilai DO lama tidak terbawa.
+  IF GV_LAST_EXP_DO <> P_DELIVERY.
+    CLEAR: P_VCUS, P_VPO, P_VPI, P_VPRD, P_VQTY, P_VCONT,
+           P_VDDAT, P_VTHK, P_VGRM, P_VRAW, P_VLC, P_VWID,
+           P_VSHP, P_VPRT, P_VMFR, P_VLIF.
+    GV_LAST_EXP_DO = P_DELIVERY.
+  ENDIF.
+* Mapping header per customer: Sold-To, fallback Ship-To.
+  SELECT SINGLE KUNAG INTO PV_KUNNR
+    FROM LIKP WHERE VBELN = P_DELIVERY.
+  IF PV_KUNNR IS INITIAL.
+    SELECT SINGLE KUNNR INTO PV_KUNNR
+      FROM LIKP WHERE VBELN = P_DELIVERY.
+  ENDIF.
+  PERFORM LOAD_EXP_HDR_MAP USING PV_KUNNR.
+* Preserve selection variant; fill fields only when still empty.
+  IF P_VCUS IS INITIAL. P_VCUS = NAME1. ENDIF.
+  IF P_VPRD IS INITIAL. P_VPRD = P_DEFAULT_PRODUCT. ENDIF.
+  IF P_VQTY IS INITIAL. P_VQTY = P_QUANTITY. ENDIF.
+  IF P_VWID IS INITIAL. P_VWID = WIDTH. ENDIF.
+
+* Use batch characteristics only when every populated batch agrees.
+  LOOP AT GT_CHAR_CACHE INTO GS_CHAR_CACHE.
+    IF GS_CHAR_CACHE-ATFLV <= 0.
+      CONTINUE.
+    ENDIF.
+    CASE GS_CHAR_CACHE-ATINN.
+      WHEN GV_ATINN_THICK.
+        IF LV_THICK IS INITIAL.
+          LV_THICK = GS_CHAR_CACHE-ATFLV.
+        ELSEIF LV_THICK <> GS_CHAR_CACHE-ATFLV.
+          LV_THICK_MIX = 'X'.
+        ENDIF.
+      WHEN GV_ATINN_GRAMMAGE.
+        IF LV_GRAMMAGE IS INITIAL.
+          LV_GRAMMAGE = GS_CHAR_CACHE-ATFLV.
+        ELSEIF LV_GRAMMAGE <> GS_CHAR_CACHE-ATFLV.
+          LV_GRAMMAGE_MIX = 'X'.
+        ENDIF.
+    ENDCASE.
+  ENDLOOP.
+  IF P_VTHK IS INITIAL AND LV_THICK > 0 AND LV_THICK_MIX IS INITIAL.
+    LV_THICK_NUM = LV_THICK.
+    WRITE LV_THICK_NUM TO P_VTHK NO-GROUPING.
+    CONDENSE P_VTHK.
+    LV_THICK_TEXT = P_VTHK.
+    REPLACE REGEX '[.,]0$' IN LV_THICK_TEXT WITH ''.
+    P_VTHK = LV_THICK_TEXT.
+  ENDIF.
+  IF P_VGRM IS INITIAL AND LV_GRAMMAGE > 0
+     AND LV_GRAMMAGE_MIX IS INITIAL.
+    LV_GRAMMAGE_NUM = LV_GRAMMAGE.
+    WRITE LV_GRAMMAGE_NUM TO P_VGRM NO-GROUPING.
+    CONDENSE P_VGRM.
+  ENDIF.
+* Use the first batch Expired Date from the Batch List cache.
+* 03/12/2026 (Tim QA): Shelf Life = ZZEXPIREDLIVE terkecil, mis. 180 Days
+  IF P_VLIF IS INITIAL.
+    DATA: LV_LIVE_MIN TYPE I,
+          LV_LIVE_HDR TYPE CHAR20.
+    CLEAR LV_LIVE_MIN.
+    LOOP AT GT_DATE_CACHE INTO GS_DATE_CACHE
+      WHERE LIVE_DAYS > 0.
+      IF LV_LIVE_MIN = 0 OR GS_DATE_CACHE-LIVE_DAYS < LV_LIVE_MIN.
+        LV_LIVE_MIN = GS_DATE_CACHE-LIVE_DAYS.
+      ENDIF.
+    ENDLOOP.
+    IF LV_LIVE_MIN > 0.
+      PERFORM FMT_LIVE_DAYS USING LV_LIVE_MIN CHANGING LV_LIVE_HDR.
+      P_VLIF = LV_LIVE_HDR.
+    ENDIF.
+  ENDIF.
+  IF P_VMFR IS INITIAL.
+    P_VMFR = 'PT. Trias Sentosa Tbk'.
+  ENDIF.
+
+* Resolve Sales Order from delivery; verify in VBAK before reading SO text.
+  SELECT SINGLE VGBEL VGPOS INTO (LV_SO, LV_POS)
+    FROM LIPS WHERE VBELN = P_DELIVERY.
+  IF LV_SO IS NOT INITIAL.
+    SELECT SINGLE BSTNK INTO LV_BSTNK FROM VBAK WHERE VBELN = LV_SO.
+    IF SY-SUBRC <> 0.
+      CLEAR: LV_SO, LV_POS.
+    ELSEIF P_VPO IS INITIAL.
+      P_VPO = LV_BSTNK.
+    ENDIF.
+  ENDIF.
+  IF LV_SO IS INITIAL.
+    SELECT SINGLE VBELV INTO LV_SO FROM VBFA
+      WHERE VBELN = P_DELIVERY AND VBTYP_V = 'C'.
+    IF SY-SUBRC = 0.
+      SELECT SINGLE BSTNK INTO LV_BSTNK FROM VBAK WHERE VBELN = LV_SO.
+      IF SY-SUBRC = 0 AND P_VPO IS INITIAL.
+        P_VPO = LV_BSTNK.
+      ENDIF.
+    ENDIF.
+  ENDIF.
+  IF LV_SO IS NOT INITIAL.
+    IF P_VPO IS INITIAL AND LV_POS IS NOT INITIAL.
+      SELECT SINGLE BSTKD INTO P_VPO FROM VBKD
+        WHERE VBELN = LV_SO AND POSNR = LV_POS.
+    ENDIF.
+    IF P_VPO IS INITIAL.
+      SELECT SINGLE BSTKD INTO P_VPO FROM VBKD
+        WHERE VBELN = LV_SO AND POSNR = '000000'.
+    ENDIF.
+
+* ZSD028 source: PI is the first line of SO header text Z101/VBBK.
+    IF P_VPI IS INITIAL.
+      LV_TDNAME = LV_SO.
+      REFRESH LT_TEXT.
+      CALL FUNCTION 'READ_TEXT'
+        EXPORTING
+          ID       = 'Z101'
+          LANGUAGE = SY-LANGU
+          NAME     = LV_TDNAME
+          OBJECT   = 'VBBK'
+        TABLES
+          LINES    = LT_TEXT
+        EXCEPTIONS
+          OTHERS   = 8.
+      IF SY-SUBRC = 0.
+        READ TABLE LT_TEXT INDEX 1 INTO LS_TEXT.
+        IF SY-SUBRC = 0.
+          P_VPI = LS_TEXT-TDLINE.
+        ENDIF.
+      ENDIF.
+    ENDIF.
+  ENDIF.
+
+  SELECT SINGLE LFDAT INTO LV_LFDAT
+    FROM LIKP WHERE VBELN = P_DELIVERY.
+  IF SY-SUBRC = 0.
+    IF LV_LFDAT IS NOT INITIAL AND P_VDDAT IS INITIAL.
+      WRITE LV_LFDAT TO P_VDDAT DD/MM/YYYY.
+    ENDIF.
+  ENDIF.
+ENDFORM.                    "FILL_EXP_HDR_VALUES
+
+*&---------------------------------------------------------------------*
+*&      Form  GET_EXP_HDR_LINES
+*&---------------------------------------------------------------------*
+*       Susun baris header (label, nilai) dari field yang dicentang
+*       Urutan: 5 field utama, lalu field tambahan sesuai mapping
+*----------------------------------------------------------------------*
+*      <--PT_LINES   Baris header
+*----------------------------------------------------------------------*
+FORM GET_EXP_HDR_LINES CHANGING PT_LINES TYPE TT_EXP_HDR_LINE.
+  DATA: LS_FLD   TYPE TY_EXP_FLD,
+        LV_FLAG  TYPE CHAR1,
+        LV_VALUE TYPE CHAR80.
+  CLEAR PT_LINES.
+  LOOP AT GT_EXP_FLD INTO LS_FLD.
+    PERFORM GET_EXP_FLAG_VALUE USING LS_FLD-SUFFIX
+      CHANGING LV_FLAG LV_VALUE.
+    PERFORM ADD_EXP_HDR_LINE USING LV_FLAG LS_FLD-LABEL LV_VALUE
+      CHANGING PT_LINES.
+  ENDLOOP.
+ENDFORM.                    "GET_EXP_HDR_LINES
+
+*&---------------------------------------------------------------------*
+*&      Form  ADD_EXP_HDR_LINE
+*&---------------------------------------------------------------------*
+*       Tambah satu baris header bila field dicentang
+*----------------------------------------------------------------------*
+*      -->P_FLAG    Centang
+*      -->P_LABEL   Label
+*      -->P_VALUE   Nilai
+*      <--PT_LINES  Baris header
+*----------------------------------------------------------------------*
+FORM ADD_EXP_HDR_LINE
+  USING P_FLAG P_LABEL P_VALUE
+  CHANGING PT_LINES TYPE TT_EXP_HDR_LINE.
+  DATA LS_LINE TYPE TY_EXP_HDR_LINE.
+
+  CHECK P_FLAG = 'X'.
+  LS_LINE-LABEL = P_LABEL.
+  LS_LINE-VALUE = P_VALUE.
+  APPEND LS_LINE TO PT_LINES.
+ENDFORM.                    "ADD_EXP_HDR_LINE
+
+*&---------------------------------------------------------------------*
+*&      Form  GET_DOM_HDR_LINES
+*&---------------------------------------------------------------------*
+*       Header tetap DO domestik, sama dengan header ZQMF_COA
+*       (Customer, Delivery Number, Product, Quantity, Width)
+*----------------------------------------------------------------------*
+*      <--PT_LINES   Baris header
+*----------------------------------------------------------------------*
+FORM GET_DOM_HDR_LINES CHANGING PT_LINES TYPE TT_EXP_HDR_LINE.
+  DATA: LV_QTY   TYPE CHAR30,
+        LV_WIDTH TYPE CHAR80.
+
+  CLEAR PT_LINES.
+  WRITE NTGEW TO LV_QTY DECIMALS 2.
+  CONDENSE LV_QTY.
+  CONCATENATE LV_QTY 'kg' INTO LV_QTY SEPARATED BY SPACE.
+  LV_WIDTH = WIDTH.
+  CONDENSE LV_WIDTH.
+  IF LV_WIDTH IS NOT INITIAL.
+    CONCATENATE LV_WIDTH 'mm' INTO LV_WIDTH SEPARATED BY SPACE.
+  ENDIF.
+  PERFORM ADD_EXP_HDR_LINE USING 'X' 'Customer' NAME1
+    CHANGING PT_LINES.
+  PERFORM ADD_EXP_HDR_LINE USING 'X' 'Delivery Number' VBELN
+    CHANGING PT_LINES.
+  PERFORM ADD_EXP_HDR_LINE USING 'X' 'Product' PRODUCT
+    CHANGING PT_LINES.
+  PERFORM ADD_EXP_HDR_LINE USING 'X' 'Quantity' LV_QTY
+    CHANGING PT_LINES.
+  PERFORM ADD_EXP_HDR_LINE USING 'X' 'Width' LV_WIDTH
+    CHANGING PT_LINES.
+ENDFORM.                    "GET_DOM_HDR_LINES
 
 *&---------------------------------------------------------------------*
 *&      Form  GET_COMPANY_NAME
@@ -1809,6 +3213,8 @@ TYPES: BEGIN OF TY_TRACE_DATA,
          L_JR_BASE_BATCH     TYPE MCH1-CHARG,
          LOT_SR_CONV_SIBLING TYPE QALS-PRUEFLOS,
          LOT_SR_CONV_SIBLING2 TYPE QALS-PRUEFLOS,
+         TTA_SRMAT           TYPE MARA-MATNR,
+         TTA_JRMAT           TYPE MARA-MATNR,
        END OF TY_TRACE_DATA.
 DATA: GT_TRACE_DATA TYPE TABLE OF TY_TRACE_DATA,
       GS_TRACE_DATA TYPE TY_TRACE_DATA.
@@ -1853,6 +3259,12 @@ FORM GET_TRACED_LOTS.
   " Edited by J. Budi (Antigravity) on 29.06.2026 - Inspection Lot Tracing via Sibling SR
   SPLIT IT_DATA-NOMSR AT SPACE INTO V_LINE V_CODE V_MOYE V_SEQ V_DUMMY.
   CONCATENATE V_LINE V_CODE V_MOYE V_SEQ INTO L_MOTHER_ROLL SEPARATED BY SPACE.
+  " Outsource TTA: batch 9* + Z3 -> base film dari lot TTA
+  DATA: LV_TTAMAT TYPE MARA-MATNR,
+        LV_TTABAT TYPE MCH1-CHARG.
+  CLEAR: GV_TTA, GV_TTA_SRMAT, GV_TTA_JRMAT.
+  PERFORM TTA_CHECK USING IT_DATA-MATNR IT_DATA-CHARG IT_DATA-NOMSR
+                    CHANGING GV_TTA.
 
   " 1. SR Converting Lot
   SELECT SINGLE PRUEFLOS INTO LOT_SR_CONV FROM QALS WHERE CHARG = IT_DATA-CHARG AND ART = 'Z04'.
@@ -1888,16 +3300,19 @@ FORM GET_TRACED_LOTS.
       ENDIF.
     ENDIF.
 
+    IF GS_TRACE_DATA-TTA_SRMAT IS NOT INITIAL OR
+       GS_TRACE_DATA-TTA_JRMAT IS NOT INITIAL.
+      GV_TTA = 'X'.
+      GV_TTA_SRMAT = GS_TRACE_DATA-TTA_SRMAT.
+      GV_TTA_JRMAT = GS_TRACE_DATA-TTA_JRMAT.
+    ENDIF.
     RETURN.
   ENDIF.
 
   IF LOT_SR_CONV IS INITIAL.
     PERFORM GET_ORIGINAL_BATCH USING IT_DATA-CHARG CHANGING LV_SEARCH_SR.
-    CALL FUNCTION 'ZQM_GET_BATCH_JR_BY_SR'
-      EXPORTING
-        CHARG_S = LV_SEARCH_SR
-      IMPORTING
-        CHARG_J = L_JR_CONV_BATCH.
+    PERFORM CACHED_JR_BY_SR USING LV_SEARCH_SR
+                             CHANGING L_JR_CONV_BATCH.
     " --- BEGIN FALLBACK WRAPPER ---
     " Jika JR gagal ditemukan, mungkin terputus oleh Change Grade (309) di tengah hierarki
     IF L_JR_CONV_BATCH IS INITIAL.
@@ -1909,11 +3324,8 @@ FORM GET_TRACED_LOTS.
           " Bypass change grade parent
           PERFORM GET_ORIGINAL_BATCH USING LV_FALLBACK_PARENT_1 CHANGING LV_SEARCH_SR.
           " Coba panggil lagi
-          CALL FUNCTION 'ZQM_GET_BATCH_JR_BY_SR'
-            EXPORTING
-              CHARG_S = LV_SEARCH_SR
-            IMPORTING
-              CHARG_J = L_JR_CONV_BATCH.
+          PERFORM CACHED_JR_BY_SR USING LV_SEARCH_SR
+                             CHANGING L_JR_CONV_BATCH.
         ENDIF.
       ENDIF.
     ENDIF.
@@ -1921,11 +3333,8 @@ FORM GET_TRACED_LOTS.
 
     IF L_JR_CONV_BATCH IS NOT INITIAL.
       REFRESH LT_SR.
-      CALL FUNCTION 'ZQM_GET_BATCH_SR_BY_JR'
-        EXPORTING
-          CHARGJR = L_JR_CONV_BATCH
-        TABLES
-          T_SR    = LT_SR.
+      PERFORM CACHED_SR_BY_JR TABLES LT_SR
+                             USING L_JR_CONV_BATCH.
 
       LOOP AT LT_SR.
         PERFORM GET_NEWEST_BATCH USING LT_SR-CHARG CHANGING LV_LATEST_SR.
@@ -1956,11 +3365,8 @@ FORM GET_TRACED_LOTS.
   ELSE.
     " Jika LOT_SR_CONV langsung ketemu, kita tetap butuh JR_CONV_BATCH untuk mencari LOT_JR_CONV dan SR_BASE_BATCH
     PERFORM GET_ORIGINAL_BATCH USING IT_DATA-CHARG CHANGING LV_SEARCH_SR.
-    CALL FUNCTION 'ZQM_GET_BATCH_JR_BY_SR'
-      EXPORTING
-        CHARG_S = LV_SEARCH_SR
-      IMPORTING
-        CHARG_J = L_JR_CONV_BATCH.
+    PERFORM CACHED_JR_BY_SR USING LV_SEARCH_SR
+                             CHANGING L_JR_CONV_BATCH.
     " --- BEGIN FALLBACK WRAPPER ---
     " Jika JR gagal ditemukan, mungkin terputus oleh Change Grade (309) di tengah hierarki
     IF L_JR_CONV_BATCH IS INITIAL.
@@ -1972,11 +3378,8 @@ FORM GET_TRACED_LOTS.
           " Bypass change grade parent
           PERFORM GET_ORIGINAL_BATCH USING LV_FALLBACK_PARENT_1 CHANGING LV_SEARCH_SR.
           " Coba panggil lagi
-          CALL FUNCTION 'ZQM_GET_BATCH_JR_BY_SR'
-            EXPORTING
-              CHARG_S = LV_SEARCH_SR
-            IMPORTING
-              CHARG_J = L_JR_CONV_BATCH.
+          PERFORM CACHED_JR_BY_SR USING LV_SEARCH_SR
+                             CHANGING L_JR_CONV_BATCH.
         ENDIF.
       ENDIF.
     ENDIF.
@@ -1987,7 +3390,7 @@ FORM GET_TRACED_LOTS.
   IF L_JR_CONV_BATCH IS NOT INITIAL.
     SELECT SINGLE PRUEFLOS INTO LOT_JR_CONV FROM QALS WHERE CHARG = L_JR_CONV_BATCH AND ( ART = 'Z02' OR ART = 'Z03' ).
     IF LOT_JR_CONV IS INITIAL.
-      PERFORM GET_JR_SIBLING_LOT USING L_JR_CONV_BATCH CHANGING LOT_JR_CONV.
+      PERFORM GET_JR_PREV_LOT USING L_JR_CONV_BATCH CHANGING LOT_JR_CONV.
     ENDIF.
   ENDIF.
 
@@ -2041,11 +3444,8 @@ FORM GET_TRACED_LOTS.
     IF L_JR_BASE_BATCH IS INITIAL. " Skip re-search kalau JR Base sudah ketemu dari re-labeling di atas
       IF LOT_SR_BASE IS INITIAL.
         PERFORM GET_ORIGINAL_BATCH USING L_SR_BASE_BATCH CHANGING LV_SEARCH_SR.
-        CALL FUNCTION 'ZQM_GET_BATCH_JR_BY_SR'
-          EXPORTING
-            CHARG_S = LV_SEARCH_SR
-          IMPORTING
-            CHARG_J = L_JR_BASE_BATCH.
+        PERFORM CACHED_JR_BY_SR USING LV_SEARCH_SR
+                             CHANGING L_JR_BASE_BATCH.
         " --- BEGIN FALLBACK WRAPPER ---
         " Jika JR gagal ditemukan, mungkin terputus oleh Change Grade (309) di tengah hierarki
         IF L_JR_BASE_BATCH IS INITIAL.
@@ -2057,11 +3457,8 @@ FORM GET_TRACED_LOTS.
               " Bypass change grade parent
               PERFORM GET_ORIGINAL_BATCH USING LV_FALLBACK_PARENT_2 CHANGING LV_SEARCH_SR.
               " Coba panggil lagi
-              CALL FUNCTION 'ZQM_GET_BATCH_JR_BY_SR'
-                EXPORTING
-                  CHARG_S = LV_SEARCH_SR
-                IMPORTING
-                  CHARG_J = L_JR_BASE_BATCH.
+              PERFORM CACHED_JR_BY_SR USING LV_SEARCH_SR
+                             CHANGING L_JR_BASE_BATCH.
             ENDIF.
           ENDIF.
         ENDIF.
@@ -2069,11 +3466,8 @@ FORM GET_TRACED_LOTS.
 
         IF L_JR_BASE_BATCH IS NOT INITIAL.
           REFRESH LT_SR.
-          CALL FUNCTION 'ZQM_GET_BATCH_SR_BY_JR'
-            EXPORTING
-              CHARGJR = L_JR_BASE_BATCH
-            TABLES
-              T_SR    = LT_SR.
+          PERFORM CACHED_SR_BY_JR TABLES LT_SR
+                             USING L_JR_BASE_BATCH.
 
           LOOP AT LT_SR.
             PERFORM GET_NEWEST_BATCH USING LT_SR-CHARG CHANGING LV_LATEST_SR.
@@ -2086,11 +3480,8 @@ FORM GET_TRACED_LOTS.
       ELSE.
         " Cari JR_BASE_BATCH untuk mencari LOT_JR_BASE
         PERFORM GET_ORIGINAL_BATCH USING L_SR_BASE_BATCH CHANGING LV_SEARCH_SR.
-        CALL FUNCTION 'ZQM_GET_BATCH_JR_BY_SR'
-          EXPORTING
-            CHARG_S = LV_SEARCH_SR
-          IMPORTING
-            CHARG_J = L_JR_BASE_BATCH.
+        PERFORM CACHED_JR_BY_SR USING LV_SEARCH_SR
+                             CHANGING L_JR_BASE_BATCH.
         " --- BEGIN FALLBACK WRAPPER ---
         " Jika JR gagal ditemukan, mungkin terputus oleh Change Grade (309) di tengah hierarki
         IF L_JR_BASE_BATCH IS INITIAL.
@@ -2102,11 +3493,8 @@ FORM GET_TRACED_LOTS.
               " Bypass change grade parent
               PERFORM GET_ORIGINAL_BATCH USING LV_FALLBACK_PARENT_2 CHANGING LV_SEARCH_SR.
               " Coba panggil lagi
-              CALL FUNCTION 'ZQM_GET_BATCH_JR_BY_SR'
-                EXPORTING
-                  CHARG_S = LV_SEARCH_SR
-                IMPORTING
-                  CHARG_J = L_JR_BASE_BATCH.
+              PERFORM CACHED_JR_BY_SR USING LV_SEARCH_SR
+                             CHANGING L_JR_BASE_BATCH.
             ENDIF.
           ENDIF.
         ENDIF.
@@ -2119,10 +3507,38 @@ FORM GET_TRACED_LOTS.
   IF L_JR_BASE_BATCH IS NOT INITIAL AND LOT_JR_BASE IS INITIAL.
     SELECT SINGLE PRUEFLOS INTO LOT_JR_BASE FROM QALS WHERE CHARG = L_JR_BASE_BATCH AND ( ART = 'Z02' OR ART = 'Z03' ).
     IF LOT_JR_BASE IS INITIAL.
-      PERFORM GET_JR_SIBLING_LOT USING L_JR_BASE_BATCH CHANGING LOT_JR_BASE.
+      PERFORM GET_JR_PREV_LOT USING L_JR_BASE_BATCH CHANGING LOT_JR_BASE.
     ENDIF.
   ENDIF.
 
+  " Outsource TTA: roll DO langsung TTA, atau SR Base Film (batch 9*)
+  " di alur converting. Stage converting tetap logika lama.
+  IF GV_TTA = 'X'.
+    PERFORM TTA_TRACE USING IT_DATA-MATNR IT_DATA-CHARG
+                      CHANGING L_SR_BASE_BATCH LOT_SR_BASE
+                               L_JR_BASE_BATCH LOT_JR_BASE
+                               GV_TTA_SRMAT GV_TTA_JRMAT.
+  ELSEIF L_SR_BASE_BATCH IS NOT INITIAL AND
+         L_SR_BASE_BATCH <> IT_DATA-CHARG.
+    CLEAR LV_TTAMAT.
+    LV_TTABAT = L_SR_BASE_BATCH.
+    SELECT SINGLE MATNR INTO LV_TTAMAT FROM MCH1
+      WHERE CHARG = L_SR_BASE_BATCH.
+    IF SY-SUBRC = 0.
+      PERFORM TTA_CHECK USING LV_TTAMAT LV_TTABAT SPACE
+                        CHANGING GV_TTA.
+    ENDIF.
+    IF GV_TTA = 'X'.
+      PERFORM TTA_TRACE USING LV_TTAMAT LV_TTABAT
+                        CHANGING L_SR_BASE_BATCH LOT_SR_BASE
+                                 L_JR_BASE_BATCH LOT_JR_BASE
+                                 GV_TTA_SRMAT GV_TTA_JRMAT.
+    ENDIF.
+  ENDIF.
+  IF GV_TTA = 'X' AND GV_TTA_SRMAT IS INITIAL AND
+     GV_TTA_JRMAT IS INITIAL.
+    CLEAR GV_TTA.
+  ENDIF.
   " Setelah selesai mencari semuanya, simpan ke cache
   GS_TRACE_DATA-MOTHER_ROLL = L_MOTHER_ROLL.
   GS_TRACE_DATA-L_JR_CONV_BATCH = L_JR_CONV_BATCH.
@@ -2131,6 +3547,8 @@ FORM GET_TRACED_LOTS.
   GS_TRACE_DATA-LOT_SR_BASE = LOT_SR_BASE.
   GS_TRACE_DATA-L_JR_BASE_BATCH = L_JR_BASE_BATCH.
   GS_TRACE_DATA-LOT_JR_BASE = LOT_JR_BASE.
+  GS_TRACE_DATA-TTA_SRMAT = GV_TTA_SRMAT.
+  GS_TRACE_DATA-TTA_JRMAT = GV_TTA_JRMAT.
   IF GS_TRACE_DATA-LOT_SR_CONV_SIBLING IS INITIAL AND LOT_SR_CONV IS NOT INITIAL.
     GS_TRACE_DATA-LOT_SR_CONV_SIBLING = LOT_SR_CONV.
   ENDIF.
@@ -2178,6 +3596,351 @@ FORM GET_NEWEST_BATCH USING P_BATCH CHANGING P_NEWEST_BATCH.
     ENDIF.
   ENDDO.
 ENDFORM.                    "GET_NEWEST_BATCH
+
+*&---------------------------------------------------------------------*
+*&      Form  GET_JR_PREV_LOT
+*&---------------------------------------------------------------------*
+* Aturan lot JR (QA/Alfa, 26/11/26), menggantikan GET_JR_SIBLING_LOT
+* (+1..+20) dan fallback per MIC GET_JR_AVG (1 production order):
+* - Dipakai bila lot JR tidak ada ATAU lot ada tapi tanpa hasil
+*   (tidak ada QAMR ANZWERTG > 0).
+* - Cari 20 sequence SEBELUMNYA (roll itu sendiri tidak dihitung),
+*   terdekat duluan. Nomor roll JR: <line> <code> <MMY> <seq>.
+* - Bulan sama dulu (seq-1 .. 001). Sisa jatah dari 1 bulan
+*   sebelumnya, mulai sequence terakhir bulan itu, turun.
+* - Tahun di MMY 1 digit: pilih batch dengan MCH1-ERSDA paling
+*   dekat dengan ERSDA batch JR yang dicari.
+* - Berhenti di roll pertama yang lot Z02/Z03-nya punya hasil.
+*   Tidak ketemu: P_LOT tidak diubah.
+*----------------------------------------------------------------------*
+DATA: BEGIN OF GT_JRPREV OCCURS 0,
+        CHARG TYPE CHARG_D,
+        LOT   TYPE QALS-PRUEFLOS,
+      END OF GT_JRPREV.
+
+FORM GET_JR_PREV_LOT USING P_BATCH TYPE CHARG_D
+                     CHANGING P_LOT TYPE QALS-PRUEFLOS.
+  DATA: LV_HAS TYPE C,
+        LV_ATR TYPE AUSP-ATINN,
+        LV_CUOBJ TYPE MCH1-CUOBJ_BM,
+        LV_REF TYPE MCH1-ERSDA,
+        LV_OBJEK TYPE AUSP-OBJEK,
+        LV_ROLL TYPE AUSP-ATWRT,
+        LV_LINES TYPE I,
+        LV_IX TYPE I,
+        LV_HEAD(50) TYPE C,
+        LV_MY(10) TYPE C,
+        LV_SEQC(10) TYPE C,
+        LV_SEQ TYPE I,
+        LV_MM TYPE I,
+        LV_YY TYPE I,
+        LV_PMY(3) TYPE C,
+        LV_PREF(60) TYPE C,
+        LV_PPREF(60) TYPE C,
+        LV_REST TYPE I,
+        LV_IDX TYPE I,
+        LV_LAST TYPE I,
+        LV_FOUND TYPE QALS-PRUEFLOS,
+        LV_N2(2) TYPE N,
+        LV_N1(1) TYPE N,
+        LV_PAT TYPE AUSP-ATWRT,
+        LV_YEAR(4) TYPE C.
+  DATA: BEGIN OF LT_PART OCCURS 0,
+          P(50) TYPE C,
+        END OF LT_PART.
+  DATA: BEGIN OF LT_AU OCCURS 0,
+          OBJEK TYPE AUSP-OBJEK,
+          ATWRT TYPE AUSP-ATWRT,
+        END OF LT_AU.
+  DATA: BEGIN OF LT_PV OCCURS 0,
+          SEQ TYPE I,
+          ERSDA TYPE MCH1-ERSDA,
+          DIFF TYPE I,
+        END OF LT_PV.
+
+  IF P_BATCH IS INITIAL.
+    RETURN.
+  ENDIF.
+
+  " Lot sendiri sudah punya hasil -> pakai lot sendiri.
+  IF P_LOT IS NOT INITIAL.
+    PERFORM JR_LOT_HAS_RESULT USING P_LOT CHANGING LV_HAS.
+    IF LV_HAS = 'X'.
+      RETURN.
+    ENDIF.
+  ENDIF.
+
+  READ TABLE GT_JRPREV WITH KEY CHARG = P_BATCH.
+  IF SY-SUBRC = 0.
+    IF GT_JRPREV-LOT IS NOT INITIAL.
+      P_LOT = GT_JRPREV-LOT.
+    ENDIF.
+    RETURN.
+  ENDIF.
+
+  LV_ATR = ATINN_ROLL.
+  IF LV_ATR IS INITIAL.
+    SELECT SINGLE ATINN INTO LV_ATR FROM CABN
+      WHERE ATNAM = 'ZZNOMORROLL'.
+  ENDIF.
+
+  CLEAR LV_FOUND.
+  SELECT SINGLE CUOBJ_BM ERSDA INTO (LV_CUOBJ, LV_REF)
+    FROM MCH1 WHERE CHARG = P_BATCH.
+  IF SY-SUBRC = 0 AND LV_CUOBJ IS NOT INITIAL
+     AND LV_ATR IS NOT INITIAL.
+    LV_OBJEK = LV_CUOBJ.
+    SELECT SINGLE ATWRT INTO LV_ROLL FROM AUSP
+      WHERE OBJEK = LV_OBJEK AND ATINN = LV_ATR
+        AND KLART = '023' AND MAFID = 'O'.
+  ENDIF.
+
+  IF LV_ROLL IS NOT INITIAL.
+    " Pecah: <head...> <MMY> <seq>
+    SPLIT LV_ROLL AT SPACE INTO TABLE LT_PART.
+    DELETE LT_PART WHERE P IS INITIAL.
+    DESCRIBE TABLE LT_PART LINES LV_LINES.
+    IF LV_LINES >= 3.
+      READ TABLE LT_PART INDEX LV_LINES.
+      LV_SEQC = LT_PART-P.
+      LV_IX = LV_LINES - 1.
+      READ TABLE LT_PART INDEX LV_IX.
+      LV_MY = LT_PART-P.
+      CLEAR LV_HEAD.
+      LOOP AT LT_PART FROM 1 TO LV_IX.
+        IF SY-TABIX = LV_IX.
+          EXIT.
+        ENDIF.
+        IF LV_HEAD IS INITIAL.
+          LV_HEAD = LT_PART-P.
+        ELSE.
+          CONCATENATE LV_HEAD LT_PART-P INTO LV_HEAD
+            SEPARATED BY SPACE.
+        ENDIF.
+      ENDLOOP.
+
+      IF LV_SEQC CO '0123456789 ' AND LV_SEQC IS NOT INITIAL
+         AND STRLEN( LV_MY ) = 3 AND LV_MY CO '0123456789 '.
+        LV_SEQ = LV_SEQC.
+        LV_MM = LV_MY(2).
+        LV_YY = LV_MY+2(1).
+        CONCATENATE LV_HEAD LV_MY INTO LV_PREF SEPARATED BY SPACE.
+        LV_REST = 20.
+
+        " 1) Bulan yang sama: seq-1 turun sampai 001.
+        LV_IDX = LV_SEQ - 1.
+        WHILE LV_IDX >= 1 AND LV_REST > 0 AND LV_FOUND IS INITIAL.
+          PERFORM JR_PREV_CHECK USING LV_PREF LV_IDX LV_REF LV_ATR
+                                CHANGING LV_FOUND.
+          LV_IDX = LV_IDX - 1.
+          LV_REST = LV_REST - 1.
+        ENDWHILE.
+
+        " 2) Sisa jatah: 1 bulan sebelumnya, dari sequence terakhir.
+        IF LV_FOUND IS INITIAL AND LV_REST > 0
+           AND LV_MM >= 1 AND LV_MM <= 12.
+          LV_MM = LV_MM - 1.
+          IF LV_MM = 0.
+            LV_MM = 12.
+            LV_YY = LV_YY - 1.
+            IF LV_YY < 0.
+              LV_YY = 9.
+            ENDIF.
+          ENDIF.
+          LV_N2 = LV_MM.
+          LV_N1 = LV_YY.
+          CONCATENATE LV_N2 LV_N1 INTO LV_PMY.
+          CONCATENATE LV_HEAD LV_PMY INTO LV_PPREF
+            SEPARATED BY SPACE.
+          CONCATENATE LV_PPREF '___' INTO LV_PAT
+            SEPARATED BY SPACE.
+
+          REFRESH LT_AU.
+          SELECT OBJEK ATWRT INTO TABLE LT_AU FROM AUSP
+            WHERE ATINN = LV_ATR
+              AND KLART = '023'
+              AND MAFID = 'O'
+              AND ATWRT LIKE LV_PAT.
+
+          " Sequence terakhir: hanya batch dengan tahun terdekat.
+          REFRESH LT_PV.
+          LOOP AT LT_AU.
+            CLEAR: LT_PV, LV_SEQC.
+            SPLIT LT_AU-ATWRT AT SPACE INTO TABLE LT_PART.
+            DELETE LT_PART WHERE P IS INITIAL.
+            DESCRIBE TABLE LT_PART LINES LV_LINES.
+            READ TABLE LT_PART INDEX LV_LINES.
+            LV_SEQC = LT_PART-P.
+            IF LV_SEQC CN '0123456789 ' OR LV_SEQC IS INITIAL.
+              CONTINUE.
+            ENDIF.
+            LT_PV-SEQ = LV_SEQC.
+            LV_CUOBJ = LT_AU-OBJEK.
+            SELECT SINGLE ERSDA INTO LT_PV-ERSDA FROM MCH1
+              WHERE CUOBJ_BM = LV_CUOBJ.
+            IF SY-SUBRC <> 0.
+              CONTINUE.
+            ENDIF.
+            LT_PV-DIFF = ABS( LT_PV-ERSDA - LV_REF ).
+            " Beda dekade (selisih > 5 tahun) tidak valid.
+            IF LV_REF IS NOT INITIAL AND LT_PV-DIFF > 1826.
+              CONTINUE.
+            ENDIF.
+            APPEND LT_PV.
+          ENDLOOP.
+
+          IF LT_PV[] IS NOT INITIAL.
+            SORT LT_PV BY DIFF ASCENDING.
+            READ TABLE LT_PV INDEX 1.
+            LV_YEAR = LT_PV-ERSDA(4).
+            LV_LAST = 0.
+            LOOP AT LT_PV.
+              IF LT_PV-ERSDA(4) = LV_YEAR AND LT_PV-SEQ > LV_LAST.
+                LV_LAST = LT_PV-SEQ.
+              ENDIF.
+            ENDLOOP.
+
+            LV_IDX = LV_LAST.
+            WHILE LV_IDX >= 1 AND LV_REST > 0
+              AND LV_FOUND IS INITIAL.
+              PERFORM JR_PREV_CHECK USING LV_PPREF LV_IDX LV_REF
+                                          LV_ATR
+                                    CHANGING LV_FOUND.
+              LV_IDX = LV_IDX - 1.
+              LV_REST = LV_REST - 1.
+            ENDWHILE.
+          ENDIF.
+        ENDIF.
+      ENDIF.
+    ENDIF.
+  ENDIF.
+
+  CLEAR GT_JRPREV.
+  GT_JRPREV-CHARG = P_BATCH.
+  GT_JRPREV-LOT = LV_FOUND.
+  APPEND GT_JRPREV.
+
+  IF LV_FOUND IS NOT INITIAL.
+    P_LOT = LV_FOUND.
+  ENDIF.
+ENDFORM.                    "GET_JR_PREV_LOT
+
+*&---------------------------------------------------------------------*
+*&      Form  JR_PREV_CHECK
+*&---------------------------------------------------------------------*
+* Satu kandidat roll <P_PREF> <P_IDX 3 digit>. Roll yang sama bisa
+* punya >1 batch: tahun = batch ERSDA terdekat ke P_REF, lalu semua
+* batch tahun itu dicek (terbaru dulu); ambil lot Z02/Z03 terbaru
+* yang punya hasil.
+* Batch dengan ERSDA > 5 tahun dari P_REF (beda dekade) dilewati.
+*----------------------------------------------------------------------*
+FORM JR_PREV_CHECK USING P_PREF P_IDX TYPE I P_REF TYPE MCH1-ERSDA
+                         P_ATR TYPE AUSP-ATINN
+                   CHANGING P_FOUND TYPE QALS-PRUEFLOS.
+  DATA: LV_S(3) TYPE N,
+        LV_ROLL TYPE AUSP-ATWRT,
+        LV_CUOBJ TYPE MCH1-CUOBJ_BM,
+        LV_DIFF TYPE I,
+        LV_BEST TYPE I,
+        LV_YEAR(4) TYPE C,
+        LV_HAS TYPE C.
+  DATA: BEGIN OF LT_OB OCCURS 0,
+          OBJEK TYPE AUSP-OBJEK,
+        END OF LT_OB.
+  DATA: BEGIN OF LT_MC OCCURS 0,
+          CHARG TYPE MCH1-CHARG,
+          ERSDA TYPE MCH1-ERSDA,
+        END OF LT_MC.
+  DATA: BEGIN OF LT_ALL OCCURS 0,
+          CHARG TYPE MCH1-CHARG,
+          ERSDA TYPE MCH1-ERSDA,
+          YEAR(4) TYPE C,
+        END OF LT_ALL.
+  DATA: BEGIN OF LT_QL OCCURS 0,
+          PRUEFLOS TYPE QALS-PRUEFLOS,
+        END OF LT_QL.
+
+  CLEAR P_FOUND.
+  IF P_IDX < 1 OR P_IDX > 999.
+    RETURN.
+  ENDIF.
+  LV_S = P_IDX.
+  CONCATENATE P_PREF LV_S INTO LV_ROLL SEPARATED BY SPACE.
+
+  SELECT OBJEK INTO TABLE LT_OB FROM AUSP
+    WHERE ATINN = P_ATR
+      AND ATWRT = LV_ROLL
+      AND KLART = '023'
+      AND MAFID = 'O'.
+  IF LT_OB[] IS INITIAL.
+    RETURN.
+  ENDIF.
+
+  REFRESH LT_ALL.
+  LV_BEST = -1.
+  LOOP AT LT_OB.
+    LV_CUOBJ = LT_OB-OBJEK.
+    REFRESH LT_MC.
+    SELECT CHARG ERSDA INTO TABLE LT_MC FROM MCH1
+      WHERE CUOBJ_BM = LV_CUOBJ.
+    LOOP AT LT_MC.
+      LV_DIFF = ABS( LT_MC-ERSDA - P_REF ).
+      " Beda dekade (selisih > 5 tahun) tidak valid.
+      IF P_REF IS NOT INITIAL AND LV_DIFF > 1826.
+        CONTINUE.
+      ENDIF.
+      LT_ALL-CHARG = LT_MC-CHARG.
+      LT_ALL-ERSDA = LT_MC-ERSDA.
+      LT_ALL-YEAR = LT_MC-ERSDA(4).
+      APPEND LT_ALL.
+      LV_DIFF = ABS( LT_MC-ERSDA - P_REF ).
+      IF LV_BEST < 0 OR LV_DIFF < LV_BEST.
+        LV_BEST = LV_DIFF.
+        LV_YEAR = LT_MC-ERSDA(4).
+      ENDIF.
+    ENDLOOP.
+  ENDLOOP.
+  IF LT_ALL[] IS INITIAL.
+    RETURN.
+  ENDIF.
+
+  SORT LT_ALL BY CHARG DESCENDING.
+  LOOP AT LT_ALL WHERE YEAR = LV_YEAR.
+    REFRESH LT_QL.
+    SELECT PRUEFLOS INTO TABLE LT_QL FROM QALS
+      WHERE CHARG = LT_ALL-CHARG
+        AND ( ART = 'Z02' OR ART = 'Z03' ).
+    SORT LT_QL BY PRUEFLOS DESCENDING.
+    LOOP AT LT_QL.
+      PERFORM JR_LOT_HAS_RESULT USING LT_QL-PRUEFLOS
+                                CHANGING LV_HAS.
+      IF LV_HAS = 'X'.
+        P_FOUND = LT_QL-PRUEFLOS.
+        EXIT.
+      ENDIF.
+    ENDLOOP.
+    IF P_FOUND IS NOT INITIAL.
+      EXIT.
+    ENDIF.
+  ENDLOOP.
+ENDFORM.                    "JR_PREV_CHECK
+
+*&---------------------------------------------------------------------*
+*&      Form  JR_LOT_HAS_RESULT
+*&---------------------------------------------------------------------*
+FORM JR_LOT_HAS_RESULT USING P_LOT TYPE QALS-PRUEFLOS
+                       CHANGING P_HAS TYPE C.
+  DATA: LV_CNT TYPE I.
+  CLEAR P_HAS.
+  IF P_LOT IS INITIAL.
+    RETURN.
+  ENDIF.
+  SELECT COUNT( * ) INTO LV_CNT FROM QAMR
+    WHERE PRUEFLOS = P_LOT AND ANZWERTG > 0.
+  IF LV_CNT > 0.
+    P_HAS = 'X'.
+  ENDIF.
+ENDFORM.                    "JR_LOT_HAS_RESULT
 
 *&---------------------------------------------------------------------*
 *&      Form  GET_JR_SIBLING_LOT
@@ -2360,8 +4123,6 @@ ENDFORM.                    "GET_JR_SIBLING_LOT
 * BKTXT dokumen GR (101) yang sedang di-trace. Di-set oleh GET_VALID_ORDER_FROM_MSEG,
 * dibaca GET_VALID_COMPONENT_FROM_MSEG. BKTXT = identitas transaksi / nomor roll, dan
 * merupakan penghubung yang benar antara posting 101 dan 261 dalam SATU production order.
-DATA: GV_TRACE_BKTXT TYPE MKPF-BKTXT.
-
 *&---------------------------------------------------------------------*
 *&      Form  GET_VALID_ORDER_FROM_MSEG
 *&---------------------------------------------------------------------*
@@ -2544,68 +4305,33 @@ FORM GET_JR_AVG USING P_VBELN P_INSLOT P_MIC
         ENDIF.
       ENDIF.
 
-      " 2) Fallback: INSLOT kosong (inspeksi JR direkam di
-      "    roll representatif lain dlm 1 production order
-      "    yg sama). Rata2 lot JR non-empty se-order.
-* FIX 08/08/26 (aturan functional COA):
-*  Roll JR tak diinspeksi -> ambil sibling
-*  SEQUENCE LEBIH KECIL (lebih lama) TERDEKAT,
-*  prefix sama, SE-PRODUCTION-ORDER, yg bernilai.
-*  Kosong bila tak ada.
+      " 2) Lot JR sendiri tanpa hasil (26/11/26, QA/Alfa): nilai
+      "    dari lot GET_JR_PREV_LOT (20 sequence sebelumnya, lintas
+      "    1 bulan, fokus lot). Lot tampil, kunci rata-rata dan
+      "    ZLOG_COA tetap lot sendiri. Menggantikan fallback per MIC
+      "    1 production order (FIX 08/08/26).
       IF P_CNT = 0 AND L_ICHARG IS NOT INITIAL.
-        DATA: LV_ATR TYPE AUSP-ATINN.
-        DATA: LV_PF TYPE STRING, LV_PF2 TYPE STRING.
-        DATA: LV_SQ TYPE I, LV_SQ2 TYPE I.
-        DATA: LV_BEST TYPE I.
-        DATA: LV_LOT TYPE QALS-PRUEFLOS.
-        DATA: LV_MK2 TYPE QAMV-MERKNR.
-        DATA: LV_MW2 TYPE QAMR-MITTELWERT.
-        DATA: LV_AZ2 TYPE QAMR-ANZWERTG.
-        CLEAR LV_ATR.
-        SELECT SINGLE ATINN INTO LV_ATR FROM CABN
-          WHERE ATNAM = 'ZZNOMORROLL'.
-        PERFORM SPLIT_ROLL USING L_ICHARG LV_ATR
-          CHANGING LV_PF LV_SQ.
-        IF LV_SQ > 0 AND LV_ATR IS NOT INITIAL.
-          CLEAR L_AUFNR.
-          SELECT SINGLE AUFNR INTO L_AUFNR FROM MSEG
-         WHERE CHARG = L_ICHARG AND BWART = '101'.
-          IF L_AUFNR IS NOT INITIAL.
-            REFRESH LT_BCH.
-            SELECT CHARG INTO TABLE LT_BCH FROM MSEG
-          WHERE AUFNR = L_AUFNR AND BWART = '101'.
-            SORT LT_BCH BY CHARG.
-            DELETE ADJACENT DUPLICATES FROM LT_BCH.
-            LV_BEST = 0.
-            LOOP AT LT_BCH.
-              PERFORM SPLIT_ROLL USING LT_BCH-CHARG
-                  LV_ATR CHANGING LV_PF2 LV_SQ2.
-              IF LV_PF2 <> LV_PF. CONTINUE. ENDIF.
-              IF LV_SQ2 >= LV_SQ. CONTINUE. ENDIF.
-              IF LV_SQ2 <= LV_BEST. CONTINUE. ENDIF.
-              CLEAR LV_LOT.
-              SELECT SINGLE PRUEFLOS INTO LV_LOT
-                FROM QALS
-                WHERE CHARG = LT_BCH-CHARG
-          AND ( ART = 'Z02' OR ART = 'Z03' ).
-              IF LV_LOT IS INITIAL. CONTINUE. ENDIF.
-              CLEAR LV_MK2.
-              SELECT SINGLE MERKNR INTO LV_MK2
-                FROM QAMV
-                WHERE PRUEFLOS = LV_LOT
-                  AND VERWMERKM = P_MIC.
-              IF LV_MK2 IS INITIAL. CONTINUE. ENDIF.
-              CLEAR: LV_MW2, LV_AZ2.
-              SELECT SINGLE MITTELWERT ANZWERTG
-                INTO (LV_MW2, LV_AZ2) FROM QAMR
-                WHERE PRUEFLOS = LV_LOT
-                  AND MERKNR = LV_MK2.
-              IF LV_AZ2 > 0.
-                LV_BEST = LV_SQ2.
-                P_VAL = LV_MW2.
-                P_CNT = 1.
-              ENDIF.
-            ENDLOOP.
+        DATA: LV_PLOT TYPE QALS-PRUEFLOS,
+              LV_PCH TYPE CHARG_D,
+              LV_MK2 TYPE QAMV-MERKNR,
+              LV_MW2 TYPE QAMR-MITTELWERT,
+              LV_AZ2 TYPE QAMR-ANZWERTG.
+        LV_PLOT = P_INSLOT.
+        LV_PCH = L_ICHARG.
+        PERFORM GET_JR_PREV_LOT USING LV_PCH CHANGING LV_PLOT.
+        IF LV_PLOT <> P_INSLOT.
+          CLEAR LV_MK2.
+          SELECT SINGLE MERKNR INTO LV_MK2 FROM QAMV
+            WHERE PRUEFLOS = LV_PLOT AND VERWMERKM = P_MIC.
+          IF LV_MK2 IS NOT INITIAL.
+            CLEAR: LV_MW2, LV_AZ2.
+            SELECT SINGLE MITTELWERT ANZWERTG
+              INTO (LV_MW2, LV_AZ2) FROM QAMR
+              WHERE PRUEFLOS = LV_PLOT AND MERKNR = LV_MK2.
+            IF LV_AZ2 > 0.
+              P_VAL = LV_MW2.
+              P_CNT = 1.
+            ENDIF.
           ENDIF.
         ENDIF.
       ENDIF.
@@ -2821,9 +4547,8 @@ ENDFORM.                    "MICFMT
 *&      Form  PREPARE_DYNAMIC_ROLL_COLUMNS
 *&---------------------------------------------------------------------*
 FORM PREPARE_DYNAMIC_ROLL_COLUMNS USING IV_VBELN TYPE LIPS-VBELN.
-  DATA: LT_CFG TYPE TABLE OF ZQM_COA_CUST_COL WITH HEADER LINE,
-        LS_ROLL_LINE TYPE ZQM_COA_DYN_ROLL,
-        LV_KUNNR TYPE KUNNR,
+  DATA: LT_CFG TYPE TABLE OF ZMAP_COA_GRP_COL WITH HEADER LINE,
+        LS_ROLL_LINE TYPE TY_COA_DYN_ROLL,
         LV_CNT TYPE I,
         LV_SEQ_NUM TYPE NUMC2,
         LV_SLOT TYPE I,
@@ -2833,7 +4558,7 @@ FORM PREPARE_DYNAMIC_ROLL_COLUMNS USING IV_VBELN TYPE LIPS-VBELN.
   FIELD-SYMBOLS: <F_HDR> TYPE ANY, <F_COL> TYPE ANY, <F_DATA> TYPE ANY.
 
   REFRESH: GT_DYN_ROLL.
-  CLEAR: GS_DYN_HDR, GV_TIER.
+  CLEAR: GS_DYN_HDR, GV_BATCH_COL_COUNT.
 
   " 1. Cari Customer KUNNR dari Delivery (LIKP)
   CLEAR LV_VBELN_PAD.
@@ -2843,45 +4568,15 @@ FORM PREPARE_DYNAMIC_ROLL_COLUMNS USING IV_VBELN TYPE LIPS-VBELN.
     IMPORTING
       OUTPUT = LV_VBELN_PAD.
 
-  SELECT SINGLE KUNAG INTO LV_KUNNR FROM LIKP WHERE VBELN = LV_VBELN_PAD.
-  IF LV_KUNNR IS INITIAL.
-    SELECT SINGLE KUNNR INTO LV_KUNNR FROM LIKP WHERE VBELN = LV_VBELN_PAD.
-  ENDIF.
-  IF LV_KUNNR IS INITIAL.
-    LV_KUNNR = 'DOM_DEFAUL'.
-  ENDIF.
+  " 2. Kolom Batch List: customer -> group (ZMAP_COA_GRP_CST) -> kolom
+  PERFORM GET_BATCH_COL_CFG USING LV_VBELN_PAD CHANGING LT_CFG[].
 
-  " 2. Baca Konfigurasi Kolom dari ZQM_COA_CUST_COL
-  SELECT * FROM ZQM_COA_CUST_COL
-    INTO TABLE LT_CFG
-    WHERE KUNNR = LV_KUNNR
-      AND ACTIVE = 'X'
-    ORDER BY SEQ_NO ASCENDING.
-
-  IF LT_CFG[] IS INITIAL.
-    SELECT * FROM ZQM_COA_CUST_COL
-      INTO TABLE LT_CFG
-      WHERE KUNNR = 'DOM_DEFAUL'
-        AND ACTIVE = 'X'
-      ORDER BY SEQ_NO ASCENDING.
-  ENDIF.
-
-  " 2. Tentukan Orientasi Tier dan Template Batch Form Dinamis (1 s/d 14 Kolom)
+  " Jumlah kolom mapping dipakai SmartForm Batch List hingga 14 kolom.
   DESCRIBE TABLE LT_CFG LINES LV_CNT.
   IF LV_CNT > 14.
-    MESSAGE 'Konfigurasi kolom COA maksimum 14 kolom' TYPE 'E'.
+    MESSAGE 'Kolom Batch List lebih dari 14. Silakan hubungi Tim QA.' TYPE 'E'.
   ENDIF.
-  DATA: LV_CNT_TXT TYPE CHAR2.
-  WRITE LV_CNT TO LV_CNT_TXT LEFT-JUSTIFIED.
-  CONDENSE LV_CNT_TXT.
-
-  IF LV_CNT <= 8.
-    GV_TIER = 'PORTRAIT'.
-    CONCATENATE 'ZQMF_COA_BATCH_P' LV_CNT_TXT INTO GV_BATCH_FORM.
-  ELSE.
-    GV_TIER = 'LANDSCAPE'.
-    CONCATENATE 'ZQMF_COA_BATCH_L' LV_CNT_TXT INTO GV_BATCH_FORM.
-  ENDIF.
+  GV_BATCH_COL_COUNT = LV_CNT.
 
   " 3. Bangun Header Dinamis GS_DYN_HDR
   CLEAR GS_DYN_HDR.
@@ -2948,17 +4643,15 @@ FORM GET_COA_COL_VALUE USING P_FIELD_NAME TYPE ANY
         LV_HPAL       TYPE C LENGTH 20,
         LV_HROL       TYPE C LENGTH 10,
         LV_HWGT       TYPE C LENGTH 20,
-        LV_ZZCODE_VAL TYPE AUSP-ATWRT,
-        LV_ATZHL_CD   TYPE CAWN-ATZHL,
-        LV_DESC_CD    TYPE CAWNT-ATWTB,
+        LV_THICK_TXT  TYPE CHAR20,
+        LV_THICK_STR  TYPE STRING,
+        LV_TYPE_NAME  TYPE STRING,
         LV_ROLL_STR   TYPE STRING,
         LV_NTGEW_V    TYPE LIPS-NTGEW,
-        LV_SO_V       TYPE LIPS-VGBEL,
         LV_TH_P       TYPE P DECIMALS 1,
         LV_CORE_P     TYPE P DECIMALS 0,
         LV_JNT_CNT    TYPE I,
         LV_SPL_SUM    TYPE P DECIMALS 0,
-        LV_CUOBJ_CD   TYPE MCH1-CUOBJ_BM,
         LV_KDMAT      TYPE VBAP-KDMAT,
         LV_KUNNR_V    TYPE LIKP-KUNAG.
 
@@ -2968,14 +4661,10 @@ FORM GET_COA_COL_VALUE USING P_FIELD_NAME TYPE ANY
   CLEAR P_RAW_VAL.
 
   CASE LV_FLD.
-    WHEN 'NO' OR 'SEQ'.
-      WRITE P_ROW_NO TO P_RAW_VAL NO-GROUPING.
-      CONDENSE P_RAW_VAL.
-
-    WHEN 'DO_NUMBER' OR 'DO_NUM'.
+    WHEN 'DO_NUMBER'.
       P_RAW_VAL = P_BATCH-VBELN.
 
-    WHEN 'PO_NUMBER' OR 'PO_NUM'.
+    WHEN 'PO_NUMBER'.
       CLEAR: LV_SO_NUM, LV_SO_POS, LV_BSTNK_V.
       SELECT SINGLE VGBEL VGPOS INTO (LV_SO_NUM, LV_SO_POS) FROM LIPS
         WHERE VBELN = P_BATCH-VBELN AND CHARG = P_BATCH-CHARG.
@@ -3011,87 +4700,66 @@ FORM GET_COA_COL_VALUE USING P_FIELD_NAME TYPE ANY
       ENDIF.
       P_RAW_VAL = LV_BSTNK_V.
 
-    WHEN 'THICK'.
-      IF GV_ATINN_THICK IS NOT INITIAL.
-        READ TABLE GT_CHAR_CACHE INTO GS_CHAR_CACHE
-          WITH KEY CHARG = P_BATCH-CHARG ATINN = GV_ATINN_THICK BINARY SEARCH.
-        IF SY-SUBRC = 0.
-          IF GS_CHAR_CACHE-ATFLV > 0.
-            LV_TH_P = GS_CHAR_CACHE-ATFLV.
-            WRITE LV_TH_P TO P_RAW_VAL NO-GROUPING.
-            CONDENSE P_RAW_VAL.
-          ELSEIF GS_CHAR_CACHE-ATWRT IS NOT INITIAL.
-            P_RAW_VAL = GS_CHAR_CACHE-ATWRT.
-          ENDIF.
-        ENDIF.
-      ENDIF.
+    WHEN 'NO_PALET'.
+      CLEAR P_RAW_VAL.
 
-    WHEN 'NO_PALET' OR 'PALET'.
-      CLEAR: LV_HPAL, LV_HROL, LV_HWGT.
-      PERFORM GET_HU_PALLET_INFO USING P_BATCH-VBELN P_BATCH-CHARG
-                              CHANGING LV_HPAL LV_HROL LV_HWGT.
-      P_RAW_VAL = LV_HPAL.
-
-    WHEN 'HU_NUMBER' OR 'HU_NUM'.
+    WHEN 'HU_NUMBER'.
       CLEAR LV_HPAL.
       PERFORM GET_HU_BOX_INFO USING P_BATCH-VBELN P_BATCH-CHARG
                            CHANGING LV_HPAL.
       P_RAW_VAL = LV_HPAL.
 
-    WHEN 'NO_PALET_TRIAS' OR 'PALET_TRIAS'.
-      CLEAR LV_HPAL.
-      PERFORM GET_HU_PALLET_TRIAS_INFO USING P_BATCH-VBELN P_BATCH-CHARG
-                                    CHANGING LV_HPAL.
-      P_RAW_VAL = LV_HPAL.
-
-    WHEN 'TYPE' OR 'MAT_TYPE' OR 'ZZTYPE' OR 'ZZCODE'.
-      CLEAR: LV_ZZCODE_VAL, LV_ATZHL_CD, LV_DESC_CD.
-      IF GV_ATINN_CODE IS NOT INITIAL.
+    WHEN 'TYPE'.
+      CLEAR: LV_THICK_TXT, LV_THICK_STR, LV_TYPE_NAME.
+      " 1. Jika ada ALIAS, utamakan ambil nilai ZZALIAS
+      IF GV_ATINN_ALIAS IS NOT INITIAL.
         READ TABLE GT_CHAR_CACHE INTO GS_CHAR_CACHE
-          WITH KEY CHARG = P_BATCH-CHARG ATINN = GV_ATINN_CODE BINARY SEARCH.
-        IF SY-SUBRC = 0.
-          LV_ZZCODE_VAL = GS_CHAR_CACHE-ATWRT.
+          WITH KEY CHARG = P_BATCH-CHARG ATINN = GV_ATINN_ALIAS
+          BINARY SEARCH.
+        IF SY-SUBRC = 0 AND GS_CHAR_CACHE-ATWRT IS NOT INITIAL.
+          P_RAW_VAL = GS_CHAR_CACHE-ATWRT.
         ENDIF.
       ENDIF.
 
-      IF LV_ZZCODE_VAL IS INITIAL.
-        CLEAR LV_CUOBJ_CD.
-        SELECT SINGLE CUOBJ_BM INTO LV_CUOBJ_CD FROM MCH1
-          WHERE CHARG = P_BATCH-CHARG.
-        IF LV_CUOBJ_CD IS INITIAL.
-          SELECT SINGLE CUOBJ_BM INTO LV_CUOBJ_CD FROM MCHA
-            WHERE CHARG = P_BATCH-CHARG.
-        ENDIF.
-        IF LV_CUOBJ_CD IS NOT INITIAL AND GV_ATINN_CODE IS NOT INITIAL.
-          SELECT SINGLE ATWRT INTO LV_ZZCODE_VAL FROM AUSP
-            WHERE OBJEK = LV_CUOBJ_CD AND ATINN = GV_ATINN_CODE.
-        ENDIF.
-      ENDIF.
-
-      IF LV_ZZCODE_VAL IS NOT INITIAL AND GV_ATINN_CODE IS NOT INITIAL.
-        SELECT SINGLE ATZHL INTO LV_ATZHL_CD FROM CAWN
-          WHERE ATINN = GV_ATINN_CODE AND ATWRT = LV_ZZCODE_VAL.
-        IF LV_ATZHL_CD IS NOT INITIAL.
-          SELECT SINGLE ATWTB INTO LV_DESC_CD FROM CAWNT
-            WHERE ATINN = GV_ATINN_CODE AND ATZHL = LV_ATZHL_CD AND SPRAS = SY-LANGU.
-          IF LV_DESC_CD IS INITIAL.
-            SELECT SINGLE ATWTB INTO LV_DESC_CD FROM CAWNT
-              WHERE ATINN = GV_ATINN_CODE AND ATZHL = LV_ATZHL_CD.
+      " 2. Jika tidak ada ALIAS, ambil Type Film sendiri (as is): ZZTYPE + Thickness
+      IF P_RAW_VAL IS INITIAL.
+        IF GV_ATINN_TYPE IS NOT INITIAL.
+          READ TABLE GT_CHAR_CACHE INTO GS_CHAR_CACHE
+            WITH KEY CHARG = P_BATCH-CHARG ATINN = GV_ATINN_TYPE
+            BINARY SEARCH.
+          IF SY-SUBRC = 0 AND GS_CHAR_CACHE-ATWRT IS NOT INITIAL.
+            LV_TYPE_NAME = GS_CHAR_CACHE-ATWRT.
           ENDIF.
         ENDIF.
+        IF LV_TYPE_NAME IS INITIAL.
+          LV_TYPE_NAME = P_BATCH-ZZTYPE.
+        ENDIF.
+
+        IF GV_ATINN_THICK IS NOT INITIAL.
+          READ TABLE GT_CHAR_CACHE INTO GS_CHAR_CACHE
+            WITH KEY CHARG = P_BATCH-CHARG ATINN = GV_ATINN_THICK
+            BINARY SEARCH.
+          IF SY-SUBRC = 0 AND GS_CHAR_CACHE-ATFLV > 0.
+            LV_TH_P = GS_CHAR_CACHE-ATFLV.
+            WRITE LV_TH_P TO LV_THICK_TXT NO-GROUPING.
+            CONDENSE LV_THICK_TXT.
+            LV_THICK_STR = LV_THICK_TXT.
+            REPLACE REGEX '[.,]0$' IN LV_THICK_STR WITH ''.
+            LV_THICK_TXT = LV_THICK_STR.
+          ENDIF.
+        ENDIF.
+
+        IF LV_THICK_TXT IS NOT INITIAL AND LV_TYPE_NAME IS NOT INITIAL.
+          CONCATENATE LV_TYPE_NAME LV_THICK_TXT INTO P_RAW_VAL
+            SEPARATED BY '-'.
+        ELSEIF LV_TYPE_NAME IS NOT INITIAL.
+          P_RAW_VAL = LV_TYPE_NAME.
+        ELSEIF LV_THICK_TXT IS NOT INITIAL.
+          P_RAW_VAL = LV_THICK_TXT.
+        ENDIF.
       ENDIF.
 
-      IF LV_DESC_CD IS NOT INITIAL.
-        SPLIT LV_DESC_CD AT '-' INTO P_RAW_VAL LV_ROLL_STR.
-      ELSEIF LV_ZZCODE_VAL IS NOT INITIAL.
-        SPLIT LV_ZZCODE_VAL AT '-' INTO P_RAW_VAL LV_ROLL_STR.
-      ELSEIF P_BATCH-ZZTYPE IS NOT INITIAL.
-        SPLIT P_BATCH-ZZTYPE AT '-' INTO P_RAW_VAL LV_ROLL_STR.
-      ELSE.
-        P_RAW_VAL = P_BATCH-MATNR.
-      ENDIF.
-
-    WHEN 'ROLL_NUMBER' OR 'ROLL_NUM'.
+    WHEN 'ROLL_NUMBER'.
       CLEAR LV_ROLL_STR.
       IF P_BATCH-NOMSR IS NOT INITIAL.
         LV_ROLL_STR = P_BATCH-NOMSR.
@@ -3101,7 +4769,7 @@ FORM GET_COA_COL_VALUE USING P_FIELD_NAME TYPE ANY
       CONDENSE LV_ROLL_STR.
       P_RAW_VAL = LV_ROLL_STR.
 
-    WHEN 'BATCH_NUMBER' OR 'BATCH_NUM' OR 'TEXT_BARCODE' OR 'TXT_BARCODE' OR 'BARCODE'.
+    WHEN 'BATCH_NUMBER'.
       P_RAW_VAL = P_BATCH-CHARG.
 
     WHEN 'WIDTH'.
@@ -3135,33 +4803,7 @@ FORM GET_COA_COL_VALUE USING P_FIELD_NAME TYPE ANY
         ENDIF.
       ENDIF.
 
-    WHEN 'TREATMENT_IN' OR 'TREAT_IN'.
-      IF GV_ATINN_INSIDE IS NOT INITIAL.
-        READ TABLE GT_CHAR_CACHE INTO GS_CHAR_CACHE
-          WITH KEY CHARG = P_BATCH-CHARG ATINN = GV_ATINN_INSIDE BINARY SEARCH.
-        IF SY-SUBRC = 0.
-          PERFORM GET_CHAR_DESC USING GV_ATINN_INSIDE GS_CHAR_CACHE-ATWRT
-                               CHANGING P_RAW_VAL.
-          IF P_RAW_VAL IS INITIAL.
-            P_RAW_VAL = GS_CHAR_CACHE-ATWRT.
-          ENDIF.
-        ENDIF.
-      ENDIF.
-
-    WHEN 'TREATMENT_OUT' OR 'TREAT_OUT'.
-      IF GV_ATINN_OUTSIDE IS NOT INITIAL.
-        READ TABLE GT_CHAR_CACHE INTO GS_CHAR_CACHE
-          WITH KEY CHARG = P_BATCH-CHARG ATINN = GV_ATINN_OUTSIDE BINARY SEARCH.
-        IF SY-SUBRC = 0.
-          PERFORM GET_CHAR_DESC USING GV_ATINN_OUTSIDE GS_CHAR_CACHE-ATWRT
-                               CHANGING P_RAW_VAL.
-          IF P_RAW_VAL IS INITIAL.
-            P_RAW_VAL = GS_CHAR_CACHE-ATWRT.
-          ENDIF.
-        ENDIF.
-      ENDIF.
-
-    WHEN 'WEIGHT_PER_ROL' OR 'WEIGHT_ROL'.
+    WHEN 'WEIGHT_PER_ROL'.
       CLEAR LV_NTGEW_V.
       SELECT SINGLE NTGEW INTO LV_NTGEW_V FROM LIPS
         WHERE VBELN = P_BATCH-VBELN AND CHARG = P_BATCH-CHARG.
@@ -3172,7 +4814,7 @@ FORM GET_COA_COL_VALUE USING P_FIELD_NAME TYPE ANY
         P_RAW_VAL = QUANT.
       ENDIF.
 
-    WHEN 'JOINT' OR 'NUMBER_OF_JOINT' OR 'SPLICE_QTY'.
+    WHEN 'JOINT' OR 'NUMBER_OF_JOINT'.
       LV_JNT_CNT = 0.
       IF GV_ATINN_SPLICE1 IS NOT INITIAL.
         READ TABLE GT_CHAR_CACHE INTO GS_CHAR_CACHE
@@ -3198,18 +4840,17 @@ FORM GET_COA_COL_VALUE USING P_FIELD_NAME TYPE ANY
           ADD 1 TO LV_JNT_CNT.
         ENDIF.
       ENDIF.
-      IF LV_FLD = 'JOINT'.
-        IF LV_JNT_CNT > 0.
-          P_RAW_VAL = 'JN'.
-        ELSE.
-          P_RAW_VAL = '-'.
-        ENDIF.
-      ELSE.
-        WRITE LV_JNT_CNT TO P_RAW_VAL NO-GROUPING.
+      IF LV_FLD = 'NUMBER_OF_JOINT'.
+        " Jumlah joint (splice 1-3 yang terisi), mis. 0 / 1 / 2 / 3
+        WRITE LV_JNT_CNT TO P_RAW_VAL LEFT-JUSTIFIED.
         CONDENSE P_RAW_VAL.
+      ELSEIF LV_JNT_CNT > 0.
+        P_RAW_VAL = 'JN'.
+      ELSE.
+        P_RAW_VAL = '-'.
       ENDIF.
 
-    WHEN 'LENGTH_OF_SPLICE' OR 'SPLICE_LEN'.
+    WHEN 'LENGTH_OF_SPLICE'.
       LV_SPL_SUM = 0.
       IF GV_ATINN_SPLICE1 IS NOT INITIAL.
         READ TABLE GT_CHAR_CACHE INTO GS_CHAR_CACHE
@@ -3239,31 +4880,27 @@ FORM GET_COA_COL_VALUE USING P_FIELD_NAME TYPE ANY
         P_RAW_VAL = ''.
       ENDIF.
 
-    WHEN 'QTY'.
+    WHEN 'TOTAL_ROLL'.
+      " 03/12/2026 (Tim QA): Total Roll per baris Batch List = 1
       P_RAW_VAL = '1'.
 
-    WHEN 'TOTAL_ROLL' OR 'TOT_ROLL'.
-      CLEAR: LV_HPAL, LV_HROL, LV_HWGT.
-      PERFORM GET_HU_PALLET_INFO USING P_BATCH-VBELN P_BATCH-CHARG
-                              CHANGING LV_HPAL LV_HROL LV_HWGT.
-      P_RAW_VAL = LV_HROL.
+    WHEN 'TOTAL_WEIGHT_PALET'.
+      " 03/12/2026 (Tim QA): Total Weight Per Pallet dikosongkan
+      P_RAW_VAL = ''.
 
-    WHEN 'TOTAL_WEIGHT_PALET' OR 'TOT_PAL_WGT' OR 'TOTAL_WGT_PALET'.
-      CLEAR: LV_HPAL, LV_HROL, LV_HWGT.
-      PERFORM GET_HU_PALLET_INFO USING P_BATCH-VBELN P_BATCH-CHARG
-                              CHANGING LV_HPAL LV_HROL LV_HWGT.
-      P_RAW_VAL = LV_HWGT.
-
-    WHEN 'EXPIRED_DATE' OR 'EXP_DATE' OR 'USED_BEFORE'.
+    WHEN 'EXPIRED_DATE'.
+      " 03/12/2026 (Tim QA): tampil nilai ZZEXPIREDLIVE, mis. 365 Days
+      DATA LV_LIVE_COL TYPE CHAR20.
+      CLEAR LV_LIVE_COL.
       READ TABLE GT_DATE_CACHE INTO GS_DATE_CACHE
         WITH KEY CHARG = P_BATCH-CHARG BINARY SEARCH.
-      IF SY-SUBRC = 0.
-        P_RAW_VAL = GS_DATE_CACHE-EXP_DATE.
-      ELSE.
-        P_RAW_VAL = ''.
+      IF SY-SUBRC = 0 AND GS_DATE_CACHE-LIVE_DAYS > 0.
+        PERFORM FMT_LIVE_DAYS USING GS_DATE_CACHE-LIVE_DAYS
+                              CHANGING LV_LIVE_COL.
       ENDIF.
+      P_RAW_VAL = LV_LIVE_COL.
 
-    WHEN 'PRODUCTION_DATE' OR 'PROD_DATE' OR 'MANUFACTURING_DATE' OR 'MFG_DATE'.
+    WHEN 'PRODUCTION_DATE'.
       READ TABLE GT_DATE_CACHE INTO GS_DATE_CACHE
         WITH KEY CHARG = P_BATCH-CHARG BINARY SEARCH.
       IF SY-SUBRC = 0.
@@ -3272,35 +4909,7 @@ FORM GET_COA_COL_VALUE USING P_FIELD_NAME TYPE ANY
         P_RAW_VAL = ''.
       ENDIF.
 
-    WHEN 'LOT_NUMBER' OR 'LOT_NUM'.
-      PERFORM GET_LOT_NUMBER USING P_BATCH
-                          CHANGING P_RAW_VAL.
-
-    WHEN 'SO_NUMBER' OR 'SO_NUM'.
-      CLEAR LV_SO_V.
-      SELECT SINGLE VGBEL INTO LV_SO_V FROM LIPS
-        WHERE VBELN = P_BATCH-VBELN AND CHARG = P_BATCH-CHARG.
-      IF LV_SO_V IS INITIAL AND P_BATCH-UECHA IS NOT INITIAL.
-        SELECT SINGLE VGBEL INTO LV_SO_V FROM LIPS
-          WHERE VBELN = P_BATCH-VBELN AND POSNR = P_BATCH-UECHA.
-      ENDIF.
-      IF LV_SO_V IS INITIAL.
-        SELECT SINGLE VBELN INTO LV_SO_V FROM MSKA
-          WHERE MATNR = P_BATCH-MATNR AND CHARG = P_BATCH-CHARG.
-      ENDIF.
-      IF LV_SO_V IS INITIAL.
-        SELECT SINGLE VBELV INTO LV_SO_V FROM VBFA
-          WHERE VBELN = P_BATCH-VBELN AND VBTYP_V = 'C'.
-      ENDIF.
-      P_RAW_VAL = LV_SO_V.
-
-    WHEN 'NET_WEIGHT' OR 'NET_WGT'.
-      P_RAW_VAL = QUANT.
-
-    WHEN 'GROSS_WEIGHT' OR 'GROSS_WGT'.
-      P_RAW_VAL = QUANT.
-
-    WHEN 'GG_PART_NUMBER' OR 'GG_PART_NO'.
+    WHEN 'GG_PART_NUMBER'.
       CLEAR: LV_SO_NUM, LV_SO_POS, LV_KDMAT, LV_KUNNR_V.
       SELECT SINGLE VGBEL VGPOS INTO (LV_SO_NUM, LV_SO_POS) FROM LIPS
         WHERE VBELN = P_BATCH-VBELN AND CHARG = P_BATCH-CHARG.
@@ -3463,60 +5072,6 @@ FORM PREPARE_HU_CACHE USING P_VBELN TYPE LIPS-VBELN.
       WHERE VENUM = LT_PAL_KEYS-VENUM.
   ENDIF.
 
-  " 4b. Bulk Select Pallet ID RTP from ZPALLETR & ZHMS using EXIDV
-  DATA: BEGIN OF LT_PAL_EXIDV OCCURS 0,
-          EXIDV TYPE ZPALLETR-EXIDV,
-        END OF LT_PAL_EXIDV,
-        BEGIN OF LT_ZPALLETR OCCURS 0,
-          EXIDV  TYPE ZPALLETR-EXIDV,
-          DOCNO  TYPE ZPALLETR-DOCNO,
-          STATUS TYPE ZPALLETR-STATUS,
-          PALID  TYPE ZPALLETR-PALID,
-        END OF LT_ZPALLETR,
-        BEGIN OF LT_ZHMS OCCURS 0,
-          EXIDV TYPE ZHMS-EXIDV,
-          PALID TYPE ZHMS-PALID,
-        END OF LT_ZHMS.
-  DATA: LV_PAD_EXIDV TYPE ZPALLETR-EXIDV.
-
-  LOOP AT LT_PAL_VEKP.
-    CLEAR LV_PAD_EXIDV.
-    CALL FUNCTION 'CONVERSION_EXIT_ALPHA_INPUT'
-      EXPORTING INPUT  = LT_PAL_VEKP-EXIDV
-      IMPORTING OUTPUT = LV_PAD_EXIDV.
-    LT_PAL_EXIDV-EXIDV = LV_PAD_EXIDV.
-    APPEND LT_PAL_EXIDV.
-  ENDLOOP.
-  LOOP AT LT_BOX_VEKP WHERE UEVEL IS INITIAL.
-    CLEAR LV_PAD_EXIDV.
-    CALL FUNCTION 'CONVERSION_EXIT_ALPHA_INPUT'
-      EXPORTING INPUT  = LT_BOX_VEKP-EXIDV
-      IMPORTING OUTPUT = LV_PAD_EXIDV.
-    LT_PAL_EXIDV-EXIDV = LV_PAD_EXIDV.
-    APPEND LT_PAL_EXIDV.
-  ENDLOOP.
-  SORT LT_PAL_EXIDV BY EXIDV.
-  DELETE ADJACENT DUPLICATES FROM LT_PAL_EXIDV.
-
-  IF LT_PAL_EXIDV[] IS NOT INITIAL.
-    SELECT EXIDV DOCNO STATUS PALID FROM ZPALLETR INTO TABLE LT_ZPALLETR
-      FOR ALL ENTRIES IN LT_PAL_EXIDV
-      WHERE EXIDV = LT_PAL_EXIDV-EXIDV
-        AND STATUS IN ('C', 'E', 'P', 'L').
-    IF LT_ZPALLETR[] IS NOT INITIAL.
-      SORT LT_ZPALLETR BY EXIDV ASCENDING DOCNO DESCENDING.
-      DELETE ADJACENT DUPLICATES FROM LT_ZPALLETR COMPARING EXIDV.
-    ENDIF.
-
-    SELECT EXIDV PALID FROM ZHMS INTO TABLE LT_ZHMS
-      FOR ALL ENTRIES IN LT_PAL_EXIDV
-      WHERE EXIDV = LT_PAL_EXIDV-EXIDV.
-    IF LT_ZHMS[] IS NOT INITIAL.
-      SORT LT_ZHMS BY EXIDV ASCENDING PALID DESCENDING.
-      DELETE ADJACENT DUPLICATES FROM LT_ZHMS COMPARING EXIDV.
-    ENDIF.
-  ENDIF.
-
   " 5. Calculate total rolls per Pallet in-memory
   DATA: BEGIN OF LT_PAL_CNT OCCURS 0,
           PAL_VENUM TYPE VEKP-VENUM,
@@ -3536,7 +5091,6 @@ FORM PREPARE_HU_CACHE USING P_VBELN TYPE LIPS-VBELN.
   ENDLOOP.
 
   " 6. Build final In-Memory GT_HU_CACHE for instant O(log N) lookup
-  DATA: LV_LOOKUP_EXIDV TYPE ZPALLETR-EXIDV.
   LOOP AT LT_VEPO.
     CLEAR GS_HU_CACHE.
     GS_HU_CACHE-CHARG = LT_VEPO-CHARG.
@@ -3558,22 +5112,9 @@ FORM PREPARE_HU_CACHE USING P_VBELN TYPE LIPS-VBELN.
             CONDENSE GS_HU_CACHE-TOT_ROLL.
           ENDIF.
 
-          CALL FUNCTION 'CONVERSION_EXIT_ALPHA_INPUT'
-            EXPORTING INPUT  = LT_PAL_VEKP-EXIDV
-            IMPORTING OUTPUT = LV_LOOKUP_EXIDV.
-          READ TABLE LT_ZPALLETR WITH KEY EXIDV = LV_LOOKUP_EXIDV BINARY SEARCH.
-          IF SY-SUBRC = 0 AND LT_ZPALLETR-PALID IS NOT INITIAL.
-            GS_HU_CACHE-NO_PALET_TRIAS = LT_ZPALLETR-PALID.
-          ELSE.
-            READ TABLE LT_ZHMS WITH KEY EXIDV = LV_LOOKUP_EXIDV BINARY SEARCH.
-            IF SY-SUBRC = 0.
-              GS_HU_CACHE-NO_PALET_TRIAS = LT_ZHMS-PALID.
-            ENDIF.
-          ENDIF.
         ENDIF.
       ELSE.
         SHIFT LT_BOX_VEKP-EXIDV LEFT DELETING LEADING '0'.
-        GS_HU_CACHE-NO_PALET  = LT_BOX_VEKP-EXIDV.
         GS_HU_CACHE-HU_NUMBER = LT_BOX_VEKP-EXIDV.
         WRITE LT_BOX_VEKP-NTGEW TO GS_HU_CACHE-TOT_WEIGHT DECIMALS 2.
         CONDENSE GS_HU_CACHE-TOT_WEIGHT.
@@ -3583,18 +5124,6 @@ FORM PREPARE_HU_CACHE USING P_VBELN TYPE LIPS-VBELN.
           CONDENSE GS_HU_CACHE-TOT_ROLL.
         ENDIF.
 
-        CALL FUNCTION 'CONVERSION_EXIT_ALPHA_INPUT'
-          EXPORTING INPUT  = LT_BOX_VEKP-EXIDV
-          IMPORTING OUTPUT = LV_LOOKUP_EXIDV.
-        READ TABLE LT_ZPALLETR WITH KEY EXIDV = LV_LOOKUP_EXIDV BINARY SEARCH.
-        IF SY-SUBRC = 0 AND LT_ZPALLETR-PALID IS NOT INITIAL.
-          GS_HU_CACHE-NO_PALET_TRIAS = LT_ZPALLETR-PALID.
-        ELSE.
-          READ TABLE LT_ZHMS WITH KEY EXIDV = LV_LOOKUP_EXIDV BINARY SEARCH.
-          IF SY-SUBRC = 0.
-            GS_HU_CACHE-NO_PALET_TRIAS = LT_ZHMS-PALID.
-          ENDIF.
-        ENDIF.
       ENDIF.
     ENDIF.
     APPEND GS_HU_CACHE TO GT_HU_CACHE.
@@ -3903,22 +5432,31 @@ FORM PREPARE_DATE_CACHE TABLES PT_BATCHES STRUCTURE IT_DATA.
       LV_EXPD = LV_PDATE + LV_DAYS.
     ENDIF.
 
-    " 4. Fallback ke MCH1-VFDAT jika belum dapat
-    IF LV_EXPD IS INITIAL OR LV_EXPD = '00000000'.
-      SELECT SINGLE VFDAT INTO LV_EXPD FROM MCH1
-        WHERE CHARG = PT_BATCHES-CHARG.
-    ENDIF.
-
     IF LV_EXPD IS NOT INITIAL AND LV_EXPD <> '00000000'.
       CONCATENATE LV_EXPD+6(2) '.' LV_EXPD+4(2) '.' LV_EXPD(4)
              INTO GS_DATE_CACHE-EXP_DATE.
     ENDIF.
+    GS_DATE_CACHE-LIVE_DAYS = LV_DAYS.
 
     APPEND GS_DATE_CACHE TO GT_DATE_CACHE.
   ENDLOOP.
 
   SORT GT_DATE_CACHE BY CHARG.
 ENDFORM.
+
+*&---------------------------------------------------------------------*
+*&      Form  FMT_LIVE_DAYS
+*&---------------------------------------------------------------------*
+*       03/12/2026: ZZEXPIREDLIVE (hari) -> teks "365 Days"
+*----------------------------------------------------------------------*
+FORM FMT_LIVE_DAYS USING    PV_DAYS TYPE I
+                   CHANGING PV_TEXT TYPE CHAR20.
+  DATA LV_NUM TYPE CHAR10.
+  CLEAR PV_TEXT.
+  CHECK PV_DAYS > 0.
+  WRITE PV_DAYS TO LV_NUM NO-GROUPING LEFT-JUSTIFIED.
+  CONCATENATE LV_NUM 'Days' INTO PV_TEXT SEPARATED BY SPACE.
+ENDFORM.                    "FMT_LIVE_DAYS
 
 *&---------------------------------------------------------------------*
 *&      Form  PREPARE_CHAR_CACHE
@@ -3933,8 +5471,8 @@ FORM PREPARE_CHAR_CACHE TABLES PT_BATCHES STRUCTURE IT_DATA.
   " 1. Ambil ATINN diawal via CABN sekali saja
   IF GV_ATINN_CODE IS INITIAL.
     SELECT * FROM CABN INTO TABLE LT_CABN
-      WHERE ATNAM IN ('ZZCODE', 'ZZTHICKNESS', 'ZZCORE',
-                      'ZZINSIDE', 'ZZOUTSIDE',
+      WHERE ATNAM IN ('ZZCODE', 'ZZALIAS', 'ZZTYPE', 'ZZTHICKNESS',
+                      'ZZGRAMMAGE', 'ZZCORE',
                       'ZZSPLICE-1', 'ZZSPLICE-2', 'ZZSPLICE-3',
                       'ZZEXPIREDLIVE').
 
@@ -3948,11 +5486,12 @@ FORM PREPARE_CHAR_CACHE TABLES PT_BATCHES STRUCTURE IT_DATA.
       ENDIF.
     END-OF-DEFINITION.
 
+    _SET_ATINN 'ZZALIAS'        GV_ATINN_ALIAS.
     _SET_ATINN 'ZZCODE'         GV_ATINN_CODE.
+    _SET_ATINN 'ZZTYPE'         GV_ATINN_TYPE.
     _SET_ATINN 'ZZTHICKNESS'    GV_ATINN_THICK.
+    _SET_ATINN 'ZZGRAMMAGE'     GV_ATINN_GRAMMAGE.
     _SET_ATINN 'ZZCORE'         GV_ATINN_CORE.
-    _SET_ATINN 'ZZINSIDE'       GV_ATINN_INSIDE.
-    _SET_ATINN 'ZZOUTSIDE'      GV_ATINN_OUTSIDE.
     _SET_ATINN 'ZZSPLICE-1'     GV_ATINN_SPLICE1.
     _SET_ATINN 'ZZSPLICE-2'     GV_ATINN_SPLICE2.
     _SET_ATINN 'ZZSPLICE-3'     GV_ATINN_SPLICE3.
@@ -3965,11 +5504,12 @@ FORM PREPARE_CHAR_CACHE TABLES PT_BATCHES STRUCTURE IT_DATA.
         APPEND R_ATINN.
       ENDIF.
     END-OF-DEFINITION.
+    _FILL_R_ATINN GV_ATINN_ALIAS.
     _FILL_R_ATINN GV_ATINN_CODE.
+    _FILL_R_ATINN GV_ATINN_TYPE.
     _FILL_R_ATINN GV_ATINN_THICK.
+    _FILL_R_ATINN GV_ATINN_GRAMMAGE.
     _FILL_R_ATINN GV_ATINN_CORE.
-    _FILL_R_ATINN GV_ATINN_INSIDE.
-    _FILL_R_ATINN GV_ATINN_OUTSIDE.
     _FILL_R_ATINN GV_ATINN_SPLICE1.
     _FILL_R_ATINN GV_ATINN_SPLICE2.
     _FILL_R_ATINN GV_ATINN_SPLICE3.
@@ -4385,3 +5925,1301 @@ FORM PARSE_LIMIT_TO_RAW USING PV_STR TYPE ANY CHANGING CV_RAW TYPE F.
       CLEAR CV_RAW.
   ENDTRY.
 ENDFORM.                    " PARSE_LIMIT_TO_RAW
+
+*&---------------------------------------------------------------------*
+*&      Form  GET_MT_LOTS
+*&---------------------------------------------------------------------*
+* Multi-level converting (16/10/2026, DO 0085006278):
+* GET_TRACED_LOTS hanya menelusur 2 tingkat JR (Conv & Base). Bila JR
+* Base hasil trace masih punya komponen SR/JR, silsilah > 2 tingkat
+* (mis. SRGLBI-JRGLBI-SRGLAI-JRGLAI-SRGKAI-JRGKAI-SRAH8I-JRAH8I).
+* Form ini menelusur penuh dari roll DO dan mengisi GT_MT_LOT (urutan
+* terdekat dulu). Bukan multi-level -> GT_MT_LOT kosong, logika lama.
+*----------------------------------------------------------------------*
+FORM GET_MT_LOTS.
+  DATA: LV_JRB   TYPE CHARG_D,
+        LV_SR    TYPE CHARG_D,
+        LV_ORG   TYPE CHARG_D,
+        LV_JR    TYPE CHARG_D,
+        LV_AUF   TYPE AUFNR,
+        LV_CMP   TYPE CHARG_D,
+        LV_MAT   TYPE MCH1-MATNR,
+        LV_LICHA TYPE MCH1-LICHA,
+        LV_LOT   TYPE QALS-PRUEFLOS,
+        LV_LEN   TYPE I.
+  DATA: LT_VIS   TYPE SORTED TABLE OF CHARG_D
+          WITH UNIQUE KEY TABLE_LINE.
+
+  REFRESH GT_MT_LOT.
+  LV_JRB = GS_TRACE_DATA-L_JR_BASE_BATCH.
+  IF LV_JRB IS INITIAL.
+    RETURN.
+  ENDIF.
+  READ TABLE GT_MT_SNGL WITH TABLE KEY TABLE_LINE = LV_JRB
+    TRANSPORTING NO FIELDS.
+  IF SY-SUBRC = 0.
+    RETURN.
+  ENDIF.
+
+  " Gate: JR Base masih punya komponen SR/JR -> multi-level
+  CLEAR: LV_AUF, LV_CMP.
+  PERFORM GET_VALID_ORDER_FROM_MSEG USING LV_JRB CHANGING LV_AUF.
+  IF LV_AUF IS NOT INITIAL.
+    PERFORM GET_VALID_COMPONENT_FROM_MSEG USING LV_AUF
+                                          CHANGING LV_CMP.
+  ENDIF.
+  IF LV_CMP IS INITIAL.
+    INSERT LV_JRB INTO TABLE GT_MT_SNGL.
+    RETURN.
+  ENDIF.
+
+  " Telusur penuh: SR -> JR -> komponen (SR/JR) -> ... (maks 10 hop)
+  LV_SR = IT_DATA-CHARG.
+  DO 10 TIMES.
+    INSERT LV_SR INTO TABLE LT_VIS.
+    IF SY-SUBRC <> 0.
+      EXIT.                                  " proteksi siklus
+    ENDIF.
+    CLEAR: LV_MAT, LV_JR.
+    SELECT SINGLE MATNR INTO LV_MAT FROM MCH1 WHERE CHARG = LV_SR.
+    IF LV_MAT(2) = 'JR'.
+      LV_JR = LV_SR.
+    ELSE.
+      CLEAR LV_LOT.
+      SELECT SINGLE PRUEFLOS INTO LV_LOT FROM QALS
+        WHERE CHARG = LV_SR AND ART = 'Z04'.
+      PERFORM GET_ORIGINAL_BATCH USING LV_SR CHANGING LV_ORG.
+      IF LV_LOT IS INITIAL AND LV_ORG NE LV_SR.
+        SELECT SINGLE PRUEFLOS INTO LV_LOT FROM QALS
+          WHERE CHARG = LV_ORG AND ART = 'Z04'.
+      ENDIF.
+      IF LV_LOT IS NOT INITIAL.
+        CLEAR GS_MT_LOT.
+        GS_MT_LOT-STAGE = 'SR'.
+        GS_MT_LOT-LOT   = LV_LOT.
+        APPEND GS_MT_LOT TO GT_MT_LOT.
+      ENDIF.
+      PERFORM CACHED_JR_BY_SR USING LV_ORG
+                             CHANGING LV_JR.
+    ENDIF.
+    IF LV_JR IS INITIAL.
+      EXIT.
+    ENDIF.
+
+    CLEAR LV_LOT.
+    SELECT SINGLE PRUEFLOS INTO LV_LOT FROM QALS
+      WHERE CHARG = LV_JR AND ( ART = 'Z02' OR ART = 'Z03' ).
+    IF LV_LOT IS INITIAL.
+      PERFORM GET_JR_PREV_LOT USING LV_JR CHANGING LV_LOT.
+    ENDIF.
+    IF LV_LOT IS NOT INITIAL.
+      CLEAR GS_MT_LOT.
+      GS_MT_LOT-STAGE = 'JR'.
+      GS_MT_LOT-LOT   = LV_LOT.
+      APPEND GS_MT_LOT TO GT_MT_LOT.
+    ENDIF.
+
+    CLEAR: LV_AUF, LV_CMP.
+    PERFORM GET_VALID_ORDER_FROM_MSEG USING LV_JR CHANGING LV_AUF.
+    IF LV_AUF IS INITIAL.
+      EXIT.
+    ENDIF.
+    PERFORM GET_VALID_COMPONENT_FROM_MSEG USING LV_AUF
+                                          CHANGING LV_CMP.
+    IF LV_CMP IS INITIAL.
+      EXIT.
+    ENDIF.
+    " SR hasil change grade (akhiran A/O): pakai batch asal (LICHA)
+    CLEAR: LV_MAT, LV_LICHA.
+    SELECT SINGLE MATNR LICHA INTO (LV_MAT, LV_LICHA) FROM MCH1
+      WHERE CHARG = LV_CMP.
+    LV_LEN = STRLEN( LV_MAT ) - 1.
+    IF LV_MAT(2) = 'SR' AND LV_LEN >= 0 AND LV_LICHA IS NOT INITIAL
+       AND ( LV_MAT+LV_LEN(1) = 'A' OR LV_MAT+LV_LEN(1) = 'O' ).
+      LV_CMP = LV_LICHA.
+    ENDIF.
+    LV_SR = LV_CMP.
+  ENDDO.
+ENDFORM.                    "GET_MT_LOTS
+
+*&---------------------------------------------------------------------*
+*&      Form  GET_AVG_KEY
+*&---------------------------------------------------------------------*
+* Fix 19/10/2026 (QM04): kunci rata-rata per DO. Roll yang nilainya dari
+* rata-rata sibling SR memakai lot perwakilan grup JR (GT_AVGKEY), roll
+* lain tetap memakai INSLOT-nya sendiri (perilaku lama).
+*----------------------------------------------------------------------*
+FORM GET_AVG_KEY USING P_VBELN P_CHARG P_MIC P_INSLOT
+                 CHANGING P_KEY TYPE QALS-PRUEFLOS.
+  P_KEY = P_INSLOT.
+  READ TABLE GT_AVGKEY INTO GS_AVGKEY
+       WITH KEY VBELN = P_VBELN CHARG = P_CHARG MIC = P_MIC.
+  IF SY-SUBRC = 0.
+    P_KEY = GS_AVGKEY-KEYLOT.
+  ENDIF.
+ENDFORM.                    "GET_AVG_KEY
+*&---------------------------------------------------------------------*
+*&      Form  GET_BATCH_COL_CFG
+*&  Kolom Batch List untuk 1 DO:
+*&  1. Customer DO (LIKP-KUNAG, fallback LIKP-KUNNR)
+*&  2. Group customer dari ZMAP_COA_GRP_CST
+*&  3. Kolom aktif group dari ZMAP_COA_GRP_COL urut SEQ_NO
+*&  4. Tanpa group / group tanpa kolom aktif -> group default:
+*&     DO ZELF = EXP-G, selain itu = DOM-G
+*&---------------------------------------------------------------------*
+FORM GET_BATCH_COL_CFG USING    PV_VBELN TYPE LIKP-VBELN
+                       CHANGING PT_CFG   TYPE STANDARD TABLE.
+  DATA: LV_KUNNR TYPE KUNNR,
+        LV_LFART TYPE LIKP-LFART,
+        LV_GRP   TYPE ZMAP_COA_GRP_CST-COA_GRP.
+
+  REFRESH PT_CFG.
+  SELECT SINGLE KUNAG LFART INTO (LV_KUNNR, LV_LFART) FROM LIKP
+    WHERE VBELN = PV_VBELN.
+  IF LV_KUNNR IS INITIAL.
+    SELECT SINGLE KUNNR INTO LV_KUNNR FROM LIKP
+      WHERE VBELN = PV_VBELN.
+  ENDIF.
+
+  IF LV_KUNNR IS NOT INITIAL.
+    SELECT SINGLE COA_GRP INTO LV_GRP FROM ZMAP_COA_GRP_CST
+      WHERE KUNNR = LV_KUNNR.
+  ENDIF.
+  IF LV_GRP IS NOT INITIAL.
+    SELECT * FROM ZMAP_COA_GRP_COL
+      INTO TABLE PT_CFG
+      WHERE COA_GRP = LV_GRP
+        AND ACTIVE  = 'X'
+      ORDER BY SEQ_NO ASCENDING.
+  ENDIF.
+
+  IF PT_CFG IS INITIAL.
+    IF LV_LFART = 'ZELF'.
+      LV_GRP = 'EXP-G'.
+    ELSE.
+      LV_GRP = 'DOM-G'.
+    ENDIF.
+    SELECT * FROM ZMAP_COA_GRP_COL
+      INTO TABLE PT_CFG
+      WHERE COA_GRP = LV_GRP
+        AND ACTIVE  = 'X'
+      ORDER BY SEQ_NO ASCENDING.
+  ENDIF.
+ENDFORM.                    "GET_BATCH_COL_CFG
+*&---------------------------------------------------------------------*
+*&      Form  ALIAS_RESOLVE
+*&---------------------------------------------------------------------*
+*       Alias COA (ZZALIAS): tentukan jalur tiap roll. Roll beralias
+*       dikelompokkan per VBELN + material alias. Jalur alias hanya
+*       dipakai kalau seluruh tipe produksi dalam kelompok lolos;
+*       selain itu roll dicetak as-is per MATNR (fallback).
+*----------------------------------------------------------------------*
+FORM ALIAS_RESOLVE.
+  TYPES: BEGIN OF TY_AMX,
+           VBELN TYPE LIPS-VBELN,
+           MATNR TYPE MARA-MATNR,
+           AMAT  TYPE MARA-MATNR,
+           NOAL  TYPE C,
+         END OF TY_AMX.
+  DATA: LT_AMX   TYPE STANDARD TABLE OF TY_AMX,
+        LT_MIXG  TYPE STANDARD TABLE OF TY_AMX,
+        LS_AMX   TYPE TY_AMX,
+        LS_AMX2  TYPE TY_AMX,
+        LV_ALIAS TYPE AUSP-ATWRT,
+        LV_AMAT  TYPE MARA-MATNR,
+        LV_KUNNR TYPE KUNNR,
+        LV_STAT  TYPE C LENGTH 7,
+        LV_CNT   TYPE I.
+
+  REFRESH: GT_AROLL, GT_AGRP, GT_AMAP, GT_AMIC, GT_AMIC_B, GT_ALOG.
+
+  " 1) Per roll: ZZALIAS -> material alias
+  LOOP AT IT_DATA.
+    CLEAR: GS_AROLL, LV_ALIAS, LV_AMAT.
+    GS_AROLL-VBELN = IT_DATA-VBELN.
+    GS_AROLL-POSNR = IT_DATA-POSNR.
+    GS_AROLL-CHARG = IT_DATA-CHARG.
+    GS_AROLL-MATNR = IT_DATA-MATNR.
+    READ TABLE IT_INOB WITH KEY MATNR = IT_DATA-MATNR
+                                CHARG = IT_DATA-CHARG BINARY SEARCH.
+    IF SY-SUBRC = 0 AND GV_ATINN_ALIAS IS NOT INITIAL.
+      READ TABLE IT_AUSP WITH KEY OBJEK = IT_INOB-OBJEK
+                                  ATINN = GV_ATINN_ALIAS BINARY SEARCH.
+      IF SY-SUBRC = 0.
+        LV_ALIAS = IT_AUSP-ATWRT.
+      ENDIF.
+    ENDIF.
+    GS_AROLL-ALIAS = LV_ALIAS.
+    IF LV_ALIAS IS INITIAL.
+      GS_AROLL-PATH = 'NOALIAS'.
+    ELSE.
+      PERFORM ALIAS_CONVERT USING LV_ALIAS IT_DATA-MATNR
+                            CHANGING LV_AMAT.
+      IF LV_AMAT IS INITIAL.
+        GS_AROLL-PATH = 'NOCONV'.
+      ELSE.
+        GS_AROLL-AMAT = LV_AMAT.
+        GS_AROLL-PATH = 'ALIAS'.
+      ENDIF.
+    ENDIF.
+    INSERT GS_AROLL INTO TABLE GT_AROLL.
+  ENDLOOP.
+
+  " 2) MIXED: dalam 1 DO, 1 MATNR punya roll dengan material alias
+  "    berbeda, atau campur roll beralias dengan roll tanpa alias /
+  "    NOCONV. Semua roll MATNR itu dicetak per tipe produksi.
+  LOOP AT GT_AROLL INTO GS_AROLL.
+    CLEAR LS_AMX.
+    LS_AMX-VBELN = GS_AROLL-VBELN.
+    LS_AMX-MATNR = GS_AROLL-MATNR.
+    IF GS_AROLL-PATH = 'ALIAS'.
+      LS_AMX-AMAT = GS_AROLL-AMAT.
+    ELSE.
+      LS_AMX-NOAL = 'X'.
+    ENDIF.
+    APPEND LS_AMX TO LT_AMX.
+  ENDLOOP.
+  SORT LT_AMX BY VBELN MATNR AMAT NOAL.
+  DELETE ADJACENT DUPLICATES FROM LT_AMX COMPARING ALL FIELDS.
+  LOOP AT LT_AMX INTO LS_AMX WHERE AMAT IS NOT INITIAL.
+    CLEAR LV_CNT.
+    LOOP AT LT_AMX INTO LS_AMX2 WHERE VBELN = LS_AMX-VBELN
+                                  AND MATNR = LS_AMX-MATNR.
+      LV_CNT = LV_CNT + 1.
+    ENDLOOP.
+    IF LV_CNT > 1.
+      APPEND LS_AMX TO LT_MIXG.
+    ENDIF.
+  ENDLOOP.
+  LOOP AT LT_MIXG INTO LS_AMX.
+    LOOP AT GT_AROLL INTO GS_AROLL WHERE VBELN = LS_AMX-VBELN
+                                     AND MATNR = LS_AMX-MATNR.
+      GS_AROLL-PATH = 'MIXED'.
+      MODIFY GT_AROLL FROM GS_AROLL TRANSPORTING PATH.
+    ENDLOOP.
+  ENDLOOP.
+
+  " 3) Per kelompok VBELN + material alias
+  LOOP AT GT_AROLL INTO GS_AROLL WHERE PATH = 'ALIAS'.
+    READ TABLE GT_AGRP TRANSPORTING NO FIELDS
+      WITH TABLE KEY VBELN = GS_AROLL-VBELN AMAT = GS_AROLL-AMAT.
+    CHECK SY-SUBRC <> 0.
+    CLEAR: GS_AGRP, LV_STAT.
+    GS_AGRP-VBELN = GS_AROLL-VBELN.
+    GS_AGRP-AMAT  = GS_AROLL-AMAT.
+    GS_AGRP-ALIAS = GS_AROLL-ALIAS.
+    READ TABLE LT_MIXG TRANSPORTING NO FIELDS
+      WITH KEY VBELN = GS_AROLL-VBELN AMAT = GS_AROLL-AMAT.
+    IF SY-SUBRC = 0.
+      LV_STAT = 'MIXED'.
+    ENDIF.
+    IF LV_STAT IS INITIAL.
+      CLEAR LV_KUNNR.
+      SELECT SINGLE KUNAG INTO LV_KUNNR FROM LIKP
+        WHERE VBELN = GS_AROLL-VBELN.
+      PERFORM ALIAS_READ_MAP USING GS_AGRP-VBELN GS_AGRP-AMAT LV_KUNNR
+                             CHANGING LV_STAT.
+    ENDIF.
+    IF LV_STAT IS INITIAL.
+      PERFORM ALIAS_TRANSLATE_GROUP USING GS_AGRP-VBELN GS_AGRP-AMAT
+                                    CHANGING LV_STAT GS_AGRP-NMAT.
+    ENDIF.
+    IF LV_STAT IS INITIAL.
+      GS_AGRP-STATUS = 'ALIAS'.
+    ELSE.
+      GS_AGRP-STATUS = LV_STAT.
+    ENDIF.
+    INSERT GS_AGRP INTO TABLE GT_AGRP.
+  ENDLOOP.
+
+  " 4) Status kelompok berlaku untuk semua roll kelompok itu
+  LOOP AT GT_AROLL INTO GS_AROLL WHERE PATH = 'ALIAS'.
+    READ TABLE GT_AGRP INTO GS_AGRP
+      WITH TABLE KEY VBELN = GS_AROLL-VBELN AMAT = GS_AROLL-AMAT.
+    IF SY-SUBRC = 0 AND GS_AGRP-STATUS <> 'ALIAS'.
+      GS_AROLL-PATH = GS_AGRP-STATUS.
+      MODIFY GT_AROLL FROM GS_AROLL TRANSPORTING PATH.
+    ENDIF.
+  ENDLOOP.
+
+  " 5) Buang data kelompok fallback, index balik untuk relabel MIC
+  LOOP AT GT_AGRP INTO GS_AGRP WHERE STATUS <> 'ALIAS'.
+    DELETE GT_AMIC WHERE VBELN = GS_AGRP-VBELN AND AMAT = GS_AGRP-AMAT.
+    DELETE GT_AMAP WHERE VBELN = GS_AGRP-VBELN
+                     AND MATNR = GS_AGRP-AMAT.
+  ENDLOOP.
+  GT_AMIC_B[] = GT_AMIC[].
+ENDFORM.                    " ALIAS_RESOLVE
+*&---------------------------------------------------------------------*
+*&      Form  ALIAS_CONVERT
+*&---------------------------------------------------------------------*
+*       Alias -> material alias (1 alias = 1 material alias).
+*       a) ZZCODE: teks nilai (CAWNT-ATWTB) = alias -> kode 3 huruf,
+*          material = MATNR(2) + kode + karakter terakhir MATNR.
+*       b) Cadangan MAKT: awalan teks material batch + alias.
+*----------------------------------------------------------------------*
+FORM ALIAS_CONVERT USING    P_ALIAS TYPE AUSP-ATWRT
+                            P_MATNR TYPE MARA-MATNR
+                   CHANGING P_AMAT  TYPE MARA-MATNR.
+  DATA: LS_CV    TYPE TY_ACONV,
+        LV_PFX   TYPE C LENGTH 2,
+        LV_LAST  TYPE C LENGTH 1,
+        LV_LEN   TYPE I,
+        LV_ATZHL TYPE CAWN-ATZHL,
+        LV_CODE  TYPE CAWN-ATWRT,
+        LV_CMAT  TYPE MARA-MATNR,
+        LV_MAKTX TYPE MAKT-MAKTX,
+        LV_MAKTG TYPE MAKT-MAKTG,
+        LV_LK    TYPE MAKT-MATNR,
+        LV_T1    TYPE STRING,
+        LV_T2    TYPE STRING,
+        LV_S1    TYPE STRING.
+
+  CLEAR P_AMAT.
+  LV_LEN = STRLEN( P_MATNR ) - 1.
+  IF LV_LEN < 2.
+    RETURN.
+  ENDIF.
+  LV_PFX  = P_MATNR(2).
+  LV_LAST = P_MATNR+LV_LEN(1).
+  READ TABLE GT_ACONV INTO LS_CV
+    WITH TABLE KEY ALIAS = P_ALIAS PFX = LV_PFX LAST = LV_LAST.
+  IF SY-SUBRC = 0.
+    P_AMAT = LS_CV-AMAT.
+    RETURN.
+  ENDIF.
+
+  SELECT SINGLE ATZHL INTO LV_ATZHL FROM CAWNT
+    WHERE ATINN = ATINN_CODE
+      AND ATWTB = P_ALIAS.
+  IF SY-SUBRC = 0.
+    SELECT SINGLE ATWRT INTO LV_CODE FROM CAWN
+      WHERE ATINN = ATINN_CODE
+        AND ATZHL = LV_ATZHL.
+    IF LV_CODE IS NOT INITIAL.
+      CONCATENATE LV_PFX LV_CODE LV_LAST INTO LV_CMAT.
+      SELECT SINGLE MATNR INTO P_AMAT FROM MARA
+        WHERE MATNR = LV_CMAT.
+      IF SY-SUBRC <> 0.
+        CLEAR P_AMAT.
+      ENDIF.
+    ENDIF.
+  ENDIF.
+
+  IF P_AMAT IS INITIAL.
+    SELECT SINGLE MAKTX INTO LV_MAKTX FROM MAKT
+      WHERE MATNR = P_MATNR AND SPRAS = 'E'.
+    LV_T1 = LV_MAKTX.
+    CLEAR LV_T2.
+    FIND REGEX '^(.*\s)\S+\s*$' IN LV_T1 SUBMATCHES LV_T2.
+    IF LV_T2 IS NOT INITIAL.
+      LV_S1 = P_ALIAS.
+      CONDENSE LV_S1.
+      CONCATENATE LV_T2 LV_S1 INTO LV_T2 RESPECTING BLANKS.
+      TRANSLATE LV_T2 TO UPPER CASE.
+      LV_MAKTG = LV_T2.
+      CONCATENATE LV_PFX '%' INTO LV_LK.
+      SELECT SINGLE MATNR INTO P_AMAT FROM MAKT
+        WHERE MAKTG = LV_MAKTG
+          AND SPRAS = 'E'
+          AND MATNR LIKE LV_LK.
+      IF SY-SUBRC <> 0.
+        CLEAR P_AMAT.
+      ENDIF.
+    ENDIF.
+  ENDIF.
+
+  CLEAR LS_CV.
+  LS_CV-ALIAS = P_ALIAS.
+  LS_CV-PFX   = LV_PFX.
+  LS_CV-LAST  = LV_LAST.
+  LS_CV-AMAT  = P_AMAT.
+  INSERT LS_CV INTO TABLE GT_ACONV.
+ENDFORM.                    " ALIAS_CONVERT
+*&---------------------------------------------------------------------*
+*&      Form  ALIAS_READ_MAP
+*&---------------------------------------------------------------------*
+*       Mapping material alias (umum + override customer, aturan merge
+*       sama dengan mapping as-is). Hasil ke GT_AMAP per VBELN + AMAT.
+*----------------------------------------------------------------------*
+FORM ALIAS_READ_MAP USING    P_VBELN TYPE LIPS-VBELN
+                             P_AMAT  TYPE MARA-MATNR
+                             P_KUNNR TYPE KUNNR
+                    CHANGING P_STAT.
+  DATA: LT_GEN LIKE IT_ZMAP OCCURS 0 WITH HEADER LINE,
+        LT_CUS LIKE IT_ZMAP OCCURS 0 WITH HEADER LINE,
+        LV_IX  TYPE SY-TABIX.
+
+  SELECT MATNR MIC KUNNR METHOD MAPPING UOM MIC_DESC
+         LOWER_LIMIT UPPER_LIMIT SEQ_NO
+    INTO CORRESPONDING FIELDS OF TABLE LT_GEN
+    FROM ZMAP_COA
+    WHERE MATNR    = P_AMAT
+      AND KUNNR    = ' '
+      AND DELETION NE 'X'.
+  IF P_KUNNR IS NOT INITIAL.
+    SELECT MATNR MIC KUNNR METHOD MAPPING UOM MIC_DESC
+           LOWER_LIMIT UPPER_LIMIT SEQ_NO
+      INTO CORRESPONDING FIELDS OF TABLE LT_CUS
+      FROM ZMAP_COA
+      WHERE MATNR    = P_AMAT
+        AND KUNNR    = P_KUNNR
+        AND DELETION NE 'X'.
+  ENDIF.
+  SORT LT_GEN BY MIC ASCENDING.
+  LOOP AT LT_CUS.
+    READ TABLE LT_GEN WITH KEY MIC = LT_CUS-MIC BINARY SEARCH.
+    IF SY-SUBRC = 0.
+      LV_IX = SY-TABIX.
+      LT_GEN-METHOD   = LT_CUS-METHOD.
+      LT_GEN-KUNNR    = LT_CUS-KUNNR.
+      LT_GEN-MAPPING  = LT_CUS-MAPPING.
+      LT_GEN-UOM      = LT_CUS-UOM.
+      LT_GEN-MIC_DESC = LT_CUS-MIC_DESC.
+      IF LT_CUS-LOWER_LIMIT IS NOT INITIAL.
+        LT_GEN-LOWER_LIMIT = LT_CUS-LOWER_LIMIT.
+      ENDIF.
+      IF LT_CUS-UPPER_LIMIT IS NOT INITIAL.
+        LT_GEN-UPPER_LIMIT = LT_CUS-UPPER_LIMIT.
+      ENDIF.
+      IF LT_CUS-SEQ_NO IS NOT INITIAL.
+        LT_GEN-SEQ_NO = LT_CUS-SEQ_NO.
+      ENDIF.
+      MODIFY LT_GEN INDEX LV_IX.
+    ELSE.
+      APPEND LT_CUS TO LT_GEN.
+      SORT LT_GEN BY MIC ASCENDING.
+    ENDIF.
+  ENDLOOP.
+  SORT LT_GEN BY MIC ASCENDING.
+  DELETE ADJACENT DUPLICATES FROM LT_GEN COMPARING MIC.
+
+  IF LT_GEN[] IS INITIAL.
+    P_STAT = 'NOMAP'.
+    RETURN.
+  ENDIF.
+  LOOP AT LT_GEN.
+    CLEAR GT_AMAP.
+    MOVE-CORRESPONDING LT_GEN TO GT_AMAP.
+    GT_AMAP-VBELN = P_VBELN.
+    GT_AMAP-MATNR = P_AMAT.
+    " Deskripsi COA = deskripsi MIC alias (bukan teks MIC batch)
+    IF GT_AMAP-MIC_DESC IS INITIAL.
+      SELECT SINGLE KURZTEXT INTO GT_AMAP-MIC_DESC FROM QPMT
+        WHERE MKMNR = GT_AMAP-MIC AND SPRACHE = 'E'.
+    ENDIF.
+    APPEND GT_AMAP.
+  ENDLOOP.
+ENDFORM.                    " ALIAS_READ_MAP
+*&---------------------------------------------------------------------*
+*&      Form  ALIAS_LOAD_PLAN
+*&---------------------------------------------------------------------*
+*       Kamus MIC inspection plan material + JR pasangannya (cache)
+*----------------------------------------------------------------------*
+FORM ALIAS_LOAD_PLAN USING P_MATNR TYPE MARA-MATNR.
+  TYPES: BEGIN OF TY_PM,
+           MIC  TYPE PLMK-VERWMERKM,
+           DESC TYPE PLMK-KURZTEXT,
+         END OF TY_PM.
+  DATA: LT_PM TYPE STANDARD TABLE OF TY_PM,
+        LS_PM TYPE TY_PM,
+        LS_PL TYPE TY_APLAN,
+        LV_JR TYPE MARA-MATNR.
+
+  READ TABLE GT_APLAN_DONE TRANSPORTING NO FIELDS
+    WITH TABLE KEY TABLE_LINE = P_MATNR.
+  IF SY-SUBRC = 0.
+    RETURN.
+  ENDIF.
+  INSERT P_MATNR INTO TABLE GT_APLAN_DONE.
+  LV_JR = P_MATNR.
+  LV_JR(2) = 'JR'.
+  SELECT DISTINCT PLMK~VERWMERKM PLMK~KURZTEXT
+    INTO TABLE LT_PM
+    FROM MAPL INNER JOIN PLMK
+      ON PLMK~PLNTY = MAPL~PLNTY AND PLMK~PLNNR = MAPL~PLNNR
+    WHERE ( MAPL~MATNR = P_MATNR OR MAPL~MATNR = LV_JR )
+      AND MAPL~PLNTY = 'Q'
+      AND MAPL~LOEKZ = ' '
+      AND PLMK~LOEKZ = ' '.
+  LOOP AT LT_PM INTO LS_PM WHERE MIC IS NOT INITIAL.
+    CLEAR LS_PL.
+    LS_PL-MATNR = P_MATNR.
+    LS_PL-MIC   = LS_PM-MIC.
+    LS_PL-DESC  = LS_PM-DESC.
+    INSERT LS_PL INTO TABLE GT_APLAN.
+  ENDLOOP.
+ENDFORM.                    " ALIAS_LOAD_PLAN
+*&---------------------------------------------------------------------*
+*&      Form  ALIAS_NORM_DESC
+*&---------------------------------------------------------------------*
+*       Deskripsi MIC tanpa spasi, huruf besar (untuk banding teks)
+*----------------------------------------------------------------------*
+FORM ALIAS_NORM_DESC USING    P_MATNR TYPE MARA-MATNR
+                              P_MIC   TYPE QPMK-MKMNR
+                     CHANGING P_TXT   TYPE STRING.
+  DATA: LS_PL  TYPE TY_APLAN,
+        LV_TXT TYPE QPMT-KURZTEXT.
+
+  CLEAR P_TXT.
+  READ TABLE GT_APLAN INTO LS_PL
+    WITH TABLE KEY MATNR = P_MATNR MIC = P_MIC.
+  IF SY-SUBRC = 0.
+    LV_TXT = LS_PL-DESC.
+  ENDIF.
+  IF LV_TXT IS INITIAL.
+    SELECT SINGLE KURZTEXT INTO LV_TXT FROM QPMT
+      WHERE MKMNR = P_MIC AND SPRACHE = 'E'.
+  ENDIF.
+  P_TXT = LV_TXT.
+  CONDENSE P_TXT NO-GAPS.
+  TRANSLATE P_TXT TO UPPER CASE.
+ENDFORM.                    " ALIAS_NORM_DESC
+*&---------------------------------------------------------------------*
+*&      Form  ALIAS_TRANSLATE_GROUP
+*&---------------------------------------------------------------------*
+*       MIC mapping alias -> MIC batch per tipe produksi (plan):
+*       EXACT -> RULE -> SUFFIX -> DESC (level S/P/A sama) -> NONE.
+*       Satu NONE (atau 2 MIC alias ke MIC batch yang sama) = seluruh
+*       kelompok fallback.
+*----------------------------------------------------------------------*
+FORM ALIAS_TRANSLATE_GROUP USING    P_VBELN TYPE LIPS-VBELN
+                                    P_AMAT  TYPE MARA-MATNR
+                           CHANGING P_STAT
+                                    P_NMAT  TYPE I.
+  DATA: LT_MAT  TYPE STANDARD TABLE OF MARA-MATNR,
+        LV_MAT  TYPE MARA-MATNR,
+        LS_AR   TYPE TY_AROLL,
+        LS_PL   TYPE TY_APLAN,
+        LS_DUP  TYPE TY_AMIC,
+        LV_AMIC TYPE QPMK-MKMNR,
+        LV_NEW  TYPE QPMK-MKMNR,
+        LV_HOW  TYPE C LENGTH 6,
+        LV_HIT  TYPE I,
+        LV_ADSC TYPE STRING,
+        LV_BDSC TYPE STRING,
+        LV_LOG  TYPE STRING.
+
+  LOOP AT GT_AROLL INTO LS_AR WHERE VBELN = P_VBELN
+                                AND AMAT  = P_AMAT
+                                AND PATH  = 'ALIAS'.
+    APPEND LS_AR-MATNR TO LT_MAT.
+  ENDLOOP.
+  SORT LT_MAT.
+  DELETE ADJACENT DUPLICATES FROM LT_MAT.
+  DESCRIBE TABLE LT_MAT LINES P_NMAT.
+  PERFORM ALIAS_LOAD_PLAN USING P_AMAT.
+
+  LOOP AT LT_MAT INTO LV_MAT.
+    PERFORM ALIAS_LOAD_PLAN USING LV_MAT.
+    LOOP AT GT_AMAP WHERE VBELN = P_VBELN AND MATNR = P_AMAT.
+      CLEAR: LV_NEW, LV_HOW, LV_HIT, GS_AMIC.
+      LV_AMIC = GT_AMAP-MIC.
+      READ TABLE GT_APLAN INTO LS_PL
+        WITH TABLE KEY MATNR = LV_MAT MIC = LV_AMIC.
+      IF SY-SUBRC = 0.
+        LV_NEW = LV_AMIC.
+        LV_HOW = 'EXACT'.
+      ELSEIF STRLEN( LV_AMIC ) = 8.
+        CONCATENATE LV_AMIC(1) LV_MAT+2(3) LV_AMIC+4(4) INTO LV_NEW.
+        READ TABLE GT_APLAN INTO LS_PL
+          WITH TABLE KEY MATNR = LV_MAT MIC = LV_NEW.
+        IF SY-SUBRC = 0.
+          LV_HOW = 'RULE'.
+        ELSE.
+          CLEAR LV_NEW.
+          LOOP AT GT_APLAN INTO LS_PL WHERE MATNR = LV_MAT.
+            IF STRLEN( LS_PL-MIC ) = 8 AND
+               LS_PL-MIC(1) = LV_AMIC(1) AND
+               LS_PL-MIC+4(4) = LV_AMIC+4(4).
+              LV_HIT = LV_HIT + 1.
+              LV_NEW = LS_PL-MIC.
+            ENDIF.
+          ENDLOOP.
+          IF LV_HIT = 1.
+            LV_HOW = 'SUFFIX'.
+          ELSE.
+            CLEAR LV_NEW.
+          ENDIF.
+        ENDIF.
+      ENDIF.
+      IF LV_NEW IS INITIAL.
+        PERFORM ALIAS_NORM_DESC USING P_AMAT LV_AMIC CHANGING LV_ADSC.
+        CLEAR LV_HIT.
+        LOOP AT GT_APLAN INTO LS_PL WHERE MATNR = LV_MAT.
+          CHECK LS_PL-MIC(1) = LV_AMIC(1).
+          LV_BDSC = LS_PL-DESC.
+          CONDENSE LV_BDSC NO-GAPS.
+          TRANSLATE LV_BDSC TO UPPER CASE.
+          IF LV_ADSC IS NOT INITIAL AND LV_ADSC = LV_BDSC.
+            LV_HIT = LV_HIT + 1.
+            LV_NEW = LS_PL-MIC.
+          ENDIF.
+        ENDLOOP.
+        IF LV_HIT = 1.
+          LV_HOW = 'DESC'.
+        ELSE.
+          CLEAR LV_NEW.
+        ENDIF.
+      ENDIF.
+
+      GS_AMIC-VBELN = P_VBELN.
+      GS_AMIC-AMAT  = P_AMAT.
+      GS_AMIC-MATNR = LV_MAT.
+      GS_AMIC-AMIC  = LV_AMIC.
+      GS_AMIC-BMIC  = LV_NEW.
+      GS_AMIC-HOW   = LV_HOW.
+      IF LV_NEW IS INITIAL.
+        GS_AMIC-HOW = 'NONE'.
+        P_STAT = 'NONE'.
+        CONCATENATE P_VBELN P_AMAT LV_MAT LV_AMIC 'NONE'
+          INTO LV_LOG SEPARATED BY '|'.
+        APPEND LV_LOG TO GT_ALOG.
+      ELSE.
+        LOOP AT GT_AMIC INTO LS_DUP WHERE VBELN = P_VBELN
+                                      AND AMAT  = P_AMAT
+                                      AND MATNR = LV_MAT
+                                      AND BMIC  = LV_NEW.
+          P_STAT = 'NONE'.
+          CONCATENATE P_VBELN P_AMAT LV_MAT LV_AMIC LV_NEW 'DUPLIKAT'
+            INTO LV_LOG SEPARATED BY '|'.
+          APPEND LV_LOG TO GT_ALOG.
+          EXIT.
+        ENDLOOP.
+        IF LV_HOW = 'RULE' OR LV_HOW = 'SUFFIX'.
+          PERFORM ALIAS_NORM_DESC USING P_AMAT LV_AMIC CHANGING LV_ADSC.
+          PERFORM ALIAS_NORM_DESC USING LV_MAT LV_NEW CHANGING LV_BDSC.
+          IF LV_ADSC IS NOT INITIAL AND LV_BDSC IS NOT INITIAL
+             AND LV_ADSC <> LV_BDSC.
+            GS_AMIC-CHK = 'X'.
+          ENDIF.
+        ENDIF.
+      ENDIF.
+      INSERT GS_AMIC INTO TABLE GT_AMIC.
+    ENDLOOP.
+  ENDLOOP.
+ENDFORM.                    " ALIAS_TRANSLATE_GROUP
+*&---------------------------------------------------------------------*
+*&      Form  ALIAS_FILL_ZMAP
+*&---------------------------------------------------------------------*
+*       IT_ZMAP untuk roll jalur alias: baris mapping material alias
+*       dengan MIC sudah diterjemahkan ke MIC batch, supaya
+*       GET_TRACED_LOTS / GET_MIC membaca lot dengan MIC batch.
+*----------------------------------------------------------------------*
+FORM ALIAS_FILL_ZMAP USING P_VBELN TYPE LIPS-VBELN
+                           P_AMAT  TYPE MARA-MATNR
+                           P_MATNR TYPE MARA-MATNR.
+  CLEAR IT_ZMAP.
+  REFRESH IT_ZMAP.
+  LOOP AT GT_AMIC INTO GS_AMIC WHERE VBELN = P_VBELN
+                                 AND AMAT  = P_AMAT
+                                 AND MATNR = P_MATNR.
+    READ TABLE GT_AMAP WITH KEY VBELN = P_VBELN
+                                MATNR = P_AMAT
+                                MIC   = GS_AMIC-AMIC.
+    CHECK SY-SUBRC = 0.
+    CLEAR IT_ZMAP.
+    MOVE-CORRESPONDING GT_AMAP TO IT_ZMAP.
+    IT_ZMAP-MATNR = P_MATNR.
+    IT_ZMAP-MIC   = GS_AMIC-BMIC.
+    APPEND IT_ZMAP.
+  ENDLOOP.
+  SORT IT_ZMAP BY MIC ASCENDING.
+ENDFORM.                    " ALIAS_FILL_ZMAP
+*&---------------------------------------------------------------------*
+*&      Form  ALIAS_APPLY_LIMIT
+*&---------------------------------------------------------------------*
+*       Opsi D (keputusan QA 17.11.2026): upper/lower dari master
+*       data material asli roll wakil, sama dengan cetak as-is:
+*       ZMAP_COA material asli (umum, ditimpa customer bila diisi)
+*       untuk MIC asli batch; sisi kosong = spec lot (QAMV),
+*       tanpa lot = spec master MIC asli (QPMK).
+*       Dalam 1 alias spec material asli pasti sama (info QA).
+*----------------------------------------------------------------------*
+FORM ALIAS_APPLY_LIMIT CHANGING PS_DATA LIKE IT_DATA.
+  DATA: LV_KUN  TYPE LIKP-KUNAG,
+        LV_LOW  TYPE ZMAP_COA-LOWER_LIMIT,
+        LV_UPP  TYPE ZMAP_COA-UPPER_LIMIT,
+        LV_CLOW TYPE ZMAP_COA-LOWER_LIMIT,
+        LV_CUPP TYPE ZMAP_COA-UPPER_LIMIT.
+  DATA: LV_MIN TYPE QPMK-TOLERANZUN,
+        LV_MAX TYPE QPMK-TOLERANZOB,
+        LV_DEC TYPE I,
+        LV_UOM TYPE C LENGTH 30.
+  CHECK PS_DATA-COA_PATH = 'ALIAS'.
+  CHECK PS_DATA-BATCH_MIC IS NOT INITIAL.
+  CLEAR: LV_KUN, LV_LOW, LV_UPP, LV_CLOW, LV_CUPP.
+  " Tanpa lot: spec dasar dari master MIC asli (QPMK), seperti as-is
+  IF PS_DATA-INSLOT IS INITIAL.
+    CLEAR: LV_MIN, LV_MAX.
+    SELECT SINGLE TOLERANZUN TOLERANZOB INTO (LV_MIN, LV_MAX)
+      FROM QPMK
+      WHERE MKMNR = PS_DATA-BATCH_MIC
+        AND WERKS = PS_DATA-WERKS.
+    IF SY-SUBRC <> 0.
+      SELECT SINGLE TOLERANZUN TOLERANZOB INTO (LV_MIN, LV_MAX)
+        FROM QPMK
+        WHERE MKMNR = PS_DATA-BATCH_MIC.
+    ENDIF.
+    IF SY-SUBRC = 0.
+      PERFORM MICFMT USING PS_DATA-BATCH_MIC PS_DATA-WERKS
+              CHANGING LV_DEC LV_UOM.
+      WRITE LV_MIN TO PS_DATA-MICMIN EXPONENT 0
+        DECIMALS LV_DEC LEFT-JUSTIFIED.
+      WRITE LV_MAX TO PS_DATA-MICMAX EXPONENT 0
+        DECIMALS LV_DEC LEFT-JUSTIFIED.
+      PS_DATA-RAW_MICMIN = LV_MIN.
+      PS_DATA-RAW_MICMAX = LV_MAX.
+    ENDIF.
+  ENDIF.
+  SELECT SINGLE LOWER_LIMIT UPPER_LIMIT INTO (LV_LOW, LV_UPP)
+    FROM ZMAP_COA
+    WHERE MATNR    = PS_DATA-MATNR
+      AND MIC      = PS_DATA-BATCH_MIC
+      AND KUNNR    = ' '
+      AND DELETION NE 'X'.
+  SELECT SINGLE KUNAG INTO LV_KUN FROM LIKP
+    WHERE VBELN = PS_DATA-VBELN.
+  IF LV_KUN IS NOT INITIAL.
+    SELECT SINGLE LOWER_LIMIT UPPER_LIMIT INTO (LV_CLOW, LV_CUPP)
+      FROM ZMAP_COA
+      WHERE MATNR    = PS_DATA-MATNR
+        AND MIC      = PS_DATA-BATCH_MIC
+        AND KUNNR    = LV_KUN
+        AND DELETION NE 'X'.
+    IF SY-SUBRC = 0.
+      IF LV_CLOW IS NOT INITIAL.
+        LV_LOW = LV_CLOW.
+      ENDIF.
+      IF LV_CUPP IS NOT INITIAL.
+        LV_UPP = LV_CUPP.
+      ENDIF.
+    ENDIF.
+  ENDIF.
+  IF LV_LOW IS NOT INITIAL.
+    PS_DATA-MICMIN = LV_LOW.
+    PERFORM PARSE_LIMIT_TO_RAW USING LV_LOW
+      CHANGING PS_DATA-RAW_MICMIN.
+  ENDIF.
+  IF LV_UPP IS NOT INITIAL.
+    PS_DATA-MICMAX = LV_UPP.
+    PERFORM PARSE_LIMIT_TO_RAW USING LV_UPP
+      CHANGING PS_DATA-RAW_MICMAX.
+  ENDIF.
+ENDFORM.                    " ALIAS_APPLY_LIMIT
+*&---------------------------------------------------------------------*
+*&      Form  ALIAS_MESSAGE
+*&---------------------------------------------------------------------*
+*       Info jalur alias setelah GET_DATA
+*----------------------------------------------------------------------*
+FORM ALIAS_MESSAGE.
+  DATA: LV_MSG TYPE STRING,
+        LV_TXT TYPE STRING,
+        LV_NC  TYPE C LENGTH 10,
+        LV_N   TYPE I.
+
+  LOOP AT GT_AGRP INTO GS_AGRP.
+    LV_N = LV_N + 1.
+    CHECK LV_N = 1.
+    IF GS_AGRP-STATUS = 'ALIAS'.
+      WRITE GS_AGRP-NMAT TO LV_NC LEFT-JUSTIFIED.
+      CONCATENATE 'COA gabungan alias' GS_AGRP-ALIAS
+                  GS_AGRP-AMAT LV_NC 'tipe produksi'
+        INTO LV_MSG SEPARATED BY SPACE.
+    ELSE.
+      CONCATENATE 'Alias' GS_AGRP-ALIAS 'dicetak per tipe produksi:'
+                  GS_AGRP-STATUS
+        INTO LV_MSG SEPARATED BY SPACE.
+    ENDIF.
+  ENDLOOP.
+  IF LV_N = 0.
+    LOOP AT GT_AROLL INTO GS_AROLL WHERE PATH = 'NOCONV'
+                                     OR PATH = 'MIXED'.
+      CONCATENATE 'Alias' GS_AROLL-ALIAS 'dicetak per tipe produksi:'
+                  GS_AROLL-PATH
+        INTO LV_MSG SEPARATED BY SPACE.
+      LV_N = 1.
+      EXIT.
+    ENDLOOP.
+  ELSEIF LV_N > 1.
+    LV_N = LV_N - 1.
+    WRITE LV_N TO LV_NC LEFT-JUSTIFIED.
+    CONCATENATE '(+' LV_NC 'kelompok alias lain)' INTO LV_TXT.
+    CONCATENATE LV_MSG LV_TXT INTO LV_MSG SEPARATED BY SPACE.
+  ENDIF.
+  IF LV_MSG IS NOT INITIAL.
+    MESSAGE LV_MSG TYPE 'S'.
+  ENDIF.
+ENDFORM.                    " ALIAS_MESSAGE
+*&---------------------------------------------------------------------*
+*&      Form  TTA_CHECK
+*&---------------------------------------------------------------------*
+*       Roll outsource TTA: batch berawalan 9 DAN Z3 (token pertama
+*       ZZNOMORROLL atau ZZPRODLINE). Keputusan QA 17.11.2026.
+*----------------------------------------------------------------------*
+FORM TTA_CHECK USING    P_MATNR P_CHARG P_NOMSR
+               CHANGING P_TTA.
+  DATA: LV_T1  TYPE STRING,
+        LV_T2  TYPE STRING,
+        LV_NM  TYPE STRING,
+        LV_OBJ TYPE INOB-OBJEK,
+        LV_CU  TYPE INOB-CUOBJ,
+        LV_OB2 TYPE AUSP-OBJEK,
+        LV_PL  TYPE AUSP-ATWRT,
+        LV_RL  TYPE AUSP-ATWRT.
+  CLEAR P_TTA.
+  CHECK P_CHARG IS NOT INITIAL.
+  CHECK P_CHARG(1) = '9'.
+  LV_NM = P_NOMSR.
+  IF GV_ATINN_PLINE IS INITIAL.
+    CALL FUNCTION 'CONVERSION_EXIT_ATINN_INPUT'
+      EXPORTING
+        INPUT  = 'ZZPRODLINE'
+      IMPORTING
+        OUTPUT = GV_ATINN_PLINE.
+  ENDIF.
+  LV_OBJ = P_MATNR.
+  LV_OBJ+18 = P_CHARG.
+  SELECT SINGLE CUOBJ INTO LV_CU FROM INOB
+    WHERE KLART = '023'
+      AND OBTAB = 'MCH1'
+      AND OBJEK = LV_OBJ.
+  CHECK SY-SUBRC = 0.
+  LV_OB2 = LV_CU.
+  IF LV_NM IS INITIAL.
+    SELECT SINGLE ATWRT INTO LV_RL FROM AUSP
+      WHERE OBJEK = LV_OB2
+        AND ATINN = ATINN_ROLL
+        AND KLART = '023'.
+    LV_NM = LV_RL.
+  ENDIF.
+  SPLIT LV_NM AT SPACE INTO LV_T1 LV_T2.
+  IF LV_T1 = 'Z3'.
+    P_TTA = 'X'.
+    RETURN.
+  ENDIF.
+  SELECT SINGLE ATWRT INTO LV_PL FROM AUSP
+    WHERE OBJEK = LV_OB2
+      AND ATINN = GV_ATINN_PLINE
+      AND KLART = '023'.
+  IF LV_PL = 'Z3'.
+    P_TTA = 'X'.
+  ENDIF.
+ENDFORM.                    " TTA_CHECK
+*&---------------------------------------------------------------------*
+*&      Form  TTA_TRACE
+*&---------------------------------------------------------------------*
+*       Sama dengan ZEQM015 (ZQMR_TRACEABILITY_TR_TTE UPDATEDATA):
+*       - GR 101 sah: pasangan batal dibuang, ambil yang paling awal
+*       - order gabungan lewat AFPO-MILL_OC_AUFNR_U, komponen AUFM 261
+*       - batch SR: MCH1-LICHA -> MSEG 601 (antar plant)
+*       - GR tanpa order (SUBCONTRACT): MSEG 543 di dokumen GR itu
+*       Batch hasil = SR TTA (lot Z04 = SR Base Film, boleh kosong),
+*       lalu naik ke JR material I (lot Z02/Z03 = JR Base Film).
+*       Tidak ketemu -> lot base film tidak diubah.
+*----------------------------------------------------------------------*
+FORM TTA_TRACE USING    P_MATNR P_CHARG
+               CHANGING P_SRB P_SRLOT P_JRB P_JRLOT
+                        P_SRMAT P_JRMAT.
+  TYPES: BEGIN OF LTY_CMP,
+           MATNR TYPE AUFM-MATNR,
+           CHARG TYPE AUFM-CHARG,
+         END OF LTY_CMP.
+  DATA: LT_CMP TYPE STANDARD TABLE OF LTY_CMP,
+        LS_CMP TYPE LTY_CMP,
+        LV_AUF TYPE MSEG-AUFNR,
+        LV_MBL TYPE MSEG-MBLNR,
+        LV_DT  TYPE MKPF-CPUDT,
+        LV_CMB TYPE AFPO-AUFNR,
+        LV_TB  TYPE MSEG-CHARG,
+        LV_TM  TYPE MSEG-MATNR,
+        LV_B   TYPE MSEG-CHARG,
+        LV_BM  TYPE MSEG-MATNR,
+        LV_JM  TYPE MSEG-MATNR,
+        LV_JC  TYPE MSEG-CHARG,
+        LV_LOT TYPE QALS-PRUEFLOS,
+        LV_L   TYPE I.
+* Roll sendiri: vendor batch (601) / subcontract (543)
+  PERFORM TTA_SRC USING P_MATNR P_CHARG CHANGING LV_TM LV_TB.
+  IF LV_TB IS INITIAL.
+*   Roll -> order -> komponen 261 -> vendor batch / subcontract
+    PERFORM TTA_GR101 USING P_MATNR P_CHARG
+                      CHANGING LV_AUF LV_MBL LV_DT.
+    CHECK LV_AUF IS NOT INITIAL.
+    PERFORM TTA_COMBINE USING LV_AUF CHANGING LV_CMB.
+    SELECT MATNR CHARG INTO TABLE LT_CMP FROM AUFM
+      WHERE AUFNR = LV_CMB
+        AND BWART = '261'.
+    SORT LT_CMP BY MATNR CHARG.
+    DELETE ADJACENT DUPLICATES FROM LT_CMP COMPARING MATNR CHARG.
+    LOOP AT LT_CMP INTO LS_CMP WHERE CHARG IS NOT INITIAL.
+      PERFORM TTA_SRC USING LS_CMP-MATNR LS_CMP-CHARG
+                      CHANGING LV_TM LV_TB.
+      IF LV_TB IS NOT INITIAL.
+        EXIT.
+      ENDIF.
+    ENDLOOP.
+  ENDIF.
+  CHECK LV_TB IS NOT INITIAL.
+* SR TTA = SR Base Film
+  P_SRB   = LV_TB.
+  P_SRMAT = LV_TM.
+  CLEAR: P_SRLOT, P_JRB, P_JRLOT, P_JRMAT.
+  SELECT SINGLE PRUEFLOS INTO LV_LOT FROM QALS
+    WHERE CHARG = LV_TB
+      AND ART   = 'Z04'.
+  P_SRLOT = LV_LOT.
+* JR TTA material I = JR Base Film
+  LV_B  = LV_TB.
+  LV_BM = LV_TM.
+  DO 5 TIMES.
+    CLEAR: LV_AUF, LV_JM, LV_JC, LV_CMB.
+    PERFORM TTA_GR101 USING LV_BM LV_B
+                      CHANGING LV_AUF LV_MBL LV_DT.
+    IF LV_AUF IS INITIAL.
+*     SR hasil slitting: 531 di order JR
+      SELECT SINGLE AUFNR INTO LV_AUF FROM MSEG
+        WHERE MATNR = LV_BM
+          AND CHARG = LV_B
+          AND BWART = '531'
+          AND AUFNR <> SPACE
+          AND SMBLN = SPACE.
+    ENDIF.
+    IF LV_AUF IS INITIAL.
+      EXIT.
+    ENDIF.
+    PERFORM TTA_COMBINE USING LV_AUF CHANGING LV_CMB.
+    SELECT MATNR CHARG INTO (LV_JM, LV_JC) FROM AUFM
+      UP TO 1 ROWS
+      WHERE AUFNR = LV_CMB
+        AND BWART = '261'
+        AND MATNR LIKE 'JR%'.
+    ENDSELECT.
+    IF LV_JC IS INITIAL.
+      EXIT.
+    ENDIF.
+    LV_L = STRLEN( LV_JM ) - 1.
+    IF LV_L >= 0 AND LV_JM+LV_L(1) = 'I'.
+      P_JRB   = LV_JC.
+      P_JRMAT = LV_JM.
+      EXIT.
+    ENDIF.
+    LV_B  = LV_JC.
+    LV_BM = LV_JM.
+  ENDDO.
+  IF P_JRB IS NOT INITIAL.
+    CLEAR LV_LOT.
+    SELECT SINGLE PRUEFLOS INTO LV_LOT FROM QALS
+      WHERE CHARG = P_JRB
+        AND ( ART = 'Z02' OR ART = 'Z03' ).
+    IF LV_LOT IS INITIAL.
+      LV_TB = P_JRB.
+      PERFORM GET_JR_PREV_LOT USING LV_TB CHANGING LV_LOT.
+    ENDIF.
+    P_JRLOT = LV_LOT.
+  ENDIF.
+ENDFORM.                    " TTA_TRACE
+*&---------------------------------------------------------------------*
+*&      Form  TTA_SRC
+*&---------------------------------------------------------------------*
+*       Batch asal satu level di atas (ZEQM015 IT_PREBATCH):
+*       1. material SR: MCH1-LICHA -> MSEG 601 dengan CHARG = LICHA
+*       2. GR 101 tanpa order (SUBCONTRACT): MSEG 543 di dokumen GR
+*       Ambil yang pertama ketemu (urutan 601, lalu 543).
+*----------------------------------------------------------------------*
+FORM TTA_SRC USING    P_MATNR P_CHARG
+             CHANGING P_TM P_TB.
+  DATA: LV_LI  TYPE MCH1-LICHA,
+        LV_MAT TYPE MARA-MATNR,
+        LV_AUF TYPE MSEG-AUFNR,
+        LV_MBL TYPE MSEG-MBLNR,
+        LV_DT  TYPE MKPF-CPUDT.
+  CLEAR: P_TM, P_TB.
+  LV_MAT = P_MATNR.
+  IF LV_MAT(2) = 'SR'.
+    SELECT SINGLE LICHA INTO LV_LI FROM MCH1
+      WHERE MATNR = P_MATNR
+        AND CHARG = P_CHARG.
+    IF LV_LI IS NOT INITIAL.
+      SELECT SINGLE MATNR CHARG INTO (P_TM, P_TB) FROM MSEG
+        WHERE CHARG = LV_LI
+          AND BWART = '601'.
+    ENDIF.
+    IF P_TB IS NOT INITIAL.
+      RETURN.
+    ENDIF.
+  ENDIF.
+  PERFORM TTA_GR101 USING P_MATNR P_CHARG
+                    CHANGING LV_AUF LV_MBL LV_DT.
+  IF LV_AUF IS INITIAL AND LV_DT IS NOT INITIAL.
+    SELECT SINGLE MATNR CHARG INTO (P_TM, P_TB) FROM MSEG
+      WHERE MBLNR = LV_MBL
+        AND BWART = '543'.
+  ENDIF.
+ENDFORM.                    " TTA_SRC
+*&---------------------------------------------------------------------*
+*&      Form  TTA_GR101
+*&---------------------------------------------------------------------*
+*       GR 101 sah seperti ZEQM015: 101/102 batch, buang pasangan yang
+*       dibatalkan, urut tanggal-jam entri, ambil yang pertama.
+*----------------------------------------------------------------------*
+FORM TTA_GR101 USING    P_MATNR P_CHARG
+               CHANGING P_AUF P_MBL P_DT.
+  TYPES: BEGIN OF LTY_GR,
+           AUFNR TYPE MSEG-AUFNR,
+           MBLNR TYPE MSEG-MBLNR,
+           MJAHR TYPE MSEG-MJAHR,
+           ZEILE TYPE MSEG-ZEILE,
+           CPUDT TYPE MSEG-CPUDT_MKPF,
+           CPUTM TYPE MSEG-CPUTM_MKPF,
+           SMBLN TYPE MSEG-SMBLN,
+           SJAHR TYPE MSEG-SJAHR,
+           SMBLP TYPE MSEG-SMBLP,
+           BWART TYPE MSEG-BWART,
+         END OF LTY_GR.
+  DATA: LT_GR TYPE STANDARD TABLE OF LTY_GR,
+        LT_RV TYPE STANDARD TABLE OF LTY_GR,
+        LS_GR TYPE LTY_GR.
+  CLEAR: P_AUF, P_MBL, P_DT.
+  SELECT AUFNR MBLNR MJAHR ZEILE CPUDT_MKPF CPUTM_MKPF
+         SMBLN SJAHR SMBLP BWART
+    INTO TABLE LT_GR FROM MSEG
+    WHERE BWART IN ('101','102')
+      AND MATNR = P_MATNR
+      AND CHARG = P_CHARG.
+  LT_RV = LT_GR.
+  DELETE LT_RV WHERE SMBLN IS INITIAL.
+  LOOP AT LT_RV INTO LS_GR.
+    DELETE LT_GR WHERE MBLNR = LS_GR-SMBLN
+                   AND MJAHR = LS_GR-SJAHR
+                   AND ZEILE = LS_GR-SMBLP.
+  ENDLOOP.
+  DELETE LT_GR WHERE SMBLN IS NOT INITIAL OR BWART = '102'.
+  SORT LT_GR BY CPUDT CPUTM.
+  READ TABLE LT_GR INTO LS_GR INDEX 1.
+  CHECK SY-SUBRC = 0.
+  P_AUF = LS_GR-AUFNR.
+  P_MBL = LS_GR-MBLNR.
+  SELECT SINGLE CPUDT INTO P_DT FROM MKPF
+    WHERE MBLNR = P_MBL.
+ENDFORM.                    " TTA_GR101
+*&---------------------------------------------------------------------*
+*&      Form  TTA_COMBINE
+*&---------------------------------------------------------------------*
+*       Order gabungan (MILL_OC), seperti VCOMBINE di ZEQM015.
+*----------------------------------------------------------------------*
+FORM TTA_COMBINE USING    P_AUF
+                 CHANGING P_CMB.
+  CLEAR P_CMB.
+  SELECT SINGLE AUFNR INTO P_CMB FROM AFPO
+    WHERE MILL_OC_AUFNR_U = P_AUF.
+  IF P_CMB IS INITIAL.
+    P_CMB = P_AUF.
+  ENDIF.
+ENDFORM.                    " TTA_COMBINE
+*&---------------------------------------------------------------------*
+*&      Form  TTA_MAP_MIC
+*&---------------------------------------------------------------------*
+*       MIC mapping -> MIC lot TTA, urutan sama dengan alias:
+*       EXACT -> RULE -> SUFFIX -> DESC (level S/P/A sama). Kandidat =
+*       inspection plan material TTA + MIC lot. Hasil harus ada di lot;
+*       tidak ketemu -> P_QMIC = MIC mapping (value 0 seperti sekarang).
+*----------------------------------------------------------------------*
+FORM TTA_MAP_MIC USING    P_MIC
+                          P_MATNR
+                          P_LOT
+                 CHANGING P_QMIC.
+  TYPES: BEGIN OF TY_CND,
+           MIC  TYPE QPMK-MKMNR,
+           DESC TYPE QPMT-KURZTEXT,
+         END OF TY_CND.
+  DATA: LT_CND TYPE STANDARD TABLE OF TY_CND,
+        LS_CND TYPE TY_CND,
+        LS_PL  TYPE TY_APLAN,
+        LV_MAT TYPE MARA-MATNR,
+        LV_MIC TYPE QPMK-MKMNR,
+        LV_NEW TYPE QPMK-MKMNR,
+        LV_HIT TYPE I,
+        LV_MK  TYPE QAMV-MERKNR,
+        LV_DSC TYPE QPMT-KURZTEXT,
+        LV_ADS TYPE STRING,
+        LV_BDS TYPE STRING.
+  P_QMIC = P_MIC.
+  CHECK P_MATNR IS NOT INITIAL.
+  CHECK P_LOT IS NOT INITIAL.
+  LV_MIC = P_MIC.
+  LV_MAT = P_MATNR.
+  SELECT SINGLE MERKNR INTO LV_MK FROM QAMV
+    WHERE PRUEFLOS  = P_LOT
+      AND VERWMERKM = LV_MIC.
+  CHECK SY-SUBRC <> 0.
+  PERFORM ALIAS_LOAD_PLAN USING LV_MAT.
+  LOOP AT GT_APLAN INTO LS_PL WHERE MATNR = LV_MAT.
+    LS_CND-MIC  = LS_PL-MIC.
+    LS_CND-DESC = LS_PL-DESC.
+    APPEND LS_CND TO LT_CND.
+  ENDLOOP.
+  SELECT VERWMERKM KURZTEXT APPENDING TABLE LT_CND
+    FROM QAMV
+    WHERE PRUEFLOS = P_LOT.
+  SORT LT_CND BY MIC.
+  DELETE ADJACENT DUPLICATES FROM LT_CND COMPARING MIC.
+  CLEAR LV_NEW.
+* EXACT / RULE
+  IF STRLEN( LV_MIC ) = 8.
+    CONCATENATE LV_MIC(1) LV_MAT+2(3) LV_MIC+4(4) INTO LV_NEW.
+    READ TABLE LT_CND TRANSPORTING NO FIELDS
+      WITH KEY MIC = LV_NEW BINARY SEARCH.
+    IF SY-SUBRC <> 0.
+      CLEAR LV_NEW.
+    ENDIF.
+  ENDIF.
+* SUFFIX
+  IF LV_NEW IS INITIAL AND STRLEN( LV_MIC ) = 8.
+    CLEAR LV_HIT.
+    LOOP AT LT_CND INTO LS_CND.
+      CHECK STRLEN( LS_CND-MIC ) = 8.
+      IF LS_CND-MIC(1) = LV_MIC(1) AND LS_CND-MIC+4(4) = LV_MIC+4(4).
+        LV_HIT = LV_HIT + 1.
+        LV_NEW = LS_CND-MIC.
+      ENDIF.
+    ENDLOOP.
+    IF LV_HIT <> 1.
+      CLEAR LV_NEW.
+    ENDIF.
+  ENDIF.
+* DESC (level S/P/A sama)
+  IF LV_NEW IS INITIAL.
+    CLEAR LV_DSC.
+    SELECT SINGLE KURZTEXT INTO LV_DSC FROM QPMT
+      WHERE MKMNR = LV_MIC
+        AND SPRACHE = 'E'.
+    LV_ADS = LV_DSC.
+    CONDENSE LV_ADS NO-GAPS.
+    TRANSLATE LV_ADS TO UPPER CASE.
+    CLEAR LV_HIT.
+    IF LV_ADS IS NOT INITIAL.
+      LOOP AT LT_CND INTO LS_CND.
+        CHECK LS_CND-MIC(1) = LV_MIC(1).
+        LV_BDS = LS_CND-DESC.
+        CONDENSE LV_BDS NO-GAPS.
+        TRANSLATE LV_BDS TO UPPER CASE.
+        IF LV_BDS = LV_ADS.
+          LV_HIT = LV_HIT + 1.
+          LV_NEW = LS_CND-MIC.
+        ENDIF.
+      ENDLOOP.
+    ENDIF.
+    IF LV_HIT <> 1.
+      CLEAR LV_NEW.
+    ENDIF.
+  ENDIF.
+* hasil harus ada di lot
+  IF LV_NEW IS NOT INITIAL.
+    SELECT SINGLE MERKNR INTO LV_MK FROM QAMV
+      WHERE PRUEFLOS  = P_LOT
+        AND VERWMERKM = LV_NEW.
+    IF SY-SUBRC = 0.
+      P_QMIC = LV_NEW.
+    ENDIF.
+  ENDIF.
+ENDFORM.                    " TTA_MAP_MIC
+*&---------------------------------------------------------------------*
+*&      Form  SET_ITEM_SORT
+*&---------------------------------------------------------------------*
+*       Kunci urutan tampil per item DO: untuk tiap VBELN + material
+*       COA diambil nomor item induk (UECHA) terkecil dari roll-nya.
+*----------------------------------------------------------------------*
+FORM SET_ITEM_SORT.
+  TYPES: BEGIN OF TY_ISORT,
+           VBELN   TYPE LIPS-VBELN,
+           COA_MAT TYPE MARA-MATNR,
+           ITEM    TYPE LIPS-UECHA,
+         END OF TY_ISORT.
+  DATA: LT_ISORT TYPE SORTED TABLE OF TY_ISORT
+                 WITH UNIQUE KEY VBELN COA_MAT,
+        LT_SRC   LIKE TABLE OF IT_DATA,
+        LS_SRC   LIKE IT_DATA,
+        LS_ISORT TYPE TY_ISORT.
+  FIELD-SYMBOLS <LS_IS> TYPE TY_ISORT.
+
+  " Sumber: roll (IT_LOT) + baris MIC (IT_DATA)
+  LT_SRC[] = IT_LOT[].
+  APPEND LINES OF IT_DATA TO LT_SRC.
+
+  LOOP AT LT_SRC INTO LS_SRC.
+    CLEAR LS_ISORT.
+    LS_ISORT-VBELN   = LS_SRC-VBELN.
+    LS_ISORT-COA_MAT = LS_SRC-COA_MAT.
+    LS_ISORT-ITEM    = LS_SRC-UECHA.
+    IF LS_ISORT-ITEM IS INITIAL.
+      LS_ISORT-ITEM = LS_SRC-POSNR.
+    ENDIF.
+    READ TABLE LT_ISORT ASSIGNING <LS_IS>
+      WITH TABLE KEY VBELN   = LS_ISORT-VBELN
+                     COA_MAT = LS_ISORT-COA_MAT.
+    IF SY-SUBRC <> 0.
+      INSERT LS_ISORT INTO TABLE LT_ISORT.
+    ELSEIF LS_ISORT-ITEM < <LS_IS>-ITEM.
+      <LS_IS>-ITEM = LS_ISORT-ITEM.
+    ENDIF.
+  ENDLOOP.
+
+  LOOP AT IT_DATA.
+    CLEAR LS_ISORT.
+    READ TABLE LT_ISORT INTO LS_ISORT
+      WITH TABLE KEY VBELN   = IT_DATA-VBELN
+                     COA_MAT = IT_DATA-COA_MAT.
+    IT_DATA-ITEM_SORT = LS_ISORT-ITEM.
+    MODIFY IT_DATA.
+  ENDLOOP.
+ENDFORM.                    " SET_ITEM_SORT
+
+*&---------------------------------------------------------------------*
+*& Perf 07/12/2026: pembungkus cache FM trace JR/SR (LZBARRIER).
+*& Semua pemanggil mengosongkan target (CHARG_J / T_SR) sebelum panggil,
+*& sehingga hasil cache = hasil panggilan FM langsung.
+*&---------------------------------------------------------------------*
+FORM CACHED_JR_BY_SR USING    P_CHARG_S TYPE CHARG_D
+                     CHANGING P_CHARG_J TYPE CHARG_D.
+  DATA: LV_J TYPE CHARG_D.
+  READ TABLE GT_JRBYSR INTO GS_JRBYSR
+    WITH TABLE KEY CHARG_S = P_CHARG_S.
+  IF SY-SUBRC <> 0.
+    CLEAR LV_J.
+    CALL FUNCTION 'ZQM_GET_BATCH_JR_BY_SR'
+      EXPORTING
+        CHARG_S = P_CHARG_S
+      IMPORTING
+        CHARG_J = LV_J.
+    CLEAR GS_JRBYSR.
+    GS_JRBYSR-CHARG_S = P_CHARG_S.
+    GS_JRBYSR-CHARG_J = LV_J.
+    INSERT GS_JRBYSR INTO TABLE GT_JRBYSR.
+  ENDIF.
+  P_CHARG_J = GS_JRBYSR-CHARG_J.
+ENDFORM.                    "CACHED_JR_BY_SR
+
+FORM CACHED_SR_BY_JR TABLES PT_SR STRUCTURE ZQM_GET_BATCH_SR
+                     USING  P_CHARGJR TYPE CHARG_D.
+  DATA: LT_SR TYPE TABLE OF ZQM_GET_BATCH_SR.
+  FIELD-SYMBOLS: <LS_C> TYPE TY_SRBYJR.
+  READ TABLE GT_SRBYJR ASSIGNING <LS_C>
+    WITH TABLE KEY CHARGJR = P_CHARGJR.
+  IF SY-SUBRC <> 0.
+    " T_CABN = GT_SRJR_CABN (diisi sekali di INITIALIZATION); FM
+    " meneruskan T_CABN ke rekursi SS sehingga tidak SELECT CABN lagi.
+    REFRESH LT_SR.
+    CALL FUNCTION 'ZQM_GET_BATCH_SR_BY_JR'
+      EXPORTING
+        CHARGJR = P_CHARGJR
+      TABLES
+        T_SR    = LT_SR
+        T_CABN  = GT_SRJR_CABN.
+    CLEAR GS_SRBYJR.
+    GS_SRBYJR-CHARGJR = P_CHARGJR.
+    GS_SRBYJR-SR      = LT_SR.
+    INSERT GS_SRBYJR INTO TABLE GT_SRBYJR ASSIGNING <LS_C>.
+  ENDIF.
+  APPEND LINES OF <LS_C>-SR TO PT_SR.
+ENDFORM.                    "CACHED_SR_BY_JR
