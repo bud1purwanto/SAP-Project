@@ -1,0 +1,145 @@
+<!--
+Tujuan : balasan tiket ITSM GLPI #0020448 (https://itsm.trst.co.id/front/ticket.form.php?id=20448) ke Pak William
+Issue  : 26032-09 (Update ZQM002 case tuning performance and smartforms)
+-->
+<div style="font-family: Calibri, sans-serif; font-size: 11pt; color: #000000; line-height: 1.4;">
+<p>Dear Pak William,</p>
+
+<p>Terima kasih untuk CR-nya. Perbaikan untuk Issue no <b>26032-09</b> (Update ZQM002 case tuning performance and smartforms) beserta beberapa perbaikan lanjutan COA/Barrier hari ini sudah dipasang di DEV (client 130), diuji, dan seluruh objek sudah terikat di task <b>TRDK924984</b>. Mohon bantuannya untuk <b>release CR TRDK924983</b> (task TRDK924984) agar bisa lanjut ke QA (TRQ 320).</p>
+
+<ul>
+  <li>CR no.: <b>TRDK924983</b> (task <b>TRDK924984</b>)</li>
+  <li>CR Description: AB - Update ZQM002 case tuning performance and smartforms</li>
+  <li>SAP Object List (task TRDK924984):</li>
+</ul>
+
+<table style="border-collapse: collapse; font-family: Calibri, sans-serif; font-size: 11pt;">
+<tr>
+  <th style="border: 1px solid #000; padding: 4px; background: #D9E1F2; font-family: Calibri, sans-serif; font-size: 11pt;">No</th>
+  <th style="border: 1px solid #000; padding: 4px; background: #D9E1F2; font-family: Calibri, sans-serif; font-size: 11pt;">Tipe</th>
+  <th style="border: 1px solid #000; padding: 4px; background: #D9E1F2; font-family: Calibri, sans-serif; font-size: 11pt;">Objek</th>
+  <th style="border: 1px solid #000; padding: 4px; background: #D9E1F2; font-family: Calibri, sans-serif; font-size: 11pt;">T-Code</th>
+  <th style="border: 1px solid #000; padding: 4px; background: #D9E1F2; font-family: Calibri, sans-serif; font-size: 11pt;">Perubahan / Keterangan</th>
+</tr>
+<tr>
+  <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">1</td>
+  <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Program</td>
+  <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZQMI_COA_F01</td>
+  <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZQM002 / ZQM003</td>
+  <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Performa fase 1 (cache trace JR/SR, preload CABN, rata-rata SR per lot), Loading Indicator (SET_INDICATOR), Width COA semua size (GET_DO_WIDTH, HDR_TEXT) + Width header Batch List semua roll (GET_BL_WIDTH, IS_BL_WIDTH_DEFAULT, BL_HDR_WRAP)</td>
+</tr>
+<tr>
+  <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">2</td>
+  <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Smart Form</td>
+  <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZQMF_COA</td>
+  <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZQM002</td>
+  <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Spasi kop hal. 1 (%KOP45 3,00 cm, total margin atas 4,50 cm; hal. 2 tetap 1,50 cm) + header tabel dinamis %TBL_HDR (parameter opsional HDR_TEXT) agar Width banyak size turun baris rapi tanpa menumpuk</td>
+</tr>
+<tr>
+  <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">3</td>
+  <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Smart Form</td>
+  <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZQMF_COA_EXPORT</td>
+  <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZQM002</td>
+  <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Spasi kop hal. 1 (%KOP45 3,00 cm, total margin atas 4,50 cm; hal. 2 tetap 1,50 cm) + header tabel dinamis %TBL_HDR (HDR_TEXT)</td>
+</tr>
+<tr>
+  <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">4</td>
+  <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Program</td>
+  <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZQMI_COA_F02</td>
+  <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZQM002</td>
+  <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;"><i>(Tambahan, belum di daftar objek GLPI awal)</i> Loading Indicator (SET_INDICATOR anti zero-divide/overflow/batch + throttle) &amp; pengambilan semua Width via GET_DO_WIDTH (pemisah '; ', maks 255 karakter)</td>
+</tr>
+<tr>
+  <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">5</td>
+  <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Program</td>
+  <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZQMI_COA_ALV</td>
+  <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZQM003</td>
+  <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;"><i>(Tambahan, belum di daftar objek GLPI awal)</i> Loading Indicator (SET_INDICATOR) pada proses report ALV ZQM003</td>
+</tr>
+<tr>
+  <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">6</td>
+  <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Program</td>
+  <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZQMI_COA_TOP</td>
+  <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZQM002 / ZQM003</td>
+  <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;"><i>(Tambahan, belum di daftar objek GLPI awal)</i> Variabel panjang Width CHAR255, P_VWID 132 (tampil 60), variabel Batch List Width &amp; progress indicator</td>
+</tr>
+<tr>
+  <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">7</td>
+  <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Program</td>
+  <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZMAP_COA_MIC</td>
+  <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZQM001A</td>
+  <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;"><i>(Tambahan, belum di daftar objek GLPI awal)</i> Pesan error duplikat/deletion menampilkan 3-key (MATNR / Umum|KUNNR / MIC) + arahan Edit/Undelete, serta pengecekan SY-SUBRC setelah INSERT ZMAP_COA (gagal simpan tampil "failed to save")</td>
+</tr>
+<tr>
+  <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">8</td>
+  <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Program</td>
+  <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZQMI_PENDING_BARRIER</td>
+  <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZQM004</td>
+  <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;"><i>(Tambahan, belum di daftar objek GLPI awal)</i> Validasi NIK FORM CONFIRMATION disamakan dengan ZQM002 (work center QA-Z04 langsung tanpa ZMAP_TYPE, multi-plant dari item terpilih, popup berulang + BINARY SEARCH)</td>
+</tr>
+<tr>
+  <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">9</td>
+  <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Screen (DYNP)</td>
+  <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZQMI_COA 0200</td>
+  <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZQM002</td>
+  <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;"><i>(Tambahan, belum di daftar objek GLPI awal)</i> Field WIDTH diperpanjang ke 255 karakter (tampil 100 kolom) dan teks mm dipindah ke kolom 178 agar semua Width tampil penuh</td>
+</tr>
+<tr>
+  <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">10</td>
+  <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Program</td>
+  <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZQMI_COA</td>
+  <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZQM002 / ZQM003</td>
+  <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;"><i>(Tambahan, belum di daftar objek GLPI awal)</i> Main program terikat bersama perubahan Screen 0200</td>
+</tr>
+</table>
+
+<p><b>Ringkasan hasil uji di DEV (client 130) &amp; Sandbox (TRS 130):</b></p>
+<table style="border-collapse: collapse; font-family: Calibri, sans-serif; font-size: 11pt;">
+<tr>
+  <th style="border: 1px solid #000; padding: 4px; background: #D9E1F2; font-family: Calibri, sans-serif; font-size: 11pt;">No</th>
+  <th style="border: 1px solid #000; padding: 4px; background: #D9E1F2; font-family: Calibri, sans-serif; font-size: 11pt;">Lingkup Uji</th>
+  <th style="border: 1px solid #000; padding: 4px; background: #D9E1F2; font-family: Calibri, sans-serif; font-size: 11pt;">Data / Skenario</th>
+  <th style="border: 1px solid #000; padding: 4px; background: #D9E1F2; font-family: Calibri, sans-serif; font-size: 11pt;">Hasil</th>
+</tr>
+<tr>
+  <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">1</td>
+  <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Regresi ZQM002 &amp; ZQM003 pasca performa fase 1 + Width semua size (DEV)</td>
+  <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">24 DO (23 skenario COA + DO besar 0085006288)</td>
+  <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZQM002 285 baris, nilai asli 309 baris, ZQM003 33.303 baris: <b>0 regresi kode</b>; waktu total ZQM002 turun 48,3 &rarr; 35,5 dtk, ZQM003 55,5 &rarr; 42,5 dtk</td>
+</tr>
+<tr>
+  <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">2</td>
+  <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Loading Indicator ZQM002 &amp; ZQM003 (DEV GUI)</td>
+  <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">23 DO sekaligus (ZQM002 &amp; ZQM003)</td>
+  <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Progress indicator tampil di status bar, 0 dump ST22</td>
+</tr>
+<tr>
+  <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">3</td>
+  <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Smart Form kop hal. 1 &amp; header dinamis Width (ZQMF_COA / ZQMF_COA_EXPORT)</td>
+  <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">60 MIC &amp; DO multi-width (19 size)</td>
+  <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Margin atas hal. 1 = 4,59 cm (hal. 2 1,64 cm), Width panjang turun baris rapi tanpa menumpuk/terpotong; pemanggil lama tanpa HDR_TEXT tetap normal</td>
+</tr>
+<tr>
+  <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">4</td>
+  <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZQM001A (ZMAP_COA_MIC)</td>
+  <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">5 skenario GUI (SRKPNI Umum &amp; Customer 1141100026)</td>
+  <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">5/5 PASS, pesan 3-key &amp; cek SY-SUBRC bekerja normal, 0 dump ST22</td>
+</tr>
+<tr>
+  <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">5</td>
+  <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZQM004 (ZQMI_PENDING_BARRIER)</td>
+  <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Syntax check, generate, dan verifikasi logic NIK QA-Z04</td>
+  <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">SYNTAX_RC 0, GENERATE_RC 0, konsisten dengan ZQM002</td>
+</tr>
+</table>
+
+<p><b>Pengecekan teknis di DEV (client 130) &amp; catatan urutan import:</b></p>
+<ul>
+  <li>Seluruh 10 objek aktif di DEV (TRD 130), syntax check OK, 0 objek COA/Barrier inaktif di DWINACTIV, dan seluruhnya terkunci di task <b>TRDK924984</b> (LOCKFLAG = X).</li>
+  <li><b>Wajib satu transport:</b> ZQMF_COA &amp; ZQMF_COA_EXPORT wajib diimport bersama ZQMI_COA_F01 karena penambahan parameter HDR_TEXT.</li>
+  <li>Urutan import ke QA/PRD: setelah <b>TRDK924981</b> (dan CR COA sebelumnya yang sudah ada di QA/PRD: TRDK924969, TRDK924975, TRDK924977).</li>
+  <li>Setelah masuk QA, saya akan uji verifikasi ZQM002 (cetak kertas berkop + DO multi-width + Batch List Excel Windows), ZQM003, ZQM001A, dan ZQM004, lalu lanjut uji ulang SAT di PRD untuk DO <b>0085462027</b> &amp; <b>0085462028</b>.</li>
+</ul>
+
+<p>Best Regards,<br>J. Budi</p>
+</div>

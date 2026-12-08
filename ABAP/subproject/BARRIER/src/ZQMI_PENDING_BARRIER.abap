@@ -1982,7 +1982,16 @@ ENDFORM.                    "GENERATE_COLUMN_NAME
 FORM CONFIRMATION.
   CLEAR: V_ERR, V_SIGN, V_NIK, V_ANSWER, V_DATE, V_POSISI.
   DATA : V_PREV_TIMES TYPE I, V_NEXT_TIMES TYPE I,  V_STATUS TYPE C LENGTH 10, V_APRV_STATUS TYPE C LENGTH 10, V_MAX_CYCLE TYPE I.
-  DATA: LS_ZMAP_WORKCENTER TYPE ZMAP_TYPE.
+  DATA: LT_WERKS_NIK TYPE TABLE OF QALS-WERK,
+        LV_WERKS_NIK TYPE QALS-WERK,
+        LT_PERS1     TYPE TABLE OF OBJECT_PERSON_ASSIGNMENT,
+        LS_PERS      TYPE OBJECT_PERSON_ASSIGNMENT,
+        LT_SVAL      TYPE TABLE OF SVAL,
+        LS_SVAL      TYPE SVAL,
+        LV_RC        TYPE C,
+        LV_PERNR     TYPE PERSNO,
+        LV_COL       TYPE I,
+        LV_ROW       TYPE I.
   LOOP AT ITAB.
     ITAB-ZSTAT = GREY.
     ITAB-ERR  = ''.
@@ -2222,54 +2231,100 @@ FORM CONFIRMATION.
         IMPORTING
           ANSWER                = V_ANSWER.
       IF V_ANSWER = 1.
-        SELECT SINGLE * INTO LS_ZMAP_WORKCENTER FROM ZMAP_TYPE
-               WHERE PROG = SY-REPID AND TYPE = 'BARRIER' AND OPT = 'WORKCENTER'.
-        IF SY-SUBRC EQ 0.
-          CALL FUNCTION 'CR_PERSONS_OF_WORKCENTER'
-            EXPORTING
-              ARBPL       = LS_ZMAP_WORKCENTER-VALUE
-              WERKS       = LS_ZMAP_WORKCENTER-TEXT1
-              DATE        = SY-DATUM
-            TABLES
-              OUT_PERSONS = PERSONNEL.
-        ELSE.
-          CALL FUNCTION 'CR_PERSONS_OF_WORKCENTER'
-            EXPORTING
-              ARBPL       = 'QA-Z04'
-              WERKS       = 'TTE'
-              DATE        = SY-DATUM
-            TABLES
-              OUT_PERSONS = PERSONNEL.
-        ENDIF.
-        IF V_SIGN[] IS INITIAL.
-          V_SIGN-TABNAME    = 'PA0001'.
-          V_SIGN-FIELDNAME  = 'PERNR'.
-          V_SIGN-VALUE      = ''.
-          APPEND V_SIGN.
-        ENDIF.
-        CALL FUNCTION 'POPUP_GET_VALUES'
-          EXPORTING
-            POPUP_TITLE    = 'Enter Employee Number'
-            START_COLUMN   = '5'
-            START_ROW      = '05'
-            NO_VALUE_CHECK = ' '
-          TABLES
-            FIELDS         = V_SIGN.
-        V_NIK = V_SIGN-VALUE.
-        IF SY-UCOMM NE 'CANC'.
-          IF V_NIK EQ 0 OR V_NIK IS INITIAL.
-            MESSAGE 'Employee number must be filled' TYPE 'S' DISPLAY LIKE 'E'.
-            V_ERR = 'X'.
-          ELSE.
-            READ TABLE PERSONNEL WITH KEY PERNR = V_NIK.
-            IF SY-SUBRC NE 0.
-              MESSAGE 'Employee number not assigned to this transaction' TYPE 'S' DISPLAY LIKE 'E'.
-              V_ERR = 'X'.
-            ENDIF.
+        " 08/12/2026: Samakan logic cek NIK dengan ZQM002 (multi-plant dari item terpilih, resource QA-Z04)
+        REFRESH: LT_WERKS_NIK, PERSONNEL.
+        LOOP AT ITAB WHERE BOX = 'X' AND ERR = ''.
+          LV_WERKS_NIK = ITAB-WERKS.
+          IF LV_WERKS_NIK IS INITIAL.
+            LV_WERKS_NIK = ITAB-WERK.
           ENDIF.
-        ELSE.
-          V_ERR = 'X'.
+          IF LV_WERKS_NIK IS INITIAL AND ITAB-PRUEFLOS IS NOT INITIAL.
+            SELECT SINGLE WERK INTO LV_WERKS_NIK FROM QALS
+              WHERE PRUEFLOS = ITAB-PRUEFLOS.
+          ENDIF.
+          IF LV_WERKS_NIK IS NOT INITIAL.
+            APPEND LV_WERKS_NIK TO LT_WERKS_NIK.
+          ENDIF.
+        ENDLOOP.
+        SORT LT_WERKS_NIK.
+        DELETE ADJACENT DUPLICATES FROM LT_WERKS_NIK.
+
+        LOOP AT LT_WERKS_NIK INTO LV_WERKS_NIK.
+          REFRESH LT_PERS1.
+          CALL FUNCTION 'CR_PERSONS_OF_WORKCENTER'
+            EXPORTING
+              ARBPL                       = 'QA-Z04'
+              WERKS                       = LV_WERKS_NIK
+              DATE                        = SY-DATUM
+            TABLES
+              OUT_PERSONS                 = LT_PERS1
+            EXCEPTIONS
+              INVALID_HR_PLANNING_VARIANT = 1
+              INVALID_OBJECT              = 2
+              OTHER_ERROR                 = 3
+              OTHERS                      = 4.
+          IF SY-SUBRC = 0.
+            APPEND LINES OF LT_PERS1 TO PERSONNEL.
+          ENDIF.
+        ENDLOOP.
+        SORT PERSONNEL BY PERNR.
+
+        REFRESH LT_SVAL.
+        CLEAR LS_SVAL.
+        LS_SVAL-TABNAME   = 'PA0001'.
+        LS_SVAL-FIELDNAME = 'PERNR'.
+        LS_SVAL-FIELDTEXT = 'NIK'.
+        APPEND LS_SVAL TO LT_SVAL.
+
+        LV_COL = ( SY-SCOLS - 36 ) / 2.
+        IF LV_COL < 1.
+          LV_COL = 1.
         ENDIF.
+        LV_ROW = ( SY-SROWS - 6 ) / 2.
+        IF LV_ROW < 1.
+          LV_ROW = 1.
+        ENDIF.
+
+        DO.
+          CALL FUNCTION 'POPUP_GET_VALUES'
+            EXPORTING
+              NO_VALUE_CHECK  = 'X'
+              POPUP_TITLE     = 'Enter Employee Number (NIK)'
+              START_COLUMN    = LV_COL
+              START_ROW       = LV_ROW
+            IMPORTING
+              RETURNCODE      = LV_RC
+            TABLES
+              FIELDS          = LT_SVAL
+            EXCEPTIONS
+              ERROR_IN_FIELDS = 1
+              OTHERS          = 2.
+          IF SY-SUBRC <> 0 OR LV_RC = 'A'.
+            V_ERR = 'X'.
+            EXIT.
+          ENDIF.
+
+          READ TABLE LT_SVAL INTO LS_SVAL INDEX 1.
+          CLEAR LV_PERNR.
+          IF LS_SVAL-VALUE CO ' 0123456789'.
+            LV_PERNR = LS_SVAL-VALUE.
+          ENDIF.
+          IF LV_PERNR IS INITIAL.
+            MESSAGE 'NIK wajib diisi.' TYPE 'I' DISPLAY LIKE 'E'.
+            CONTINUE.
+          ENDIF.
+
+          READ TABLE PERSONNEL INTO LS_PERS WITH KEY PERNR = LV_PERNR
+            BINARY SEARCH.
+          IF SY-SUBRC <> 0.
+            MESSAGE 'NIK tidak terdaftar di resource QA-Z04.'
+              TYPE 'I' DISPLAY LIKE 'E'.
+            CONTINUE.
+          ENDIF.
+
+          V_NIK = LV_PERNR.
+          EXIT.
+        ENDDO.
       ELSE.
         V_ERR = 'X'.
       ENDIF.

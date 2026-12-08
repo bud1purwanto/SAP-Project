@@ -246,7 +246,7 @@ FORM GET_DATA.
     GV_IND_TOT = 6.
   ENDIF.
   LV_IND_PRC = GV_IND_OFF + 1.
-  PERFORM SET_INDICATOR USING 1 1 LV_IND_PRC GV_IND_TOT 'Getting Delivery & Batch Data...'.
+  PERFORM SET_INDICATOR USING 1 1 LV_IND_PRC GV_IND_TOT 'Getting Delivery and Batch Data...'.
   DATA : TEXT1 TYPE C LENGTH 25,
          TEXT2 TYPE C LENGTH 30,
          INSPOPER TYPE BAPI2045L2-INSPOPER,
@@ -437,13 +437,13 @@ FORM GET_DATA.
   " Alias COA: tentukan jalur per roll (ALIAS / as-is / fallback)
   REFRESH GT_TTAMIC.
   LV_IND_PRC = GV_IND_OFF + 2.
-  PERFORM SET_INDICATOR USING 1 1 LV_IND_PRC GV_IND_TOT 'Resolving Alias & Mapping COA...'.
+  PERFORM SET_INDICATOR USING 1 1 LV_IND_PRC GV_IND_TOT 'Resolving Alias and Mapping COA...'.
   PERFORM ALIAS_RESOLVE.
   LV_IND_PRC = GV_IND_OFF + 3.
   DESCRIBE TABLE IT_DATA LINES LV_IND_TOT.
   LOOP AT IT_DATA.
     LV_IND_IDX = SY-TABIX.
-    PERFORM SET_INDICATOR USING LV_IND_IDX LV_IND_TOT LV_IND_PRC GV_IND_TOT 'Tracing Inspection Lot & MIC...'.
+    PERFORM SET_INDICATOR USING LV_IND_IDX LV_IND_TOT LV_IND_PRC GV_IND_TOT 'Tracing Inspection Lot and MIC...'.
     CLEAR: IT_DATA-NOMSR, IT_DATA-ZZTYPE, IT_DATA-ZZWIDTH,
            IT_DATA-ZZLENGTH.
     DATA: L_SUBRC TYPE SY-SUBRC.
@@ -981,7 +981,7 @@ FORM GET_DATA.
   DESCRIBE TABLE IT_DATA LINES LV_IND_TOT.
   LOOP AT IT_DATA.
     LV_IND_IDX = SY-TABIX.
-    PERFORM SET_INDICATOR USING LV_IND_IDX LV_IND_TOT LV_IND_PRC GV_IND_TOT 'Applying Limits, Logs & Sorting...'.
+    PERFORM SET_INDICATOR USING LV_IND_IDX LV_IND_TOT LV_IND_PRC GV_IND_TOT 'Applying Limits, Logs and Sorting...'.
     IF IT_DATA-CMICMIT IS INITIAL OR IT_DATA-CMICMIT EQ '-' OR IT_DATA-CMICMIT EQ ' '.
       IT_DATA-CMICMIT = '0'.
     ENDIF.
@@ -1781,10 +1781,13 @@ FORM DOWNLOAD_BATCH_LIST_XLSX.
       PERFORM FILL_EXP_HDR_VALUES
         USING LV_VBELN_PAD LV_EXP_QTY LV_EXP_PROD
         CHANGING LV_EXP_KUNNR.
+      PERFORM GET_BL_WIDTH CHANGING GV_BL_WIDTH.
       PERFORM GET_EXP_HDR_LINES CHANGING LT_HDR.
     ELSE.
+      PERFORM GET_BL_WIDTH CHANGING GV_BL_WIDTH.
       PERFORM GET_DOM_HDR_LINES CHANGING LT_HDR.
     ENDIF.
+    CLEAR GV_BL_WIDTH.
   ENDIF.
 
   IF LV_ACTION <> '1'.
@@ -2080,6 +2083,10 @@ FORM DOWNLOAD_BATCH_LIST_XLSX.
           SEPARATED BY SPACE.
         SET PROPERTY OF LO_HDR_RANGE 'Value' = LV_VALUE.
         SET PROPERTY OF LO_HDR_RANGE 'HorizontalAlignment' = -4131.
+* 08/12/2026: nilai panjang (mis. Width) turun baris di sel gabungan;
+* Excel tidak AutoFit sel gabungan, tinggi baris dihitung sendiri.
+        PERFORM BL_HDR_WRAP USING LO_SHEET LV_HROW LV_K1 LV_COL_COUNT
+                                  LV_VALUE LO_HDR_RANGE LO_RNG.
       ELSE.
         CALL METHOD OF LO_SHEET 'Cells' = LO_CELL
           EXPORTING #1 = LV_HROW #2 = 1.
@@ -2087,6 +2094,8 @@ FORM DOWNLOAD_BATCH_LIST_XLSX.
         CONCATENATE LS_HDR-LABEL ':' LS_HDR-VALUE INTO LV_VALUE
           SEPARATED BY SPACE.
         SET PROPERTY OF LO_CELL 'Value' = LV_VALUE.
+        PERFORM BL_HDR_WRAP USING LO_SHEET LV_HROW 1 1
+                                  LV_VALUE LO_CELL LO_CELL.
       ENDIF.
     ENDLOOP.
   ENDIF.
@@ -2264,7 +2273,9 @@ FORM F_PRINT .
         LV_H5         TYPE CHAR30,
         LV_HEADER_PRODUCT TYPE CHAR80,
         LV_BATCH_PRODUCT TYPE CHAR80,
-        LV_PRT_PERNR  TYPE PERSNO.
+        LV_PRT_PERNR  TYPE PERSNO,
+        LV_HDR_TEXT   TYPE STRING,
+        LV_WIDTH40    TYPE CHAR40.
 
   PERFORM GET_COMPANY_NAME.
 
@@ -2398,6 +2409,17 @@ FORM F_PRINT .
   CONDENSE PRODUCT.
   CONDENSE QUANTITY.
   CONDENSE WIDTH.
+  " 08/12/2026: header lengkap (label TAB nilai, per baris) untuk tabel
+  " header Smart Form; parameter lama tetap diisi (CHAR40/CHAR80).
+  LV_WIDTH40 = WIDTH.
+  IF LV_LFART = 'ZELF'.
+    PERFORM BUILD_EXP_HDR_TEXT
+      USING LV_H1 LV_EXP_CUST LV_H2 LV_EXP_PO LV_H3 LV_EXP_PI
+            LV_H4 LV_EXP_PROD LV_H5 LV_EXP_QTY LV_EXP_EXTRA
+      CHANGING LV_HDR_TEXT.
+  ELSE.
+    PERFORM BUILD_DOM_HDR_TEXT USING QUANTITY CHANGING LV_HDR_TEXT.
+  ENDIF.
 
   CALL FUNCTION 'SSF_OPEN'
     EXPORTING
@@ -2435,6 +2457,7 @@ FORM F_PRINT .
         QUANTITY            = LV_EXP_PROD
         WIDTH               = LV_EXP_QTY
         COMPANYTXT          = COMPANYTXT
+        HDR_TEXT            = LV_HDR_TEXT
         H_LABEL1            = LV_H1
         H_LABEL2            = LV_H2
         H_LABEL3            = LV_H3
@@ -2480,8 +2503,9 @@ FORM F_PRINT .
         DELIVERY            = VBELN
         PRODUCT             = PRODUCT
         QUANTITY            = QUANTITY
-        WIDTH               = WIDTH
+        WIDTH               = LV_WIDTH40
         COMPANYTXT          = COMPANYTXT
+        HDR_TEXT            = LV_HDR_TEXT
       TABLES
         IT_QAMV             = IT_QAMV
       EXCEPTIONS
@@ -2710,7 +2734,7 @@ FORM PREPARE_EXPORT_HEADER
   DATA: LV_EXP_KUNNR TYPE LIKP-KUNAG,
         LS_FLD       TYPE TY_EXP_FLD,
         LV_FLAG      TYPE CHAR1,
-        LV_VALUE     TYPE CHAR80.
+        LV_VALUE     TYPE CHAR255.
 
   CLEAR: P_CANCEL, P_CUST, P_PO, P_PI, P_PROD, P_QTY,
          P_EXTRA, P_L1, P_L2, P_L3, P_L4, P_L5.
@@ -2876,7 +2900,7 @@ ENDFORM.                    "INIT_EXP_FLD
 *----------------------------------------------------------------------*
 FORM GET_EXP_FLAG_VALUE USING PV_SUFFIX TYPE CHAR4
                         CHANGING PV_FLAG TYPE CHAR1
-                                 PV_VALUE TYPE CHAR80.
+                                 PV_VALUE TYPE CHAR255.
   DATA LV_NAME TYPE CHAR30.
   FIELD-SYMBOLS <A> TYPE ANY.
   CLEAR: PV_FLAG, PV_VALUE.
@@ -2890,7 +2914,49 @@ FORM GET_EXP_FLAG_VALUE USING PV_SUFFIX TYPE CHAR4
   IF SY-SUBRC = 0.
     PV_VALUE = <A>.
   ENDIF.
+* 08/12/2026: header Batch List = semua lebar roll di list, selama
+* isian Width popup masih nilai bawaan: kosong, atau semua lebar di
+* isian ada di roll DO (mis. sisa 840 dari produk lain). Isian manual
+* berisi nilai di luar lebar roll tetap dipakai.
+  IF PV_SUFFIX = 'WID' AND GV_BL_WIDTH IS NOT INITIAL.
+    PERFORM IS_BL_WIDTH_DEFAULT USING PV_VALUE CHANGING LV_NAME.
+    IF LV_NAME = 'X'.
+      PV_VALUE = GV_BL_WIDTH.
+    ENDIF.
+  ENDIF.
 ENDFORM.                    "GET_EXP_FLAG_VALUE
+
+*&---------------------------------------------------------------------*
+*&      Form  IS_BL_WIDTH_DEFAULT
+*&---------------------------------------------------------------------*
+*       'X' bila isian Width kosong atau setiap lebarnya (pemisah ';')
+*       termasuk lebar roll Batch List (GV_BL_WIDTH).
+*----------------------------------------------------------------------*
+FORM IS_BL_WIDTH_DEFAULT USING PV_VALUE TYPE CHAR255
+                         CHANGING PV_DEF TYPE CHAR30.
+  DATA: LT_ALL TYPE STANDARD TABLE OF CHAR255,
+        LT_VAL TYPE STANDARD TABLE OF CHAR255,
+        LV_TOK TYPE CHAR255.
+
+  PV_DEF = 'X'.
+  CHECK PV_VALUE IS NOT INITIAL.
+  SPLIT GV_BL_WIDTH AT ';' INTO TABLE LT_ALL.
+  LOOP AT LT_ALL INTO LV_TOK.
+    CONDENSE LV_TOK.
+    MODIFY LT_ALL FROM LV_TOK.
+  ENDLOOP.
+  SPLIT PV_VALUE AT ';' INTO TABLE LT_VAL.
+  LOOP AT LT_VAL INTO LV_TOK.
+    CONDENSE LV_TOK.
+    CHECK LV_TOK IS NOT INITIAL.
+    READ TABLE LT_ALL WITH KEY TABLE_LINE = LV_TOK
+      TRANSPORTING NO FIELDS.
+    IF SY-SUBRC <> 0.
+      CLEAR PV_DEF.
+      EXIT.
+    ENDIF.
+  ENDLOOP.
+ENDFORM.                    "IS_BL_WIDTH_DEFAULT
 
 *&---------------------------------------------------------------------*
 *&      Form  GET_EXP_MAIN
@@ -2902,7 +2968,7 @@ FORM GET_EXP_MAIN USING PV_SUFFIX TYPE CHAR4
                            PV_VALUE TYPE CHAR80.
   DATA: LS_F    TYPE TY_EXP_FLD,
         LV_FLAG TYPE CHAR1,
-        LV_VAL  TYPE CHAR80.
+        LV_VAL  TYPE CHAR255.
   CLEAR: PV_LABEL, PV_VALUE.
   PERFORM GET_EXP_FLAG_VALUE USING PV_SUFFIX CHANGING LV_FLAG LV_VAL.
   CHECK LV_FLAG = 'X'.
@@ -3107,7 +3173,7 @@ ENDFORM.                    "FILL_EXP_HDR_VALUES
 FORM GET_EXP_HDR_LINES CHANGING PT_LINES TYPE TT_EXP_HDR_LINE.
   DATA: LS_FLD   TYPE TY_EXP_FLD,
         LV_FLAG  TYPE CHAR1,
-        LV_VALUE TYPE CHAR80.
+        LV_VALUE TYPE CHAR255.
   CLEAR PT_LINES.
   LOOP AT GT_EXP_FLD INTO LS_FLD.
     PERFORM GET_EXP_FLAG_VALUE USING LS_FLD-SUFFIX
@@ -3148,13 +3214,16 @@ ENDFORM.                    "ADD_EXP_HDR_LINE
 *----------------------------------------------------------------------*
 FORM GET_DOM_HDR_LINES CHANGING PT_LINES TYPE TT_EXP_HDR_LINE.
   DATA: LV_QTY   TYPE CHAR30,
-        LV_WIDTH TYPE CHAR80.
+        LV_WIDTH TYPE CHAR255.
 
   CLEAR PT_LINES.
   WRITE NTGEW TO LV_QTY DECIMALS 2.
   CONDENSE LV_QTY.
   CONCATENATE LV_QTY 'kg' INTO LV_QTY SEPARATED BY SPACE.
   LV_WIDTH = WIDTH.
+  IF GV_BL_WIDTH IS NOT INITIAL.
+    LV_WIDTH = GV_BL_WIDTH.
+  ENDIF.
   CONDENSE LV_WIDTH.
   IF LV_WIDTH IS NOT INITIAL.
     CONCATENATE LV_WIDTH 'mm' INTO LV_WIDTH SEPARATED BY SPACE.
@@ -4889,7 +4958,16 @@ FORM GET_COA_COL_VALUE USING P_FIELD_NAME TYPE ANY
       P_RAW_VAL = ''.
 
     WHEN 'EXPIRED_DATE'.
-      " 03/12/2026 (Tim QA): tampil nilai ZZEXPIREDLIVE, mis. 365 Days
+      READ TABLE GT_DATE_CACHE INTO GS_DATE_CACHE
+        WITH KEY CHARG = P_BATCH-CHARG BINARY SEARCH.
+      IF SY-SUBRC = 0.
+        P_RAW_VAL = GS_DATE_CACHE-EXP_DATE.
+      ELSE.
+        P_RAW_VAL = ''.
+      ENDIF.
+
+    WHEN 'EXPIRED_DAYS'.
+      " ZZEXPIREDLIVE dalam hari, mis. 180 Days / 365 Days
       DATA LV_LIVE_COL TYPE CHAR20.
       CLEAR LV_LIVE_COL.
       READ TABLE GT_DATE_CACHE INTO GS_DATE_CACHE
@@ -7223,3 +7301,287 @@ FORM CACHED_SR_BY_JR TABLES PT_SR STRUCTURE ZQM_GET_BATCH_SR
   ENDIF.
   APPEND LINES OF <LS_C>-SR TO PT_SR.
 ENDFORM.                    "CACHED_SR_BY_JR
+
+*&---------------------------------------------------------------------*
+*&      Form  GET_DO_WIDTH
+*&---------------------------------------------------------------------*
+*       08/12/2026 (DO 85462141): Width header = semua ZZWIDTH unik
+*       dari roll DO untuk material COA yang dicetak (baris dicentang),
+*       urut angka. Teks ikut format karakteristik batch (ATWTB),
+*       VB_BATCH_GET_DETAIL hanya 1x per nilai lebar yang berbeda.
+*----------------------------------------------------------------------*
+*      -->PV_VBELN  Nomor DO
+*----------------------------------------------------------------------*
+FORM GET_DO_WIDTH USING PV_VBELN.
+  TYPES: BEGIN OF LTY_WID,
+           ATFLV TYPE AUSP-ATFLV,
+           MATNR TYPE MARA-MATNR,
+           CHARG TYPE MCH1-CHARG,
+           WERKS TYPE LIPS-WERKS,
+         END OF LTY_WID.
+  DATA: LT_WID   TYPE STANDARD TABLE OF LTY_WID,
+        LS_WID   TYPE LTY_WID,
+        LT_ROLL  LIKE TABLE OF IT_DATA,
+        LS_ROLL  LIKE IT_DATA,
+        LT_CMAT  TYPE STANDARD TABLE OF MARA-MATNR,
+        LV_CMAT  TYPE MARA-MATNR,
+        LV_VBELN TYPE LIPS-VBELN,
+        LV_TOT   TYPE I,
+        LV_IDX   TYPE I,
+        LT_CHAR  TYPE STANDARD TABLE OF CLBATCH,
+        LS_CHAR  TYPE CLBATCH.
+
+  REFRESH IT_WIDTH.
+  CLEAR IT_WIDTH.
+  LV_VBELN = PV_VBELN.
+* VBELN dari layar 0200 (Batch List) tanpa nol depan: samakan format
+  CALL FUNCTION 'CONVERSION_EXIT_ALPHA_INPUT'
+    EXPORTING
+      INPUT  = LV_VBELN
+    IMPORTING
+      OUTPUT = LV_VBELN.
+* Material COA dari baris yang dicentang (as-is: COA_MAT = MATNR)
+  LOOP AT IT_DATA WHERE CHK = 'X'.
+    LV_CMAT = IT_DATA-COA_MAT.
+    IF LV_CMAT IS INITIAL.
+      LV_CMAT = IT_DATA-MATNR.
+    ENDIF.
+    COLLECT LV_CMAT INTO LT_CMAT.
+  ENDLOOP.
+  IF IT_LOT[] IS NOT INITIAL.
+    LT_ROLL[] = IT_LOT[].
+  ELSE.
+    LT_ROLL[] = IT_DATA[].
+  ENDIF.
+  LOOP AT LT_ROLL INTO LS_ROLL.
+    IF LS_ROLL-VBELN <> LV_VBELN OR LS_ROLL-ZZWIDTH <= 0.
+      CONTINUE.
+    ENDIF.
+    LV_CMAT = LS_ROLL-COA_MAT.
+    IF LV_CMAT IS INITIAL.
+      LV_CMAT = LS_ROLL-MATNR.
+    ENDIF.
+    READ TABLE LT_CMAT WITH KEY TABLE_LINE = LV_CMAT
+      TRANSPORTING NO FIELDS.
+    IF SY-SUBRC <> 0 AND GV_WID_ALLMAT IS INITIAL.
+      CONTINUE.
+    ENDIF.
+    LS_WID-ATFLV = LS_ROLL-ZZWIDTH.
+    LS_WID-MATNR = LS_ROLL-MATNR.
+    LS_WID-CHARG = LS_ROLL-CHARG.
+    LS_WID-WERKS = LS_ROLL-WERKS.
+    APPEND LS_WID TO LT_WID.
+  ENDLOOP.
+  SORT LT_WID BY ATFLV MATNR CHARG.
+  DELETE ADJACENT DUPLICATES FROM LT_WID COMPARING ATFLV.
+
+  DESCRIBE TABLE LT_WID LINES LV_TOT.
+  LOOP AT LT_WID INTO LS_WID.
+    LV_IDX = SY-TABIX.
+    PERFORM SET_INDICATOR USING LV_IDX LV_TOT 2 3
+      'Reading Batch Width...'.
+    CLEAR IT_WIDTH.
+    REFRESH LT_CHAR.
+    CALL FUNCTION 'VB_INIT'
+      EXPORTING
+        INIT_RESET = 'X'.
+    CALL FUNCTION 'VB_BATCH_GET_DETAIL'
+      EXPORTING
+        MATNR              = LS_WID-MATNR
+        CHARG              = LS_WID-CHARG
+        WERKS              = LS_WID-WERKS
+        GET_CLASSIFICATION = 'X'
+      TABLES
+        CHAR_OF_BATCH      = LT_CHAR
+      EXCEPTIONS
+        OTHERS             = 9.
+    IF SY-SUBRC = 0.
+      READ TABLE LT_CHAR INTO LS_CHAR WITH KEY ATNAM = 'ZZWIDTH'.
+      IF SY-SUBRC = 0.
+        IT_WIDTH-WIDTH = LS_CHAR-ATWTB.
+      ENDIF.
+    ENDIF.
+    IF IT_WIDTH-WIDTH IS INITIAL.
+      WRITE LS_WID-ATFLV TO IT_WIDTH-WIDTH NO-GROUPING DECIMALS 0.
+    ENDIF.
+    CONDENSE IT_WIDTH-WIDTH.
+    IT_WIDTH-CLENG = STRLEN( IT_WIDTH-WIDTH ) + 1.
+    APPEND IT_WIDTH.
+  ENDLOOP.
+ENDFORM.                    "GET_DO_WIDTH
+
+*&---------------------------------------------------------------------*
+*&      Form  GET_BL_WIDTH
+*&---------------------------------------------------------------------*
+*       08/12/2026: Width header Batch List = semua ZZWIDTH unik dari
+*       roll DO (semua material di list, tidak hanya yang dicentang).
+*       IT_WIDTH dikembalikan seperti semula.
+*----------------------------------------------------------------------*
+FORM GET_BL_WIDTH CHANGING PV_WIDTH TYPE CHAR255.
+  DATA: LT_SAVE LIKE TABLE OF IT_WIDTH,
+        LV_LEN  TYPE I.
+
+  CLEAR PV_WIDTH.
+  LT_SAVE[] = IT_WIDTH[].
+  GV_WID_ALLMAT = 'X'.
+  PERFORM GET_DO_WIDTH USING VBELN.
+  CLEAR GV_WID_ALLMAT.
+  LOOP AT IT_WIDTH.
+    LV_LEN = LV_LEN + IT_WIDTH-CLENG + 1.
+    IF LV_LEN > 255.
+      EXIT.
+    ENDIF.
+    IF PV_WIDTH IS INITIAL.
+      PV_WIDTH = IT_WIDTH-WIDTH.
+    ELSE.
+      CONCATENATE PV_WIDTH ';' INTO PV_WIDTH.
+      CONCATENATE PV_WIDTH IT_WIDTH-WIDTH INTO PV_WIDTH
+        SEPARATED BY SPACE.
+    ENDIF.
+  ENDLOOP.
+  IT_WIDTH[] = LT_SAVE[].
+  CLEAR IT_WIDTH.
+ENDFORM.                    "GET_BL_WIDTH
+
+*&---------------------------------------------------------------------*
+*&      Form  ADD_HDR_TEXT
+*&---------------------------------------------------------------------*
+*       Tambah 1 baris "label TAB nilai" ke teks header Smart Form
+*----------------------------------------------------------------------*
+FORM ADD_HDR_TEXT USING PV_LABEL PV_VALUE
+                  CHANGING PV_TEXT TYPE STRING.
+  DATA: LV_LBL  TYPE STRING,
+        LV_VAL  TYPE STRING,
+        LV_LINE TYPE STRING.
+  LV_LBL = PV_LABEL.
+  LV_VAL = PV_VALUE.
+  CONDENSE: LV_LBL, LV_VAL.
+  CONCATENATE LV_LBL LV_VAL INTO LV_LINE
+    SEPARATED BY CL_ABAP_CHAR_UTILITIES=>HORIZONTAL_TAB.
+  IF PV_TEXT IS INITIAL.
+    PV_TEXT = LV_LINE.
+  ELSE.
+    CONCATENATE PV_TEXT CL_ABAP_CHAR_UTILITIES=>NEWLINE LV_LINE
+      INTO PV_TEXT.
+  ENDIF.
+ENDFORM.                    "ADD_HDR_TEXT
+
+*&---------------------------------------------------------------------*
+*&      Form  BUILD_DOM_HDR_TEXT
+*&---------------------------------------------------------------------*
+*       Header ZQMF_COA (domestik): isi sama dengan template lama
+*----------------------------------------------------------------------*
+FORM BUILD_DOM_HDR_TEXT USING PV_QTY TYPE CHAR12
+                        CHANGING PV_TEXT TYPE STRING.
+  DATA: LV_DO  TYPE CHAR20,
+        LV_QTY TYPE CHAR30,
+        LV_WID TYPE CHAR255.
+  CLEAR PV_TEXT.
+  WRITE VBELN TO LV_DO.
+  CONCATENATE PV_QTY 'kg' INTO LV_QTY SEPARATED BY SPACE.
+  CONCATENATE WIDTH 'mm' INTO LV_WID SEPARATED BY SPACE.
+  PERFORM ADD_HDR_TEXT USING 'Customer' NAME1 CHANGING PV_TEXT.
+  PERFORM ADD_HDR_TEXT USING 'Delivery Number' LV_DO
+    CHANGING PV_TEXT.
+  PERFORM ADD_HDR_TEXT USING 'Product' PRODUCT CHANGING PV_TEXT.
+  PERFORM ADD_HDR_TEXT USING 'Quantity' LV_QTY CHANGING PV_TEXT.
+  PERFORM ADD_HDR_TEXT USING 'Width' LV_WID CHANGING PV_TEXT.
+ENDFORM.                    "BUILD_DOM_HDR_TEXT
+
+*&---------------------------------------------------------------------*
+*&      Form  BUILD_EXP_HDR_TEXT
+*&---------------------------------------------------------------------*
+*       Header ZQMF_COA_EXPORT: 5 slot utama (label terisi) lalu field
+*       tambahan (PREPARE_EXPORT_HEADER, label TAB nilai per baris)
+*----------------------------------------------------------------------*
+FORM BUILD_EXP_HDR_TEXT USING PV_L1 PV_V1 PV_L2 PV_V2 PV_L3 PV_V3
+                              PV_L4 PV_V4 PV_L5 PV_V5
+                              PV_EXTRA TYPE STRING
+                        CHANGING PV_TEXT TYPE STRING.
+  CLEAR PV_TEXT.
+  IF PV_L1 IS NOT INITIAL.
+    PERFORM ADD_HDR_TEXT USING PV_L1 PV_V1 CHANGING PV_TEXT.
+  ENDIF.
+  IF PV_L2 IS NOT INITIAL.
+    PERFORM ADD_HDR_TEXT USING PV_L2 PV_V2 CHANGING PV_TEXT.
+  ENDIF.
+  IF PV_L3 IS NOT INITIAL.
+    PERFORM ADD_HDR_TEXT USING PV_L3 PV_V3 CHANGING PV_TEXT.
+  ENDIF.
+  IF PV_L4 IS NOT INITIAL.
+    PERFORM ADD_HDR_TEXT USING PV_L4 PV_V4 CHANGING PV_TEXT.
+  ENDIF.
+  IF PV_L5 IS NOT INITIAL.
+    PERFORM ADD_HDR_TEXT USING PV_L5 PV_V5 CHANGING PV_TEXT.
+  ENDIF.
+  IF PV_EXTRA IS NOT INITIAL.
+    IF PV_TEXT IS INITIAL.
+      PV_TEXT = PV_EXTRA.
+    ELSE.
+      CONCATENATE PV_TEXT CL_ABAP_CHAR_UTILITIES=>NEWLINE PV_EXTRA
+        INTO PV_TEXT.
+    ENDIF.
+  ENDIF.
+ENDFORM.                    "BUILD_EXP_HDR_TEXT
+
+*&---------------------------------------------------------------------*
+*&      Form  BL_HDR_WRAP
+*&---------------------------------------------------------------------*
+*       Header Batch List: bila nilai lebih panjang dari lebar kolom
+*       gabungan, teks turun baris dan tinggi baris dinaikkan
+*       (sel gabungan tidak ikut AutoFit), agar tidak terpotong.
+*----------------------------------------------------------------------*
+*      -->PO_SHEET  Sheet
+*      -->PV_ROW    Baris header
+*      -->PV_C1     Kolom awal nilai
+*      -->PV_C2     Kolom akhir nilai
+*      -->PV_VALUE  Teks nilai
+*      -->PO_VAL    Range nilai
+*      -->PO_LBL    Range label
+*----------------------------------------------------------------------*
+FORM BL_HDR_WRAP USING PO_SHEET TYPE OLE2_OBJECT
+                       PV_ROW TYPE I
+                       PV_C1 TYPE I
+                       PV_C2 TYPE I
+                       PV_VALUE TYPE STRING
+                       PO_VAL TYPE OLE2_OBJECT
+                       PO_LBL TYPE OLE2_OBJECT.
+  DATA: LO_COL  TYPE OLE2_OBJECT,
+        LO_ROW  TYPE OLE2_OBJECT,
+        LV_C    TYPE I,
+        LV_W    TYPE F,
+        LV_SUMW TYPE F,
+        LV_LEN  TYPE I,
+        LV_LINES TYPE I,
+        LV_H    TYPE F.
+
+  LV_LEN = STRLEN( PV_VALUE ).
+  LV_C = PV_C1.
+  WHILE LV_C <= PV_C2.
+    CALL METHOD OF PO_SHEET 'Columns' = LO_COL
+      EXPORTING #1 = LV_C.
+    GET PROPERTY OF LO_COL 'ColumnWidth' = LV_W.
+    LV_SUMW = LV_SUMW + LV_W.
+    LV_C = LV_C + 1.
+  ENDWHILE.
+* Satuan ColumnWidth = lebar 1 angka; sisakan 10% untuk spasi/margin.
+  LV_SUMW = LV_SUMW * '0.9'.
+  IF LV_SUMW < 1 OR LV_LEN <= LV_SUMW.
+    RETURN.
+  ENDIF.
+  LV_LINES = CEIL( LV_LEN / LV_SUMW ).
+  SET PROPERTY OF PO_VAL 'WrapText' = -1.
+  SET PROPERTY OF PO_VAL 'VerticalAlignment' = -4160.
+  SET PROPERTY OF PO_LBL 'VerticalAlignment' = -4160.
+  CALL METHOD OF PO_SHEET 'Rows' = LO_ROW
+    EXPORTING #1 = PV_ROW.
+  GET PROPERTY OF LO_ROW 'RowHeight' = LV_H.
+  IF LV_H < 15.
+    LV_H = 15.
+  ENDIF.
+  LV_H = LV_H * LV_LINES.
+  IF LV_H > 409.
+    LV_H = 409.
+  ENDIF.
+  SET PROPERTY OF LO_ROW 'RowHeight' = LV_H.
+ENDFORM.                    "BL_HDR_WRAP

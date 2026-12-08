@@ -1,0 +1,31 @@
+// Read-only: DO dengan banyak material (batch ber-ZZWIDTH). Usage: node find_multimat_do.mjs <server> <min>
+import { serverManager } from 'file:///var/www/MCP/MCP%20SAP/sap-leader-mcp/src/server-manager.js';
+import { call_function } from 'file:///var/www/MCP/MCP%20SAP/sap-leader-mcp/src/tools/query-tools.js';
+const [server, min = '3'] = process.argv.slice(2);
+const P = [
+"REPORT ZTMP_FMM.",
+"TYPES: BEGIN OF TY, VBELN TYPE LIPS-VBELN, MATNR TYPE LIPS-MATNR,",
+"  ATFLV TYPE AUSP-ATFLV, END OF TY. DATA LV_W TYPE I.",
+"DATA: LT TYPE STANDARD TABLE OF TY, LS TYPE TY, LV_AT TYPE ATINN,",
+"      LV_N TYPE I, LV_V TYPE LIPS-VBELN.",
+"CALL FUNCTION 'CONVERSION_EXIT_ATINN_INPUT'",
+"  EXPORTING INPUT = 'ZZWIDTH' IMPORTING OUTPUT = LV_AT.",
+"SELECT L~VBELN L~MATNR A~ATFLV INTO TABLE LT",
+"  FROM LIPS AS L JOIN MCH1 AS M ON M~MATNR = L~MATNR",
+"   AND M~CHARG = L~CHARG",
+"  JOIN AUSP AS A ON A~OBJEK = M~CUOBJ_BM",
+"  WHERE L~VBELN LIKE '0085%' AND L~CHARG <> SPACE",
+"    AND A~ATINN = LV_AT AND A~KLART = '023'.",
+"SORT LT BY VBELN MATNR.",
+"DELETE ADJACENT DUPLICATES FROM LT COMPARING VBELN MATNR.",
+"LOOP AT LT INTO LS.",
+"  AT NEW VBELN. CLEAR LV_N. ENDAT.",
+"  LV_N = LV_N + 1.",
+"  AT END OF VBELN.",
+`    IF LV_N >= ${min}. WRITE: / LS-VBELN, LV_N. ENDIF.`,
+"  ENDAT.",
+"ENDLOOP."];
+await serverManager.loadConfig(); await serverManager.setActiveServer(server);
+const r = await call_function({ function_name: 'RFC_ABAP_INSTALL_AND_RUN', parameters: { PROGRAM: P.map(LINE => ({ LINE })) } });
+console.log((r.result?.WRITES || []).map(w => w.ZEILE).join('\n'), r.result?.ERRORMESSAGE || '');
+process.exit(0);

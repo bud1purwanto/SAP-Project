@@ -3,6 +3,19 @@
 ## Terakhir Dikerjakan
 | Atribut | Isi |
 |---|---|
+| Waktu | 2026-12-08 10:50 |
+| Pekerjaan | Hapus `SELECT SINGLE` `ZMAP_TYPE` (`BARRIER`/`WORKCENTER`) di `ZQM004` (`ZQMI_PENDING_BARRIER`, `FORM CONFIRMATION`) & hardcode `ARBPL = 'QA-Z04'` persis `ZQM002` (`ASK_PRT_NIK`) |
+| Status | Patched & pushed ke `sandbox-new` (`TRS` 130) via `Z_RFC_PROGRAM_UPDATE` (`EV_SUCCESS = 'X'`), `SYNTAX_RC 0`, `GENERATE_RC 0`, `DWINACTIV` 0 baris, readback `TRS = lokal` (4.498 baris, 0 diff). Belum ke `DEV`/`QA`/`PRD` |
+| Backup | `outputs/ZQMI_PENDING_BARRIER_sandbox_new_TRS_before_hardcode_qaz04_20261208.abap` |
+
+## Sebelumnya (8 Des, 10:21)
+| Atribut | Isi |
+|---|---|
+| Waktu | 2026-12-08 10:21 |
+
+## Sebelumnya (3 Des, 18:24)
+| Atribut | Isi |
+|---|---|
 | Waktu | 2026-12-03 18:24 |
 | Pekerjaan | Analisa QA (`TRQ 320`, batch `0003885929` & `0003885211`) & patch `ZQM004` (`ZQMI_PENDING_BARRIER`) di `sandbox-new` (`TRS`): (1) `DISPLAY_DATA` + `CLASS1->HANDLE` (`DATA_CHANGED_FINISHED` + `REGISTER_EDIT_EVENT`) agar edit `VALUE1..4` langsung hitung ulang `LAST_VALUE` & `STATUS` dan refresh ALV; (2) `GET_DATA_PREVIEW` ambil toleransi dari `QAMV` (`LT_QAMV_BULK`) per `PRUEFLOS`+`MERKNR` sebelum fallback `IT_MAP_INSP_CHAR` (`MATNR`+`VERWMERKM`) & `QPMK` |
 | Status | Patched & pushed ke `sandbox-new` (`TRS`) via `Z_RFC_PROGRAM_UPDATE` (`EV_SUCCESS = 'X'`), `GENERATE_OK`, readback `TRS = lokal` (4.578 baris, 0 diff). Belum ke `TRD`/`TRQ`/`PRD` |

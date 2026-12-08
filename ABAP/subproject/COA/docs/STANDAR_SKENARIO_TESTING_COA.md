@@ -183,11 +183,17 @@ Catatan ML-QM04 (perlu dikonfirmasi):
 | 2026-11-27 | **User rollback versi MIC jalur cadangan di sandbox + DEV** (TOP 538 / F01 6661 = `src/exp_hdr_bl_sbx`, header export & Batch List tetap). Program DEV apa adanya 23 DO `outputs/MT_20261127_dev_after_rollback_micver.txt` + kolom lengkap `outputs/MT_20261127_dev_after_rollback_micver_full.txt` | `IT_DATA` 23 DO (247 baris) **SAMA** dengan acuan aktif `MT_20261127_dev_after_decade.txt`; kolom lengkap **SAMA** dengan run sebelum rollback. Vs tabel §0.6.2 (227 MIC): 218 sama, 9 beda yang sudah diketahui: DO 6282/6284 limit TSTD/ELMD/SHTD/G400 = nilai Opsi D (catatan di bawah tabel AL-VALUE, kolom tabel masih versi alias_v2); DO 6286 PEYASTNT 47 (lot 040000015885, limit 44–50) karena mapping ZMAP_COA PEYASTNT = JR Base Film (TRST-AISYAH 24 Nov). Tabel §0.6.2 dan log §0.6.1 diperbarui 27 Nov: kini 227/227 MIC sama. Tanpa error. Acuan tetap |
 | 2026-12-02 | **ZQM003 New Value pakai lot wakil ZQM002** (laporan Aisyah DO 6272, `docs/INVESTIGASI_ZQM003_NEW_VALUE_DO6272_20261202.md`): RPT_BUILD membaca ZLOG_COA dengan `IT_DATA-INSLOT` baris ZQM002 (DO+material COA+MIC), cadangan lot roll. Patch `tests/newval/ZQMI_COA_ALV.abap` (618 baris), push sandbox-new 2 Des (syntax RC 0, readback identik; backup `outputs/ZQMI_COA_ALV_sandbox-new_sbx_pre_newval.abap`). Catatan: `Z_RFC_PROGRAM_UPDATE` melapor sukses tapi perubahan include ter-rollback, push memakai `scripts/_adhoc/sbx_insert_commit_20261202.mjs` | Regresi 23 DO harness (`outputs/test_newval_20261202/`): ZQM002 dan semua kolom ZQM003 **identik**; hanya New Value yang tadinya kosong terisi: DO 6272 84 baris (14 roll item 10 × 6 MIC), DO 6270 8 baris PAABTH00. 152/152 New Value = nilai print ZQM002, Value tetap nilai asli. DEV belum (deploy user) |
 | 2026-12-07 | **CR TRDK924983 (task TRDK924984) di DEV, deploy user**: `ZQMI_COA_F01` perf cache trace JR/SR (`CACHED_JR_BY_SR`/`CACHED_SR_BY_JR`), CABN sekali di INITIALIZATION (`GT_SRJR_CABN` → `T_CABN`), rata-rata SR sibling sekali per pasangan lot (kasus PRD DO 85462027/28 multi-level SS 302–504 dtk). Ikut CR yang sama: SSFO `ZQMF_COA` dan `ZQMF_COA_EXPORT` dengan template `%KOP45` 4,5 cm di awal MAIN (kop surat hanya di halaman 1, tidak memengaruhi data). F01 DEV = sandbox-new; TOP/F02/ALV tidak berubah. Laporan `outputs/regresi_perf_kop45_dev_20261207/HASIL_REGRESI_PERF_KOP45_DEV_20261207.md` | **Before vs after** (harness, F01 DEV sebelum patch `now20261207` vs source DEV sekarang `after20261207`, 24 DO = 23 DO skenario + 6288, 2 run bergantian): ZQM002 285 baris **0 selisih**, ZQM003 33.303 baris **0 selisih**. Waktu total 24 DO ZQM002 **48,3 → 35,5 dtk**, ZQM003 **55,5 → 42,5 dtk**; terbesar DO 6240 5,35 → 0,85 dtk dan DO 6243 3,20 → 0,76 dtk; DO 6288 18,3 → 18,0 dtk. **Vs acuan aktif** `MT_20261127_dev_after_rollback_micver.txt`: 241/247 sama. 6 baris beda adalah **perubahan data override ZLOG_COA, diabaikan** (lihat §0.6.1): DO 6234 5 MIC (PCADELMD 75 → 0, ELTD 110 → 0, SHTD 0.43 → 0.81, TSMD 17.5 → 0.00, TSTD 22.5 → 0.00) karena override 05.11 sudah tidak ada di ZLOG_COA, jadi nilai kembali asli; DO 6270 PAABTH00 20.99 → 20.53 karena override baru 01.12. Beda yang sama juga muncul di program **before**. **Nilai asli tanpa override** (`QM_CMICMIT` + limit, runner `runner_q*.abap`): before vs after 285/285 sama; vs acuan nilai asli 30 Nov `outputs/test_perf_20261130/reg23_value_asli_dev.txt` **247/247 sama** (0 beda di 23 DO), DO 6288 38 MIC before = after. GET_DATA murni (GET RUN TIME, rata-rata 2 run) 24 DO **31,8 → 20,2 dtk**. Matrix per skenario/DO/MIC: `outputs/regresi_perf_kop45_dev_20261207/MATRIX_REGRESI_PERF_20261207.md`. Raw: `outputs/MT_20261207_dev_after_perfsrjr.txt` (24 DO, termasuk 6288). Acuan nilai tidak diubah |
+| 2026-12-08 | **Evaluasi perf fase 2 `ZQMI_COA_F01` (sandbox-new 7.422 baris, belum di DEV)**: cache QAMV (`CACHED_QAMV_READ`), ZBATCHISTORY (GET_NEWEST/ORIGINAL_BATCH), QALS Z04 (`CACHED_QALS_Z04`, `PRELOAD_SR_BATCHES`), LIKP, GT_TRACE_DATA hashed. Harness DEV: before = DEV `now20261208` (fase 1), after = DEV + F01 sandbox. Laporan `outputs/regresi_perf2_20261208/HASIL_REGRESI_PERF2_20261208.md` | 24 DO, 2 run: ZQM002 285 baris, nilai asli 285, ZQM003 33.303 baris **0 selisih**. GET_DATA 23 DO 3,33 → 2,62 dtk, DO 6288 16,99 → 14,53 dtk (−14%). Rekomendasi: tidak ikut CR TRDK924983; tunggu SAT PRD setelah fase 1; bila naik, tambah `ORDER BY` di SELECT QAMV per lot dan QALS Z04 FOR ALL ENTRIES |
+| 2026-12-08 | **Regresi live 24 DO `DEV` pasca deploy `width_all` (`11:47`) & pembaruan acuan data**: update barrier `L-QM04` (`SEWEMVTR`/`SEWEO2TR` DO `0085006241` dari edit `QASE` `TRST-AISYAH` `08.12.2026`) serta pemisahan acuan **Opsi 1 (Utama: Nilai asli tanpa override)** vs **Opsi 2 (Opsional: Override `ZLOG_COA`)** termasuk 38 MIC `0085006288` | 24 DO `DEV` **0 regresi kode** (`ZQM002` `263/285` + `ZQM003` `33.263/33.303` identik vs pagi `08:30`; selisih hanya data `0085006241` & `0085006288`), `SYNTAX-CHECK RC 0`, 0 dump `ST22` |
+| 2026-12-08 | **Regresi patch Width semua size (before = backup DEV sebelum width_all, after = DEV sekarang = sandbox, termasuk ALPHA VBELN)**, harness pool 24 DO. Laporan `outputs/regresi_width_20261208/HASIL_REGRESI_WIDTH_20261208.md` | Before vs after: ZQM002 285, nilai asli + limit 309, ZQM003 33.303 baris **0 beda**. Vs acuan pagi (nilai asli QM tanpa ZLOG_COA): hanya **L-QM04** DO 6241 `SEWEMVTR 0.19 → 0.06`, `SEWEO2TR 0.21 → 0.09` (data QASE, sudah di §0.6.1/§0.6.2); limit sama. Raw acuan nilai asli: `outputs/Q_20261208_dev_after_width_asli.txt` |
 
 
 ### 0.6 Data acuan per skenario (before alias, 16 Nov 2026) — **acuan compare utama**
 
-**Default testing = hasil real** (keputusan user 16 Nov 2026): bandingkan dengan kolom **Nilai asli** (hasil inspeksi SAP, tanpa override) per skenario/DO/MIC/lot. Override ZLOG_COA dan perubahan mapping **hanya diuji kalau user menyebut secara eksplisit**; selisih yang berasal dari keduanya dilaporkan terpisah, bukan sebagai selisih hasil. Diambil dari program DEV yang aktif 16 Nov 2026 (harness read-only, source = fetch 12 Nov), file mentah `outputs/MT_20261116_before_alias.txt` (ZQM002) dan `outputs/ALV_20261116_before_alias.txt` (ZQM003). Laporan: `docs/REGRESI_BEFORE_ALIAS_20261116.md`.
+- **Opsi 1 — Acuan Utama / Default (Nilai asli tanpa override `ZLOG_COA`)**: keputusan user 16 Nov 2026 (ditegaskan ulang 08 Des 2026), bandingkan dengan kolom **Nilai asli** (`QM_CMICMIT`, hasil inspeksi SAP tanpa override `ZLOG_COA`) per skenario/DO/MIC/lot.
+- **Opsi 2 — Opsional (Override `ZLOG_COA`)**: nilai cetak `ZQM002` dan kolom `NEW_VALUE` `ZQM003` yang berasal dari tabel `ZLOG_COA`. **Hanya diuji jika user meminta secara eksplisit** (mis. `L-QM15` atau uji cetak `PERF-DO-BESAR` DO `0085006288`); selisih dari `ZLOG_COA` atau perubahan mapping dilaporkan terpisah, bukan sebagai regresi hasil.
+
+Diambil dari program DEV yang aktif 16 Nov 2026 (harness read-only, source = fetch 12 Nov), file mentah `outputs/MT_20261116_before_alias.txt` (ZQM002) dan `outputs/ALV_20261116_before_alias.txt` (ZQM003). Laporan: `docs/REGRESI_BEFORE_ALIAS_20261116.md`.
 
 **Update 26 Nov 2026 (aturan lot JR 20 sequence sebelumnya):** L-QM11 (DO 6270) dan ML-QM04 (DO 6279) punya tabel **Acuan aktif 26 Nov** di bawah tabel lama. Tabel lama disimpan sebagai riwayat. 19 DO lain tetap memakai tabel 16 Nov. Raw acuan 26 Nov: `outputs/MT_20261126_dev_after_jrprev.txt`.
 
@@ -216,6 +222,8 @@ Arti kolom:
 | 17.11.2026 | Claude (TRSTDEV) | ZZALIAS 5 roll, SO 7207/7208, DO 6282/6284 (DO 6283 dibuat lalu dihapus) | Data uji AL-VALUE1/AL-VALUE2, lihat `docs/DATA_UJI_ALIAS_DEV_20261113.md` | Tidak ada (19 DO identik, §0.5) |
 | 18.11.2026 | Claude (TRSTDEV) | Order JR conv 100000073548 (ZP04), SR conv A29000009001 (PPA2) + 100000073549 (ZCA2), batch JREYAI 0000407417, SREYAI 0000407419/0000407420, GI 4900436266/4900436267, GR 5000077820/5000077822, ZMAP_COA SREYAI (10 MIC), SO 7210, DO 6286 | Data uji TTA-CONVERTING, lihat `docs/DATA_UJI_TTA_DEV_20261117.md`. Order liar 100000073547 sudah diberi flag hapus | Tidak ada (20 DO lain identik) |
 | 24.11.2026 | TRST-AISYAH | ZMAP_COA SREYAI (umum) MIC PEYASTNT | MAPPING diubah menjadi `JR Base Film` (AEDAT 24.11.2026). Ditemukan 27 Nov lewat regresi DEV | TTA-CONVERTING DO 6286: PEYASTNT 0 → **47** (lot JR TTA `040000015885`, PSEFSTNT), limit 0–0 → 44–50. Bukan perubahan program (program sebelum aturan JR 26 Nov sudah memberi 47) |
+| 03 & 08.12.2026 | TRST-AISYAH (03.12), TRST-BUDI (08.12) | ZLOG_COA DO 0085006288 (`PRUEFLOS 000000000000`, `KUNNR 1141000416`) | Override Opsi 2: 14 MIC `SRA9JI` (03.12) + 20 MIC `SRAABI`/`SRAAAI` (08.12) | PERF-DO-BESAR DO 6288 (hanya Opsi 2; nilai utama Opsi 1 tetap nilai asli `0`) |
+| 08.12.2026 | TRST-AISYAH | QASE/QAMR lot `050000014210` (DO 0085006241, batch `0000405611`) | Nilai barrier `0130` (`MVTR`) & `0140` (`O2TR`) `DETAILERG 00000003` diubah menjadi `0.01` (`AENDERDAT 08.12.2026`) | L-QM04 (`SEWEMVTR` `0.19 → 0.06`, `SEWEO2TR` `0.21 → 0.09`) |
 
 #### 0.6.2 Nilai dan limit per skenario
 
@@ -281,8 +289,8 @@ Kolom **Lower / Upper** = limit yang tercetak di COA (ZQM002, setelah limit mapp
 | 8 | SEWESTUZ | `050000014215` | 55 |  | **55** | 55 | 58 | = | = |  |
 | 9 | PEWEFDUZ | `040000020771` | 0.690 |  | **0.690** | 0.500 | 1.000 | = | = |  |
 | 9 | SEWESTMZ | `050000014215` | 55 |  | **55** | 50 | 58 | = | = |  |
-| 10 | SEWEMVTR | `050000014215` | 0.19 |  | **0.19** | 0.00 | 0.20 | = | = |  |
-| 11 | SEWEO2TR | `050000014215` | 0.21 |  | **0.21** | 0.00 | 0.20 | = | = |  |
+| 10 | SEWEMVTR | `050000014215` | 0.06 |  | **0.06** | 0.00 | 0.20 | = | = | Update 08.12.2026: QASE lot `050000014210` diubah TRST-AISYAH `(0.01+0.10)/2`; lama `0.19` |
+| 11 | SEWEO2TR | `050000014215` | 0.09 |  | **0.09** | 0.00 | 0.20 | = | = | Update 08.12.2026: QASE lot `050000014210` diubah TRST-AISYAH `(0.01+0.16)/2`; lama `0.21` |
 | 12 | SEWEODMZ | `050000014215` | 3.14 |  | **3.14** | 3.00 | 3.50 | = | = |  |
 
 #### L-QM05, L-QM06: DO `0085006242` (SRVC2I), customer 1141000004, mapping umum
@@ -639,6 +647,52 @@ Data lama DEV (Juli 2016), tidak ada data baru dibuat. Roll SR `0000353057`–`0
 #### Data uji JR-NOLOT-1MIC: DO `0085003757` (SRAAAI, 6 roll), customer 1141000033, mapping umum
 
 Data lama DEV (Juni 2016). Roll SR `0000352989`–`0000352994` dari JR `5 AAA 066 010` (batch `0000352995`, tanpa lot). Pencarian berhenti di `5 AAA 066 002` (batch `0000352921`), lot Z02 `040000009460`, karena lot itu punya hasil, tetapi hasilnya hanya PAAATH00 (tidak ada di mapping). Hasil: lot JR tampil `040000009460`, **semua 11 MIC = 0** (SAAASTTR 0, lot SR kosong). Program lama: semua 0, lot kosong. EXEC header PLE-18, width 1,250. ZQM002 = EXEC = ZQM003.
+
+#### PERF-DO-BESAR: DO `0085006288` (SRA9JI, SRAABI, SRAAAI), customer `1141000416`
+
+- **Opsi 1 (Utama / Default):** kolom **Nilai asli (Opsi 1)** = `0` / `0.00` / `0.000` (tanpa override `ZLOG_COA`).
+- **Opsi 2 (Opsional):** kolom **Override ZLOG_COA (Opsi 2)** (`TRST-AISYAH` 03.12.2026 untuk 14 MIC `SRA9JI`; `TRST-BUDI` 08.12.2026 untuk 20 MIC `SRAABI`/`SRAAAI`, `PAABSHTD`/`PAAASHTD`/`SA9JMVTR`/`SA9JDING` tetap `0` dalam batas).
+
+| Material | SEQ | MIC | Lot (INSLOT) | Nilai asli (Opsi 1 - Utama) | Override ZLOG_COA (Opsi 2) | **Nilai print ZQM002 (Opsi 2)** | **Lower** | **Upper** | ZQM003 nilai (Opsi 1) | ZQM003 limit |
+|:--|:-:|:--|:-:|--:|--:|--:|--:|--:|:-:|:-:|
+| SRA9JI | 001 | SA9JSTMZ | `000000000000` | 0 | 39 (TRST-AISYAH 03.12.2026) | **39** | 38 | 58 | = asli | = |
+| SRA9JI | 002 | SA9JSTUZ | `000000000000` | 0 | 115 (TRST-AISYAH 03.12.2026) | **115** | 110 | 120 | = asli | = |
+| SRA9JI | 003 | SA9JSR00 | `000000000000` | 0 | 1600 (TRST-AISYAH 03.12.2026) | **1600** | 1500 | 2000 | = asli | = |
+| SRA9JI | 004 | SA9JMD00 | `000000000000` | 0.00 | 24 (TRST-AISYAH 03.12.2026) | **24** | 10.00 | 25.00 | = asli | = |
+| SRA9JI | 005 | SA9JML00 | `000000000000` | 0.00 | 1700 (TRST-AISYAH 03.12.2026) | **1700** | 1700.00 | 2500.00 | = asli | = |
+| SRA9JI | 006 | SA9JFDMZ | `000000000000` | 0.000 | 0.800 (TRST-AISYAH 03.12.2026) | **0.800** | 0.600 | 1.000 | = asli | = |
+| SRA9JI | 007 | SA9JFSMZ | `000000000000` | 0.000 | 0.800 (TRST-AISYAH 03.12.2026) | **0.800** | 0.600 | 1.000 | = asli | = |
+| SRA9JI | 008 | SA9JFDUZ | `000000000000` | 0.000 | 0.750 (TRST-AISYAH 03.12.2026) | **0.750** | 0.600 | 1.000 | = asli | = |
+| SRA9JI | 009 | SA9JFSUZ | `000000000000` | 0.000 | 0.650 (TRST-AISYAH 03.12.2026) | **0.650** | 0.600 | 1.000 | = asli | = |
+| SRA9JI | 010 | SA9JODMZ | `000000000000` | 0.00 | 2.27 (TRST-AISYAH 03.12.2026) | **2.27** | 2.25 | 3.50 | = asli | = |
+| SRA9JI | 011 | SA9JBRMZ | `000000000000` | 0 | 500 (TRST-AISYAH 03.12.2026) | **500** | 400 | 900 | = asli | = |
+| SRA9JI | 012 | SA9JBCMZ | `000000000000` | 0 | 600 (TRST-AISYAH 03.12.2026) | **600** | 400 | 900 | = asli | = |
+| SRA9JI | 013 | SA9JBLMZ | `000000000000` | 0 | 600 (TRST-AISYAH 03.12.2026) | **600** | 400 | 900 | = asli | = |
+| SRA9JI | 014 | SA9JMVTR | `000000000000` | 0.00 |  | **0.00** | 0.00 | 1.00 | = asli | = |
+| SRA9JI | 015 | SA9JO2TR | `000000000000` | 0.00 | 40 (TRST-AISYAH 03.12.2026) | **40** | 30.00 | 50.00 | = asli | = |
+| SRA9JI | 016 | SA9JDING | `000000000000` | 0 |  | **0** | 0 | 0 | = asli | = |
+| SRAABI | 001 | PAABTH00 | `000000000000` | 0.00 | 20.00 (TRST-BUDI 08.12.2026) | **20.00** | 19.40 | 20.60 | = asli | = |
+| SRAABI | 002 | PAABTSMD | `000000000000` | 0.00 | 14.50 (TRST-BUDI 08.12.2026) | **14.50** | 11.00 | 18.00 | = asli | = |
+| SRAABI | 003 | PAABTSTD | `000000000000` | 0.00 | 28.50 (TRST-BUDI 08.12.2026) | **28.50** | 22.00 | 35.00 | = asli | = |
+| SRAABI | 004 | PAABELMD | `000000000000` | 0 | 180 (TRST-BUDI 08.12.2026) | **180** | 120 | 240 | = asli | = |
+| SRAABI | 005 | PAABELTD | `000000000000` | 0 | 60 (TRST-BUDI 08.12.2026) | **60** | 30 | 90 | = asli | = |
+| SRAABI | 006 | PAABSHMD | `000000000000` | 0.00 | 4.00 (TRST-BUDI 08.12.2026) | **4.00** | 3.00 | 5.00 | = asli | = |
+| SRAABI | 007 | PAABSHTD | `000000000000` | 0.00 |  | **0.00** | 0.00 | 3.00 | = asli | = |
+| SRAABI | 008 | PAABHZ00 | `000000000000` | 0.00 | 1.50 (TRST-BUDI 08.12.2026) | **1.50** | 1.00 | 2.00 | = asli | = |
+| SRAABI | 009 | PAABG400 | `000000000000` | 0 | 95 (TRST-BUDI 08.12.2026) | **95** | 90 | 100 | = asli | = |
+| SRAABI | 010 | SAABSTTR | `000000000000` | 0 | 40 (TRST-BUDI 08.12.2026) | **40** | 38 | 42 | = asli | = |
+| SRAABI | 011 | PAABFDNT | `000000000000` | 0.000 | 0.400 (TRST-BUDI 08.12.2026) | **0.400** | 0.300 | 0.500 | = asli | = |
+| SRAAAI | 999 | PAAAELMD | `000000000000` | 0 | 180 (TRST-BUDI 08.12.2026) | **180** | 120 | 240 | = asli | = |
+| SRAAAI | 999 | PAAAELTD | `000000000000` | 0 | 60 (TRST-BUDI 08.12.2026) | **60** | 30 | 90 | = asli | = |
+| SRAAAI | 999 | PAAAFDNT | `000000000000` | 0.000 | 0.400 (TRST-BUDI 08.12.2026) | **0.400** | 0.300 | 0.500 | = asli | = |
+| SRAAAI | 999 | PAAAFDTR | `000000000000` | 0.000 | 0.450 (TRST-BUDI 08.12.2026) | **0.450** | 0.300 | 0.600 | = asli | = |
+| SRAAAI | 999 | PAAAG400 | `000000000000` | 0 | 95 (TRST-BUDI 08.12.2026) | **95** | 90 | 100 | = asli | = |
+| SRAAAI | 999 | PAAAHZ00 | `000000000000` | 0.00 | 1.50 (TRST-BUDI 08.12.2026) | **1.50** | 1.00 | 2.00 | = asli | = |
+| SRAAAI | 999 | PAAASHMD | `000000000000` | 0.00 | 4.00 (TRST-BUDI 08.12.2026) | **4.00** | 3.00 | 5.00 | = asli | = |
+| SRAAAI | 999 | PAAASHTD | `000000000000` | 0.00 |  | **0.00** | 0.00 | 3.00 | = asli | = |
+| SRAAAI | 999 | PAAATSMD | `000000000000` | 0.00 | 14.50 (TRST-BUDI 08.12.2026) | **14.50** | 11.00 | 18.00 | = asli | = |
+| SRAAAI | 999 | PAAATSTD | `000000000000` | 0.00 | 28.50 (TRST-BUDI 08.12.2026) | **28.50** | 22.00 | 35.00 | = asli | = |
+| SRAAAI | 999 | SAAASTTR | `000000000000` | 0 | 40 (TRST-BUDI 08.12.2026) | **40** | 38 | 42 | = asli | = |
 
 #### 0.6.3 ZQM003 vs ZQM002: bug nilai unik dan perbaikannya (16 Nov 2026)
 

@@ -313,7 +313,7 @@ MODULE USER_COMMAND_0100 INPUT.
           DESCRIBE TABLE IT_DETAIL LINES LV_EX_TOT.
           LOOP AT IT_DETAIL.
             LV_EX_IDX = SY-TABIX.
-            PERFORM SET_INDICATOR USING LV_EX_IDX LV_EX_TOT 3 3 'Formatting & Validating COA...'.
+            PERFORM SET_INDICATOR USING LV_EX_IDX LV_EX_TOT 3 3 'Formatting and Validating COA...'.
             CTR = 0.
             LOOP AT IT_DETAIL2 WHERE MIC = IT_DETAIL-MIC.
               CTR = CTR + 1.

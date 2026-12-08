@@ -1,0 +1,71 @@
+--- outputs/custmic_20261208/ZQMI_COA_F01_sbx_base.abap	2026-12-08 14:45:16.477691522 +0700
++++ outputs/custmic_20261208/ZQMI_COA_F01_custmic_patch.abap	2026-12-08 14:49:43.659390825 +0700
+@@ -548,9 +548,19 @@
+           MODIFY IT_ZMAP INDEX SY-TABIX.
+         ELSE.
+           APPEND IT_ZMAP_CUS TO IT_ZMAP.
++          " 08/12/2026: urut ulang, BINARY SEARCH berikutnya butuh urut MIC
++          SORT IT_ZMAP BY MIC ASCENDING.
+         ENDIF.
+       ENDLOOP.
+ 
++      " 08/12/2026: bila customer punya mapping, daftar MIC = MIC mapping
++      " customer saja. MIC yang hanya ada di mapping umum dibuang (mis.
++      " Thickness tidak diminta customer). Limit/SEQ kosong di mapping
++      " customer tetap diisi dari mapping umum MIC yang sama.
++      IF IT_ZMAP_CUS[] IS NOT INITIAL.
++        DELETE IT_ZMAP WHERE KUNNR IS INITIAL.
++      ENDIF.
++
+       SORT IT_ZMAP BY MIC ASCENDING.
+       DELETE ADJACENT DUPLICATES FROM IT_ZMAP COMPARING MIC.
+ 
+@@ -6460,6 +6470,10 @@
+       SORT LT_GEN BY MIC ASCENDING.
+     ENDIF.
+   ENDLOOP.
++  " 08/12/2026: mapping customer = daftar MIC final (sama dgn as-is)
++  IF LT_CUS[] IS NOT INITIAL.
++    DELETE LT_GEN WHERE KUNNR IS INITIAL.
++  ENDIF.
+   SORT LT_GEN BY MIC ASCENDING.
+   DELETE ADJACENT DUPLICATES FROM LT_GEN COMPARING MIC.
+ 
+@@ -7240,6 +7254,11 @@
+       WITH TABLE KEY VBELN   = IT_DATA-VBELN
+                      COA_MAT = IT_DATA-COA_MAT.
+     IT_DATA-ITEM_SORT = LS_ISORT-ITEM.
++    " 08/12/2026: kolom Item = item induk terkecil material COA. Baris
++    " MIC adalah rata-rata semua item, bukan milik roll wakil saja.
++    IF LS_ISORT-ITEM IS NOT INITIAL.
++      IT_DATA-UECHA = LS_ISORT-ITEM.
++    ENDIF.
+     MODIFY IT_DATA.
+   ENDLOOP.
+ ENDFORM.                    " SET_ITEM_SORT
+--- outputs/custmic_20261208/ZQMI_COA_F02_sbx_base.abap	2026-12-08 14:45:16.491497716 +0700
++++ outputs/custmic_20261208/ZQMI_COA_F02_custmic_patch.abap	2026-12-08 14:46:52.389979501 +0700
+@@ -369,7 +369,7 @@
+   DATA: LV_ROW TYPE I,
+         LV_INDEX TYPE I,
+         LV_VBELN TYPE LIPS-VBELN,
+-        LV_UECHA TYPE LIPS-UECHA,
++        LV_COAMAT TYPE MARA-MATNR,
+         LV_CHK TYPE C.
+ 
+   GET CURSOR LINE LV_ROW.
+@@ -383,10 +383,12 @@
+   ENDIF.
+ 
+   LV_VBELN = IT_DATA-VBELN.
+-  LV_UECHA = IT_DATA-UECHA.
++  " 08/12/2026: centang massal per DO + material COA (1 material bisa
++  " tersebar di beberapa item DO, baris MIC-nya satu kelompok COA)
++  LV_COAMAT = IT_DATA-COA_MAT.
+   LV_CHK = IT_DATA-CHK.
+   LOOP AT IT_DATA WHERE VBELN = LV_VBELN
+-                    AND UECHA = LV_UECHA.
++                    AND COA_MAT = LV_COAMAT.
+     IT_DATA-CHK = LV_CHK.
+     MODIFY IT_DATA TRANSPORTING CHK.
+   ENDLOOP.
