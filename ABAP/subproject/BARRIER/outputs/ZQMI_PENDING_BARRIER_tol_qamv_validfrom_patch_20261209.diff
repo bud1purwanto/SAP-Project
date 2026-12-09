@@ -1,0 +1,339 @@
+--- /data/Projects/SAP/ABAP/subproject/BARRIER/outputs/ZQMI_PENDING_BARRIER_sandbox_new_TRS_base_20261209.abap	2026-12-09 16:20:16.977950235 +0700
++++ /data/Projects/SAP/ABAP/subproject/BARRIER/outputs/ZQMI_PENDING_BARRIER_tol_qamv_validfrom_candidate_20261209.abap	2026-12-09 16:20:34.831181126 +0700
+@@ -637,7 +637,9 @@
+             AND MAPL~MATNR EQ IT_OUTPUT-MATNR
+             AND PLMK~VERWMERKM EQ IT_OUTPUT-VERWMERKM
+             AND PLKO~KTEXT LIKE '%After Slitting%'
+-            AND MAPL~LOEKZ NE 'X'.
++            AND MAPL~LOEKZ NE 'X'
++            AND PLMK~LOEKZ EQ ' '
++            AND PLMK~GUELTIGAB LE SY-DATUM.
+       APPEND WA_MAP_INSP_CHAR TO IT_MAP_INSP_CHAR.
+     ENDSELECT.
+   ENDIF.
+@@ -712,7 +714,9 @@
+        AND MAPL~MATNR = IT_OUTPUT-MATNR
+        AND PLMK~VERWMERKM = IT_OUTPUT-VERWMERKM
+        AND PLKO~KTEXT LIKE '%After Slitting%'
+-       AND MAPL~LOEKZ NE 'X'.
++       AND MAPL~LOEKZ NE 'X'
++       AND PLMK~LOEKZ EQ ' '
++       AND PLMK~GUELTIGAB LE SY-DATUM.
+     SORT LT_CYCLE BY MATNR WERKS VERWMERKM.
+   ENDIF.
+ 
+@@ -829,8 +833,18 @@
+       DELETE IT_OUTPUT.
+       CONTINUE.
+     ENDIF.
+-    READ TABLE IT_MAP_INSP_CHAR INTO WA_MAP_INSP_CHAR WITH KEY MATNR = WA_OUTPUT-MATNR VERWMERKM = WA_OUTPUT-VERWMERKM.
+-    IF SY-SUBRC EQ 0.
++    DATA: LV_TOL_FND TYPE C LENGTH 1.
++    CLEAR: WA_MAP_INSP_CHAR, LV_TOL_FND.
++    PERFORM GET_BARRIER_TOL USING WA_OUTPUT-PRUEFLOS
++                                  WA_OUTPUT-MERKNR
++                                  WA_OUTPUT-MATNR
++                                  WA_OUTPUT-WERK
++                                  WA_OUTPUT-VERWMERKM
++                                  WA_OUTPUT-MKVERSION
++                         CHANGING WA_MAP_INSP_CHAR-TOLERANZUN
++                                  WA_MAP_INSP_CHAR-TOLERANZOB
++                                  LV_TOL_FND.
++    IF LV_TOL_FND EQ 'X'.
+       IF WA_OUTPUT-VALUE1 IS INITIAL AND
+          WA_OUTPUT-VALUE2 IS INITIAL AND
+          WA_OUTPUT-VALUE3 IS INITIAL AND
+@@ -1594,7 +1608,9 @@
+      WHERE MAPL~WERKS EQ LT_QALS_BULK-WERK
+        AND MAPL~MATNR EQ LT_QALS_BULK-MATNR
+        AND PLKO~KTEXT LIKE '%After Slitting%'
+-       AND MAPL~LOEKZ NE 'X'.
++       AND MAPL~LOEKZ NE 'X'
++       AND PLMK~LOEKZ EQ ' '
++       AND PLMK~GUELTIGAB LE SY-DATUM.
+     SORT IT_MAP_INSP_CHAR BY MATNR VERWMERKM.
+   ENDIF.
+ 
+@@ -1875,17 +1891,15 @@
+       IF LV_PREV_WERK IS INITIAL.
+         LV_PREV_WERK = ITAB-WERK.
+       ENDIF.
+-      READ TABLE IT_MAP_INSP_CHAR WITH KEY MATNR = ITAB-MATNR VERWMERKM = LV_PREV_MIC INTO WA_MAP_INSP_CHAR.
+-      IF SY-SUBRC EQ 0.
+-        LV_TOL_FOUND = 'X'.
+-      ELSEIF LV_PREV_MIC IS NOT INITIAL.
+-        SELECT SINGLE TOLERANZUN TOLERANZOB
+-          INTO (WA_MAP_INSP_CHAR-TOLERANZUN, WA_MAP_INSP_CHAR-TOLERANZOB)
+-          FROM QPMK
+-         WHERE ZAEHLER EQ LV_PREV_WERK
+-           AND MKMNR   EQ LV_PREV_MIC
+-           AND VERSION EQ LV_PREV_VER.
+-      ENDIF.
++      PERFORM GET_BARRIER_TOL USING ITAB-PRUEFLOS
++                                    ITAB-MERKNR
++                                    ITAB-MATNR
++                                    LV_PREV_WERK
++                                    LV_PREV_MIC
++                                    LV_PREV_VER
++                           CHANGING WA_MAP_INSP_CHAR-TOLERANZUN
++                                    WA_MAP_INSP_CHAR-TOLERANZOB
++                                    LV_TOL_FOUND.
+     ENDIF.
+ 
+     LV_V4 = ITAB-VALUE4. CONDENSE LV_V4.
+@@ -3768,43 +3782,52 @@
+   ENDLOOP.
+ 
+   LOOP AT ITAB ASSIGNING <FS_OUTPUT> WHERE BOX EQ 'X'.
+-    DATA: LV_MIC TYPE QPMK-MKMNR, LV_VER TYPE QPMK-VERSION, LV_WERK TYPE QPMK-ZAEHLER.
+-
+-    IF <FS_OUTPUT>-WVTR_MIC IS INITIAL AND ( <FS_OUTPUT>-INSPECTION CS 'WVTR' OR <FS_OUTPUT>-INSPECTION CS 'MVTR' ).
++    DATA: LV_MIC    TYPE QPMK-MKMNR,
++          LV_VER    TYPE QPMK-VERSION,
++          LV_WERK   TYPE QPMK-ZAEHLER,
++          LV_ED_FND TYPE C LENGTH 1.
++
++    IF <FS_OUTPUT>-WVTR_MIC IS INITIAL AND
++       ( <FS_OUTPUT>-INSPECTION CS 'WVTR' OR
++         <FS_OUTPUT>-INSPECTION CS 'MVTR' ).
+       <FS_OUTPUT>-WVTR_MIC = <FS_OUTPUT>-VERWMERKM.
+       <FS_OUTPUT>-WVTR_VERSION = <FS_OUTPUT>-MKVERSION.
+-    ELSEIF <FS_OUTPUT>-OTR_MIC IS INITIAL AND ( <FS_OUTPUT>-INSPECTION CS 'OTR' OR <FS_OUTPUT>-INSPECTION CS 'O2TR' ).
++    ELSEIF <FS_OUTPUT>-OTR_MIC IS INITIAL AND
++           ( <FS_OUTPUT>-INSPECTION CS 'OTR' OR
++             <FS_OUTPUT>-INSPECTION CS 'O2TR' ).
+       <FS_OUTPUT>-OTR_MIC = <FS_OUTPUT>-VERWMERKM.
+       <FS_OUTPUT>-OTR_VERSION = <FS_OUTPUT>-MKVERSION.
+     ENDIF.
+ 
+-    IF <FS_OUTPUT>-INSPECTION CS 'WVTR' OR <FS_OUTPUT>-INSPECTION CS 'MVTR'.
+-      READ TABLE IT_MAP_INSP_CHAR WITH KEY MATNR = <FS_OUTPUT>-MATNR VERWMERKM = <FS_OUTPUT>-WVTR_MIC INTO WA_MAP_INSP_CHAR.
+-      IF SY-SUBRC NE 0.
+-        LV_MIC = <FS_OUTPUT>-WVTR_MIC. LV_VER = <FS_OUTPUT>-WVTR_VERSION. LV_WERK = <FS_OUTPUT>-WERKS.
+-        IF LV_MIC IS INITIAL. LV_MIC = <FS_OUTPUT>-VERWMERKM. ENDIF.
+-        IF LV_VER IS INITIAL. LV_VER = <FS_OUTPUT>-MKVERSION. ENDIF.
+-        IF LV_WERK IS INITIAL. LV_WERK = <FS_OUTPUT>-WERK. ENDIF.
+-        SELECT SINGLE TOLERANZUN TOLERANZOB INTO (WA_MAP_INSP_CHAR-TOLERANZUN, WA_MAP_INSP_CHAR-TOLERANZOB)
+-          FROM QPMK
+-         WHERE ZAEHLER = LV_WERK
+-           AND MKMNR   = LV_MIC
+-           AND VERSION = LV_VER.
+-      ENDIF.
+-    ELSEIF <FS_OUTPUT>-INSPECTION CS 'OTR' OR <FS_OUTPUT>-INSPECTION CS 'O2TR'.
+-      READ TABLE IT_MAP_INSP_CHAR WITH KEY MATNR = <FS_OUTPUT>-MATNR VERWMERKM = <FS_OUTPUT>-OTR_MIC INTO WA_MAP_INSP_CHAR.
+-      IF SY-SUBRC NE 0.
+-        LV_MIC = <FS_OUTPUT>-OTR_MIC. LV_VER = <FS_OUTPUT>-OTR_VERSION. LV_WERK = <FS_OUTPUT>-WERKS.
+-        IF LV_MIC IS INITIAL. LV_MIC = <FS_OUTPUT>-VERWMERKM. ENDIF.
+-        IF LV_VER IS INITIAL. LV_VER = <FS_OUTPUT>-MKVERSION. ENDIF.
+-        IF LV_WERK IS INITIAL. LV_WERK = <FS_OUTPUT>-WERK. ENDIF.
+-        SELECT SINGLE TOLERANZUN TOLERANZOB INTO (WA_MAP_INSP_CHAR-TOLERANZUN, WA_MAP_INSP_CHAR-TOLERANZOB)
+-          FROM QPMK
+-         WHERE ZAEHLER = LV_WERK
+-           AND MKMNR   = LV_MIC
+-           AND VERSION = LV_VER.
+-      ENDIF.
+-    ENDIF.
++    CLEAR: LV_MIC, LV_VER, LV_WERK, LV_ED_FND, WA_MAP_INSP_CHAR.
++    IF <FS_OUTPUT>-INSPECTION CS 'WVTR' OR
++       <FS_OUTPUT>-INSPECTION CS 'MVTR'.
++      LV_MIC = <FS_OUTPUT>-WVTR_MIC.
++      LV_VER = <FS_OUTPUT>-WVTR_VERSION.
++    ELSEIF <FS_OUTPUT>-INSPECTION CS 'OTR' OR
++           <FS_OUTPUT>-INSPECTION CS 'O2TR'.
++      LV_MIC = <FS_OUTPUT>-OTR_MIC.
++      LV_VER = <FS_OUTPUT>-OTR_VERSION.
++    ENDIF.
++    IF LV_MIC IS INITIAL.
++      LV_MIC = <FS_OUTPUT>-VERWMERKM.
++    ENDIF.
++    IF LV_VER IS INITIAL.
++      LV_VER = <FS_OUTPUT>-MKVERSION.
++    ENDIF.
++    LV_WERK = <FS_OUTPUT>-WERKS.
++    IF LV_WERK IS INITIAL.
++      LV_WERK = <FS_OUTPUT>-WERK.
++    ENDIF.
++    PERFORM GET_BARRIER_TOL USING <FS_OUTPUT>-PRUEFLOS
++                                  <FS_OUTPUT>-MERKNR
++                                  <FS_OUTPUT>-MATNR
++                                  LV_WERK
++                                  LV_MIC
++                                  LV_VER
++                         CHANGING WA_MAP_INSP_CHAR-TOLERANZUN
++                                  WA_MAP_INSP_CHAR-TOLERANZOB
++                                  LV_ED_FND.
+     DATA: LV_V1 TYPE STRING, LV_V2 TYPE STRING, LV_V3 TYPE STRING, LV_V4 TYPE STRING.
+     LV_V4 = <FS_OUTPUT>-VALUE4. CONDENSE LV_V4.
+     LV_V3 = <FS_OUTPUT>-VALUE3. CONDENSE LV_V3.
+@@ -4496,3 +4519,171 @@
+   ENDLOOP.
+ ENDFORM.                    "RESULT_RECORDING_DELETE
+ 
++*&---------------------------------------------------------------------*
++*&      Form  GET_BARRIER_TOL
++*&---------------------------------------------------------------------*
++* 09/12/2026: samakan lookup toleransi OK/NOT OK dengan ZQM002:
++*   1) QAMV (Inspection Lot), 2) PLMK (Plan Valid From <= SY-DATUM),
++*   3) QPMK (exact version atau Valid From <= SY-DATUM + LOEKZ='2').
++*----------------------------------------------------------------------*
++FORM GET_BARRIER_TOL USING    P_LOT   TYPE QALS-PRUEFLOS
++                              P_MERK  TYPE QAMV-MERKNR
++                              P_MATNR TYPE MAPL-MATNR
++                              P_WERKS TYPE MAPL-WERKS
++                              P_MIC   TYPE QPMK-MKMNR
++                              P_VER   TYPE QPMK-VERSION
++                     CHANGING P_TOLUN TYPE QPMK-TOLERANZUN
++                              P_TOLOB TYPE QPMK-TOLERANZOB
++                              P_FOUND TYPE C.
++  TYPES: BEGIN OF LTY_BTOL,
++           LOT   TYPE QALS-PRUEFLOS,
++           MERK  TYPE QAMV-MERKNR,
++           MATNR TYPE MAPL-MATNR,
++           WERKS TYPE MAPL-WERKS,
++           MIC   TYPE QPMK-MKMNR,
++           VER   TYPE QPMK-VERSION,
++           FOUND TYPE C LENGTH 1,
++           TOLUN TYPE QPMK-TOLERANZUN,
++           TOLOB TYPE QPMK-TOLERANZOB,
++         END OF LTY_BTOL.
++  STATICS: ST_BTOL TYPE HASHED TABLE OF LTY_BTOL
++             WITH UNIQUE KEY LOT MERK MATNR WERKS MIC VER.
++  DATA: LS_BTOL TYPE LTY_BTOL,
++        LT_PLMK TYPE STANDARD TABLE OF PLMK,
++        LS_PLMK TYPE PLMK,
++        LT_QPMK TYPE STANDARD TABLE OF QPMK,
++        LT_REL  TYPE STANDARD TABLE OF QPMK,
++        LS_QPMK TYPE QPMK.
++
++  CLEAR: P_TOLUN, P_TOLOB, P_FOUND.
++  READ TABLE ST_BTOL INTO LS_BTOL
++    WITH TABLE KEY LOT   = P_LOT
++                   MERK  = P_MERK
++                   MATNR = P_MATNR
++                   WERKS = P_WERKS
++                   MIC   = P_MIC
++                   VER   = P_VER.
++  IF SY-SUBRC NE 0.
++    CLEAR LS_BTOL.
++    LS_BTOL-LOT   = P_LOT.
++    LS_BTOL-MERK  = P_MERK.
++    LS_BTOL-MATNR = P_MATNR.
++    LS_BTOL-WERKS = P_WERKS.
++    LS_BTOL-MIC   = P_MIC.
++    LS_BTOL-VER   = P_VER.
++
++    " 1. Prioritas 1: QAMV (Inspection Lot)
++    IF P_LOT IS NOT INITIAL AND P_MERK IS NOT INITIAL.
++      SELECT SINGLE TOLERANZUN TOLERANZOB
++        INTO (LS_BTOL-TOLUN, LS_BTOL-TOLOB)
++        FROM QAMV
++        WHERE PRUEFLOS = P_LOT
++          AND MERKNR   = P_MERK.
++      IF SY-SUBRC EQ 0.
++        LS_BTOL-FOUND = 'X'.
++      ENDIF.
++    ENDIF.
++    IF LS_BTOL-FOUND IS INITIAL AND
++       P_LOT IS NOT INITIAL AND P_MIC IS NOT INITIAL.
++      SELECT SINGLE TOLERANZUN TOLERANZOB
++        INTO (LS_BTOL-TOLUN, LS_BTOL-TOLOB)
++        FROM QAMV
++        WHERE PRUEFLOS  = P_LOT
++          AND VERWMERKM = P_MIC.
++      IF SY-SUBRC EQ 0.
++        LS_BTOL-FOUND = 'X'.
++      ENDIF.
++    ENDIF.
++
++    " 2. Prioritas 2: Inspection Plan (PLMK Valid From <= SY-DATUM)
++    IF LS_BTOL-FOUND IS INITIAL AND
++       P_MATNR IS NOT INITIAL AND P_MIC IS NOT INITIAL.
++      SELECT K~GUELTIGAB K~ZAEHL K~TOLERANZUN K~TOLERANZOB
++        INTO CORRESPONDING FIELDS OF TABLE LT_PLMK
++        FROM MAPL AS M
++        INNER JOIN PLKO AS O
++          ON O~PLNTY = M~PLNTY AND O~PLNNR = M~PLNNR
++         AND O~PLNAL = M~PLNAL
++        INNER JOIN PLMK AS K
++          ON K~PLNTY = O~PLNTY AND K~PLNNR = O~PLNNR
++         AND K~PLNKN = O~ZAEHL
++        WHERE M~WERKS     = P_WERKS
++          AND M~MATNR     = P_MATNR
++          AND K~VERWMERKM = P_MIC
++          AND M~LOEKZ     NE 'X'
++          AND K~LOEKZ     = ' '
++          AND K~GUELTIGAB <= SY-DATUM.
++      IF LT_PLMK[] IS NOT INITIAL.
++        SORT LT_PLMK BY GUELTIGAB DESCENDING ZAEHL DESCENDING.
++        READ TABLE LT_PLMK INTO LS_PLMK INDEX 1.
++        IF SY-SUBRC EQ 0.
++          LS_BTOL-TOLUN = LS_PLMK-TOLERANZUN.
++          LS_BTOL-TOLOB = LS_PLMK-TOLERANZOB.
++          LS_BTOL-FOUND = 'X'.
++        ENDIF.
++      ENDIF.
++    ENDIF.
++
++    " 3. Prioritas 3: Master MIC (QPMK)
++    IF LS_BTOL-FOUND IS INITIAL AND P_MIC IS NOT INITIAL.
++      IF P_VER IS NOT INITIAL AND P_WERKS IS NOT INITIAL.
++        SELECT SINGLE TOLERANZUN TOLERANZOB
++          INTO (LS_BTOL-TOLUN, LS_BTOL-TOLOB)
++          FROM QPMK
++          WHERE ZAEHLER = P_WERKS
++            AND MKMNR   = P_MIC
++            AND VERSION = P_VER.
++        IF SY-SUBRC EQ 0.
++          LS_BTOL-FOUND = 'X'.
++        ENDIF.
++      ENDIF.
++      IF LS_BTOL-FOUND IS INITIAL.
++        IF P_WERKS IS NOT INITIAL.
++          SELECT GUELTIGAB VERSION LOEKZ TOLERANZUN TOLERANZOB
++            INTO CORRESPONDING FIELDS OF TABLE LT_QPMK
++            FROM QPMK
++            WHERE MKMNR     = P_MIC
++              AND WERKS     = P_WERKS
++              AND GUELTIGAB <= SY-DATUM.
++        ENDIF.
++        IF LT_QPMK[] IS INITIAL.
++          SELECT GUELTIGAB VERSION LOEKZ TOLERANZUN TOLERANZOB
++            INTO CORRESPONDING FIELDS OF TABLE LT_QPMK
++            FROM QPMK
++            WHERE MKMNR     = P_MIC
++              AND GUELTIGAB <= SY-DATUM.
++        ENDIF.
++        IF LT_QPMK[] IS NOT INITIAL.
++          LOOP AT LT_QPMK INTO LS_QPMK WHERE LOEKZ = '2'.
++            APPEND LS_QPMK TO LT_REL.
++          ENDLOOP.
++          IF LT_REL[] IS NOT INITIAL.
++            LT_QPMK[] = LT_REL[].
++          ELSE.
++            LT_REL[] = LT_QPMK[].
++            DELETE LT_REL WHERE LOEKZ = '4'.
++            IF LT_REL[] IS NOT INITIAL.
++              LT_QPMK[] = LT_REL[].
++            ENDIF.
++          ENDIF.
++          SORT LT_QPMK BY GUELTIGAB DESCENDING VERSION DESCENDING.
++          READ TABLE LT_QPMK INTO LS_QPMK INDEX 1.
++          IF SY-SUBRC EQ 0.
++            LS_BTOL-TOLUN = LS_QPMK-TOLERANZUN.
++            LS_BTOL-TOLOB = LS_QPMK-TOLERANZOB.
++            LS_BTOL-FOUND = 'X'.
++          ENDIF.
++        ENDIF.
++      ENDIF.
++    ENDIF.
++
++    INSERT LS_BTOL INTO TABLE ST_BTOL.
++  ENDIF.
++
++  IF LS_BTOL-FOUND EQ 'X'.
++    P_TOLUN = LS_BTOL-TOLUN.
++    P_TOLOB = LS_BTOL-TOLOB.
++    P_FOUND = 'X'.
++  ENDIF.
++ENDFORM.                    " GET_BARRIER_TOL
++

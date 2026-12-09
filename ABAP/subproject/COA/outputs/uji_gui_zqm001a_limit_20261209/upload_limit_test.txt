@@ -1,0 +1,4 @@
+SRAACI	PAACELMD	Elongation MD	230	140	%		ASTM D 882	JR Base Film	4
+SRAACI	PAACTSTD	Tensile Strength TD	25	35	kg/mm2		ASTM D 882	JR Base Film	3
+SRKPNI	PCDRTSTD	Tensile Strength TD	40	22	kg/mm2		ASTM D 882	JR Base Film	2
+SRKPNI	PCDRELMD	Elongation MD	120,5	240	%		ASTM D 882	JR Base Film	3

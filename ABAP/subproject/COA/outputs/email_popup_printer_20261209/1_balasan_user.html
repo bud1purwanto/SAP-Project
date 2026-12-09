@@ -1,0 +1,17 @@
+<div style="font-family: Calibri, sans-serif; font-size: 11pt; color: #000000; line-height: 1.4;">
+<p>Dear Bapak/Ibu,</p>
+<p>Terkait popup pilih printer yang tidak muncul saat mencetak ZQM002 dengan user <b>QAK_CRD02</b>, hasil pengecekan kami sebagai berikut:</p>
+<ol>
+<li>Setting user di SU01 (Output Device LOCL, Print immed. dicentang) sudah benar dan sama dengan user lain yang berhasil mencetak.</li>
+<li>Program ZQM002 tidak membedakan user. Dengan user yang sama di laptop lain, popup printer muncul dan cetak berjalan normal.</li>
+<li>Cetakan dari PC <b>KR-QA-ADMIN1</b> sudah masuk ke SAP, tetapi gagal terkirim ke printer di PC tersebut (6 dari 7 spool tertahan).</li>
+</ol>
+<p>Kesimpulannya, kendala ada di PC KR-QA-ADMIN1 (SAP GUI atau printer Windows), bukan di user atau program SAP. Ringkasan datanya:</p>
+<table style="border-collapse: collapse; border: 1px solid #000; font-family: Calibri, sans-serif; font-size: 11pt;">
+<tr><th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">PC</th><th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">User</th><th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Hasil cetak 09.12.2026</th></tr>
+<tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">KR-QA-ADMIN1</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">QAK_CRD02</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">6 dari 7 spool tertahan (status <b>Waiting</b>)</td></tr>
+<tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Laptop lain</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">QAK_CRD02</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Popup printer muncul, cetak normal</td></tr>
+</table>
+<p>Sementara perbaikan PC dilakukan, mohon cetak COA dari PC lain yang normal. Kami sudah meminta bantuan tim Infra untuk memeriksa PC KR-QA-ADMIN1. Setelah itu kami kabari kembali.</p>
+<p>Best Regards,<br>J. Budi</p>
+</div>

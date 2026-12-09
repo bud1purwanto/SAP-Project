@@ -2,15 +2,16 @@
 
 | Atribut | Isi |
 |---|---|
-| Tanggal | 2026-12-07 |
-| Status | Selesai (`ZMAP_COA_MIC_NEW` aktif di `TRS` 130, 3819L) |
+| Tanggal | 2026-12-09 |
+| Status | Selesai (`ZQMI_COA_F02` aktif di `TRS` 130, 1405L) |
 | Server source terakhir | `sandbox-new` (`TRS` 130) |
-| Jumlah baris source | 3819 |
-| Backup terakhir | `outputs/ZMAP_COA_MIC_NEW_sandbox_new_TRS_before_drop_asis_20261207.abap` |
+| Jumlah baris source | 1405 |
+| Backup terakhir | `outputs/ZQMI_COA_F02_sandbox_new_TRS_before_icon_msg_error_20261209.abap` |
 
 ## Log Sesi (terbaru di atas, wajib — lihat [08](../00_RULES/08_Checkpoint_Wajib.md))
 | Waktu | AI / device | Pekerjaan | Status | Next step |
 |---|---|---|---|---|
+| 2026-12-09 19:07 | Antigravity / Linux | **Ganti ikon `ICON_MESSAGE_CRITICAL` (STOP) → `ICON_MESSAGE_ERROR` di `FORM BUILD_OUT_ICON` `ZQMI_COA_F02` pada `sandbox-new` (`TRS` 130)**: ubah 6 baris (`L1314`, `L1336`, `L1340`, `L1355`, `L1382`, `L1383`), tetap pertahankan `ICON_LED_RED` & `ICON_LED_YELLOW`; push `Z_RFC_PROGRAM_UPDATE` (`EV_SUCCESS=X`), readback `1.405`L `0 diff`, `SYNTAX-CHECK ZQMI_COA RC 0`, sync `src/ZQMI_COA_F02.abap`. Backup: `outputs/ZQMI_COA_F02_sandbox_new_TRS_before_icon_msg_error_20261209.abap`. | Selesai di `sandbox-new` | Uji GUI `ZQM002` di `TRS` 130 & konfirmasi deploy ke DEV |
 | 2026-12-08 17:06 | Antigravity / Linux | **Regresi Kasus 1 di `sandbox-new` (`TRS` 130, 9 DO) & `DEV` (`TRD` 130, 25 DO read-only)**: `sandbox-new` (`6` DO pembanding vs `asis.txt`: `87` `#M` non-`UECHA` `0 diff`, `15.113` `#A` `0 diff`, `UECHA` seragam `000010` di `0085003169`/`0085003766`; + `3` DO standar `0085004908`/`0084000047`/`0085000140` `000010`); `DEV` (`24` baseline + `0085006289`: `296` `#M` non-`UECHA` `0 diff`, `33.347` `#A` `0 diff`, `UECHA` seragam `000010` di `6` DO: `6242`, `6272`, `6279`, `6280`, `6284`, `6289`). Bukti: `outputs/kasus1_item_20261208/`. | Selesai (Lulus 0 regresi) | Uji GUI `ZQM002` di `TRS` 130 & konfirmasi deploy ke `DEV` |
 | 2026-12-08 17:00 | Antigravity / Linux | **Terapkan Kasus 1 saja (label Item seragam + centang massal per `VBELN + COA_MAT`) di `sandbox-new` (`TRS` 130)**: edit `ZQMI_COA_F01` (`FORM SET_ITEM_SORT`, `7587L → 7592L`) & `ZQMI_COA_F02` (`FORM TOGGLE_DO_ITEM_CHECK`, `1263L → 1265L`), push `Z_RFC_PROGRAM_UPDATE` (`EV_SUCCESS=X`), readback `0 diff`, `RS_SYNTAX_CHECK RC 0`, `DWINACTIV` kosong; uji live `GET_DATA` `0085003169` (`10/10` baris `UECHA=000010`) & `0085003766` (`17/17` baris `UECHA=000010`). Kasus 2 sengaja belum diterapkan. Backup: `outputs/ZQMI_COA_*_sandbox_new_TRS_before_kasus1_item_20261208.abap`. | Selesai di `sandbox-new` | Uji klik checkbox GUI `ZQM002` di `sandbox-new` (`TRS` 130) & konfirmasi deploy ke DEV |
 | 2026-12-08 15:00 | Antigravity / Linux | **Buat draft balasan tiket ITSM GLPI `#0020448` (`TRDK924983` / `TRDK924984`)**: verifikasi live 10 objek di DEV (`E071`, `D020S`, `FUPARAREF`, `STXFADM`, `REPOSRC`) dan tulis `outputs/GLPI_RELEASE_CR_TRDK924983_20261208.html` (Calibri 11pt, 10 objek + hasil uji + catatan `HDR_TEXT` wajib 1 transport & urutan setelah `TRDK924981`). | Selesai | Kirim balasan GLPI `#0020448` ke Pak William, uji Batch List Excel & kertas berkop di QA, putuskan nasib patch `custmic` di CR terpisah |

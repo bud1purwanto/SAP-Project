@@ -1,0 +1,434 @@
+--- /data/Projects/SAP/ABAP/subproject/COA/outputs/ZQMI_COA_F01_sandbox_new_TRS_base_20261209.abap	2026-12-09 15:47:47.504357617 +0700
++++ /data/Projects/SAP/ABAP/subproject/COA/outputs/ZQMI_COA_F01_qpmk_validfrom_candidate_20261209.abap	2026-12-09 15:56:56.846382577 +0700
+@@ -1175,7 +1175,10 @@
+          LS_MICINS TYPE LTY_MICINS.
+   " 09/12/2026: versi MIC jalur cadangan dari inspection plan (PLMK)
+   DATA : LS_PLMIC  TYPE PLMK,
+-         LV_PLFND  TYPE C LENGTH 1.
++         LV_PLFND  TYPE C LENGTH 1,
++         LS_QPMK   TYPE QPMK,
++         LV_QMFND  TYPE C LENGTH 1,
++         LV_QTFND  TYPE C LENGTH 1.
+ 
+   CLEAR IT_MIC. REFRESH IT_MIC.
+   CLEAR IT_MIC2. REFRESH IT_MIC2.
+@@ -1456,17 +1459,26 @@
+       ELSEIF LV_PLFND = 'X' AND LS_PLMIC-KURZTEXT IS NOT INITIAL.
+         IT_MIC-MICDES = LS_PLMIC-KURZTEXT.
+       ELSE.
+-        SELECT SINGLE KURZTEXT INTO IT_MIC-MICDES FROM QPMT WHERE MKMNR = IT_ZMAP-MIC AND SPRACHE = 'E'.
+-        IF SY-SUBRC <> 0.
++        PERFORM GET_QPMT_LATEST USING IT_ZMAP-MIC IT_DATA-WERKS
++                                CHANGING IT_MIC-MICDES LV_QTFND.
++        IF LV_QTFND <> 'X'.
+           IT_MIC-MICDES = IT_ZMAP-MIC.
+         ENDIF.
+       ENDIF.
++      CLEAR: LS_QPMK, LV_QMFND.
++      IF LV_PLFND <> 'X' AND
++         ( IT_ZMAP-UOM IS INITIAL OR
++           IT_ZMAP-LOWER_LIMIT IS INITIAL OR
++           IT_ZMAP-UPPER_LIMIT IS INITIAL ).
++        PERFORM GET_QPMK_LATEST USING IT_ZMAP-MIC IT_DATA-WERKS
++                                CHANGING LS_QPMK LV_QMFND.
++      ENDIF.
+       IT_MIC-UOM = IT_ZMAP-UOM.
+       IF IT_MIC-UOM IS INITIAL.
+         IF LV_PLFND = 'X'.
+           IT_MIC-UOM = LS_PLMIC-MASSEINHSW.
+-        ELSE.
+-          SELECT SINGLE MASSEINHSW INTO IT_MIC-UOM FROM QPMK WHERE MKMNR = IT_ZMAP-MIC.
++        ELSEIF LV_QMFND = 'X'.
++          IT_MIC-UOM = LS_QPMK-MASSEINHSW.
+         ENDIF.
+       ENDIF.
+       IF IT_ZMAP-LOWER_LIMIT IS INITIAL OR IT_ZMAP-UPPER_LIMIT IS INITIAL.
+@@ -1474,18 +1486,9 @@
+         IF LV_PLFND = 'X'.
+           LV_MIN = LS_PLMIC-TOLERANZUN.
+           LV_MAX = LS_PLMIC-TOLERANZOB.
+-        ELSE.
+-          SELECT SINGLE TOLERANZUN TOLERANZOB
+-            INTO (LV_MIN, LV_MAX)
+-            FROM QPMK
+-            WHERE MKMNR = IT_ZMAP-MIC
+-              AND WERKS = IT_DATA-WERKS.
+-          IF SY-SUBRC <> 0.
+-            SELECT SINGLE TOLERANZUN TOLERANZOB
+-              INTO (LV_MIN, LV_MAX)
+-              FROM QPMK
+-              WHERE MKMNR = IT_ZMAP-MIC.
+-          ENDIF.
++        ELSEIF LV_QMFND = 'X'.
++          LV_MIN = LS_QPMK-TOLERANZUN.
++          LV_MAX = LS_QPMK-TOLERANZOB.
+         ENDIF.
+         IF IT_ZMAP-LOWER_LIMIT IS INITIAL.
+           IT_MIC-MICMIN = LV_MIN.
+@@ -4697,6 +4700,8 @@
+ FORM MICFMT USING P_MIC P_WRK
+          CHANGING P_DEC TYPE I
+                   P_UOM.
++  DATA: LS_QPMK  TYPE QPMK,
++        LV_QMFND TYPE C LENGTH 1.
+   CLEAR: P_DEC, P_UOM.
+   IF P_MIC IS INITIAL.
+     RETURN.
+@@ -4707,17 +4712,11 @@
+     CLEAR GS_MICFMT.
+     GS_MICFMT-MKMNR = P_MIC.
+     GS_MICFMT-WERKS = P_WRK.
+-    SELECT SINGLE STELLEN MASSEINHSW
+-      INTO (GS_MICFMT-STELLEN, GS_MICFMT-UOM)
+-      FROM QPMK
+-      WHERE MKMNR = P_MIC
+-        AND WERKS = P_WRK.
+-    IF SY-SUBRC <> 0.
+-      " Master belum ada di plant ini - pakai baris manapun sebagai cadangan
+-      SELECT SINGLE STELLEN MASSEINHSW
+-        INTO (GS_MICFMT-STELLEN, GS_MICFMT-UOM)
+-        FROM QPMK
+-        WHERE MKMNR = P_MIC.
++    PERFORM GET_QPMK_LATEST USING P_MIC P_WRK
++                            CHANGING LS_QPMK LV_QMFND.
++    IF LV_QMFND = 'X'.
++      GS_MICFMT-STELLEN = LS_QPMK-STELLEN.
++      GS_MICFMT-UOM     = LS_QPMK-MASSEINHSW.
+     ENDIF.
+     APPEND GS_MICFMT TO GT_MICFMT.
+   ENDIF.
+@@ -6538,9 +6537,10 @@
+                              P_AMAT  TYPE MARA-MATNR
+                              P_KUNNR TYPE KUNNR
+                     CHANGING P_STAT.
+-  DATA: LT_GEN LIKE IT_ZMAP OCCURS 0 WITH HEADER LINE,
+-        LT_CUS LIKE IT_ZMAP OCCURS 0 WITH HEADER LINE,
+-        LV_IX  TYPE SY-TABIX.
++  DATA: LT_GEN   LIKE IT_ZMAP OCCURS 0 WITH HEADER LINE,
++        LT_CUS   LIKE IT_ZMAP OCCURS 0 WITH HEADER LINE,
++        LV_IX    TYPE SY-TABIX,
++        LV_QTFND TYPE C LENGTH 1.
+ 
+   SELECT MATNR MIC KUNNR METHOD MAPPING UOM MIC_DESC
+          LOWER_LIMIT UPPER_LIMIT SEQ_NO
+@@ -6576,8 +6576,8 @@
+     GT_AMAP-MATNR = P_AMAT.
+     " Deskripsi COA = deskripsi MIC alias (bukan teks MIC batch)
+     IF GT_AMAP-MIC_DESC IS INITIAL.
+-      SELECT SINGLE KURZTEXT INTO GT_AMAP-MIC_DESC FROM QPMT
+-        WHERE MKMNR = GT_AMAP-MIC AND SPRACHE = 'E'.
++      PERFORM GET_QPMT_LATEST USING GT_AMAP-MIC ''
++                              CHANGING GT_AMAP-MIC_DESC LV_QTFND.
+     ENDIF.
+     APPEND GT_AMAP.
+   ENDLOOP.
+@@ -6629,8 +6629,9 @@
+ FORM ALIAS_NORM_DESC USING    P_MATNR TYPE MARA-MATNR
+                               P_MIC   TYPE QPMK-MKMNR
+                      CHANGING P_TXT   TYPE STRING.
+-  DATA: LS_PL  TYPE TY_APLAN,
+-        LV_TXT TYPE QPMT-KURZTEXT.
++  DATA: LS_PL    TYPE TY_APLAN,
++        LV_TXT   TYPE QPMT-KURZTEXT,
++        LV_QTFND TYPE C LENGTH 1.
+ 
+   CLEAR P_TXT.
+   READ TABLE GT_APLAN INTO LS_PL
+@@ -6639,8 +6640,8 @@
+     LV_TXT = LS_PL-DESC.
+   ENDIF.
+   IF LV_TXT IS INITIAL.
+-    SELECT SINGLE KURZTEXT INTO LV_TXT FROM QPMT
+-      WHERE MKMNR = P_MIC AND SPRACHE = 'E'.
++    PERFORM GET_QPMT_LATEST USING P_MIC ''
++                            CHANGING LV_TXT LV_QTFND.
+   ENDIF.
+   P_TXT = LV_TXT.
+   CONDENSE P_TXT NO-GAPS.
+@@ -6813,26 +6814,39 @@
+         LV_UPP  TYPE ZMAP_COA-UPPER_LIMIT,
+         LV_CLOW TYPE ZMAP_COA-LOWER_LIMIT,
+         LV_CUPP TYPE ZMAP_COA-UPPER_LIMIT.
+-  DATA: LV_MIN TYPE QPMK-TOLERANZUN,
+-        LV_MAX TYPE QPMK-TOLERANZOB,
+-        LV_DEC TYPE I,
+-        LV_UOM TYPE C LENGTH 30.
++  DATA: LV_MIN   TYPE QPMK-TOLERANZUN,
++        LV_MAX   TYPE QPMK-TOLERANZOB,
++        LV_DEC   TYPE I,
++        LV_UOM   TYPE C LENGTH 30,
++        LS_PLMK  TYPE PLMK,
++        LV_PLFND TYPE C LENGTH 1,
++        LS_QPMK  TYPE QPMK,
++        LV_QMFND TYPE C LENGTH 1,
++        LV_FND   TYPE C LENGTH 1,
++        LV_NOINS TYPE QALS-PRUEFLOS.
+   CHECK PS_DATA-COA_PATH = 'ALIAS'.
+   CHECK PS_DATA-BATCH_MIC IS NOT INITIAL.
+   CLEAR: LV_KUN, LV_LOW, LV_UPP, LV_CLOW, LV_CUPP.
+-  " Tanpa lot: spec dasar dari master MIC asli (QPMK), seperti as-is
++  " Tanpa lot: spec dari plan (PLMK) lalu master QPMK terbaru
+   IF PS_DATA-INSLOT IS INITIAL.
+-    CLEAR: LV_MIN, LV_MAX.
+-    SELECT SINGLE TOLERANZUN TOLERANZOB INTO (LV_MIN, LV_MAX)
+-      FROM QPMK
+-      WHERE MKMNR = PS_DATA-BATCH_MIC
+-        AND WERKS = PS_DATA-WERKS.
+-    IF SY-SUBRC <> 0.
+-      SELECT SINGLE TOLERANZUN TOLERANZOB INTO (LV_MIN, LV_MAX)
+-        FROM QPMK
+-        WHERE MKMNR = PS_DATA-BATCH_MIC.
++    CLEAR: LV_MIN, LV_MAX, LV_FND, LV_NOINS.
++    PERFORM GET_PLAN_MIC USING LV_NOINS PS_DATA-BATCH_MIC ''
++                               PS_DATA-MATNR PS_DATA-WERKS
++                         CHANGING LS_PLMK LV_PLFND.
++    IF LV_PLFND = 'X'.
++      LV_MIN = LS_PLMK-TOLERANZUN.
++      LV_MAX = LS_PLMK-TOLERANZOB.
++      LV_FND = 'X'.
++    ELSE.
++      PERFORM GET_QPMK_LATEST USING PS_DATA-BATCH_MIC PS_DATA-WERKS
++                              CHANGING LS_QPMK LV_QMFND.
++      IF LV_QMFND = 'X'.
++        LV_MIN = LS_QPMK-TOLERANZUN.
++        LV_MAX = LS_QPMK-TOLERANZOB.
++        LV_FND = 'X'.
++      ENDIF.
+     ENDIF.
+-    IF SY-SUBRC = 0.
++    IF LV_FND = 'X'.
+       PERFORM MICFMT USING PS_DATA-BATCH_MIC PS_DATA-WERKS
+               CHANGING LV_DEC LV_UOM.
+       WRITE LV_MIN TO PS_DATA-MICMIN EXPONENT 0
+@@ -7216,10 +7230,11 @@
+         LV_MIC TYPE QPMK-MKMNR,
+         LV_NEW TYPE QPMK-MKMNR,
+         LV_HIT TYPE I,
+-        LV_MK  TYPE QAMV-MERKNR,
+-        LV_DSC TYPE QPMT-KURZTEXT,
+-        LV_ADS TYPE STRING,
+-        LV_BDS TYPE STRING.
++        LV_MK    TYPE QAMV-MERKNR,
++        LV_DSC   TYPE QPMT-KURZTEXT,
++        LV_QTFND TYPE C LENGTH 1,
++        LV_ADS   TYPE STRING,
++        LV_BDS   TYPE STRING.
+   P_QMIC = P_MIC.
+   CHECK P_MATNR IS NOT INITIAL.
+   CHECK P_LOT IS NOT INITIAL.
+@@ -7267,9 +7282,8 @@
+ * DESC (level S/P/A sama)
+   IF LV_NEW IS INITIAL.
+     CLEAR LV_DSC.
+-    SELECT SINGLE KURZTEXT INTO LV_DSC FROM QPMT
+-      WHERE MKMNR = LV_MIC
+-        AND SPRACHE = 'E'.
++    PERFORM GET_QPMT_LATEST USING LV_MIC ''
++                            CHANGING LV_DSC LV_QTFND.
+     LV_ADS = LV_DSC.
+     CONDENSE LV_ADS NO-GAPS.
+     TRANSLATE LV_ADS TO UPPER CASE.
+@@ -7982,4 +7996,200 @@
+   IF SY-SUBRC <> 0 OR ( LV_ANZ = 0 AND LV_CODE1 IS INITIAL ).
+     PS_DATA-LOT_ST = 'R'.
+   ENDIF.
+-ENDFORM.                    " SET_LOT_STATUS
+\ No newline at end of file
++ENDFORM.                    " SET_LOT_STATUS
++
++*&---------------------------------------------------------------------*
++*&      Form  GET_QPMK_LATEST
++*&---------------------------------------------------------------------*
++* 09/12/2026: ambil master MIC (QPMK) versi terbaru yg sudah berlaku
++* (GUELTIGAB <= SY-DATUM), prioritas plant sesuai (WERKS), status
++* aktif/released (LOEKZ = '2' prioritas, hindari LOEKZ = '4').
++*----------------------------------------------------------------------*
++FORM GET_QPMK_LATEST USING    P_MIC   TYPE QPMK-MKMNR
++                              P_WERKS TYPE QPMK-WERKS
++                     CHANGING PS_QPMK TYPE QPMK
++                              P_FOUND TYPE C.
++  TYPES: BEGIN OF LTY_QMC,
++           MKMNR TYPE QPMK-MKMNR,
++           WERKS TYPE QPMK-WERKS,
++           FOUND TYPE C LENGTH 1,
++           QPMK  TYPE QPMK,
++         END OF LTY_QMC.
++  STATICS: ST_QMC TYPE HASHED TABLE OF LTY_QMC
++             WITH UNIQUE KEY MKMNR WERKS.
++  DATA: LS_QMC  TYPE LTY_QMC,
++        LT_QPMK TYPE STANDARD TABLE OF QPMK,
++        LT_REL  TYPE STANDARD TABLE OF QPMK,
++        LS_QPMK TYPE QPMK.
++
++  CLEAR: PS_QPMK, P_FOUND.
++  CHECK P_MIC IS NOT INITIAL.
++
++  READ TABLE ST_QMC INTO LS_QMC
++    WITH TABLE KEY MKMNR = P_MIC WERKS = P_WERKS.
++  IF SY-SUBRC <> 0.
++    CLEAR LS_QMC.
++    LS_QMC-MKMNR = P_MIC.
++    LS_QMC-WERKS = P_WERKS.
++
++    IF P_WERKS IS NOT INITIAL.
++      SELECT ZAEHLER MKMNR VERSION WERKS GUELTIGAB LOEKZ
++             STELLEN MASSEINHSW TOLERANZUN TOLERANZOB
++        INTO CORRESPONDING FIELDS OF TABLE LT_QPMK
++        FROM QPMK
++        WHERE MKMNR     = P_MIC
++          AND WERKS     = P_WERKS
++          AND GUELTIGAB <= SY-DATUM.
++    ENDIF.
++    IF LT_QPMK[] IS INITIAL.
++      SELECT ZAEHLER MKMNR VERSION WERKS GUELTIGAB LOEKZ
++             STELLEN MASSEINHSW TOLERANZUN TOLERANZOB
++        INTO CORRESPONDING FIELDS OF TABLE LT_QPMK
++        FROM QPMK
++        WHERE MKMNR     = P_MIC
++          AND GUELTIGAB <= SY-DATUM.
++    ENDIF.
++
++    IF LT_QPMK[] IS NOT INITIAL.
++      LOOP AT LT_QPMK INTO LS_QPMK WHERE LOEKZ = '2'.
++        APPEND LS_QPMK TO LT_REL.
++      ENDLOOP.
++      IF LT_REL[] IS NOT INITIAL.
++        LT_QPMK[] = LT_REL[].
++      ELSE.
++        LT_REL[] = LT_QPMK[].
++        DELETE LT_REL WHERE LOEKZ = '4'.
++        IF LT_REL[] IS NOT INITIAL.
++          LT_QPMK[] = LT_REL[].
++        ENDIF.
++      ENDIF.
++      SORT LT_QPMK BY GUELTIGAB DESCENDING VERSION DESCENDING.
++      READ TABLE LT_QPMK INTO LS_QPMK INDEX 1.
++      IF SY-SUBRC = 0.
++        LS_QMC-FOUND = 'X'.
++        LS_QMC-QPMK  = LS_QPMK.
++      ENDIF.
++    ELSE.
++      " Cadangan bila hanya ada versi masa depan (GUELTIGAB > hari ini)
++      IF P_WERKS IS NOT INITIAL.
++        SELECT ZAEHLER MKMNR VERSION WERKS GUELTIGAB LOEKZ
++               STELLEN MASSEINHSW TOLERANZUN TOLERANZOB
++          INTO CORRESPONDING FIELDS OF TABLE LT_QPMK
++          FROM QPMK
++          WHERE MKMNR = P_MIC
++            AND WERKS = P_WERKS.
++      ENDIF.
++      IF LT_QPMK[] IS INITIAL.
++        SELECT ZAEHLER MKMNR VERSION WERKS GUELTIGAB LOEKZ
++               STELLEN MASSEINHSW TOLERANZUN TOLERANZOB
++          INTO CORRESPONDING FIELDS OF TABLE LT_QPMK
++          FROM QPMK
++          WHERE MKMNR = P_MIC.
++      ENDIF.
++      IF LT_QPMK[] IS NOT INITIAL.
++        REFRESH LT_REL.
++        LOOP AT LT_QPMK INTO LS_QPMK WHERE LOEKZ = '2'.
++          APPEND LS_QPMK TO LT_REL.
++        ENDLOOP.
++        IF LT_REL[] IS NOT INITIAL.
++          LT_QPMK[] = LT_REL[].
++        ELSE.
++          LT_REL[] = LT_QPMK[].
++          DELETE LT_REL WHERE LOEKZ = '4'.
++          IF LT_REL[] IS NOT INITIAL.
++            LT_QPMK[] = LT_REL[].
++          ENDIF.
++        ENDIF.
++        SORT LT_QPMK BY GUELTIGAB ASCENDING VERSION ASCENDING.
++        READ TABLE LT_QPMK INTO LS_QPMK INDEX 1.
++        IF SY-SUBRC = 0.
++          LS_QMC-FOUND = 'X'.
++          LS_QMC-QPMK  = LS_QPMK.
++        ENDIF.
++      ENDIF.
++    ENDIF.
++
++    INSERT LS_QMC INTO TABLE ST_QMC.
++  ENDIF.
++
++  IF LS_QMC-FOUND = 'X'.
++    PS_QPMK = LS_QMC-QPMK.
++    P_FOUND = 'X'.
++  ENDIF.
++ENDFORM.                    " GET_QPMK_LATEST
++
++*&---------------------------------------------------------------------*
++*&      Form  GET_QPMT_LATEST
++*&---------------------------------------------------------------------*
++* 09/12/2026: ambil teks pendek MIC (QPMT) versi terbaru yg berlaku
++* (GUELTIGAB <= SY-DATUM), bahasa E, tidak terhapus (GELOESCHT = ' ').
++*----------------------------------------------------------------------*
++FORM GET_QPMT_LATEST USING    P_MIC   TYPE QPMT-MKMNR
++                              P_WERKS TYPE QPMK-WERKS
++                     CHANGING P_TEXT  TYPE QPMT-KURZTEXT
++                              P_FOUND TYPE C.
++  TYPES: BEGIN OF LTY_QTC,
++           MKMNR TYPE QPMT-MKMNR,
++           WERKS TYPE QPMK-WERKS,
++           FOUND TYPE C LENGTH 1,
++           TEXT  TYPE QPMT-KURZTEXT,
++         END OF LTY_QTC.
++  STATICS: ST_QTC TYPE HASHED TABLE OF LTY_QTC
++             WITH UNIQUE KEY MKMNR WERKS.
++  DATA: LS_QTC  TYPE LTY_QTC,
++        LT_QPMT TYPE STANDARD TABLE OF QPMT,
++        LS_QPMT TYPE QPMT.
++
++  CLEAR: P_TEXT, P_FOUND.
++  CHECK P_MIC IS NOT INITIAL.
++
++  READ TABLE ST_QTC INTO LS_QTC
++    WITH TABLE KEY MKMNR = P_MIC WERKS = P_WERKS.
++  IF SY-SUBRC <> 0.
++    CLEAR LS_QTC.
++    LS_QTC-MKMNR = P_MIC.
++    LS_QTC-WERKS = P_WERKS.
++
++    IF P_WERKS IS NOT INITIAL.
++      SELECT ZAEHLER MKMNR VERSION GUELTIGAB KURZTEXT
++        INTO CORRESPONDING FIELDS OF TABLE LT_QPMT
++        FROM QPMT
++        WHERE MKMNR     = P_MIC
++          AND ZAEHLER   = P_WERKS
++          AND SPRACHE   = 'E'
++          AND GUELTIGAB <= SY-DATUM
++          AND GELOESCHT = ' '.
++    ENDIF.
++    IF LT_QPMT[] IS INITIAL.
++      SELECT ZAEHLER MKMNR VERSION GUELTIGAB KURZTEXT
++        INTO CORRESPONDING FIELDS OF TABLE LT_QPMT
++        FROM QPMT
++        WHERE MKMNR     = P_MIC
++          AND SPRACHE   = 'E'
++          AND GUELTIGAB <= SY-DATUM
++          AND GELOESCHT = ' '.
++    ENDIF.
++    IF LT_QPMT[] IS INITIAL.
++      SELECT ZAEHLER MKMNR VERSION GUELTIGAB KURZTEXT
++        INTO CORRESPONDING FIELDS OF TABLE LT_QPMT
++        FROM QPMT
++        WHERE MKMNR   = P_MIC
++          AND SPRACHE = 'E'.
++    ENDIF.
++    IF LT_QPMT[] IS NOT INITIAL.
++      SORT LT_QPMT BY GUELTIGAB DESCENDING VERSION DESCENDING.
++      READ TABLE LT_QPMT INTO LS_QPMT INDEX 1.
++      IF SY-SUBRC = 0.
++        LS_QTC-FOUND = 'X'.
++        LS_QTC-TEXT  = LS_QPMT-KURZTEXT.
++      ENDIF.
++    ENDIF.
++
++    INSERT LS_QTC INTO TABLE ST_QTC.
++  ENDIF.
++
++  IF LS_QTC-FOUND = 'X'.
++    P_TEXT  = LS_QTC-TEXT.
++    P_FOUND = 'X'.
++  ENDIF.
++ENDFORM.                    " GET_QPMT_LATEST
+\ No newline at end of file

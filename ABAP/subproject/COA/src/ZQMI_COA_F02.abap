@@ -104,6 +104,9 @@ MODULE USER_COMMAND_0100 INPUT.
         IT_DETAIL-RAW_MICMAX = IT_DATA-RAW_MICMAX.
         IT_DETAIL-CMICMIT = IT_DATA-CMICMIT.
         IT_DETAIL-CHK = IT_DATA-CHK.
+        IT_DETAIL-LOT_ST = IT_DATA-LOT_ST.     " 09/12/2026 (no.15)
+        IT_DETAIL-LOT_MAP = IT_DATA-LOT_MAP.
+        IT_DETAIL-MANUAL = IT_DATA-MANUAL.
         CONDENSE: IT_DETAIL-MICMIN, IT_DETAIL-MICMAX, IT_DETAIL-CMICMIT.
         CLEAR IT_WIDTH.
         CALL FUNCTION 'VB_INIT'
@@ -131,13 +134,8 @@ MODULE USER_COMMAND_0100 INPUT.
 * Implement suitable error handling here
         ENDIF.
 *        BREAK-POINT.
-        READ TABLE TBATCH WITH KEY ATNAM = 'ZZWIDTH'.
-        IF SY-SUBRC EQ 0.
-*          IT_WIDTH-WIDTHP = TBATCH-ATWTB.
-          WRITE TBATCH-ATWTB TO IT_WIDTH-WIDTH DECIMALS 2.
-          IT_WIDTH-CLENG = STRLEN( IT_WIDTH-WIDTH ) + 1.
-          APPEND IT_WIDTH.
-        ENDIF.
+        " 08/12/2026: Width dari semua roll DO (lihat GET_DO_WIDTH),
+        " bukan hanya batch baris MIC.
         CMIT = IT_DETAIL-CMICMIT.
         REPLACE ALL OCCURRENCES OF '.' IN CMIT WITH ' '.
         CALL FUNCTION 'NUMERIC_CHECK'
@@ -159,46 +157,9 @@ MODULE USER_COMMAND_0100 INPUT.
         PRODUCT = TBATCH-ATWTB.
       ENDIF.
 
-      " Alias COA: lebar (ZZWIDTH) dari semua roll kelompok alias
-      IF LV_PRODUCT_PATH = 'ALIAS'.
-        DATA: LT_AW_ROLL LIKE TABLE OF IT_DATA WITH HEADER LINE,
-              LV_AW_VBELN TYPE LIPS-VBELN.
-        REFRESH: IT_WIDTH, LT_AW_ROLL.
-        LV_AW_VBELN = VBELN.
-        LT_AW_ROLL[] = IT_LOT[].
-        DELETE LT_AW_ROLL WHERE VBELN <> LV_AW_VBELN
-                             OR COA_MAT <> LV_PRODUCT_COAMAT.
-        SORT LT_AW_ROLL BY MATNR CHARG.
-        DELETE ADJACENT DUPLICATES FROM LT_AW_ROLL COMPARING MATNR CHARG.
-        DESCRIBE TABLE LT_AW_ROLL LINES LV_EX_TOT.
-        LOOP AT LT_AW_ROLL.
-          LV_EX_IDX = SY-TABIX.
-          PERFORM SET_INDICATOR USING LV_EX_IDX LV_EX_TOT 2 3 'Reading Batch Width...'.
-          CLEAR IT_WIDTH.
-          REFRESH TBATCH.
-          CALL FUNCTION 'VB_INIT'
-            EXPORTING
-              INIT_RESET = 'X'.
-          CALL FUNCTION 'VB_BATCH_GET_DETAIL'
-            EXPORTING
-              MATNR              = LT_AW_ROLL-MATNR
-              CHARG              = LT_AW_ROLL-CHARG
-              WERKS              = LT_AW_ROLL-WERKS
-              GET_CLASSIFICATION = 'X'
-            TABLES
-              CHAR_OF_BATCH      = TBATCH
-            EXCEPTIONS
-              OTHERS             = 9.
-          IF SY-SUBRC = 0.
-            READ TABLE TBATCH WITH KEY ATNAM = 'ZZWIDTH'.
-            IF SY-SUBRC EQ 0.
-              WRITE TBATCH-ATWTB TO IT_WIDTH-WIDTH DECIMALS 2.
-              IT_WIDTH-CLENG = STRLEN( IT_WIDTH-WIDTH ) + 1.
-              APPEND IT_WIDTH.
-            ENDIF.
-          ENDIF.
-        ENDLOOP.
-      ENDIF.
+      " 08/12/2026: Width = semua ZZWIDTH roll di DO untuk material COA
+      " yang dicetak (alias maupun as-is), urut angka, tanpa batas 40.
+      PERFORM GET_DO_WIDTH USING VBELN.
 
       " Kumpulkan semua alias unik dari batch-batch yang dipilih (IT_LOT / IT_DATA)
       DATA: BEGIN OF LT_SEL_ALIASES OCCURS 0,
@@ -262,15 +223,18 @@ MODULE USER_COMMAND_0100 INPUT.
           PRODUCT = LV_AL_PROD_STR.
         ENDIF.
       ENDIF.
-      SORT IT_WIDTH BY WIDTH ASCENDING.
-      DELETE ADJACENT DUPLICATES FROM IT_WIDTH COMPARING WIDTH.
+      " IT_WIDTH sudah unik dan urut angka (GET_DO_WIDTH).
       LOOP AT IT_WIDTH.
-        CLENG = CLENG + IT_WIDTH-CLENG.
-        IF CLENG LE 40.
-          CONCATENATE WIDTH IT_WIDTH-WIDTH INTO WIDTH SEPARATED BY ';'.
-          SHIFT WIDTH LEFT DELETING LEADING ';'.
-        ELSE.
+        CLENG = CLENG + IT_WIDTH-CLENG + 1.
+        IF CLENG > 255.
           EXIT.
+        ENDIF.
+        IF WIDTH IS INITIAL.
+          WIDTH = IT_WIDTH-WIDTH.
+        ELSE.
+          CONCATENATE WIDTH ';' INTO WIDTH.
+          CONCATENATE WIDTH IT_WIDTH-WIDTH INTO WIDTH
+            SEPARATED BY SPACE.
         ENDIF.
       ENDLOOP.
       CLEAR : NTGEW, QUANT.
@@ -305,6 +269,18 @@ MODULE USER_COMMAND_0100 INPUT.
           IT_DETAIL2[] = IT_DETAIL[].
           SORT IT_DETAIL BY MIC ASCENDING.
           DELETE ADJACENT DUPLICATES FROM IT_DETAIL COMPARING MIC.
+          " 09/12/2026 (no.15): status tanpa hasil lot dari baris lain
+          LOOP AT IT_DETAIL WHERE LOT_ST IS INITIAL OR MANUAL = 'X'.
+            LOOP AT IT_DETAIL1 WHERE MIC = IT_DETAIL-MIC
+                                 AND LOT_ST <> SPACE
+                                 AND MANUAL = SPACE.
+              IT_DETAIL-LOT_ST = IT_DETAIL1-LOT_ST.
+              IT_DETAIL-LOT_MAP = IT_DETAIL1-LOT_MAP.
+              CLEAR IT_DETAIL-MANUAL.
+              MODIFY IT_DETAIL TRANSPORTING LOT_ST LOT_MAP MANUAL.
+              EXIT.
+            ENDLOOP.
+          ENDLOOP.
           DELETE IT_DETAIL2 WHERE CMICMIT EQ ''.
           DELETE IT_DETAIL2 WHERE CMICMIT EQ '0.00'.
           DELETE IT_DETAIL2 WHERE CMICMIT IS INITIAL.
@@ -356,7 +332,9 @@ MODULE USER_COMMAND_0100 INPUT.
                   LV_EXEC_RANGE TYPE C.
             PERFORM CHECK_DETAIL_PRINT
               CHANGING LV_EXEC_EMPTY LV_EXEC_RANGE.
-            IF LV_EXEC_EMPTY = 'X'.
+            IF GV_LOT_MSG IS NOT INITIAL.
+              MESSAGE GV_LOT_MSG TYPE 'I' DISPLAY LIKE 'E'.
+            ELSEIF LV_EXEC_EMPTY = 'X'.
               MESSAGE 'Ada hasil MIC yang belum di-record, COA tidak bisa dicetak. Silakan hubungi Tim QA.' TYPE 'I' DISPLAY LIKE 'E'.
             ELSEIF LV_EXEC_RANGE = 'X'.
               MESSAGE 'Ada value MIC di luar Lower/Upper Limit. Ubah value & Save sebelum Print, atau hubungi Tim QA.' TYPE 'I' DISPLAY LIKE 'E'.
@@ -408,7 +386,7 @@ FORM TOGGLE_DO_ITEM_CHECK.
   DATA: LV_ROW TYPE I,
         LV_INDEX TYPE I,
         LV_VBELN TYPE LIPS-VBELN,
-        LV_UECHA TYPE LIPS-UECHA,
+        LV_COAMAT TYPE MARA-MATNR,
         LV_CHK TYPE C.
 
   GET CURSOR LINE LV_ROW.
@@ -422,10 +400,12 @@ FORM TOGGLE_DO_ITEM_CHECK.
   ENDIF.
 
   LV_VBELN = IT_DATA-VBELN.
-  LV_UECHA = IT_DATA-UECHA.
+  " 08/12/2026: centang massal per DO + material COA (1 material bisa
+  " tersebar di beberapa item DO, baris MIC-nya satu kelompok COA)
+  LV_COAMAT = IT_DATA-COA_MAT.
   LV_CHK = IT_DATA-CHK.
   LOOP AT IT_DATA WHERE VBELN = LV_VBELN
-                    AND UECHA = LV_UECHA.
+                    AND COA_MAT = LV_COAMAT.
     IT_DATA-CHK = LV_CHK.
     MODIFY IT_DATA TRANSPORTING CHK.
   ENDLOOP.
@@ -797,10 +777,11 @@ ENDMODULE.                    "TDETAIL_GET_LINES OUTPUT
 * 26/11/2026: kolom Out Limit tampil ikon merah bila value di luar
 * Lower/Upper Limit (RANGE_FLAG = 'X').
 MODULE TDETAIL_SET_ICON OUTPUT.
-  CLEAR IT_DETAIL-OUT_ICON.
-  IF IT_DETAIL-RANGE_FLAG = 'X'.
-    IT_DETAIL-OUT_ICON = ICON_LED_RED.
-  ENDIF.
+  " 09/12/2026 (no.15): ikon status lot/mapping + tooltip
+  PERFORM BUILD_OUT_ICON USING IT_DETAIL-LOT_ST IT_DETAIL-MANUAL
+                               IT_DETAIL-RANGE_FLAG IT_DETAIL-LOT_MAP
+                               SPACE IT_DETAIL-MICMIN IT_DETAIL-MICMAX
+                      CHANGING IT_DETAIL-OUT_ICON.
 ENDMODULE.                    "TDETAIL_SET_ICON OUTPUT
 
 *&---------------------------------------------------------------------*
@@ -809,10 +790,12 @@ ENDMODULE.                    "TDETAIL_SET_ICON OUTPUT
 * 26/11/2026: kolom Out Limit screen 0100 tampil ikon merah bila value
 * di luar Lower/Upper Limit (RANGE_FLAG = 'X').
 MODULE TCERTI_SET_ICON OUTPUT.
-  CLEAR IT_DATA-OUT_ICON.
-  IF IT_DATA-RANGE_FLAG = 'X'.
-    IT_DATA-OUT_ICON = ICON_LED_RED.
-  ENDIF.
+  " 09/12/2026 (no.15): ikon status lot/mapping + tooltip
+  PERFORM BUILD_OUT_ICON USING IT_DATA-LOT_ST IT_DATA-MANUAL
+                               IT_DATA-RANGE_FLAG IT_DATA-LOT_MAP
+                               IT_DATA-INSLOT IT_DATA-MICMIN
+                               IT_DATA-MICMAX
+                      CHANGING IT_DATA-OUT_ICON.
 ENDMODULE.                    "TCERTI_SET_ICON OUTPUT
 
 *&SPWIZARD: INPUT MODULE FOR TC 'TDETAIL'. DO NOT CHANGE THIS LINE!
@@ -839,7 +822,9 @@ MODULE TDETAIL_USER_COMMAND INPUT.
       " 03/12/2026: validasi cetak dipakai bersama screen 0100 (EXEC)
       PERFORM CHECK_DETAIL_PRINT CHANGING LV_EMPTY_FOUND LV_RANGE_FOUND.
 
-      IF LV_EMPTY_FOUND = 'X'.
+      IF GV_LOT_MSG IS NOT INITIAL.
+        MESSAGE GV_LOT_MSG TYPE 'I' DISPLAY LIKE 'E'.
+      ELSEIF LV_EMPTY_FOUND = 'X'.
         MESSAGE 'Ada hasil MIC yang belum di-record, COA tidak bisa dicetak. Silakan hubungi Tim QA.' TYPE 'I' DISPLAY LIKE 'E'.
       ELSEIF LV_RANGE_FOUND = 'X'.
         MESSAGE 'Ada value MIC di luar Lower/Upper Limit. Ubah value & Save sebelum Print, atau hubungi Tim QA.' TYPE 'I' DISPLAY LIKE 'E'.
@@ -1071,7 +1056,8 @@ FORM SAVE_ADD_INFO.
       LOOP AT LT_IT_DATA_UPDATE.
         IT_DATA-ORIG_CMICMIT = LT_IT_DATA_UPDATE-CMICMIT.
         IT_DATA-SAVED_CMICMIT = LT_IT_DATA_UPDATE-CMICMIT.
-        MODIFY IT_DATA TRANSPORTING ORIG_CMICMIT SAVED_CMICMIT
+        IT_DATA-MANUAL = 'X'.                  " 09/12/2026 (no.15)
+        MODIFY IT_DATA TRANSPORTING ORIG_CMICMIT SAVED_CMICMIT MANUAL
           WHERE VBELN = LT_IT_DATA_UPDATE-VBELN
             AND INSLOT = LT_IT_DATA_UPDATE-INSLOT
             AND MIC = LT_IT_DATA_UPDATE-MIC.
@@ -1255,7 +1241,27 @@ FORM CHECK_DETAIL_PRINT CHANGING P_EMPTY TYPE C
                                  P_RANGE TYPE C.
   DATA: LV_CHK_STR TYPE C LENGTH 17.
   DATA: LV_CHK_VAL TYPE QAMR-MITTELWERT.
-  CLEAR: P_EMPTY, P_RANGE.
+  CLEAR: P_EMPTY, P_RANGE, GV_LOT_MSG.
+  " 09/12/2026 (no.15): MIC tanpa hasil lot (belum di-Save manual)
+  " tidak boleh tercetak, termasuk 0 pengganti yang masih dalam limit
+  " Prioritas pesan: M (mapping) > T/L (lot) > R (belum di-record)
+  DO 3 TIMES.
+    LOOP AT IT_DETAIL WHERE CHK EQ 'X' AND LOT_ST <> SPACE
+                        AND MANUAL = SPACE.
+      CASE SY-INDEX.
+        WHEN 1. CHECK IT_DETAIL-LOT_ST = 'M'.
+        WHEN 2. CHECK IT_DETAIL-LOT_ST = 'T' OR IT_DETAIL-LOT_ST = 'L'.
+      ENDCASE.
+      IF IT_DETAIL-LOT_ST = 'R'.
+        P_EMPTY = 'X'.
+      ELSE.
+        PERFORM BUILD_LOT_MSG USING IT_DETAIL-LOT_ST IT_DETAIL-MIC
+                                    IT_DETAIL-LOT_MAP
+                           CHANGING GV_LOT_MSG.
+      ENDIF.
+      RETURN.
+    ENDLOOP.
+  ENDDO.
   LOOP AT IT_DETAIL.
     PERFORM SET_COA_RANGE_FLAG
       USING IT_DETAIL-TYPE IT_DETAIL-MICMIN
@@ -1300,3 +1306,100 @@ FORM CHECK_DETAIL_PRINT CHANGING P_EMPTY TYPE C
     ENDLOOP.
   ENDIF.
 ENDFORM.                    " CHECK_DETAIL_PRINT
+
+*&---------------------------------------------------------------------*
+*&      Form  BUILD_OUT_ICON
+*&---------------------------------------------------------------------*
+* 09/12/2026 (no.15 tracker COA): ikon kolom Out Limit + tooltip.
+*  M/T/L (MIC tidak ada di lot/plan)-> ikon merah ICON_MESSAGE_ERROR
+*  R (hasil belum di-record)        -> LED kuning
+*  di luar limit                    -> LED merah
+*  value sudah di-Save manual       -> ikon status hilang (hanya merah
+*                                      bila value di luar limit)
+*----------------------------------------------------------------------*
+FORM BUILD_OUT_ICON USING    P_ST     TYPE C
+                             P_MANUAL TYPE C
+                             P_RANGE  TYPE C
+                             P_MAP    TYPE CLIKE
+                             P_LOT    TYPE ANY
+                             P_MIN    TYPE CLIKE
+                             P_MAX    TYPE CLIKE
+                    CHANGING P_ICON   TYPE ANY.
+  DATA: LV_NAME TYPE ICON-NAME,
+        LV_INFO TYPE C LENGTH 50,
+        LV_LOT  TYPE C LENGTH 12.
+
+  CLEAR P_ICON.
+  IF P_ST IS NOT INITIAL AND P_MANUAL IS INITIAL.
+    CASE P_ST.
+      WHEN 'M'.
+        LV_NAME = 'ICON_MESSAGE_ERROR'.
+        CONCATENATE 'MIC tidak ada di plan' P_MAP '- cek ZQM001A'
+          INTO LV_INFO SEPARATED BY SPACE.
+      WHEN 'T'.
+        LV_NAME = 'ICON_MESSAGE_ERROR'.
+        CONCATENATE 'Lot' P_MAP 'tidak ditemukan'
+          INTO LV_INFO SEPARATED BY SPACE.
+      WHEN 'R'.
+        LV_NAME = 'ICON_LED_YELLOW'.
+        WRITE P_LOT TO LV_LOT NO-ZERO.
+        CONDENSE LV_LOT.
+        IF LV_LOT IS INITIAL.
+          LV_INFO = 'Hasil belum di-record'.
+        ELSE.
+          CONCATENATE 'Hasil belum di-record (lot' LV_LOT INTO LV_INFO
+            SEPARATED BY SPACE.
+          CONCATENATE LV_INFO ')' INTO LV_INFO.
+        ENDIF.
+      WHEN OTHERS.
+        LV_NAME = 'ICON_MESSAGE_ERROR'.
+        CONCATENATE 'MIC tidak ada di lot' P_MAP
+          INTO LV_INFO SEPARATED BY SPACE.
+    ENDCASE.
+  ELSEIF P_RANGE = 'X'.
+    LV_NAME = 'ICON_LED_RED'.
+    CONCATENATE 'Di luar limit' P_MIN '-' P_MAX
+      INTO LV_INFO SEPARATED BY SPACE.
+  ELSE.
+    RETURN.
+  ENDIF.
+
+  CALL FUNCTION 'ICON_CREATE'
+    EXPORTING
+      NAME                  = LV_NAME
+      INFO                  = LV_INFO
+      ADD_STDINF            = ' '
+    IMPORTING
+      RESULT                = P_ICON
+    EXCEPTIONS
+      ICON_NOT_FOUND        = 1
+      OUTPUTFIELD_TOO_SHORT = 2
+      OTHERS                = 3.
+  IF SY-SUBRC <> 0.
+    CLEAR P_ICON.
+    IF LV_NAME = 'ICON_LED_RED'.
+      P_ICON = ICON_LED_RED.
+    ELSEIF LV_NAME = 'ICON_MESSAGE_ERROR'.
+      P_ICON = ICON_MESSAGE_ERROR.
+    ELSE.
+      P_ICON = ICON_LED_YELLOW.
+    ENDIF.
+  ENDIF.
+ENDFORM.                    " BUILD_OUT_ICON
+
+*&---------------------------------------------------------------------*
+*&      Form  BUILD_LOT_MSG
+*&---------------------------------------------------------------------*
+* 09/12/2026 (no.15): pesan Print ditolak untuk MIC tanpa hasil lot.
+*----------------------------------------------------------------------*
+FORM BUILD_LOT_MSG USING    P_ST  TYPE C
+                            P_MIC TYPE CLIKE
+                            P_MAP TYPE CLIKE
+                   CHANGING P_MSG TYPE STRING.
+  CLEAR P_MSG.
+  " 09/12/2026 (Aisyah): M/T/L = satu kondisi, satu pesan
+  CONCATENATE 'MIC' P_MIC 'tidak ada di inspection plan & Inspection Lot'
+    P_MAP '. Cek Mapping COA (ZQM001A) atau hubungi Tim QA.'
+    INTO P_MSG SEPARATED BY SPACE.
+  REPLACE ALL OCCURRENCES OF ' .' IN P_MSG WITH '.'.
+ENDFORM.                    " BUILD_LOT_MSG

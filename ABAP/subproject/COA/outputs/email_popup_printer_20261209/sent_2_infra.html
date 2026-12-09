@@ -1,0 +1,25 @@
+<html><body style="font-family:Calibri,sans-serif;font-size:11pt;margin:16px;width:760px"><div style="border-bottom:1px solid #999;padding-bottom:8px;margin-bottom:12px"><b>Subject:</b> RE: Kendala Cetak COA (ZQM002) di Komputer KR-QA-ADMIN1<br><b>To:</b> hisyam.aldiansyah@trst.co.id, gala.paradi@trst.co.id<br><b>Cc:</b> QA ADMIN &lt;qa.admin@trst.co.id&gt;, Siti Aisyah &lt;sitiaisyah@trst.co.id&gt;</div><div style="font-family: Calibri, sans-serif; font-size: 11pt; color: #000000; line-height: 1.4;">
+<p>Dear Tim Infra,</p>
+<p>Mohon bantuan pengecekan PC <b>KR-QA-ADMIN1</b> (IP 192.168.253.139). Saat user QA mencetak COA dari SAP (transaksi ZQM002) di PC ini, popup pilih printer tidak muncul dan cetakan tidak keluar. Di PC lain dengan user SAP yang sama, cetak berjalan normal.</p>
+<p>Hasil analisis di sisi SAP (PRD):</p>
+<ul>
+<li>Setting user SAP dan program sudah dicek, tidak ada perbedaan dengan user/PC yang normal.</li>
+<li>Output device yang dipakai adalah <b>LOCL</b> (front-end printing), sehingga cetakan dikirim SAP ke SAP GUI dan printer Windows di PC user.</li>
+<li>Cetakan dari PC ini sampai ke SAP, tetapi gagal terkirim ke PC (status spool <b>Waiting</b> dengan log error).</li>
+</ul>
+<table style="border-collapse: collapse; border: 1px solid #000; font-family: Calibri, sans-serif; font-size: 11pt;">
+<tr><th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">PC</th><th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">IP</th><th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">User SAP</th><th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Hasil 09.12.2026</th></tr>
+<tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">KR-QA-ADMIN1</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">192.168.253.139</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">QAK_CRD02</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">6 dari 7 spool tertahan (11847, 11849, 11851, 11853, 11854, 11855)</td></tr>
+<tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">KR-QA-HADIP</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">192.168.7.98</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">QAW_02</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Normal (4 dari 5 selesai)</td></tr>
+</table>
+<p>Pengecekan yang kami mohon:</p>
+<ol>
+<li>Printer default Windows terpasang dan bisa mencetak dari aplikasi lain.</li>
+<li>Versi SAP GUI dan komponen printing (SAPWIN/SAPSprint) terpasang. Mohon dibandingkan dengan PC yang normal, dan diupdate atau diinstall ulang bila berbeda.</li>
+<li>Antivirus atau firewall tidak memblokir proses printing SAP GUI.</li>
+<li>Print Spooler Windows berjalan dan tidak ada antrian macet.</li>
+</ol>
+<p>Setelah PC diperbaiki, mohon kabari kami agar bisa dites ulang dengan user QA.</p>
+<p>Best Regards,<br>J. Budi</p>
+</div>
+</body></html>

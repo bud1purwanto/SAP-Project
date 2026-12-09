@@ -1,0 +1,32 @@
+OLD RESP30DT 1      0             0.000             0.000
+Density
+NEW RESP30DT 2      1           500.000         1,000.000
+Density                        MICFMT          1
+OLD RESP30MR 1      0             0.000             0.000
+Melt Flow Rate
+NEW RESP30MR 2      1             0.000             4.000
+Melt Flow Rate                 MICFMT          1
+OLD REEAG5MR 1      0             0.000             3.000
+Melt Flow Rate
+NEW REEAG5MR 2      1             0.000             5.000
+Melt Flow Rate                 MICFMT          1
+OLD XP6EGMLA 1      0            16.000            20.000
+Ketebalan
+NEW XP6EGMLA 2      0           237.000           241.000
+Posisi Lubang dari tepi atas   MICFMT          0
+OLD XP6EGMLN 1      1           247.000           251.000
+Posisi lubang ( kiri-kanan )
+NEW XP6EGMLN 2      1           217.000           221.000
+Posisi lubang dgn bag.bawah (a MICFMT          1
+OLD XFBSFHAB 1      1           150.500           154.500
+Posisi Lubang ( atas - bawah )
+NEW XFBSFHAB 2      1           188.000           192.000
+Posisi Lubang ( atas - bawah ) MICFMT          1
+OLD PKKTBECD 1      0           400.000           900.000
+Bonding strength with EAA
+NEW PKKTBECD 1      0           400.000           900.000
+Bonding strength with EAA      MICFMT          0
+OLD PCADELMD 1      0            70.000           150.000
+Elongation MD
+NEW PCADELMD 1      0            70.000           150.000
+Elongation MD                  MICFMT          0

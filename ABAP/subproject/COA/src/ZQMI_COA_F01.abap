@@ -79,6 +79,23 @@ INITIALIZATION.
          END OF TY_AVGKEY.
   DATA: GT_AVGKEY TYPE STANDARD TABLE OF TY_AVGKEY,
         GS_AVGKEY TYPE TY_AVGKEY.
+* 09/12/2026: lot penyusun rata-rata Value per DO + material COA + MIC
+* (popup kolom Insp. Lot ZQM003). Diisi di blok rata-rata GET_DATA.
+  TYPES: BEGIN OF TY_AVGLOT,
+           VBELN     TYPE LIPS-VBELN,
+           COA_MAT   TYPE MARA-MATNR,
+           MIC       TYPE QAMV-VERWMERKM,
+           INSLOT    TYPE QALS-PRUEFLOS,
+           MATNR     TYPE LIPS-MATNR,
+           BATCH_MIC TYPE QAMV-VERWMERKM,
+           CHARG     TYPE LIPS-CHARG,
+           NROLL     TYPE I,
+           CMICMIT   TYPE C LENGTH 20,
+           USED      TYPE C LENGTH 1,
+           KEYLOT    TYPE QALS-PRUEFLOS,
+         END OF TY_AVGLOT.
+  DATA: GT_AVGLOT TYPE STANDARD TABLE OF TY_AVGLOT,
+        GS_AVGLOT TYPE TY_AVGLOT.
   DATA: LOT_SR_CONV2 TYPE QALS-PRUEFLOS.
 * Multi-level converting (16/10/2026): lot silsilah penuh per roll DO
 * bila JR Base hasil trace 2 tingkat ternyata JR Converting juga.
@@ -432,6 +449,7 @@ FORM GET_DATA.
   " ----------------------------------------------------------------------
   REFRESH GT_LOT_AVG.
   REFRESH GT_AVGKEY.
+  REFRESH GT_AVGLOT.
   " Perf 07/12/2026: cache trace JR/SR + rata-rata SR per run
   REFRESH: GT_JRBYSR, GT_SRBYJR, GT_SRAVG_DONE.
   " Alias COA: tentukan jalur per roll (ALIAS / as-is / fallback)
@@ -526,30 +544,14 @@ FORM GET_DATA.
             AND DELETION NE 'X'.
       ENDIF.
 
-      IT_ZMAP[] = IT_ZMAP_GEN[].
-      SORT IT_ZMAP BY MIC ASCENDING.
-      LOOP AT IT_ZMAP_CUS.
-        READ TABLE IT_ZMAP WITH KEY MIC = IT_ZMAP_CUS-MIC BINARY SEARCH.
-        IF SY-SUBRC = 0.
-          IT_ZMAP-METHOD   = IT_ZMAP_CUS-METHOD.
-          IT_ZMAP-KUNNR    = IT_ZMAP_CUS-KUNNR.
-          IT_ZMAP-MAPPING  = IT_ZMAP_CUS-MAPPING.
-          IT_ZMAP-UOM      = IT_ZMAP_CUS-UOM.
-          IT_ZMAP-MIC_DESC = IT_ZMAP_CUS-MIC_DESC.
-          IF IT_ZMAP_CUS-LOWER_LIMIT IS NOT INITIAL.
-            IT_ZMAP-LOWER_LIMIT = IT_ZMAP_CUS-LOWER_LIMIT.
-          ENDIF.
-          IF IT_ZMAP_CUS-UPPER_LIMIT IS NOT INITIAL.
-            IT_ZMAP-UPPER_LIMIT = IT_ZMAP_CUS-UPPER_LIMIT.
-          ENDIF.
-          IF IT_ZMAP_CUS-SEQ_NO IS NOT INITIAL.
-            IT_ZMAP-SEQ_NO = IT_ZMAP_CUS-SEQ_NO.
-          ENDIF.
-          MODIFY IT_ZMAP INDEX SY-TABIX.
-        ELSE.
-          APPEND IT_ZMAP_CUS TO IT_ZMAP.
-        ENDIF.
-      ENDLOOP.
+      " 08/12/2026: mapping customer berdiri sendiri. Bila customer DO
+      " punya mapping material ini, hanya baris customer yang dipakai
+      " (tidak digabung dgn mapping umum). Tanpa itu: mapping umum.
+      IF IT_ZMAP_CUS[] IS NOT INITIAL.
+        IT_ZMAP[] = IT_ZMAP_CUS[].
+      ELSE.
+        IT_ZMAP[] = IT_ZMAP_GEN[].
+      ENDIF.
 
       SORT IT_ZMAP BY MIC ASCENDING.
       DELETE ADJACENT DUPLICATES FROM IT_ZMAP COMPARING MIC.
@@ -833,7 +835,11 @@ FORM GET_DATA.
               AND KUNNR = LV_KUNNR
               AND DELETION NE 'X'.
         ENDIF.
-        IF LS_ZMC-METHOD IS INITIAL.
+        " 08/12/2026: mapping customer berdiri sendiri (tanpa fallback umum)
+        DATA LV_CUSON TYPE C.
+        PERFORM CUS_MAP_ON USING IT_LOT-MATNR LV_KUNNR
+                           CHANGING LV_CUSON.
+        IF LS_ZMC-METHOD IS INITIAL AND LV_CUSON IS INITIAL.
           SELECT SINGLE METHOD
             INTO LS_ZMC-METHOD
             FROM ZMAP_COA
@@ -900,6 +906,16 @@ FORM GET_DATA.
   LOOP AT IT_DATA_UNIQUE.
     LV_IND_IDX = SY-TABIX.
     PERFORM SET_INDICATOR USING LV_IND_IDX LV_IND_TOT LV_IND_PRC GV_IND_TOT 'Calculating Average Values...'.
+    " 09/12/2026: catat lot penyusun (popup Insp. Lot ZQM003)
+    CLEAR GS_AVGLOT.
+    GS_AVGLOT-VBELN     = IT_DATA_UNIQUE-VBELN.
+    GS_AVGLOT-COA_MAT   = IT_DATA_UNIQUE-COA_MAT.
+    GS_AVGLOT-MIC       = IT_DATA_UNIQUE-MIC.
+    GS_AVGLOT-INSLOT    = IT_DATA_UNIQUE-INSLOT.
+    GS_AVGLOT-MATNR     = IT_DATA_UNIQUE-MATNR.
+    GS_AVGLOT-BATCH_MIC = IT_DATA_UNIQUE-BATCH_MIC.
+    GS_AVGLOT-CHARG     = IT_DATA_UNIQUE-CHARG.
+    GS_AVGLOT-CMICMIT   = IT_DATA_UNIQUE-CMICMIT.
     IF IT_DATA_AVG IS INITIAL.
       IT_DATA_AVG = IT_DATA_UNIQUE.
       REFRESH LT_AVG_SEEN.
@@ -913,6 +929,8 @@ FORM GET_DATA.
                 IT_DATA_UNIQUE-CHARG IT_DATA_UNIQUE-BATCH_MIC
                 IT_DATA_UNIQUE-INSLOT CHANGING LV_AVG_KEY.
         INSERT LV_AVG_KEY INTO TABLE LT_AVG_SEEN.
+        GS_AVGLOT-USED = 'X'.
+        GS_AVGLOT-KEYLOT = LV_AVG_KEY.
       ENDIF.
     ELSEIF IT_DATA_AVG-VBELN = IT_DATA_UNIQUE-VBELN AND
            IT_DATA_AVG-COA_MAT = IT_DATA_UNIQUE-COA_MAT AND
@@ -922,7 +940,9 @@ FORM GET_DATA.
                 IT_DATA_UNIQUE-CHARG IT_DATA_UNIQUE-BATCH_MIC
                 IT_DATA_UNIQUE-INSLOT CHANGING LV_AVG_KEY.
         INSERT LV_AVG_KEY INTO TABLE LT_AVG_SEEN.
+        GS_AVGLOT-KEYLOT = LV_AVG_KEY.
         IF SY-SUBRC = 0.
+          GS_AVGLOT-USED = 'X'.
           LV_SUM = LV_SUM + IT_DATA_UNIQUE-MICMIT.
           LV_COUNT = LV_COUNT + 1.
           IF IT_DATA_AVG-CMICMIT = '0'.
@@ -957,8 +977,11 @@ FORM GET_DATA.
                 IT_DATA_UNIQUE-CHARG IT_DATA_UNIQUE-BATCH_MIC
                 IT_DATA_UNIQUE-INSLOT CHANGING LV_AVG_KEY.
         INSERT LV_AVG_KEY INTO TABLE LT_AVG_SEEN.
+        GS_AVGLOT-USED = 'X'.
+        GS_AVGLOT-KEYLOT = LV_AVG_KEY.
       ENDIF.
     ENDIF.
+    APPEND GS_AVGLOT TO GT_AVGLOT.
   ENDLOOP.
   IF IT_DATA_AVG IS NOT INITIAL.
     IF LV_COUNT > 0.
@@ -975,6 +998,38 @@ FORM GET_DATA.
     APPEND IT_DATA_AVG.
   ENDIF.
 
+  " 09/12/2026: jumlah roll DO per lot penyusun (IT_DATA masih per roll)
+  TYPES: BEGIN OF TY_ALCNT,
+           VBELN   TYPE LIPS-VBELN,
+           COA_MAT TYPE MARA-MATNR,
+           MIC     TYPE QAMV-VERWMERKM,
+           INSLOT  TYPE QALS-PRUEFLOS,
+           CNT     TYPE I,
+         END OF TY_ALCNT.
+  DATA: LT_ALCNT TYPE HASHED TABLE OF TY_ALCNT
+          WITH UNIQUE KEY VBELN COA_MAT MIC INSLOT,
+        LS_ALCNT TYPE TY_ALCNT.
+  FIELD-SYMBOLS <LS_AVGLOT> TYPE TY_AVGLOT.
+  LOOP AT IT_DATA.
+    CLEAR LS_ALCNT.
+    LS_ALCNT-VBELN   = IT_DATA-VBELN.
+    LS_ALCNT-COA_MAT = IT_DATA-COA_MAT.
+    LS_ALCNT-MIC     = IT_DATA-MIC.
+    LS_ALCNT-INSLOT  = IT_DATA-INSLOT.
+    LS_ALCNT-CNT     = 1.
+    COLLECT LS_ALCNT INTO LT_ALCNT.
+  ENDLOOP.
+  LOOP AT GT_AVGLOT ASSIGNING <LS_AVGLOT>.
+    READ TABLE LT_ALCNT INTO LS_ALCNT
+      WITH TABLE KEY VBELN   = <LS_AVGLOT>-VBELN
+                     COA_MAT = <LS_AVGLOT>-COA_MAT
+                     MIC     = <LS_AVGLOT>-MIC
+                     INSLOT  = <LS_AVGLOT>-INSLOT.
+    IF SY-SUBRC = 0.
+      <LS_AVGLOT>-NROLL = LS_ALCNT-CNT.
+    ENDIF.
+  ENDLOOP.
+
   IT_DATA[] = IT_DATA_AVG[].
 
   LV_IND_PRC = GV_IND_OFF + 6.
@@ -982,6 +1037,9 @@ FORM GET_DATA.
   LOOP AT IT_DATA.
     LV_IND_IDX = SY-TABIX.
     PERFORM SET_INDICATOR USING LV_IND_IDX LV_IND_TOT LV_IND_PRC GV_IND_TOT 'Applying Limits, Logs and Sorting...'.
+    " 09/12/2026 (no.15): baris tanpa hasil lot diberi status, bukan
+    " dianggap nilai 0 (dulu 0 pengganti bisa lolos cetak)
+    PERFORM SET_LOT_STATUS CHANGING IT_DATA.
     IF IT_DATA-CMICMIT IS INITIAL OR IT_DATA-CMICMIT EQ '-' OR IT_DATA-CMICMIT EQ ' '.
       IT_DATA-CMICMIT = '0'.
     ENDIF.
@@ -1054,6 +1112,8 @@ FORM GET_DATA.
         AND DELETION <> 'X'.
 
     IF SY-SUBRC = 0.
+      " 09/12/2026 (no.15): value sudah di-Save manual
+      IT_DATA-MANUAL = 'X'.
       " If there is data in ZLOG_COA, override CMICMIT (Preview)
       IF WA_ZLOG-VALUE2 IS NOT INITIAL.
         IT_DATA-CMICMIT = WA_ZLOG-VALUE2.
@@ -1103,6 +1163,22 @@ FORM GET_MIC .
          LV_MT_MK  TYPE QAMV-MERKNR.
   DATA : LV_QMIC   TYPE QPMK-MKMNR,
          LV_TTABF  TYPE C LENGTH 1.
+  " 09/12/2026 (no.15): lot tahap mapping per MIC, untuk status
+  " baris yang MIC-nya tidak ketemu di lot (SEQ 99)
+  TYPES: BEGIN OF LTY_MICINS,
+           MIC  TYPE QPMK-MKMNR,
+           INS  TYPE QALS-PRUEFLOS,
+           QMIC TYPE QPMK-MKMNR,
+         END OF LTY_MICINS.
+  DATA : LT_MICINS TYPE HASHED TABLE OF LTY_MICINS
+           WITH UNIQUE KEY MIC,
+         LS_MICINS TYPE LTY_MICINS.
+  " 09/12/2026: versi MIC jalur cadangan dari inspection plan (PLMK)
+  DATA : LS_PLMIC  TYPE PLMK,
+         LV_PLFND  TYPE C LENGTH 1,
+         LS_QPMK   TYPE QPMK,
+         LV_QMFND  TYPE C LENGTH 1,
+         LV_QTFND  TYPE C LENGTH 1.
 
   CLEAR IT_MIC. REFRESH IT_MIC.
   CLEAR IT_MIC2. REFRESH IT_MIC2.
@@ -1264,6 +1340,13 @@ FORM GET_MIC .
       ENDIF.
     ENDIF.
 
+    " 09/12/2026 (no.15): simpan lot tahap mapping (setelah TTA/multi-level)
+    CLEAR LS_MICINS.
+    LS_MICINS-MIC  = IT_ZMAP-MIC.
+    LS_MICINS-INS  = INS.
+    LS_MICINS-QMIC = LV_QMIC.
+    INSERT LS_MICINS INTO TABLE LT_MICINS.
+
     IF INS IS NOT INITIAL.
       SELECT SINGLE VERWMERKM KURZTEXT TOLERANZUN TOLERANZOB MERKNR STELLEN
         INTO (IT_MIC-MIC,IT_MIC-MICDES,IT_MIC-MICMIN,IT_MIC-MICMAX,IT_MIC-MERKNR,IT_MIC-STELLEN)
@@ -1359,30 +1442,53 @@ FORM GET_MIC .
       PERFORM COPY. " Fix: isi VBELN/POSNR/CHARG/MATNR dst agar match balik di GET_DATA
       IT_MIC-MIC = IT_ZMAP-MIC.
       IT_MIC-METHOD = IT_ZMAP-METHOD.
+      " 09/12/2026: MIC versi inspection plan (lot tahap / material DO);
+      " tidak ada di plan -> master QPMK/QPMT seperti sebelumnya
+      CLEAR LS_MICINS.
+      READ TABLE LT_MICINS INTO LS_MICINS
+        WITH TABLE KEY MIC = IT_ZMAP-MIC.
+      IF LS_MICINS-QMIC IS INITIAL.
+        LS_MICINS-QMIC = IT_ZMAP-MIC.
+      ENDIF.
+      PERFORM GET_PLAN_MIC USING LS_MICINS-INS LS_MICINS-QMIC
+                                 IT_ZMAP-MAPPING
+                                 IT_DATA-MATNR IT_DATA-WERKS
+                           CHANGING LS_PLMIC LV_PLFND.
       IF IT_ZMAP-MIC_DESC IS NOT INITIAL.
         IT_MIC-MICDES = IT_ZMAP-MIC_DESC.
+      ELSEIF LV_PLFND = 'X' AND LS_PLMIC-KURZTEXT IS NOT INITIAL.
+        IT_MIC-MICDES = LS_PLMIC-KURZTEXT.
       ELSE.
-        SELECT SINGLE KURZTEXT INTO IT_MIC-MICDES FROM QPMT WHERE MKMNR = IT_ZMAP-MIC AND SPRACHE = 'E'.
-        IF SY-SUBRC <> 0.
+        PERFORM GET_QPMT_LATEST USING IT_ZMAP-MIC IT_DATA-WERKS
+                                CHANGING IT_MIC-MICDES LV_QTFND.
+        IF LV_QTFND <> 'X'.
           IT_MIC-MICDES = IT_ZMAP-MIC.
         ENDIF.
       ENDIF.
+      CLEAR: LS_QPMK, LV_QMFND.
+      IF LV_PLFND <> 'X' AND
+         ( IT_ZMAP-UOM IS INITIAL OR
+           IT_ZMAP-LOWER_LIMIT IS INITIAL OR
+           IT_ZMAP-UPPER_LIMIT IS INITIAL ).
+        PERFORM GET_QPMK_LATEST USING IT_ZMAP-MIC IT_DATA-WERKS
+                                CHANGING LS_QPMK LV_QMFND.
+      ENDIF.
       IT_MIC-UOM = IT_ZMAP-UOM.
       IF IT_MIC-UOM IS INITIAL.
-        SELECT SINGLE MASSEINHSW INTO IT_MIC-UOM FROM QPMK WHERE MKMNR = IT_ZMAP-MIC.
+        IF LV_PLFND = 'X'.
+          IT_MIC-UOM = LS_PLMIC-MASSEINHSW.
+        ELSEIF LV_QMFND = 'X'.
+          IT_MIC-UOM = LS_QPMK-MASSEINHSW.
+        ENDIF.
       ENDIF.
       IF IT_ZMAP-LOWER_LIMIT IS INITIAL OR IT_ZMAP-UPPER_LIMIT IS INITIAL.
         CLEAR: LV_MIN, LV_MAX.
-        SELECT SINGLE TOLERANZUN TOLERANZOB
-          INTO (LV_MIN, LV_MAX)
-          FROM QPMK
-          WHERE MKMNR = IT_ZMAP-MIC
-            AND WERKS = IT_DATA-WERKS.
-        IF SY-SUBRC <> 0.
-          SELECT SINGLE TOLERANZUN TOLERANZOB
-            INTO (LV_MIN, LV_MAX)
-            FROM QPMK
-            WHERE MKMNR = IT_ZMAP-MIC.
+        IF LV_PLFND = 'X'.
+          LV_MIN = LS_PLMIC-TOLERANZUN.
+          LV_MAX = LS_PLMIC-TOLERANZOB.
+        ELSEIF LV_QMFND = 'X'.
+          LV_MIN = LS_QPMK-TOLERANZUN.
+          LV_MAX = LS_QPMK-TOLERANZOB.
         ENDIF.
         IF IT_ZMAP-LOWER_LIMIT IS INITIAL.
           IT_MIC-MICMIN = LV_MIN.
@@ -1393,6 +1499,17 @@ FORM GET_MIC .
       ENDIF.
       IT_MIC-SEQ = 99. " Penanda tidak ada di Inspection Lot
       IT_MIC-INSLOT = ''.
+      " 09/12/2026 (no.15): L/T/M sesuai lot & inspection plan tahap
+      CLEAR LS_MICINS.
+      READ TABLE LT_MICINS INTO LS_MICINS
+        WITH TABLE KEY MIC = IT_ZMAP-MIC.
+      IF LS_MICINS-QMIC IS INITIAL.
+        LS_MICINS-QMIC = IT_ZMAP-MIC.
+      ENDIF.
+      PERFORM NOLOT_STATUS USING LS_MICINS-INS LS_MICINS-QMIC
+                                 IT_ZMAP-MAPPING
+                           CHANGING IT_MIC-LOT_ST.
+      IT_MIC-LOT_MAP = IT_ZMAP-MAPPING.
       APPEND IT_MIC TO IT_MIC2.
     ENDIF.
   ENDLOOP.
@@ -4583,6 +4700,8 @@ ENDFORM.                    "GET_BAR_AVG
 FORM MICFMT USING P_MIC P_WRK
          CHANGING P_DEC TYPE I
                   P_UOM.
+  DATA: LS_QPMK  TYPE QPMK,
+        LV_QMFND TYPE C LENGTH 1.
   CLEAR: P_DEC, P_UOM.
   IF P_MIC IS INITIAL.
     RETURN.
@@ -4593,17 +4712,11 @@ FORM MICFMT USING P_MIC P_WRK
     CLEAR GS_MICFMT.
     GS_MICFMT-MKMNR = P_MIC.
     GS_MICFMT-WERKS = P_WRK.
-    SELECT SINGLE STELLEN MASSEINHSW
-      INTO (GS_MICFMT-STELLEN, GS_MICFMT-UOM)
-      FROM QPMK
-      WHERE MKMNR = P_MIC
-        AND WERKS = P_WRK.
-    IF SY-SUBRC <> 0.
-      " Master belum ada di plant ini - pakai baris manapun sebagai cadangan
-      SELECT SINGLE STELLEN MASSEINHSW
-        INTO (GS_MICFMT-STELLEN, GS_MICFMT-UOM)
-        FROM QPMK
-        WHERE MKMNR = P_MIC.
+    PERFORM GET_QPMK_LATEST USING P_MIC P_WRK
+                            CHANGING LS_QPMK LV_QMFND.
+    IF LV_QMFND = 'X'.
+      GS_MICFMT-STELLEN = LS_QPMK-STELLEN.
+      GS_MICFMT-UOM     = LS_QPMK-MASSEINHSW.
     ENDIF.
     APPEND GS_MICFMT TO GT_MICFMT.
   ENDIF.
@@ -6424,9 +6537,10 @@ FORM ALIAS_READ_MAP USING    P_VBELN TYPE LIPS-VBELN
                              P_AMAT  TYPE MARA-MATNR
                              P_KUNNR TYPE KUNNR
                     CHANGING P_STAT.
-  DATA: LT_GEN LIKE IT_ZMAP OCCURS 0 WITH HEADER LINE,
-        LT_CUS LIKE IT_ZMAP OCCURS 0 WITH HEADER LINE,
-        LV_IX  TYPE SY-TABIX.
+  DATA: LT_GEN   LIKE IT_ZMAP OCCURS 0 WITH HEADER LINE,
+        LT_CUS   LIKE IT_ZMAP OCCURS 0 WITH HEADER LINE,
+        LV_IX    TYPE SY-TABIX,
+        LV_QTFND TYPE C LENGTH 1.
 
   SELECT MATNR MIC KUNNR METHOD MAPPING UOM MIC_DESC
          LOWER_LIMIT UPPER_LIMIT SEQ_NO
@@ -6444,31 +6558,10 @@ FORM ALIAS_READ_MAP USING    P_VBELN TYPE LIPS-VBELN
         AND KUNNR    = P_KUNNR
         AND DELETION NE 'X'.
   ENDIF.
-  SORT LT_GEN BY MIC ASCENDING.
-  LOOP AT LT_CUS.
-    READ TABLE LT_GEN WITH KEY MIC = LT_CUS-MIC BINARY SEARCH.
-    IF SY-SUBRC = 0.
-      LV_IX = SY-TABIX.
-      LT_GEN-METHOD   = LT_CUS-METHOD.
-      LT_GEN-KUNNR    = LT_CUS-KUNNR.
-      LT_GEN-MAPPING  = LT_CUS-MAPPING.
-      LT_GEN-UOM      = LT_CUS-UOM.
-      LT_GEN-MIC_DESC = LT_CUS-MIC_DESC.
-      IF LT_CUS-LOWER_LIMIT IS NOT INITIAL.
-        LT_GEN-LOWER_LIMIT = LT_CUS-LOWER_LIMIT.
-      ENDIF.
-      IF LT_CUS-UPPER_LIMIT IS NOT INITIAL.
-        LT_GEN-UPPER_LIMIT = LT_CUS-UPPER_LIMIT.
-      ENDIF.
-      IF LT_CUS-SEQ_NO IS NOT INITIAL.
-        LT_GEN-SEQ_NO = LT_CUS-SEQ_NO.
-      ENDIF.
-      MODIFY LT_GEN INDEX LV_IX.
-    ELSE.
-      APPEND LT_CUS TO LT_GEN.
-      SORT LT_GEN BY MIC ASCENDING.
-    ENDIF.
-  ENDLOOP.
+  " 08/12/2026: mapping customer berdiri sendiri (sama dgn as-is)
+  IF LT_CUS[] IS NOT INITIAL.
+    LT_GEN[] = LT_CUS[].
+  ENDIF.
   SORT LT_GEN BY MIC ASCENDING.
   DELETE ADJACENT DUPLICATES FROM LT_GEN COMPARING MIC.
 
@@ -6483,8 +6576,8 @@ FORM ALIAS_READ_MAP USING    P_VBELN TYPE LIPS-VBELN
     GT_AMAP-MATNR = P_AMAT.
     " Deskripsi COA = deskripsi MIC alias (bukan teks MIC batch)
     IF GT_AMAP-MIC_DESC IS INITIAL.
-      SELECT SINGLE KURZTEXT INTO GT_AMAP-MIC_DESC FROM QPMT
-        WHERE MKMNR = GT_AMAP-MIC AND SPRACHE = 'E'.
+      PERFORM GET_QPMT_LATEST USING GT_AMAP-MIC ''
+                              CHANGING GT_AMAP-MIC_DESC LV_QTFND.
     ENDIF.
     APPEND GT_AMAP.
   ENDLOOP.
@@ -6536,8 +6629,9 @@ ENDFORM.                    " ALIAS_LOAD_PLAN
 FORM ALIAS_NORM_DESC USING    P_MATNR TYPE MARA-MATNR
                               P_MIC   TYPE QPMK-MKMNR
                      CHANGING P_TXT   TYPE STRING.
-  DATA: LS_PL  TYPE TY_APLAN,
-        LV_TXT TYPE QPMT-KURZTEXT.
+  DATA: LS_PL    TYPE TY_APLAN,
+        LV_TXT   TYPE QPMT-KURZTEXT,
+        LV_QTFND TYPE C LENGTH 1.
 
   CLEAR P_TXT.
   READ TABLE GT_APLAN INTO LS_PL
@@ -6546,8 +6640,8 @@ FORM ALIAS_NORM_DESC USING    P_MATNR TYPE MARA-MATNR
     LV_TXT = LS_PL-DESC.
   ENDIF.
   IF LV_TXT IS INITIAL.
-    SELECT SINGLE KURZTEXT INTO LV_TXT FROM QPMT
-      WHERE MKMNR = P_MIC AND SPRACHE = 'E'.
+    PERFORM GET_QPMT_LATEST USING P_MIC ''
+                            CHANGING LV_TXT LV_QTFND.
   ENDIF.
   P_TXT = LV_TXT.
   CONDENSE P_TXT NO-GAPS.
@@ -6720,26 +6814,39 @@ FORM ALIAS_APPLY_LIMIT CHANGING PS_DATA LIKE IT_DATA.
         LV_UPP  TYPE ZMAP_COA-UPPER_LIMIT,
         LV_CLOW TYPE ZMAP_COA-LOWER_LIMIT,
         LV_CUPP TYPE ZMAP_COA-UPPER_LIMIT.
-  DATA: LV_MIN TYPE QPMK-TOLERANZUN,
-        LV_MAX TYPE QPMK-TOLERANZOB,
-        LV_DEC TYPE I,
-        LV_UOM TYPE C LENGTH 30.
+  DATA: LV_MIN   TYPE QPMK-TOLERANZUN,
+        LV_MAX   TYPE QPMK-TOLERANZOB,
+        LV_DEC   TYPE I,
+        LV_UOM   TYPE C LENGTH 30,
+        LS_PLMK  TYPE PLMK,
+        LV_PLFND TYPE C LENGTH 1,
+        LS_QPMK  TYPE QPMK,
+        LV_QMFND TYPE C LENGTH 1,
+        LV_FND   TYPE C LENGTH 1,
+        LV_NOINS TYPE QALS-PRUEFLOS.
   CHECK PS_DATA-COA_PATH = 'ALIAS'.
   CHECK PS_DATA-BATCH_MIC IS NOT INITIAL.
   CLEAR: LV_KUN, LV_LOW, LV_UPP, LV_CLOW, LV_CUPP.
-  " Tanpa lot: spec dasar dari master MIC asli (QPMK), seperti as-is
+  " Tanpa lot: spec dari plan (PLMK) lalu master QPMK terbaru
   IF PS_DATA-INSLOT IS INITIAL.
-    CLEAR: LV_MIN, LV_MAX.
-    SELECT SINGLE TOLERANZUN TOLERANZOB INTO (LV_MIN, LV_MAX)
-      FROM QPMK
-      WHERE MKMNR = PS_DATA-BATCH_MIC
-        AND WERKS = PS_DATA-WERKS.
-    IF SY-SUBRC <> 0.
-      SELECT SINGLE TOLERANZUN TOLERANZOB INTO (LV_MIN, LV_MAX)
-        FROM QPMK
-        WHERE MKMNR = PS_DATA-BATCH_MIC.
+    CLEAR: LV_MIN, LV_MAX, LV_FND, LV_NOINS.
+    PERFORM GET_PLAN_MIC USING LV_NOINS PS_DATA-BATCH_MIC ''
+                               PS_DATA-MATNR PS_DATA-WERKS
+                         CHANGING LS_PLMK LV_PLFND.
+    IF LV_PLFND = 'X'.
+      LV_MIN = LS_PLMK-TOLERANZUN.
+      LV_MAX = LS_PLMK-TOLERANZOB.
+      LV_FND = 'X'.
+    ELSE.
+      PERFORM GET_QPMK_LATEST USING PS_DATA-BATCH_MIC PS_DATA-WERKS
+                              CHANGING LS_QPMK LV_QMFND.
+      IF LV_QMFND = 'X'.
+        LV_MIN = LS_QPMK-TOLERANZUN.
+        LV_MAX = LS_QPMK-TOLERANZOB.
+        LV_FND = 'X'.
+      ENDIF.
     ENDIF.
-    IF SY-SUBRC = 0.
+    IF LV_FND = 'X'.
       PERFORM MICFMT USING PS_DATA-BATCH_MIC PS_DATA-WERKS
               CHANGING LV_DEC LV_UOM.
       WRITE LV_MIN TO PS_DATA-MICMIN EXPONENT 0
@@ -6750,14 +6857,19 @@ FORM ALIAS_APPLY_LIMIT CHANGING PS_DATA LIKE IT_DATA.
       PS_DATA-RAW_MICMAX = LV_MAX.
     ENDIF.
   ENDIF.
-  SELECT SINGLE LOWER_LIMIT UPPER_LIMIT INTO (LV_LOW, LV_UPP)
-    FROM ZMAP_COA
-    WHERE MATNR    = PS_DATA-MATNR
-      AND MIC      = PS_DATA-BATCH_MIC
-      AND KUNNR    = ' '
-      AND DELETION NE 'X'.
   SELECT SINGLE KUNAG INTO LV_KUN FROM LIKP
     WHERE VBELN = PS_DATA-VBELN.
+  " 08/12/2026: mapping customer berdiri sendiri (tanpa limit umum)
+  DATA LV_ALCUS TYPE C.
+  PERFORM CUS_MAP_ON USING PS_DATA-MATNR LV_KUN CHANGING LV_ALCUS.
+  IF LV_ALCUS IS INITIAL.
+    SELECT SINGLE LOWER_LIMIT UPPER_LIMIT INTO (LV_LOW, LV_UPP)
+      FROM ZMAP_COA
+      WHERE MATNR    = PS_DATA-MATNR
+        AND MIC      = PS_DATA-BATCH_MIC
+        AND KUNNR    = ' '
+        AND DELETION NE 'X'.
+  ENDIF.
   IF LV_KUN IS NOT INITIAL.
     SELECT SINGLE LOWER_LIMIT UPPER_LIMIT INTO (LV_CLOW, LV_CUPP)
       FROM ZMAP_COA
@@ -7118,10 +7230,11 @@ FORM TTA_MAP_MIC USING    P_MIC
         LV_MIC TYPE QPMK-MKMNR,
         LV_NEW TYPE QPMK-MKMNR,
         LV_HIT TYPE I,
-        LV_MK  TYPE QAMV-MERKNR,
-        LV_DSC TYPE QPMT-KURZTEXT,
-        LV_ADS TYPE STRING,
-        LV_BDS TYPE STRING.
+        LV_MK    TYPE QAMV-MERKNR,
+        LV_DSC   TYPE QPMT-KURZTEXT,
+        LV_QTFND TYPE C LENGTH 1,
+        LV_ADS   TYPE STRING,
+        LV_BDS   TYPE STRING.
   P_QMIC = P_MIC.
   CHECK P_MATNR IS NOT INITIAL.
   CHECK P_LOT IS NOT INITIAL.
@@ -7169,9 +7282,8 @@ FORM TTA_MAP_MIC USING    P_MIC
 * DESC (level S/P/A sama)
   IF LV_NEW IS INITIAL.
     CLEAR LV_DSC.
-    SELECT SINGLE KURZTEXT INTO LV_DSC FROM QPMT
-      WHERE MKMNR = LV_MIC
-        AND SPRACHE = 'E'.
+    PERFORM GET_QPMT_LATEST USING LV_MIC ''
+                            CHANGING LV_DSC LV_QTFND.
     LV_ADS = LV_DSC.
     CONDENSE LV_ADS NO-GAPS.
     TRANSLATE LV_ADS TO UPPER CASE.
@@ -7249,9 +7361,54 @@ FORM SET_ITEM_SORT.
       WITH TABLE KEY VBELN   = IT_DATA-VBELN
                      COA_MAT = IT_DATA-COA_MAT.
     IT_DATA-ITEM_SORT = LS_ISORT-ITEM.
+    " 08/12/2026: kolom Item = item induk terkecil material COA. Baris
+    " MIC adalah rata-rata semua item, bukan milik roll wakil saja.
+    IF LS_ISORT-ITEM IS NOT INITIAL.
+      IT_DATA-UECHA = LS_ISORT-ITEM.
+    ENDIF.
     MODIFY IT_DATA.
   ENDLOOP.
 ENDFORM.                    " SET_ITEM_SORT
+*&---------------------------------------------------------------------*
+*&      Form  CUS_MAP_ON
+*&---------------------------------------------------------------------*
+*       08/12/2026: 'X' bila customer punya mapping COA aktif untuk
+*       material ini (mapping customer berdiri sendiri). Cache per
+*       material + customer.
+*----------------------------------------------------------------------*
+FORM CUS_MAP_ON USING    P_MATNR TYPE ANY
+                         P_KUNNR TYPE ANY
+                CHANGING P_ON    TYPE C.
+  TYPES: BEGIN OF TY_CMO,
+           MATNR TYPE ZMAP_COA-MATNR,
+           KUNNR TYPE ZMAP_COA-KUNNR,
+           ON    TYPE C,
+         END OF TY_CMO.
+  STATICS: ST_CMO TYPE HASHED TABLE OF TY_CMO
+             WITH UNIQUE KEY MATNR KUNNR.
+  DATA: LS_CMO TYPE TY_CMO,
+        LV_MIC TYPE ZMAP_COA-MIC.
+
+  CLEAR P_ON.
+  CHECK P_KUNNR IS NOT INITIAL.
+  LS_CMO-MATNR = P_MATNR.
+  LS_CMO-KUNNR = P_KUNNR.
+  READ TABLE ST_CMO INTO LS_CMO
+    WITH TABLE KEY MATNR = LS_CMO-MATNR
+                   KUNNR = LS_CMO-KUNNR.
+  IF SY-SUBRC <> 0.
+    SELECT SINGLE MIC INTO LV_MIC
+      FROM ZMAP_COA
+      WHERE MATNR    = LS_CMO-MATNR
+        AND KUNNR    = LS_CMO-KUNNR
+        AND DELETION NE 'X'.
+    IF SY-SUBRC = 0.
+      LS_CMO-ON = 'X'.
+    ENDIF.
+    INSERT LS_CMO INTO TABLE ST_CMO.
+  ENDIF.
+  P_ON = LS_CMO-ON.
+ENDFORM.                    " CUS_MAP_ON
 
 *&---------------------------------------------------------------------*
 *& Perf 07/12/2026: pembungkus cache FM trace JR/SR (LZBARRIER).
@@ -7585,3 +7742,454 @@ FORM BL_HDR_WRAP USING PO_SHEET TYPE OLE2_OBJECT
   ENDIF.
   SET PROPERTY OF LO_ROW 'RowHeight' = LV_H.
 ENDFORM.                    "BL_HDR_WRAP
+
+*&---------------------------------------------------------------------*
+*&      Form  GET_PLAN_MIC
+*&---------------------------------------------------------------------*
+* 09/12/2026: MIC jalur cadangan (tidak ada di lot) ikut versi MIC di
+* inspection plan, bukan versi acak master QPMK.
+* Plan = plan lot tahap mapping (QALS-PLNNR/PLNAL; kosong -> MAPL
+* material+plant lot). Multi-level: lot silsilah tahap sama
+* (GT_MT_LOT). Tanpa lot: plan material+plant DO.
+* Baris PLMK: VERWMERKM = MIC, GUELTIGAB <= hari ini, change state
+* terbaru; terhapus (LOEKZ) = tidak ada di plan.
+*----------------------------------------------------------------------*
+*      -->P_INS     Lot tahap mapping (boleh kosong)
+*      -->P_QMIC    MIC di lot (TTA: MIC lot, selain itu MIC mapping)
+*      -->P_MAP     Teks Mapping for Get Insp.
+*      -->P_MATNR   Material DO (cadangan tanpa lot)
+*      -->P_WERKS   Plant DO
+*      <--PS_PLMK   Baris PLMK terpilih
+*      <--P_FOUND   'X' bila MIC ada di plan
+*----------------------------------------------------------------------*
+FORM GET_PLAN_MIC USING    P_INS   TYPE QALS-PRUEFLOS
+                           P_QMIC  TYPE QPMK-MKMNR
+                           P_MAP   TYPE CLIKE
+                           P_MATNR TYPE LIPS-MATNR
+                           P_WERKS TYPE LIPS-WERKS
+                  CHANGING PS_PLMK TYPE PLMK
+                           P_FOUND TYPE C.
+  TYPES: BEGIN OF LTY_PLAN,
+           PLNTY TYPE PLKO-PLNTY,
+           PLNNR TYPE PLKO-PLNNR,
+           PLNAL TYPE PLKO-PLNAL,
+         END OF LTY_PLAN,
+         BEGIN OF LTY_PLMC,
+           PLNTY TYPE PLKO-PLNTY,
+           PLNNR TYPE PLKO-PLNNR,
+           PLNAL TYPE PLKO-PLNAL,
+           MIC   TYPE PLMK-VERWMERKM,
+           FOUND TYPE C LENGTH 1,
+           PLMK  TYPE PLMK,
+         END OF LTY_PLMC.
+  STATICS: ST_PLMC TYPE HASHED TABLE OF LTY_PLMC
+             WITH UNIQUE KEY PLNTY PLNNR PLNAL MIC.
+  DATA: LT_LOT  TYPE STANDARD TABLE OF QALS-PRUEFLOS,
+        LV_LOT  TYPE QALS-PRUEFLOS,
+        LV_STG  TYPE C LENGTH 2,
+        LS_QALS TYPE QALS,
+        LT_PLAN TYPE STANDARD TABLE OF LTY_PLAN,
+        LS_PLAN TYPE LTY_PLAN,
+        LS_PLMC TYPE LTY_PLMC,
+        LT_PLMK TYPE STANDARD TABLE OF PLMK,
+        LS_PLMK TYPE PLMK.
+
+  CLEAR: PS_PLMK, P_FOUND.
+  CHECK P_QMIC IS NOT INITIAL.
+
+  " 1. Lot tahap mapping (sama dengan NOLOT_STATUS)
+  IF P_INS IS NOT INITIAL.
+    APPEND P_INS TO LT_LOT.
+  ELSE.
+    IF P_MAP CS 'JR'.
+      LV_STG = 'JR'.
+    ELSE.
+      LV_STG = 'SR'.
+    ENDIF.
+    LOOP AT GT_MT_LOT INTO GS_MT_LOT WHERE STAGE = LV_STG.
+      APPEND GS_MT_LOT-LOT TO LT_LOT.
+    ENDLOOP.
+  ENDIF.
+
+  " 2. Plan kandidat: plan lot, MAPL material+plant lot, lalu DO
+  LOOP AT LT_LOT INTO LV_LOT.
+    CLEAR LS_QALS.
+    SELECT SINGLE * INTO LS_QALS FROM QALS WHERE PRUEFLOS = LV_LOT.
+    CHECK SY-SUBRC = 0.
+    IF LS_QALS-PLNNR IS NOT INITIAL AND LS_QALS-PLNTY = 'Q'.
+      CLEAR LS_PLAN.
+      LS_PLAN-PLNTY = LS_QALS-PLNTY.
+      LS_PLAN-PLNNR = LS_QALS-PLNNR.
+      LS_PLAN-PLNAL = LS_QALS-PLNAL.
+      APPEND LS_PLAN TO LT_PLAN.
+    ENDIF.
+    SELECT PLNTY PLNNR PLNAL APPENDING TABLE LT_PLAN
+      FROM MAPL
+      WHERE MATNR = LS_QALS-MATNR
+        AND WERKS = LS_QALS-WERK
+        AND PLNTY = 'Q'
+        AND LOEKZ = ' '.
+  ENDLOOP.
+  IF LT_LOT[] IS INITIAL AND P_MATNR IS NOT INITIAL.
+    SELECT PLNTY PLNNR PLNAL APPENDING TABLE LT_PLAN
+      FROM MAPL
+      WHERE MATNR = P_MATNR
+        AND WERKS = P_WERKS
+        AND PLNTY = 'Q'
+        AND LOEKZ = ' '.
+  ENDIF.
+
+  " 3. Baris MIC di plan (cache per plan+MIC)
+  LOOP AT LT_PLAN INTO LS_PLAN.
+    READ TABLE ST_PLMC INTO LS_PLMC
+      WITH TABLE KEY PLNTY = LS_PLAN-PLNTY PLNNR = LS_PLAN-PLNNR
+                     PLNAL = LS_PLAN-PLNAL MIC   = P_QMIC.
+    IF SY-SUBRC <> 0.
+      CLEAR LS_PLMC.
+      LS_PLMC-PLNTY = LS_PLAN-PLNTY.
+      LS_PLMC-PLNNR = LS_PLAN-PLNNR.
+      LS_PLMC-PLNAL = LS_PLAN-PLNAL.
+      LS_PLMC-MIC   = P_QMIC.
+      REFRESH LT_PLMK.
+      SELECT K~PLNTY K~PLNNR K~PLNKN K~MERKNR K~ZAEHL K~GUELTIGAB
+             K~LOEKZ K~VERWMERKM K~QPMK_ZAEHL K~MKVERSION K~KURZTEXT
+             K~TOLERANZUN K~TOLERANZOB K~MASSEINHSW K~STELLEN
+        INTO CORRESPONDING FIELDS OF TABLE LT_PLMK
+        FROM PLAS AS A INNER JOIN PLMK AS K
+          ON K~PLNTY = A~PLNTY AND K~PLNNR = A~PLNNR
+         AND K~PLNKN = A~PLNKN
+        WHERE A~PLNTY = LS_PLAN-PLNTY
+          AND A~PLNNR = LS_PLAN-PLNNR
+          AND A~PLNAL = LS_PLAN-PLNAL
+          AND A~LOEKZ = ' '
+          AND K~VERWMERKM = P_QMIC
+          AND K~GUELTIGAB <= SY-DATUM.
+      " Change state terbaru per karakteristik plan
+      SORT LT_PLMK BY GUELTIGAB DESCENDING ZAEHL DESCENDING.
+      READ TABLE LT_PLMK INTO LS_PLMK INDEX 1.
+      IF SY-SUBRC = 0 AND LS_PLMK-LOEKZ IS INITIAL.
+        LS_PLMC-FOUND = 'X'.
+        LS_PLMC-PLMK  = LS_PLMK.
+      ENDIF.
+      INSERT LS_PLMC INTO TABLE ST_PLMC.
+    ENDIF.
+    IF LS_PLMC-FOUND = 'X'.
+      PS_PLMK = LS_PLMC-PLMK.
+      P_FOUND = 'X'.
+      RETURN.
+    ENDIF.
+  ENDLOOP.
+ENDFORM.                    " GET_PLAN_MIC
+
+*&---------------------------------------------------------------------*
+*&      Form  NOLOT_STATUS
+*&---------------------------------------------------------------------*
+* 09/12/2026 (no.15 tracker COA, Pak Mugi): MIC mapping tidak ketemu di
+* lot tahap "Mapping for Get Insp.". Status:
+*  T = lot tahap tidak ditemukan (tidak bisa menilai mapping)
+*  M = material lot punya inspection plan aktif, tapi MIC tidak ada di
+*      plan -> mapping ZQM001A salah
+*  L = MIC ada di plan (atau plan tidak ada / barrier) -> lot belum
+*      lengkap
+* Multi-level: bila lot tahap utama kosong, pakai lot silsilah tahap
+* yang sama (GT_MT_LOT).
+*----------------------------------------------------------------------*
+FORM NOLOT_STATUS USING    P_INS  TYPE QALS-PRUEFLOS
+                           P_QMIC TYPE QPMK-MKMNR
+                           P_MAP  TYPE CLIKE
+                  CHANGING P_ST   TYPE C.
+  DATA: LT_LOT   TYPE STANDARD TABLE OF QALS-PRUEFLOS,
+        LV_LOT   TYPE QALS-PRUEFLOS,
+        LV_STG   TYPE C LENGTH 2,
+        LV_MATNR TYPE QALS-MATNR,
+        LV_WERK  TYPE QALS-WERK,
+        LV_PLNNR TYPE MAPL-PLNNR,
+        LV_MK    TYPE PLMK-VERWMERKM,
+        LV_PLAN  TYPE C LENGTH 1.
+
+  P_ST = 'L'.
+  IF P_INS IS NOT INITIAL.
+    APPEND P_INS TO LT_LOT.
+  ELSE.
+    IF P_MAP CS 'JR'.
+      LV_STG = 'JR'.
+    ELSE.
+      LV_STG = 'SR'.
+    ENDIF.
+    LOOP AT GT_MT_LOT INTO GS_MT_LOT WHERE STAGE = LV_STG.
+      APPEND GS_MT_LOT-LOT TO LT_LOT.
+    ENDLOOP.
+  ENDIF.
+  IF LT_LOT[] IS INITIAL.
+    P_ST = 'T'.
+    RETURN.
+  ENDIF.
+  " Barrier MVTR/OTR dicocokkan longgar (WVTR/O2TR), tidak dinilai
+  IF P_QMIC CS 'MVTR' OR P_QMIC CS 'OTR'.
+    RETURN.
+  ENDIF.
+
+  CLEAR LV_PLAN.
+  LOOP AT LT_LOT INTO LV_LOT.
+    CLEAR: LV_MATNR, LV_WERK.
+    SELECT SINGLE MATNR WERK INTO (LV_MATNR, LV_WERK)
+      FROM QALS WHERE PRUEFLOS = LV_LOT.
+    CHECK SY-SUBRC = 0.
+    CLEAR LV_PLNNR.
+    SELECT SINGLE PLNNR INTO LV_PLNNR FROM MAPL
+      WHERE MATNR = LV_MATNR
+        AND WERKS = LV_WERK
+        AND PLNTY = 'Q'
+        AND LOEKZ = ' '.
+    CHECK SY-SUBRC = 0.
+    LV_PLAN = 'X'.
+    CLEAR LV_MK.
+    SELECT SINGLE K~VERWMERKM INTO LV_MK
+      FROM MAPL AS M INNER JOIN PLMK AS K
+        ON K~PLNTY = M~PLNTY AND K~PLNNR = M~PLNNR
+      WHERE M~MATNR = LV_MATNR
+        AND M~WERKS = LV_WERK
+        AND M~PLNTY = 'Q'
+        AND M~LOEKZ = ' '
+        AND K~VERWMERKM = P_QMIC
+        AND K~LOEKZ = ' '.
+    IF SY-SUBRC = 0.
+      RETURN.                          " ada di plan -> 'L'
+    ENDIF.
+  ENDLOOP.
+  IF LV_PLAN = 'X'.
+    P_ST = 'M'.
+  ENDIF.
+ENDFORM.                    " NOLOT_STATUS
+
+*&---------------------------------------------------------------------*
+*&      Form  SET_LOT_STATUS
+*&---------------------------------------------------------------------*
+* 09/12/2026 (no.15): status final baris IT_DATA (sesudah rata-rata).
+* INSLOT kosong = tidak ada roll yang MIC-nya ketemu di lot (status
+* L/T/M dari GET_MIC). INSLOT terisi tapi value kosong/0 pengganti dan
+* QAMR tidak punya hasil = R (belum di-record). 0 hasil uji asli tetap
+* sah (tanpa status).
+*----------------------------------------------------------------------*
+FORM SET_LOT_STATUS CHANGING PS_DATA LIKE IT_DATA.
+  DATA: LV_ANZ   TYPE QAMR-ANZWERTG,
+        LV_CODE1 TYPE QAMR-CODE1.
+
+  IF PS_DATA-INSLOT IS INITIAL.
+    IF PS_DATA-LOT_ST IS INITIAL.
+      PS_DATA-LOT_ST = 'L'.
+    ENDIF.
+    RETURN.
+  ENDIF.
+  CLEAR: PS_DATA-LOT_ST, PS_DATA-LOT_MAP.
+  IF NOT ( PS_DATA-CMICMIT IS INITIAL OR PS_DATA-CMICMIT = '-'
+           OR PS_DATA-CMICMIT = '0' ).
+    RETURN.
+  ENDIF.
+  CLEAR: LV_ANZ, LV_CODE1.
+  SELECT SINGLE R~ANZWERTG R~CODE1 INTO (LV_ANZ, LV_CODE1)
+    FROM QAMV AS V INNER JOIN QAMR AS R
+      ON R~PRUEFLOS = V~PRUEFLOS AND R~VORGLFNR = V~VORGLFNR
+     AND R~MERKNR = V~MERKNR
+    WHERE V~PRUEFLOS  = PS_DATA-INSLOT
+      AND V~VERWMERKM = PS_DATA-BATCH_MIC.
+  IF SY-SUBRC <> 0 OR ( LV_ANZ = 0 AND LV_CODE1 IS INITIAL ).
+    PS_DATA-LOT_ST = 'R'.
+  ENDIF.
+ENDFORM.                    " SET_LOT_STATUS
+
+*&---------------------------------------------------------------------*
+*&      Form  GET_QPMK_LATEST
+*&---------------------------------------------------------------------*
+* 09/12/2026: ambil master MIC (QPMK) versi terbaru yg sudah berlaku
+* (GUELTIGAB <= SY-DATUM), prioritas plant sesuai (WERKS), status
+* aktif/released (LOEKZ = '2' prioritas, hindari LOEKZ = '4').
+*----------------------------------------------------------------------*
+FORM GET_QPMK_LATEST USING    P_MIC   TYPE QPMK-MKMNR
+                              P_WERKS TYPE QPMK-WERKS
+                     CHANGING PS_QPMK TYPE QPMK
+                              P_FOUND TYPE C.
+  TYPES: BEGIN OF LTY_QMC,
+           MKMNR TYPE QPMK-MKMNR,
+           WERKS TYPE QPMK-WERKS,
+           FOUND TYPE C LENGTH 1,
+           QPMK  TYPE QPMK,
+         END OF LTY_QMC.
+  STATICS: ST_QMC TYPE HASHED TABLE OF LTY_QMC
+             WITH UNIQUE KEY MKMNR WERKS.
+  DATA: LS_QMC  TYPE LTY_QMC,
+        LT_QPMK TYPE STANDARD TABLE OF QPMK,
+        LT_REL  TYPE STANDARD TABLE OF QPMK,
+        LS_QPMK TYPE QPMK.
+
+  CLEAR: PS_QPMK, P_FOUND.
+  CHECK P_MIC IS NOT INITIAL.
+
+  READ TABLE ST_QMC INTO LS_QMC
+    WITH TABLE KEY MKMNR = P_MIC WERKS = P_WERKS.
+  IF SY-SUBRC <> 0.
+    CLEAR LS_QMC.
+    LS_QMC-MKMNR = P_MIC.
+    LS_QMC-WERKS = P_WERKS.
+
+    IF P_WERKS IS NOT INITIAL.
+      SELECT ZAEHLER MKMNR VERSION WERKS GUELTIGAB LOEKZ
+             STELLEN MASSEINHSW TOLERANZUN TOLERANZOB
+        INTO CORRESPONDING FIELDS OF TABLE LT_QPMK
+        FROM QPMK
+        WHERE MKMNR     = P_MIC
+          AND WERKS     = P_WERKS
+          AND GUELTIGAB <= SY-DATUM.
+    ENDIF.
+    IF LT_QPMK[] IS INITIAL.
+      SELECT ZAEHLER MKMNR VERSION WERKS GUELTIGAB LOEKZ
+             STELLEN MASSEINHSW TOLERANZUN TOLERANZOB
+        INTO CORRESPONDING FIELDS OF TABLE LT_QPMK
+        FROM QPMK
+        WHERE MKMNR     = P_MIC
+          AND GUELTIGAB <= SY-DATUM.
+    ENDIF.
+
+    IF LT_QPMK[] IS NOT INITIAL.
+      LOOP AT LT_QPMK INTO LS_QPMK WHERE LOEKZ = '2'.
+        APPEND LS_QPMK TO LT_REL.
+      ENDLOOP.
+      IF LT_REL[] IS NOT INITIAL.
+        LT_QPMK[] = LT_REL[].
+      ELSE.
+        LT_REL[] = LT_QPMK[].
+        DELETE LT_REL WHERE LOEKZ = '4'.
+        IF LT_REL[] IS NOT INITIAL.
+          LT_QPMK[] = LT_REL[].
+        ENDIF.
+      ENDIF.
+      SORT LT_QPMK BY GUELTIGAB DESCENDING VERSION DESCENDING.
+      READ TABLE LT_QPMK INTO LS_QPMK INDEX 1.
+      IF SY-SUBRC = 0.
+        LS_QMC-FOUND = 'X'.
+        LS_QMC-QPMK  = LS_QPMK.
+      ENDIF.
+    ELSE.
+      " Cadangan bila hanya ada versi masa depan (GUELTIGAB > hari ini)
+      IF P_WERKS IS NOT INITIAL.
+        SELECT ZAEHLER MKMNR VERSION WERKS GUELTIGAB LOEKZ
+               STELLEN MASSEINHSW TOLERANZUN TOLERANZOB
+          INTO CORRESPONDING FIELDS OF TABLE LT_QPMK
+          FROM QPMK
+          WHERE MKMNR = P_MIC
+            AND WERKS = P_WERKS.
+      ENDIF.
+      IF LT_QPMK[] IS INITIAL.
+        SELECT ZAEHLER MKMNR VERSION WERKS GUELTIGAB LOEKZ
+               STELLEN MASSEINHSW TOLERANZUN TOLERANZOB
+          INTO CORRESPONDING FIELDS OF TABLE LT_QPMK
+          FROM QPMK
+          WHERE MKMNR = P_MIC.
+      ENDIF.
+      IF LT_QPMK[] IS NOT INITIAL.
+        REFRESH LT_REL.
+        LOOP AT LT_QPMK INTO LS_QPMK WHERE LOEKZ = '2'.
+          APPEND LS_QPMK TO LT_REL.
+        ENDLOOP.
+        IF LT_REL[] IS NOT INITIAL.
+          LT_QPMK[] = LT_REL[].
+        ELSE.
+          LT_REL[] = LT_QPMK[].
+          DELETE LT_REL WHERE LOEKZ = '4'.
+          IF LT_REL[] IS NOT INITIAL.
+            LT_QPMK[] = LT_REL[].
+          ENDIF.
+        ENDIF.
+        SORT LT_QPMK BY GUELTIGAB ASCENDING VERSION ASCENDING.
+        READ TABLE LT_QPMK INTO LS_QPMK INDEX 1.
+        IF SY-SUBRC = 0.
+          LS_QMC-FOUND = 'X'.
+          LS_QMC-QPMK  = LS_QPMK.
+        ENDIF.
+      ENDIF.
+    ENDIF.
+
+    INSERT LS_QMC INTO TABLE ST_QMC.
+  ENDIF.
+
+  IF LS_QMC-FOUND = 'X'.
+    PS_QPMK = LS_QMC-QPMK.
+    P_FOUND = 'X'.
+  ENDIF.
+ENDFORM.                    " GET_QPMK_LATEST
+
+*&---------------------------------------------------------------------*
+*&      Form  GET_QPMT_LATEST
+*&---------------------------------------------------------------------*
+* 09/12/2026: ambil teks pendek MIC (QPMT) versi terbaru yg berlaku
+* (GUELTIGAB <= SY-DATUM), bahasa E, tidak terhapus (GELOESCHT = ' ').
+*----------------------------------------------------------------------*
+FORM GET_QPMT_LATEST USING    P_MIC   TYPE QPMT-MKMNR
+                              P_WERKS TYPE QPMK-WERKS
+                     CHANGING P_TEXT  TYPE QPMT-KURZTEXT
+                              P_FOUND TYPE C.
+  TYPES: BEGIN OF LTY_QTC,
+           MKMNR TYPE QPMT-MKMNR,
+           WERKS TYPE QPMK-WERKS,
+           FOUND TYPE C LENGTH 1,
+           TEXT  TYPE QPMT-KURZTEXT,
+         END OF LTY_QTC.
+  STATICS: ST_QTC TYPE HASHED TABLE OF LTY_QTC
+             WITH UNIQUE KEY MKMNR WERKS.
+  DATA: LS_QTC  TYPE LTY_QTC,
+        LT_QPMT TYPE STANDARD TABLE OF QPMT,
+        LS_QPMT TYPE QPMT.
+
+  CLEAR: P_TEXT, P_FOUND.
+  CHECK P_MIC IS NOT INITIAL.
+
+  READ TABLE ST_QTC INTO LS_QTC
+    WITH TABLE KEY MKMNR = P_MIC WERKS = P_WERKS.
+  IF SY-SUBRC <> 0.
+    CLEAR LS_QTC.
+    LS_QTC-MKMNR = P_MIC.
+    LS_QTC-WERKS = P_WERKS.
+
+    IF P_WERKS IS NOT INITIAL.
+      SELECT ZAEHLER MKMNR VERSION GUELTIGAB KURZTEXT
+        INTO CORRESPONDING FIELDS OF TABLE LT_QPMT
+        FROM QPMT
+        WHERE MKMNR     = P_MIC
+          AND ZAEHLER   = P_WERKS
+          AND SPRACHE   = 'E'
+          AND GUELTIGAB <= SY-DATUM
+          AND GELOESCHT = ' '.
+    ENDIF.
+    IF LT_QPMT[] IS INITIAL.
+      SELECT ZAEHLER MKMNR VERSION GUELTIGAB KURZTEXT
+        INTO CORRESPONDING FIELDS OF TABLE LT_QPMT
+        FROM QPMT
+        WHERE MKMNR     = P_MIC
+          AND SPRACHE   = 'E'
+          AND GUELTIGAB <= SY-DATUM
+          AND GELOESCHT = ' '.
+    ENDIF.
+    IF LT_QPMT[] IS INITIAL.
+      SELECT ZAEHLER MKMNR VERSION GUELTIGAB KURZTEXT
+        INTO CORRESPONDING FIELDS OF TABLE LT_QPMT
+        FROM QPMT
+        WHERE MKMNR   = P_MIC
+          AND SPRACHE = 'E'.
+    ENDIF.
+    IF LT_QPMT[] IS NOT INITIAL.
+      SORT LT_QPMT BY GUELTIGAB DESCENDING VERSION DESCENDING.
+      READ TABLE LT_QPMT INTO LS_QPMT INDEX 1.
+      IF SY-SUBRC = 0.
+        LS_QTC-FOUND = 'X'.
+        LS_QTC-TEXT  = LS_QPMT-KURZTEXT.
+      ENDIF.
+    ENDIF.
+
+    INSERT LS_QTC INTO TABLE ST_QTC.
+  ENDIF.
+
+  IF LS_QTC-FOUND = 'X'.
+    P_TEXT  = LS_QTC-TEXT.
+    P_FOUND = 'X'.
+  ENDIF.
+ENDFORM.                    " GET_QPMT_LATEST

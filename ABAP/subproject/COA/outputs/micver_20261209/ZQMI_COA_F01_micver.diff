@@ -1,0 +1,190 @@
+1108a1109,1111
+>   " 09/12/2026: versi MIC jalur cadangan dari inspection plan (PLMK)
+>   DATA : LS_PLMIC  TYPE PLMK,
+>          LV_PLFND  TYPE C LENGTH 1.
+1371a1375,1386
+>       " 09/12/2026: MIC versi inspection plan (lot tahap / material DO);
+>       " tidak ada di plan -> master QPMK/QPMT seperti sebelumnya
+>       CLEAR LS_MICINS.
+>       READ TABLE LT_MICINS INTO LS_MICINS
+>         WITH TABLE KEY MIC = IT_ZMAP-MIC.
+>       IF LS_MICINS-QMIC IS INITIAL.
+>         LS_MICINS-QMIC = IT_ZMAP-MIC.
+>       ENDIF.
+>       PERFORM GET_PLAN_MIC USING LS_MICINS-INS LS_MICINS-QMIC
+>                                  IT_ZMAP-MAPPING
+>                                  IT_DATA-MATNR IT_DATA-WERKS
+>                            CHANGING LS_PLMIC LV_PLFND.
+1373a1389,1390
+>       ELSEIF LV_PLFND = 'X' AND LS_PLMIC-KURZTEXT IS NOT INITIAL.
+>         IT_MIC-MICDES = LS_PLMIC-KURZTEXT.
+1382c1399,1403
+<         SELECT SINGLE MASSEINHSW INTO IT_MIC-UOM FROM QPMK WHERE MKMNR = IT_ZMAP-MIC.
+---
+>         IF LV_PLFND = 'X'.
+>           IT_MIC-UOM = LS_PLMIC-MASSEINHSW.
+>         ELSE.
+>           SELECT SINGLE MASSEINHSW INTO IT_MIC-UOM FROM QPMK WHERE MKMNR = IT_ZMAP-MIC.
+>         ENDIF.
+1386,1391c1407,1410
+<         SELECT SINGLE TOLERANZUN TOLERANZOB
+<           INTO (LV_MIN, LV_MAX)
+<           FROM QPMK
+<           WHERE MKMNR = IT_ZMAP-MIC
+<             AND WERKS = IT_DATA-WERKS.
+<         IF SY-SUBRC <> 0.
+---
+>         IF LV_PLFND = 'X'.
+>           LV_MIN = LS_PLMIC-TOLERANZUN.
+>           LV_MAX = LS_PLMIC-TOLERANZOB.
+>         ELSE.
+1395c1414,1421
+<             WHERE MKMNR = IT_ZMAP-MIC.
+---
+>             WHERE MKMNR = IT_ZMAP-MIC
+>               AND WERKS = IT_DATA-WERKS.
+>           IF SY-SUBRC <> 0.
+>             SELECT SINGLE TOLERANZUN TOLERANZOB
+>               INTO (LV_MIN, LV_MAX)
+>               FROM QPMK
+>               WHERE MKMNR = IT_ZMAP-MIC.
+>           ENDIF.
+7637a7664,7801
+> 
+> *&---------------------------------------------------------------------*
+> *&      Form  GET_PLAN_MIC
+> *&---------------------------------------------------------------------*
+> * 09/12/2026: MIC jalur cadangan (tidak ada di lot) ikut versi MIC di
+> * inspection plan, bukan versi acak master QPMK.
+> * Plan = plan lot tahap mapping (QALS-PLNNR/PLNAL; kosong -> MAPL
+> * material+plant lot). Multi-level: lot silsilah tahap sama
+> * (GT_MT_LOT). Tanpa lot: plan material+plant DO.
+> * Baris PLMK: VERWMERKM = MIC, GUELTIGAB <= hari ini, change state
+> * terbaru; terhapus (LOEKZ) = tidak ada di plan.
+> *----------------------------------------------------------------------*
+> *      -->P_INS     Lot tahap mapping (boleh kosong)
+> *      -->P_QMIC    MIC di lot (TTA: MIC lot, selain itu MIC mapping)
+> *      -->P_MAP     Teks Mapping for Get Insp.
+> *      -->P_MATNR   Material DO (cadangan tanpa lot)
+> *      -->P_WERKS   Plant DO
+> *      <--PS_PLMK   Baris PLMK terpilih
+> *      <--P_FOUND   'X' bila MIC ada di plan
+> *----------------------------------------------------------------------*
+> FORM GET_PLAN_MIC USING    P_INS   TYPE QALS-PRUEFLOS
+>                            P_QMIC  TYPE QPMK-MKMNR
+>                            P_MAP   TYPE CLIKE
+>                            P_MATNR TYPE LIPS-MATNR
+>                            P_WERKS TYPE LIPS-WERKS
+>                   CHANGING PS_PLMK TYPE PLMK
+>                            P_FOUND TYPE C.
+>   TYPES: BEGIN OF LTY_PLAN,
+>            PLNTY TYPE PLKO-PLNTY,
+>            PLNNR TYPE PLKO-PLNNR,
+>            PLNAL TYPE PLKO-PLNAL,
+>          END OF LTY_PLAN,
+>          BEGIN OF LTY_PLMC,
+>            PLNTY TYPE PLKO-PLNTY,
+>            PLNNR TYPE PLKO-PLNNR,
+>            PLNAL TYPE PLKO-PLNAL,
+>            MIC   TYPE PLMK-VERWMERKM,
+>            FOUND TYPE C LENGTH 1,
+>            PLMK  TYPE PLMK,
+>          END OF LTY_PLMC.
+>   STATICS: ST_PLMC TYPE HASHED TABLE OF LTY_PLMC
+>              WITH UNIQUE KEY PLNTY PLNNR PLNAL MIC.
+>   DATA: LT_LOT  TYPE STANDARD TABLE OF QALS-PRUEFLOS,
+>         LV_LOT  TYPE QALS-PRUEFLOS,
+>         LV_STG  TYPE C LENGTH 2,
+>         LS_QALS TYPE QALS,
+>         LT_PLAN TYPE STANDARD TABLE OF LTY_PLAN,
+>         LS_PLAN TYPE LTY_PLAN,
+>         LS_PLMC TYPE LTY_PLMC,
+>         LT_PLMK TYPE STANDARD TABLE OF PLMK,
+>         LS_PLMK TYPE PLMK.
+> 
+>   CLEAR: PS_PLMK, P_FOUND.
+>   CHECK P_QMIC IS NOT INITIAL.
+> 
+>   " 1. Lot tahap mapping (sama dengan NOLOT_STATUS)
+>   IF P_INS IS NOT INITIAL.
+>     APPEND P_INS TO LT_LOT.
+>   ELSE.
+>     IF P_MAP CS 'JR'.
+>       LV_STG = 'JR'.
+>     ELSE.
+>       LV_STG = 'SR'.
+>     ENDIF.
+>     LOOP AT GT_MT_LOT INTO GS_MT_LOT WHERE STAGE = LV_STG.
+>       APPEND GS_MT_LOT-LOT TO LT_LOT.
+>     ENDLOOP.
+>   ENDIF.
+> 
+>   " 2. Plan kandidat: plan lot, MAPL material+plant lot, lalu DO
+>   LOOP AT LT_LOT INTO LV_LOT.
+>     CLEAR LS_QALS.
+>     SELECT SINGLE * INTO LS_QALS FROM QALS WHERE PRUEFLOS = LV_LOT.
+>     CHECK SY-SUBRC = 0.
+>     IF LS_QALS-PLNNR IS NOT INITIAL AND LS_QALS-PLNTY = 'Q'.
+>       CLEAR LS_PLAN.
+>       LS_PLAN-PLNTY = LS_QALS-PLNTY.
+>       LS_PLAN-PLNNR = LS_QALS-PLNNR.
+>       LS_PLAN-PLNAL = LS_QALS-PLNAL.
+>       APPEND LS_PLAN TO LT_PLAN.
+>     ENDIF.
+>     SELECT PLNTY PLNNR PLNAL APPENDING TABLE LT_PLAN
+>       FROM MAPL
+>       WHERE MATNR = LS_QALS-MATNR
+>         AND WERKS = LS_QALS-WERK
+>         AND PLNTY = 'Q'
+>         AND LOEKZ = ' '.
+>   ENDLOOP.
+>   IF LT_LOT[] IS INITIAL AND P_MATNR IS NOT INITIAL.
+>     SELECT PLNTY PLNNR PLNAL APPENDING TABLE LT_PLAN
+>       FROM MAPL
+>       WHERE MATNR = P_MATNR
+>         AND WERKS = P_WERKS
+>         AND PLNTY = 'Q'
+>         AND LOEKZ = ' '.
+>   ENDIF.
+> 
+>   " 3. Baris MIC di plan (cache per plan+MIC)
+>   LOOP AT LT_PLAN INTO LS_PLAN.
+>     READ TABLE ST_PLMC INTO LS_PLMC
+>       WITH TABLE KEY PLNTY = LS_PLAN-PLNTY PLNNR = LS_PLAN-PLNNR
+>                      PLNAL = LS_PLAN-PLNAL MIC   = P_QMIC.
+>     IF SY-SUBRC <> 0.
+>       CLEAR LS_PLMC.
+>       LS_PLMC-PLNTY = LS_PLAN-PLNTY.
+>       LS_PLMC-PLNNR = LS_PLAN-PLNNR.
+>       LS_PLMC-PLNAL = LS_PLAN-PLNAL.
+>       LS_PLMC-MIC   = P_QMIC.
+>       REFRESH LT_PLMK.
+>       SELECT K~PLNTY K~PLNNR K~PLNKN K~MERKNR K~ZAEHL K~GUELTIGAB
+>              K~LOEKZ K~VERWMERKM K~QPMK_ZAEHL K~MKVERSION K~KURZTEXT
+>              K~TOLERANZUN K~TOLERANZOB K~MASSEINHSW K~STELLEN
+>         INTO CORRESPONDING FIELDS OF TABLE LT_PLMK
+>         FROM PLAS AS A INNER JOIN PLMK AS K
+>           ON K~PLNTY = A~PLNTY AND K~PLNNR = A~PLNNR
+>          AND K~PLNKN = A~PLNKN
+>         WHERE A~PLNTY = LS_PLAN-PLNTY
+>           AND A~PLNNR = LS_PLAN-PLNNR
+>           AND A~PLNAL = LS_PLAN-PLNAL
+>           AND A~LOEKZ = ' '
+>           AND K~VERWMERKM = P_QMIC
+>           AND K~GUELTIGAB <= SY-DATUM.
+>       " Change state terbaru per karakteristik plan
+>       SORT LT_PLMK BY GUELTIGAB DESCENDING ZAEHL DESCENDING.
+>       READ TABLE LT_PLMK INTO LS_PLMK INDEX 1.
+>       IF SY-SUBRC = 0 AND LS_PLMK-LOEKZ IS INITIAL.
+>         LS_PLMC-FOUND = 'X'.
+>         LS_PLMC-PLMK  = LS_PLMK.
+>       ENDIF.
+>       INSERT LS_PLMC INTO TABLE ST_PLMC.
+>     ENDIF.
+>     IF LS_PLMC-FOUND = 'X'.
+>       PS_PLMK = LS_PLMC-PLMK.
+>       P_FOUND = 'X'.
+>       RETURN.
+>     ENDIF.
+>   ENDLOOP.
+> ENDFORM.                    " GET_PLAN_MIC

@@ -1,0 +1,197 @@
+--- ZQMI_COA_F01_sbx_base.abap	2026-12-08 14:45:16.477691522 +0700
++++ ZQMI_COA_F01_custmic_v2.abap	2026-12-09 08:45:53.078754245 +0700
+@@ -526,30 +526,14 @@
+             AND DELETION NE 'X'.
+       ENDIF.
+ 
+-      IT_ZMAP[] = IT_ZMAP_GEN[].
+-      SORT IT_ZMAP BY MIC ASCENDING.
+-      LOOP AT IT_ZMAP_CUS.
+-        READ TABLE IT_ZMAP WITH KEY MIC = IT_ZMAP_CUS-MIC BINARY SEARCH.
+-        IF SY-SUBRC = 0.
+-          IT_ZMAP-METHOD   = IT_ZMAP_CUS-METHOD.
+-          IT_ZMAP-KUNNR    = IT_ZMAP_CUS-KUNNR.
+-          IT_ZMAP-MAPPING  = IT_ZMAP_CUS-MAPPING.
+-          IT_ZMAP-UOM      = IT_ZMAP_CUS-UOM.
+-          IT_ZMAP-MIC_DESC = IT_ZMAP_CUS-MIC_DESC.
+-          IF IT_ZMAP_CUS-LOWER_LIMIT IS NOT INITIAL.
+-            IT_ZMAP-LOWER_LIMIT = IT_ZMAP_CUS-LOWER_LIMIT.
+-          ENDIF.
+-          IF IT_ZMAP_CUS-UPPER_LIMIT IS NOT INITIAL.
+-            IT_ZMAP-UPPER_LIMIT = IT_ZMAP_CUS-UPPER_LIMIT.
+-          ENDIF.
+-          IF IT_ZMAP_CUS-SEQ_NO IS NOT INITIAL.
+-            IT_ZMAP-SEQ_NO = IT_ZMAP_CUS-SEQ_NO.
+-          ENDIF.
+-          MODIFY IT_ZMAP INDEX SY-TABIX.
+-        ELSE.
+-          APPEND IT_ZMAP_CUS TO IT_ZMAP.
+-        ENDIF.
+-      ENDLOOP.
++      " 08/12/2026: mapping customer berdiri sendiri. Bila customer DO
++      " punya mapping material ini, hanya baris customer yang dipakai
++      " (tidak digabung dgn mapping umum). Tanpa itu: mapping umum.
++      IF IT_ZMAP_CUS[] IS NOT INITIAL.
++        IT_ZMAP[] = IT_ZMAP_CUS[].
++      ELSE.
++        IT_ZMAP[] = IT_ZMAP_GEN[].
++      ENDIF.
+ 
+       SORT IT_ZMAP BY MIC ASCENDING.
+       DELETE ADJACENT DUPLICATES FROM IT_ZMAP COMPARING MIC.
+@@ -833,7 +817,11 @@
+               AND KUNNR = LV_KUNNR
+               AND DELETION NE 'X'.
+         ENDIF.
+-        IF LS_ZMC-METHOD IS INITIAL.
++        " 08/12/2026: mapping customer berdiri sendiri (tanpa fallback umum)
++        DATA LV_CUSON TYPE C.
++        PERFORM CUS_MAP_ON USING IT_LOT-MATNR LV_KUNNR
++                           CHANGING LV_CUSON.
++        IF LS_ZMC-METHOD IS INITIAL AND LV_CUSON IS INITIAL.
+           SELECT SINGLE METHOD
+             INTO LS_ZMC-METHOD
+             FROM ZMAP_COA
+@@ -6435,31 +6423,10 @@
+         AND KUNNR    = P_KUNNR
+         AND DELETION NE 'X'.
+   ENDIF.
+-  SORT LT_GEN BY MIC ASCENDING.
+-  LOOP AT LT_CUS.
+-    READ TABLE LT_GEN WITH KEY MIC = LT_CUS-MIC BINARY SEARCH.
+-    IF SY-SUBRC = 0.
+-      LV_IX = SY-TABIX.
+-      LT_GEN-METHOD   = LT_CUS-METHOD.
+-      LT_GEN-KUNNR    = LT_CUS-KUNNR.
+-      LT_GEN-MAPPING  = LT_CUS-MAPPING.
+-      LT_GEN-UOM      = LT_CUS-UOM.
+-      LT_GEN-MIC_DESC = LT_CUS-MIC_DESC.
+-      IF LT_CUS-LOWER_LIMIT IS NOT INITIAL.
+-        LT_GEN-LOWER_LIMIT = LT_CUS-LOWER_LIMIT.
+-      ENDIF.
+-      IF LT_CUS-UPPER_LIMIT IS NOT INITIAL.
+-        LT_GEN-UPPER_LIMIT = LT_CUS-UPPER_LIMIT.
+-      ENDIF.
+-      IF LT_CUS-SEQ_NO IS NOT INITIAL.
+-        LT_GEN-SEQ_NO = LT_CUS-SEQ_NO.
+-      ENDIF.
+-      MODIFY LT_GEN INDEX LV_IX.
+-    ELSE.
+-      APPEND LT_CUS TO LT_GEN.
+-      SORT LT_GEN BY MIC ASCENDING.
+-    ENDIF.
+-  ENDLOOP.
++  " 08/12/2026: mapping customer berdiri sendiri (sama dgn as-is)
++  IF LT_CUS[] IS NOT INITIAL.
++    LT_GEN[] = LT_CUS[].
++  ENDIF.
+   SORT LT_GEN BY MIC ASCENDING.
+   DELETE ADJACENT DUPLICATES FROM LT_GEN COMPARING MIC.
+ 
+@@ -6741,14 +6708,19 @@
+       PS_DATA-RAW_MICMAX = LV_MAX.
+     ENDIF.
+   ENDIF.
+-  SELECT SINGLE LOWER_LIMIT UPPER_LIMIT INTO (LV_LOW, LV_UPP)
+-    FROM ZMAP_COA
+-    WHERE MATNR    = PS_DATA-MATNR
+-      AND MIC      = PS_DATA-BATCH_MIC
+-      AND KUNNR    = ' '
+-      AND DELETION NE 'X'.
+   SELECT SINGLE KUNAG INTO LV_KUN FROM LIKP
+     WHERE VBELN = PS_DATA-VBELN.
++  " 08/12/2026: mapping customer berdiri sendiri (tanpa limit umum)
++  DATA LV_ALCUS TYPE C.
++  PERFORM CUS_MAP_ON USING PS_DATA-MATNR LV_KUN CHANGING LV_ALCUS.
++  IF LV_ALCUS IS INITIAL.
++    SELECT SINGLE LOWER_LIMIT UPPER_LIMIT INTO (LV_LOW, LV_UPP)
++      FROM ZMAP_COA
++      WHERE MATNR    = PS_DATA-MATNR
++        AND MIC      = PS_DATA-BATCH_MIC
++        AND KUNNR    = ' '
++        AND DELETION NE 'X'.
++  ENDIF.
+   IF LV_KUN IS NOT INITIAL.
+     SELECT SINGLE LOWER_LIMIT UPPER_LIMIT INTO (LV_CLOW, LV_CUPP)
+       FROM ZMAP_COA
+@@ -7240,9 +7212,54 @@
+       WITH TABLE KEY VBELN   = IT_DATA-VBELN
+                      COA_MAT = IT_DATA-COA_MAT.
+     IT_DATA-ITEM_SORT = LS_ISORT-ITEM.
++    " 08/12/2026: kolom Item = item induk terkecil material COA. Baris
++    " MIC adalah rata-rata semua item, bukan milik roll wakil saja.
++    IF LS_ISORT-ITEM IS NOT INITIAL.
++      IT_DATA-UECHA = LS_ISORT-ITEM.
++    ENDIF.
+     MODIFY IT_DATA.
+   ENDLOOP.
+ ENDFORM.                    " SET_ITEM_SORT
++*&---------------------------------------------------------------------*
++*&      Form  CUS_MAP_ON
++*&---------------------------------------------------------------------*
++*       08/12/2026: 'X' bila customer punya mapping COA aktif untuk
++*       material ini (mapping customer berdiri sendiri). Cache per
++*       material + customer.
++*----------------------------------------------------------------------*
++FORM CUS_MAP_ON USING    P_MATNR TYPE ANY
++                         P_KUNNR TYPE ANY
++                CHANGING P_ON    TYPE C.
++  TYPES: BEGIN OF TY_CMO,
++           MATNR TYPE ZMAP_COA-MATNR,
++           KUNNR TYPE ZMAP_COA-KUNNR,
++           ON    TYPE C,
++         END OF TY_CMO.
++  STATICS: ST_CMO TYPE HASHED TABLE OF TY_CMO
++             WITH UNIQUE KEY MATNR KUNNR.
++  DATA: LS_CMO TYPE TY_CMO,
++        LV_MIC TYPE ZMAP_COA-MIC.
++
++  CLEAR P_ON.
++  CHECK P_KUNNR IS NOT INITIAL.
++  LS_CMO-MATNR = P_MATNR.
++  LS_CMO-KUNNR = P_KUNNR.
++  READ TABLE ST_CMO INTO LS_CMO
++    WITH TABLE KEY MATNR = LS_CMO-MATNR
++                   KUNNR = LS_CMO-KUNNR.
++  IF SY-SUBRC <> 0.
++    SELECT SINGLE MIC INTO LV_MIC
++      FROM ZMAP_COA
++      WHERE MATNR    = LS_CMO-MATNR
++        AND KUNNR    = LS_CMO-KUNNR
++        AND DELETION NE 'X'.
++    IF SY-SUBRC = 0.
++      LS_CMO-ON = 'X'.
++    ENDIF.
++    INSERT LS_CMO INTO TABLE ST_CMO.
++  ENDIF.
++  P_ON = LS_CMO-ON.
++ENDFORM.                    " CUS_MAP_ON
+ 
+ *&---------------------------------------------------------------------*
+ *& Perf 07/12/2026: pembungkus cache FM trace JR/SR (LZBARRIER).
+--- ZQMI_COA_F02_sbx_base.abap	2026-12-08 14:45:16.491497716 +0700
++++ ZQMI_COA_F02_custmic_v2.abap	2026-12-09 08:45:53.078980088 +0700
+@@ -369,7 +369,7 @@
+   DATA: LV_ROW TYPE I,
+         LV_INDEX TYPE I,
+         LV_VBELN TYPE LIPS-VBELN,
+-        LV_UECHA TYPE LIPS-UECHA,
++        LV_COAMAT TYPE MARA-MATNR,
+         LV_CHK TYPE C.
+ 
+   GET CURSOR LINE LV_ROW.
+@@ -383,10 +383,12 @@
+   ENDIF.
+ 
+   LV_VBELN = IT_DATA-VBELN.
+-  LV_UECHA = IT_DATA-UECHA.
++  " 08/12/2026: centang massal per DO + material COA (1 material bisa
++  " tersebar di beberapa item DO, baris MIC-nya satu kelompok COA)
++  LV_COAMAT = IT_DATA-COA_MAT.
+   LV_CHK = IT_DATA-CHK.
+   LOOP AT IT_DATA WHERE VBELN = LV_VBELN
+-                    AND UECHA = LV_UECHA.
++                    AND COA_MAT = LV_COAMAT.
+     IT_DATA-CHK = LV_CHK.
+     MODIFY IT_DATA TRANSPORTING CHK.
+   ENDLOOP.

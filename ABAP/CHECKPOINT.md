@@ -2,17 +2,22 @@
 
 | Atribut | Isi |
 |---|---|
-| Waktu | 2026-12-08 17:06 |
+| Waktu | 2026-12-09 19:07 |
 | AI / device | Antigravity / Linux |
 | Sub-project | COA |
-| Pekerjaan | Regresi Kasus 1 di `sandbox-new` (`TRS` 130, 9 DO: `87` `#M` non-`UECHA` `0 diff`, `15.113` `#A` `0 diff`, `0085003169`/`0085003766` seragam `000010`) & `DEV` (`TRD` 130, 25 DO read-only incl. `0085006289`: `296` `#M` non-`UECHA` `0 diff`, `33.347` `#A` `0 diff`, `6` DO seragam `000010`: `6242`, `6272`, `6279`, `6280`, `6284`, `6289`) |
-| Status | Selesai (Lulus 0 regresi) |
-| Next step | Uji GUI `ZQM002` di `sandbox-new` (`TRS` 130) & konfirmasi deploy ke DEV (`TRD` 130); Kasus 2 menunggu konfirmasi QA |
-| Backup | `subproject/COA/outputs/ZQMI_COA_F01_sandbox_new_TRS_before_kasus1_item_20261208.abap`, `subproject/COA/outputs/ZQMI_COA_F02_sandbox_new_TRS_before_kasus1_item_20261208.abap` |
+| Pekerjaan | Ganti ikon `ICON_MESSAGE_CRITICAL` (STOP) → `ICON_MESSAGE_ERROR` di `FORM BUILD_OUT_ICON` `ZQMI_COA_F02` pada `sandbox-new` (`TRS` 130): `EV_SUCCESS=X`, readback `1.405`L (`0 diff`), `SYNTAX_RC 0`, sync `src/ZQMI_COA_F02.abap` |
+| Status | Selesai di `sandbox-new` |
+| Next step | Uji GUI `ZQM002` di `sandbox-new` (`TRS` 130) & konfirmasi deploy ke DEV (`TRD` 130) |
+| Backup | `subproject/COA/outputs/ZQMI_COA_F02_sandbox_new_TRS_before_icon_msg_error_20261209.abap`, `subproject/COA/outputs/ZQMI_COA_F02_icon_msg_error_candidate_20261209.abap` |
 
 ## Log (terbaru di atas)
 
 | Waktu | AI / device | Sub-project | Pekerjaan | Status | Next step |
+| 2026-12-09 19:07 | Antigravity / Linux | COA | Ganti `ICON_MESSAGE_CRITICAL` → `ICON_MESSAGE_ERROR` di `FORM BUILD_OUT_ICON` `ZQMI_COA_F02` (`sandbox-new` `TRS` 130): `EV_SUCCESS=X`, `1.405`L `0 diff`, `SYNTAX_RC 0`, sync `src/ZQMI_COA_F02.abap` | Selesai di `sandbox-new` | Uji GUI `ZQM002` di `TRS` 130 & deploy DEV |
+| 2026-12-09 16:23 | Antigravity / Linux | BARRIER | Push patch `ZQMI_PENDING_BARRIER` (`ZQM004` toleransi `QAMV` → `PLMK` → `QPMK` `Valid From` terbaru di 3 mode) ke `sandbox-new` (`TRS` 130): `EV_SUCCESS=X`, `SYNTAX_RC 0`, readback `4.688`L (`0` diff kode), live test `050000000281`/`SG1BMVTR` lulus | Selesai di `sandbox-new` | Uji GUI `ZQM004` di `TRS` 130 & konfirmasi deploy DEV |
+| 2026-12-09 16:20 | Antigravity / Linux | BARRIER | Siapkan patch lokal `ZQMI_PENDING_BARRIER` (`ZQM004` toleransi `QAMV` → `PLMK` → `QPMK` `Valid From` terbaru di 3 mode, belum dipush): `4.689`L (`+238/-47`, 0 baris >72 char) | Selesai (Lokal, belum dipush) | Konfirmasi push ke `sandbox-new` (`TRS` 130) |
+| 2026-12-09 15:57 | Antigravity / Linux | COA | Push patch `ZQMI_COA_F01` (`QPMK`/`QPMT` `Valid From` + `VERSION` terbaru) ke `sandbox-new` (`TRS` 130): `EV_SUCCESS=X`, `8195`L `0 diff`, `SYNTAX_RC 0`, live test `PKKTBECD`/`PAETFDTN` lulus, sync `src/ZQMI_COA_F01.abap` | Selesai di `sandbox-new` | Uji GUI `ZQM002`/`ZQM003` di `TRS` 130 & konfirmasi deploy DEV |
+| 2026-12-09 15:48 | Antigravity / Linux | COA | Siapkan patch lokal `ZQMI_COA_F01` (`QPMK`/`QPMT` `Valid From` + `VERSION` terbaru di 6 call site, belum dipush): `outputs/ZQMI_COA_F01_qpmk_validfrom_candidate_20261209.abap` (`8194`L, 0 baris >72 char) & `.diff` | Selesai (Lokal, belum dipush) | Review Baginda & konfirmasi push ke `sandbox-new` (`TRS` 130) |
 | 2026-12-08 17:06 | Antigravity / Linux | COA | Regresi Kasus 1 `sandbox-new` (9 DO: `0 diff` `#M` non-`UECHA` & `#A`) & `DEV` (25 DO read-only incl. `0085006289`: `296` `#M` & `33.347` `#A` `0 diff`, `6` DO seragam `000010`) | Selesai (Lulus) | Uji GUI `ZQM002` di `TRS` 130 & konfirmasi deploy ke DEV |
 | 2026-12-08 17:00 | Antigravity / Linux | COA | Terapkan Kasus 1 saja (`SET_ITEM_SORT` `UECHA` + `TOGGLE_DO_ITEM_CHECK` `COA_MAT`) di `sandbox-new` (`TRS` 130): `F01` `7592L`, `F02` `1265L`, `0 diff`, `SYNTAX_RC 0`, uji `0085003169`/`0085003766` `UECHA=000010` | Selesai di `sandbox-new` | Uji GUI `ZQM002` di `TRS` 130 & konfirmasi deploy ke DEV |
 | 2026-12-08 15:14 | Antigravity / Linux | COA | Pisahkan Batch List `EXPIRED_DATE` (`DD.MM.YYYY`) vs `EXPIRED_DAYS` (`<N> Days`) di `ZMAP_COA_BATCH` & `ZQMI_COA_F01` (`TRS` 130): readback `0 diff`, `SYNTAX-CHECK RC 0`, uji live 2 batch lulus | Selesai di `sandbox-new` | Uji GUI `ZQM001B`/`ZQM002` di `TRS` 130 & transport `DEV → QA → PRD` |

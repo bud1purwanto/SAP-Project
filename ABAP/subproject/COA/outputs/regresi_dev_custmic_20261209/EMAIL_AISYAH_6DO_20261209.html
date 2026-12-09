@@ -1,0 +1,90 @@
+<div style="font-family: Calibri, sans-serif; font-size: 11pt; color: #000000; line-height: 1.4;">
+<p>Dear Aisyah,</p>
+
+<p>Berikut hasil regresi ZQM002 dan ZQM003 di DEV setelah deploy <b>CR TRDK924987</b> (mapping MIC per customer + kolom Item per material). Dari 25 DO skenario lama, 19 DO identik. Ada 6 DO yang berubah, mohon bantuannya dicek apakah sudah sesuai.</p>
+
+<p><b>1. Hanya label kolom Item di layar ZQM002</b> (material, MIC, lot, value, limit, dan ZQM003 tetap sama)</p>
+<p>Ketiga DO berisi 1 material yang dipecah ke beberapa item DO. Sebelumnya label Item ikut item roll dengan inspection lot terbaru per MIC, sekarang label Item = item terkecil per material dan centang massal per material.</p>
+<table style="border-collapse: collapse; font-family: Calibri, sans-serif; font-size: 11pt;">
+<tr>
+<th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">DO</th>
+<th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">Material</th>
+<th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">Item induk di DO</th>
+<th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">MIC</th>
+<th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">Item sebelum</th>
+<th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">Item sesudah</th>
+</tr>
+<tr>
+<td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;"><b>85006242</b></td>
+<td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">SRVC2I</td>
+<td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">10, 20, 30</td>
+<td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">12 MIC (PVC2* dan SVC2*)</td>
+<td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">30</td>
+<td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">10</td>
+</tr>
+<tr>
+<td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;"><b>85006272</b></td>
+<td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">SREASI</td>
+<td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">10, 20</td>
+<td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">10 MIC (PAH8*, SEAS*, PEAS*)</td>
+<td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">20</td>
+<td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">10</td>
+</tr>
+<tr>
+<td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;" rowspan="2"><b>85006279</b></td>
+<td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;" rowspan="2">SREC7I</td>
+<td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;" rowspan="2">10, 20</td>
+<td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">SVLCTSMD, TSTD, ELMD, ELTD, SHMD, SHTD (lot 50000014331)</td>
+<td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">10</td>
+<td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">10</td>
+</tr>
+<tr>
+<td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">SEC7STCD, SEC7MVTR, SEC7O2TR, PEC7FDCD</td>
+<td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">20</td>
+<td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">10</td>
+</tr>
+</table>
+<p>DO 85006279 sama dengan kasus Pak Yopi (DO PRD 85461193): sebelumnya 1 material tampil Item campur 10 dan 20 sehingga centang terbelah, sekarang satu kelompok.</p>
+
+<p><b>2. MIC berkurang karena mapping customer berdiri sendiri</b></p>
+<p>Ketiga DO memakai customer <b>1141000514</b>. Di DEV, customer ini hanya punya 1 baris mapping customer untuk SRAACI (PAACTSTD, limit 26–34). Dengan aturan baru, bila customer punya mapping untuk material tersebut, hanya baris customer yang dipakai, jadi 8 MIC yang hanya ada di mapping umum tidak tampil lagi.</p>
+<table style="border-collapse: collapse; font-family: Calibri, sans-serif; font-size: 11pt;">
+<tr>
+<th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">DO</th>
+<th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">Material (COA material)</th>
+<th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">ZQM002 MIC sebelum → sesudah</th>
+<th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">ZQM003 baris sebelum → sesudah</th>
+<th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">MIC yang tersisa</th>
+</tr>
+<tr>
+<td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;"><b>85006280</b></td>
+<td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">SRABDI (alias SRAACI)</td>
+<td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">9 → 1</td>
+<td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">54 → 6</td>
+<td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">PAACTSTD, value 0.00 (lot belum ada), Item 20 → 10</td>
+</tr>
+<tr>
+<td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;"><b>85006282</b></td>
+<td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">SRAABI (alias SRAACI)</td>
+<td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">9 → 1</td>
+<td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">27 → 3</td>
+<td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">PAACTSTD, value 32.51</td>
+</tr>
+<tr>
+<td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;"><b>85006284</b></td>
+<td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">SRAAAI (alias SRAACI)</td>
+<td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">9 → 1</td>
+<td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">36 → 4</td>
+<td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">PAACTSTD, value 33.39</td>
+</tr>
+</table>
+<p>MIC yang tidak tampil lagi: PAACTH00, PAACTSMD, PAACELMD, PAACELTD, PAACSHMD, PAACSHTD, PAACHZ00, PAACG400. Value MIC yang tersisa sama dengan sebelum CR, dan di ZQM003 tidak ada baris yang berubah nilainya (hanya berkurang).</p>
+
+<p><b>Mohon dicek:</b></p>
+<ol>
+<li>Perubahan label Item di DO 85006242, 85006272, 85006279 sudah sesuai yang diharapkan.</li>
+<li>Untuk DO 85006280, 85006282, 85006284: apakah data uji mapping customer 1141000514 di DEV memang hanya 1 baris (sehingga hasil 1 MIC sudah benar), atau perlu dilengkapi / dihapus supaya kembali 9 MIC seperti sebelumnya.</li>
+</ol>
+
+<p>Best Regards,<br>J. Budi</p>
+</div>

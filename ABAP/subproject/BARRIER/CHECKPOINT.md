@@ -3,6 +3,14 @@
 ## Terakhir Dikerjakan
 | Atribut | Isi |
 |---|---|
+| Waktu | 2026-12-09 16:23 |
+| Pekerjaan | Push patch `ZQMI_PENDING_BARRIER` (`ZQM004`): samakan lookup toleransi `OK`/`NOT OK` di 3 mode (Pending List, Upload/Preview, Edit ALV) dengan prioritas `ZQM002` (`QAMV` → `PLMK` `GUELTIGAB <= SY-DATUM` terbaru → `QPMK` exact version / `GUELTIGAB <= SY-DATUM` + `LOEKZ = '2'`) ke `sandbox-new` (`TRS` 130) |
+| Status | Patched & pushed ke `sandbox-new` (`TRS` 130) via `Z_RFC_PROGRAM_UPDATE` (`EV_SUCCESS = 'X'`), `SYNTAX_RC 0`, readback `4.688`L (`0` diff kode, beda 1 baris kosong EOF), live test `GET_BARRIER_TOL` (`050000000281`/`SG1BMVTR` `P1_QAMV` & `P2_PLAN`: `TUN=3.0`, `TOB=8.0`) lulus |
+| Backup | `outputs/ZQMI_PENDING_BARRIER_sandbox_new_TRS_base_20261209.abap`, `outputs/ZQMI_PENDING_BARRIER_tol_qamv_validfrom_candidate_20261209.abap`, `outputs/ZQMI_PENDING_BARRIER_tol_qamv_validfrom_patch_20261209.diff` |
+
+## Sebelumnya (8 Des, 10:50)
+| Atribut | Isi |
+|---|---|
 | Waktu | 2026-12-08 10:50 |
 | Pekerjaan | Hapus `SELECT SINGLE` `ZMAP_TYPE` (`BARRIER`/`WORKCENTER`) di `ZQM004` (`ZQMI_PENDING_BARRIER`, `FORM CONFIRMATION`) & hardcode `ARBPL = 'QA-Z04'` persis `ZQM002` (`ASK_PRT_NIK`) |
 | Status | Patched & pushed ke `sandbox-new` (`TRS` 130) via `Z_RFC_PROGRAM_UPDATE` (`EV_SUCCESS = 'X'`), `SYNTAX_RC 0`, `GENERATE_RC 0`, `DWINACTIV` 0 baris, readback `TRS = lokal` (4.498 baris, 0 diff). Belum ke `DEV`/`QA`/`PRD` |
