@@ -14,5 +14,9 @@ Cara (terbukti 18 Nov 2026):
 - Detail dan koordinat: `subproject/SAP_GUI_AUTOMATION/README.md`, memory `sap-gui-test-server`.
 - Aturan lain tetap berlaku: DEV hanya diubah user, uji GUI bersifat baca (jangan posting/commit tanpa diminta).
 
+## Metode B: SAP GUI Scripting (Windows) — hanya bila user minta
+Alternatif dari sesi :120. Pakai bila user minta "GUI scripting"/uji lewat PC Windows, atau untuk membaca banyak nilai layar. Dua cara: agen di server lewat SSH ke PC user (`subproject/SAP_GUI_AUTOMATION/scripts/win_gui_scripting/run_remote.sh`), atau skrip dijalankan langsung di PC Windows.
+Aturan: hanya SID TRD/TRQ (TRP/lainnya ditolak), hanya baca (tanpa Save/Post/Print/Export), pakai sesi baru lalu tutup, password tidak ditulis. Prasyarat dan detail: `subproject/SAP_GUI_AUTOMATION/docs/GUI_SCRIPTING_WINDOWS.md`. Ini satu-satunya pengecualian dari larangan memakai laptop user, dan hanya untuk jalur ini (bukan computer-use).
+
 ## Hasil uji GUI
 Simpan screenshot dan laporan di `outputs/` subproject terkait. Format Excel: satu sheet per skenario/DO, markdown per skenario (lihat aturan subproject).
