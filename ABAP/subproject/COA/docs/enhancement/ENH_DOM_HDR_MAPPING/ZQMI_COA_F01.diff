@@ -1,0 +1,440 @@
+--- ZQMI_COA_F01 (DEV AIX 10 Des 2026)
++++ ZQMI_COA_F01 + ENH-DOMHDR v2
+@@ -3109,6 +3109,13 @@
+   ENDIF.
+ ENDFORM.
+ 
++* ENH-DOMHDR: nilai bawaan header (global, export + domestik)
++TYPES: BEGIN OF TY_HDR_DEF,
++         FIELD_NAME TYPE CHAR30,
++         VALUE      TYPE CHAR255,
++       END OF TY_HDR_DEF,
++       TT_HDR_DEF TYPE STANDARD TABLE OF TY_HDR_DEF WITH DEFAULT KEY.
++
+ *&---------------------------------------------------------------------*
+ *&      Form  FILL_EXP_HDR_VALUES
+ *&---------------------------------------------------------------------*
+@@ -3125,20 +3132,11 @@
+         P_QUANTITY TYPE CHAR12
+         P_DEFAULT_PRODUCT TYPE CHAR80
+   CHANGING PV_KUNNR TYPE LIKP-KUNAG.
+-  DATA: LV_SO TYPE VBAK-VBELN,
+-        LV_POS TYPE VBAP-POSNR,
+-        LV_TDNAME TYPE THEAD-TDNAME,
+-        LV_BSTNK TYPE VBAK-BSTNK,
+-        LV_LFDAT TYPE LIKP-LFDAT,
+-        LT_TEXT TYPE STANDARD TABLE OF TLINE,
+-        LS_TEXT TYPE TLINE,
+-        LV_THICK TYPE AUSP-ATFLV,
+-        LV_GRAMMAGE TYPE AUSP-ATFLV,
+-        LV_THICK_MIX TYPE C,
+-        LV_GRAMMAGE_MIX TYPE C,
+-        LV_THICK_NUM TYPE P DECIMALS 1,
+-        LV_THICK_TEXT TYPE STRING,
+-        LV_GRAMMAGE_NUM TYPE P DECIMALS 2.
++  DATA: LT_DEF  TYPE TT_HDR_DEF,
++        LS_DEF  TYPE TY_HDR_DEF,
++        LS_FLD  TYPE TY_EXP_FLD,
++        LV_NAME TYPE CHAR30.
++  FIELD-SYMBOLS <V> TYPE ANY.
+ 
+ * Ganti DO: kosongkan isian teks agar nilai DO lama tidak terbawa.
+   IF GV_LAST_EXP_DO <> P_DELIVERY.
+@@ -3155,11 +3153,71 @@
+       FROM LIKP WHERE VBELN = P_DELIVERY.
+   ENDIF.
+   PERFORM LOAD_EXP_HDR_MAP USING PV_KUNNR.
+-* Preserve selection variant; fill fields only when still empty.
+-  IF P_VCUS IS INITIAL. P_VCUS = NAME1. ENDIF.
+-  IF P_VPRD IS INITIAL. P_VPRD = P_DEFAULT_PRODUCT. ENDIF.
+-  IF P_VQTY IS INITIAL. P_VQTY = P_QUANTITY. ENDIF.
+-  IF P_VWID IS INITIAL. P_VWID = WIDTH. ENDIF.
++* ENH-DOMHDR: nilai bawaan dimuat global (GET_HDR_DEFAULTS), dipakai
++* juga header domestik. Isian popup yang sudah terisi tidak ditimpa.
++  PERFORM GET_HDR_DEFAULTS
++    USING P_DELIVERY P_QUANTITY P_DEFAULT_PRODUCT
++    CHANGING LT_DEF.
++  LOOP AT LT_DEF INTO LS_DEF.
++    READ TABLE GT_EXP_FLD INTO LS_FLD
++      WITH KEY FIELD_NAME = LS_DEF-FIELD_NAME.
++    CHECK SY-SUBRC = 0.
++    CONCATENATE 'P_V' LS_FLD-SUFFIX INTO LV_NAME.
++    ASSIGN (LV_NAME) TO <V>.
++    CHECK SY-SUBRC = 0.
++    IF <V> IS INITIAL.
++      <V> = LS_DEF-VALUE.
++    ENDIF.
++  ENDLOOP.
++ENDFORM.                    "FILL_EXP_HDR_VALUES
++
++*&---------------------------------------------------------------------*
++*&      Form  GET_HDR_DEFAULTS
++*&---------------------------------------------------------------------*
++*       ENH-DOMHDR: nilai bawaan field header COA (FIELD_NAME =
++*       ZMAP_COA_HDR_COL-FIELD_NAME), global untuk export dan domestik.
++*       Aturan nilai bawaan HANYA di sini. Field tanpa aturan
++*       (Container, LC, Date Shipped, #Part, Raw Material) tidak ada di
++*       tabel hasil, jadi nilainya kosong. Tambah aturan baru = tambah
++*       satu blok di form ini + satu PERFORM ADD_HDR_DEF di akhir.
++*       Tidak menyentuh isian popup (P_V...).
++*----------------------------------------------------------------------*
++FORM GET_HDR_DEFAULTS
++  USING P_DELIVERY TYPE LIKP-VBELN
++        P_QUANTITY TYPE CHAR12
++        P_DEFAULT_PRODUCT TYPE CHAR80
++  CHANGING PT_DEF TYPE TT_HDR_DEF.
++  DATA: LV_SO TYPE VBAK-VBELN,
++        LV_POS TYPE VBAP-POSNR,
++        LV_TDNAME TYPE THEAD-TDNAME,
++        LV_BSTNK TYPE VBAK-BSTNK,
++        LV_LFDAT TYPE LIKP-LFDAT,
++        LT_TEXT TYPE STANDARD TABLE OF TLINE,
++        LS_TEXT TYPE TLINE,
++        LV_THICK TYPE AUSP-ATFLV,
++        LV_GRAMMAGE TYPE AUSP-ATFLV,
++        LV_THICK_MIX TYPE C,
++        LV_GRAMMAGE_MIX TYPE C,
++        LV_THICK_NUM TYPE P DECIMALS 1,
++        LV_THICK_TEXT TYPE STRING,
++        LV_GRAMMAGE_NUM TYPE P DECIMALS 2.
++  DATA: LV_VCUS TYPE CHAR255,
++        LV_VPRD TYPE CHAR255,
++        LV_VQTY TYPE CHAR255,
++        LV_VWID TYPE CHAR255,
++        LV_VTHK TYPE CHAR255,
++        LV_VGRM TYPE CHAR255,
++        LV_VLIF TYPE CHAR255,
++        LV_VMFR TYPE CHAR255,
++        LV_VPO TYPE CHAR255,
++        LV_VPI TYPE CHAR255,
++        LV_VDDAT TYPE CHAR255.
++
++  CLEAR PT_DEF.
++  IF LV_VCUS IS INITIAL. LV_VCUS = NAME1. ENDIF.
++  IF LV_VPRD IS INITIAL. LV_VPRD = P_DEFAULT_PRODUCT. ENDIF.
++  IF LV_VQTY IS INITIAL. LV_VQTY = P_QUANTITY. ENDIF.
++  IF LV_VWID IS INITIAL. LV_VWID = WIDTH. ENDIF.
+ 
+ * Use batch characteristics only when every populated batch agrees.
+   LOOP AT GT_CHAR_CACHE INTO GS_CHAR_CACHE.
+@@ -3181,23 +3239,23 @@
+         ENDIF.
+     ENDCASE.
+   ENDLOOP.
+-  IF P_VTHK IS INITIAL AND LV_THICK > 0 AND LV_THICK_MIX IS INITIAL.
++  IF LV_VTHK IS INITIAL AND LV_THICK > 0 AND LV_THICK_MIX IS INITIAL.
+     LV_THICK_NUM = LV_THICK.
+-    WRITE LV_THICK_NUM TO P_VTHK NO-GROUPING.
+-    CONDENSE P_VTHK.
+-    LV_THICK_TEXT = P_VTHK.
++    WRITE LV_THICK_NUM TO LV_VTHK NO-GROUPING.
++    CONDENSE LV_VTHK.
++    LV_THICK_TEXT = LV_VTHK.
+     REPLACE REGEX '[.,]0$' IN LV_THICK_TEXT WITH ''.
+-    P_VTHK = LV_THICK_TEXT.
++    LV_VTHK = LV_THICK_TEXT.
+   ENDIF.
+-  IF P_VGRM IS INITIAL AND LV_GRAMMAGE > 0
++  IF LV_VGRM IS INITIAL AND LV_GRAMMAGE > 0
+      AND LV_GRAMMAGE_MIX IS INITIAL.
+     LV_GRAMMAGE_NUM = LV_GRAMMAGE.
+-    WRITE LV_GRAMMAGE_NUM TO P_VGRM NO-GROUPING.
+-    CONDENSE P_VGRM.
++    WRITE LV_GRAMMAGE_NUM TO LV_VGRM NO-GROUPING.
++    CONDENSE LV_VGRM.
+   ENDIF.
+ * Use the first batch Expired Date from the Batch List cache.
+ * 03/12/2026 (Tim QA): Shelf Life = ZZEXPIREDLIVE terkecil, mis. 180 Days
+-  IF P_VLIF IS INITIAL.
++  IF LV_VLIF IS INITIAL.
+     DATA: LV_LIVE_MIN TYPE I,
+           LV_LIVE_HDR TYPE CHAR20.
+     CLEAR LV_LIVE_MIN.
+@@ -3209,11 +3267,11 @@
+     ENDLOOP.
+     IF LV_LIVE_MIN > 0.
+       PERFORM FMT_LIVE_DAYS USING LV_LIVE_MIN CHANGING LV_LIVE_HDR.
+-      P_VLIF = LV_LIVE_HDR.
++      LV_VLIF = LV_LIVE_HDR.
+     ENDIF.
+   ENDIF.
+-  IF P_VMFR IS INITIAL.
+-    P_VMFR = 'PT. Trias Sentosa Tbk'.
++  IF LV_VMFR IS INITIAL.
++    LV_VMFR = 'PT. Trias Sentosa Tbk'.
+   ENDIF.
+ 
+ * Resolve Sales Order from delivery; verify in VBAK before reading SO text.
+@@ -3223,8 +3281,8 @@
+     SELECT SINGLE BSTNK INTO LV_BSTNK FROM VBAK WHERE VBELN = LV_SO.
+     IF SY-SUBRC <> 0.
+       CLEAR: LV_SO, LV_POS.
+-    ELSEIF P_VPO IS INITIAL.
+-      P_VPO = LV_BSTNK.
++    ELSEIF LV_VPO IS INITIAL.
++      LV_VPO = LV_BSTNK.
+     ENDIF.
+   ENDIF.
+   IF LV_SO IS INITIAL.
+@@ -3232,23 +3290,23 @@
+       WHERE VBELN = P_DELIVERY AND VBTYP_V = 'C'.
+     IF SY-SUBRC = 0.
+       SELECT SINGLE BSTNK INTO LV_BSTNK FROM VBAK WHERE VBELN = LV_SO.
+-      IF SY-SUBRC = 0 AND P_VPO IS INITIAL.
+-        P_VPO = LV_BSTNK.
++      IF SY-SUBRC = 0 AND LV_VPO IS INITIAL.
++        LV_VPO = LV_BSTNK.
+       ENDIF.
+     ENDIF.
+   ENDIF.
+   IF LV_SO IS NOT INITIAL.
+-    IF P_VPO IS INITIAL AND LV_POS IS NOT INITIAL.
+-      SELECT SINGLE BSTKD INTO P_VPO FROM VBKD
++    IF LV_VPO IS INITIAL AND LV_POS IS NOT INITIAL.
++      SELECT SINGLE BSTKD INTO LV_VPO FROM VBKD
+         WHERE VBELN = LV_SO AND POSNR = LV_POS.
+     ENDIF.
+-    IF P_VPO IS INITIAL.
+-      SELECT SINGLE BSTKD INTO P_VPO FROM VBKD
++    IF LV_VPO IS INITIAL.
++      SELECT SINGLE BSTKD INTO LV_VPO FROM VBKD
+         WHERE VBELN = LV_SO AND POSNR = '000000'.
+     ENDIF.
+ 
+ * ZSD028 source: PI is the first line of SO header text Z101/VBBK.
+-    IF P_VPI IS INITIAL.
++    IF LV_VPI IS INITIAL.
+       LV_TDNAME = LV_SO.
+       REFRESH LT_TEXT.
+       CALL FUNCTION 'READ_TEXT'
+@@ -3264,7 +3322,7 @@
+       IF SY-SUBRC = 0.
+         READ TABLE LT_TEXT INDEX 1 INTO LS_TEXT.
+         IF SY-SUBRC = 0.
+-          P_VPI = LS_TEXT-TDLINE.
++          LV_VPI = LS_TEXT-TDLINE.
+         ENDIF.
+       ENDIF.
+     ENDIF.
+@@ -3273,11 +3331,36 @@
+   SELECT SINGLE LFDAT INTO LV_LFDAT
+     FROM LIKP WHERE VBELN = P_DELIVERY.
+   IF SY-SUBRC = 0.
+-    IF LV_LFDAT IS NOT INITIAL AND P_VDDAT IS INITIAL.
+-      WRITE LV_LFDAT TO P_VDDAT DD/MM/YYYY.
++    IF LV_LFDAT IS NOT INITIAL AND LV_VDDAT IS INITIAL.
++      WRITE LV_LFDAT TO LV_VDDAT DD/MM/YYYY.
+     ENDIF.
+   ENDIF.
+-ENDFORM.                    "FILL_EXP_HDR_VALUES
++
++  PERFORM ADD_HDR_DEF USING 'CUSTOMER_NAME' LV_VCUS CHANGING PT_DEF.
++  PERFORM ADD_HDR_DEF USING 'PRODUCT' LV_VPRD CHANGING PT_DEF.
++  PERFORM ADD_HDR_DEF USING 'QUANTITY' LV_VQTY CHANGING PT_DEF.
++  PERFORM ADD_HDR_DEF USING 'WIDTH' LV_VWID CHANGING PT_DEF.
++  PERFORM ADD_HDR_DEF USING 'THICKNESS' LV_VTHK CHANGING PT_DEF.
++  PERFORM ADD_HDR_DEF USING 'GRAMMAGE' LV_VGRM CHANGING PT_DEF.
++  PERFORM ADD_HDR_DEF USING 'SHELF_LIFE' LV_VLIF CHANGING PT_DEF.
++  PERFORM ADD_HDR_DEF USING 'MANUFACTURER' LV_VMFR CHANGING PT_DEF.
++  PERFORM ADD_HDR_DEF USING 'PO_NUMBER' LV_VPO CHANGING PT_DEF.
++  PERFORM ADD_HDR_DEF USING 'PI_NUMBER' LV_VPI CHANGING PT_DEF.
++  PERFORM ADD_HDR_DEF USING 'DELIVERY_DATE' LV_VDDAT CHANGING PT_DEF.
++ENDFORM.                    "GET_HDR_DEFAULTS
++
++*&---------------------------------------------------------------------*
++*&      Form  ADD_HDR_DEF
++*&---------------------------------------------------------------------*
++FORM ADD_HDR_DEF USING PV_FIELD TYPE ANY
++                       PV_VALUE TYPE ANY
++                 CHANGING PT_DEF TYPE TT_HDR_DEF.
++  DATA LS_DEF TYPE TY_HDR_DEF.
++  CHECK PV_VALUE IS NOT INITIAL.
++  LS_DEF-FIELD_NAME = PV_FIELD.
++  LS_DEF-VALUE      = PV_VALUE.
++  APPEND LS_DEF TO PT_DEF.
++ENDFORM.                    "ADD_HDR_DEF
+ 
+ *&---------------------------------------------------------------------*
+ *&      Form  GET_EXP_HDR_LINES
+@@ -3331,7 +3414,8 @@
+ *----------------------------------------------------------------------*
+ FORM GET_DOM_HDR_LINES CHANGING PT_LINES TYPE TT_EXP_HDR_LINE.
+   DATA: LV_QTY   TYPE CHAR30,
+-        LV_WIDTH TYPE CHAR255.
++        LV_WIDTH TYPE CHAR255,
++        LV_DO    TYPE CHAR20.
+ 
+   CLEAR PT_LINES.
+   WRITE NTGEW TO LV_QTY DECIMALS 2.
+@@ -3345,6 +3429,13 @@
+   IF LV_WIDTH IS NOT INITIAL.
+     CONCATENATE LV_WIDTH 'mm' INTO LV_WIDTH SEPARATED BY SPACE.
+   ENDIF.
++* ENH-DOMHDR: Batch List domestik ikut mapping header yang sama.
++  LV_DO = VBELN.
++  PERFORM BUILD_DOM_HDR_LINES USING LV_DO LV_QTY LV_WIDTH
++    CHANGING PT_LINES.
++  IF PT_LINES IS NOT INITIAL.
++    RETURN.
++  ENDIF.
+   PERFORM ADD_EXP_HDR_LINE USING 'X' 'Customer' NAME1
+     CHANGING PT_LINES.
+   PERFORM ADD_EXP_HDR_LINE USING 'X' 'Delivery Number' VBELN
+@@ -7630,13 +7721,26 @@
+ *----------------------------------------------------------------------*
+ FORM BUILD_DOM_HDR_TEXT USING PV_QTY TYPE CHAR12
+                         CHANGING PV_TEXT TYPE STRING.
+-  DATA: LV_DO  TYPE CHAR20,
+-        LV_QTY TYPE CHAR30,
+-        LV_WID TYPE CHAR255.
++  DATA: LV_DO    TYPE CHAR20,
++        LV_QTY   TYPE CHAR30,
++        LV_WID   TYPE CHAR255,
++        LT_LINES TYPE TT_EXP_HDR_LINE,
++        LS_LINE  TYPE TY_EXP_HDR_LINE.
+   CLEAR PV_TEXT.
+   WRITE VBELN TO LV_DO.
+   CONCATENATE PV_QTY 'kg' INTO LV_QTY SEPARATED BY SPACE.
+   CONCATENATE WIDTH 'mm' INTO LV_WID SEPARATED BY SPACE.
++* ENH-DOMHDR: header ikut mapping ZQM001B (group customer / DOM-G).
++* Mapping kosong -> 5 baris bawaan di bawah (tampilan tidak berubah).
++  PERFORM BUILD_DOM_HDR_LINES USING LV_DO LV_QTY LV_WID
++    CHANGING LT_LINES.
++  IF LT_LINES IS NOT INITIAL.
++    LOOP AT LT_LINES INTO LS_LINE.
++      PERFORM ADD_HDR_TEXT USING LS_LINE-LABEL LS_LINE-VALUE
++        CHANGING PV_TEXT.
++    ENDLOOP.
++    RETURN.
++  ENDIF.
+   PERFORM ADD_HDR_TEXT USING 'Customer' NAME1 CHANGING PV_TEXT.
+   PERFORM ADD_HDR_TEXT USING 'Delivery Number' LV_DO
+     CHANGING PV_TEXT.
+@@ -7646,6 +7750,127 @@
+ ENDFORM.                    "BUILD_DOM_HDR_TEXT
+ 
+ *&---------------------------------------------------------------------*
++*&      Form  BUILD_DOM_HDR_LINES
++*&---------------------------------------------------------------------*
++*       ENH-DOMHDR: baris header DO domestik dari mapping ZQM001B
++*       (ZMAP_COA_HDR_CST customer -> group, ZMAP_COA_HDR_COL field).
++*       Customer tanpa group / group tanpa field aktif -> DOM-G.
++*       DOM-G kosong -> PT_LINES kosong, pemanggil pakai 5 baris lama.
++*       Tanpa popup: nilai bawaan dari GET_HDR_DEFAULTS (global, sama
++*       dengan popup export).
++*----------------------------------------------------------------------*
++*      -->PV_DO     Delivery Number (format sesuai pemanggil)
++*      -->PV_QTY    Quantity sudah dengan satuan 'kg'
++*      -->PV_WID    Width sudah dengan satuan 'mm'
++*      <--PT_LINES  Baris header (label, nilai)
++*----------------------------------------------------------------------*
++FORM BUILD_DOM_HDR_LINES USING PV_DO  TYPE CHAR20
++                               PV_QTY TYPE CHAR30
++                               PV_WID TYPE CHAR255
++                         CHANGING PT_LINES TYPE TT_EXP_HDR_LINE.
++  DATA: LT_MAP   TYPE STANDARD TABLE OF ZMAP_COA_HDR_COL,
++        LS_MAP   TYPE ZMAP_COA_HDR_COL,
++        LT_DEF   TYPE TT_HDR_DEF,
++        LV_VBELN TYPE LIKP-VBELN,
++        LV_KUNNR TYPE KUNNR,
++        LV_GRP   TYPE ZMAP_COA_HDR_CST-COA_GRP,
++        LV_NEED  TYPE C LENGTH 1,
++        LV_QTY12 TYPE CHAR12,
++        LV_PROD  TYPE CHAR80,
++        LV_VALUE TYPE CHAR255.
++
++  CLEAR PT_LINES.
++  CALL FUNCTION 'CONVERSION_EXIT_ALPHA_INPUT'
++    EXPORTING
++      INPUT  = VBELN
++    IMPORTING
++      OUTPUT = LV_VBELN.
++  SELECT SINGLE KUNAG INTO LV_KUNNR FROM LIKP
++    WHERE VBELN = LV_VBELN.
++  IF LV_KUNNR IS INITIAL.
++    SELECT SINGLE KUNNR INTO LV_KUNNR FROM LIKP
++      WHERE VBELN = LV_VBELN.
++  ENDIF.
++  IF LV_KUNNR IS NOT INITIAL.
++    SELECT SINGLE COA_GRP INTO LV_GRP FROM ZMAP_COA_HDR_CST
++      WHERE KUNNR = LV_KUNNR.
++  ENDIF.
++  IF LV_GRP IS NOT INITIAL.
++    SELECT * FROM ZMAP_COA_HDR_COL INTO TABLE LT_MAP
++      WHERE COA_GRP = LV_GRP AND ACTIVE = 'X'.
++  ENDIF.
++  IF LT_MAP IS INITIAL.
++    SELECT * FROM ZMAP_COA_HDR_COL INTO TABLE LT_MAP
++      WHERE COA_GRP = 'DOM-G' AND ACTIVE = 'X'.
++  ENDIF.
++  CHECK LT_MAP IS NOT INITIAL.
++  SORT LT_MAP BY SEQ_NO FIELD_NAME.
++
++* Nilai bawaan global hanya dimuat bila ada field di luar 5 bawaan.
++  LOOP AT LT_MAP INTO LS_MAP
++    WHERE FIELD_NAME <> 'CUSTOMER_NAME'
++      AND FIELD_NAME <> 'DELIVERY_NUMBER'
++      AND FIELD_NAME <> 'PRODUCT'
++      AND FIELD_NAME <> 'QUANTITY'
++      AND FIELD_NAME <> 'WIDTH'.
++    LV_NEED = 'X'.
++    EXIT.
++  ENDLOOP.
++  IF LV_NEED = 'X'.
++    WRITE NTGEW TO LV_QTY12 DECIMALS 2.
++    CONDENSE LV_QTY12.
++    LV_PROD = PRODUCT.
++    PERFORM GET_HDR_DEFAULTS USING LV_VBELN LV_QTY12 LV_PROD
++      CHANGING LT_DEF.
++  ENDIF.
++
++  LOOP AT LT_MAP INTO LS_MAP.
++    PERFORM GET_DOM_HDR_VALUE USING LS_MAP-FIELD_NAME PV_DO PV_QTY
++                                    PV_WID LT_DEF
++                              CHANGING LV_VALUE.
++    PERFORM ADD_EXP_HDR_LINE USING 'X' LS_MAP-FIELD_LABEL LV_VALUE
++      CHANGING PT_LINES.
++  ENDLOOP.
++ENDFORM.                    "BUILD_DOM_HDR_LINES
++
++*&---------------------------------------------------------------------*
++*&      Form  GET_DOM_HDR_VALUE
++*&---------------------------------------------------------------------*
++*       ENH-DOMHDR: nilai 1 field header domestik.
++*       5 field bawaan diisi sama persis dengan header domestik lama
++*       (Quantity 'kg', Width 'mm'). Field lain dari tabel nilai bawaan
++*       global (GET_HDR_DEFAULTS); tanpa aturan = kosong.
++*----------------------------------------------------------------------*
++FORM GET_DOM_HDR_VALUE USING PV_FIELD TYPE ANY
++                             PV_DO    TYPE CHAR20
++                             PV_QTY   TYPE CHAR30
++                             PV_WID   TYPE CHAR255
++                             PT_DEF   TYPE TT_HDR_DEF
++                       CHANGING PV_VALUE TYPE CHAR255.
++  DATA LS_DEF TYPE TY_HDR_DEF.
++
++  CLEAR PV_VALUE.
++  CASE PV_FIELD.
++    WHEN 'CUSTOMER_NAME'.
++      PV_VALUE = NAME1.
++    WHEN 'DELIVERY_NUMBER'.
++      PV_VALUE = PV_DO.
++    WHEN 'PRODUCT'.
++      PV_VALUE = PRODUCT.
++    WHEN 'QUANTITY'.
++      PV_VALUE = PV_QTY.
++    WHEN 'WIDTH'.
++      PV_VALUE = PV_WID.
++    WHEN OTHERS.
++      READ TABLE PT_DEF INTO LS_DEF WITH KEY FIELD_NAME = PV_FIELD.
++      IF SY-SUBRC = 0.
++        PV_VALUE = LS_DEF-VALUE.
++      ENDIF.
++  ENDCASE.
++  CONDENSE PV_VALUE.
++ENDFORM.                    "GET_DOM_HDR_VALUE
++
++*&---------------------------------------------------------------------*
+ *&      Form  BUILD_EXP_HDR_TEXT
+ *&---------------------------------------------------------------------*
+ *       Header ZQMF_COA_EXPORT: 5 slot utama (label terisi) lalu field

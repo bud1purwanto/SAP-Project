@@ -1,0 +1,32 @@
+Pak Yuda, sudah kami cek ke TNAPR Production (read-only). 8 objeknya cocok:
+
+*Billing (V3)*
+- ZD00/ZE00 → ZSDF_INV_LOCAL (SF ZSDF_INV_LOCL)
+- ZUNS → ZSDF_INV_LOCAL_UNS
+
+*Delivery/Shipment (V2/V7)*
+- ZSJW/ZSJN → ZSDF_SURAT_JALAN (SF ZSDF_SJ_NEW/_UNS/_TTAE)
+- ZUNS (V7) → ZSDF_SURAT_JALAN_UNS
+- ZSHL/ZTT → ZSDF_SHIPMENTLIST_AND_TT
+
+*Quotation (V1)*
+- ZQUO → ZSDF_QUOTATION_PRINT
+
+*Inventory (ME)*
+- ZIM1 → ZSDF_SJ_MB90 (SF ZSDF_SJ_ZIM1)
+- ZSDF_DO_NEW = isian form SAPscript di ZIM1, objeknya tidak ada di PRD (program sudah pakai Smartforms). Abaikan saja.
+
+Jadi riilnya 7 print program + 9 Smartforms, total ±15 ribu baris ABAP. Di ADB belum ada satupun. 6 tabel Z pendukung juga belum ada (ZNAST, ZCONV_FLW, ZSIGN, ZBOARDR, ZMAPP_RTP, ZPALLETR). Ada juga penyesuaian S/4 (KONV, VBUK).
+
+Jawaban:
+1. Objek ini *tidak masuk scope custom code PoC Fase 1*. Fase 1 hanya 5 program: ZFI103, ZSD008, ZQM014, ZMM056, ZPP005. Di inventaris T-code, cetak invoice/surat jalan tercatat sebagai T-code standar (VF02/VF03/VT02N), jadi form NACE-nya tidak ikut terdata.
+2. *Setuju output PoC pakai form standar dulu* (RVADOR01 untuk SO/quotation, LE_SHP_DELNOTE untuk delivery, RLB_INVOICE untuk billing). Output type Z silakan dimuat dengan program/form standar. TNAPR yang menunjuk ZSDF_* tidak perlu dimuat.
+3. ZSDF_* kami catat sebagai *kandidat Fase 2*. Estimasi kami kirim setelah scope Fase 2 diputuskan.
+
+Catatan untuk skenario Mbak Alfa (Integration Test BS1–BS36):
+- Print Invoice (VF02/VF03) ada di 20 skenario. Di ECC cetaknya lewat ZSDF_INV_LOCAL, *di ADB belum ada*
+- Print Surat Jalan (VT02N/VT03N) ada di 18 skenario. Di ECC cetaknya lewat ZSDF_SURAT_JALAN, *di ADB belum ada*
+- Quotation ZQUO dan MB90/ZIM1 tidak dicetak di skenario, ZPP_RS pakai form sendiri (bukan ZSDF)
+Jadi alur skenario tetap bisa jalan pakai form standar. Yang belum bisa diuji hanya tampilan invoice dan surat jalan Z. Kalau tampilan Z wajib di PoC, prioritasnya 2 program itu saja (invoice + surat jalan) beserta tabel Z-nya. Yang lain bisa menyusul.
+
+Makasih Pak.

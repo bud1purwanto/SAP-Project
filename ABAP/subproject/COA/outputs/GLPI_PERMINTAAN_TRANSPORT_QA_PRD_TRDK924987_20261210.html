@@ -1,0 +1,55 @@
+<!--
+Tujuan : Tim Basis, lewat tiket ITSM GLPI #0020485 (https://itsm.trst.co.id/front/ticket.form.php?id=20485)
+Issue : 26032-10 (Update ZQM002 case customer MIC mapping, Item column, Batch List expired days and ZQM001A limit check)
+Status 10 Des 2026: CR TRDK924987 / task TRDK924988 sudah Released di DEV (E070 TRSTATUS = R, 13:29). Balasan "CR RELEASED" di GLPI belum dicek.
+-->
+<div style="font-family: Calibri, sans-serif; font-size: 11pt; color: #000000; line-height: 1.4;">
+<p>Dear Tim Basis,</p>
+
+<p>CR berikut sudah <b>released</b> oleh Pak William. Mohon bantuannya untuk transport ke <b>QA</b> dan <b>Production (PRD)</b>.</p>
+
+<ul>
+  <li><b>Issue no:</b> 26032-10 (Update ZQM002 case customer MIC mapping, Item column, Batch List expired days and ZQM001A limit check)</li>
+  <li><b>CR no.:</b> TRDK924987 (task TRDK924988)</li>
+  <li><b>CR Description:</b> AB - Update ZQM001A ZQM002 case MIC mapping exp date etc</li>
+</ul>
+
+<p><b>Urutan transport:</b></p>
+<table style="border-collapse: collapse; font-family: Calibri, sans-serif; font-size: 11pt;">
+<tr><th style="border: 1px solid #000; padding: 4px; background: #D9E1F2; font-family: Calibri, sans-serif; font-size: 11pt;">Urutan</th><th style="border: 1px solid #000; padding: 4px; background: #D9E1F2; font-family: Calibri, sans-serif; font-size: 11pt;">Tujuan</th><th style="border: 1px solid #000; padding: 4px; background: #D9E1F2; font-family: Calibri, sans-serif; font-size: 11pt;">Sistem / Client</th><th style="border: 1px solid #000; padding: 4px; background: #D9E1F2; font-family: Calibri, sans-serif; font-size: 11pt;">CR</th></tr>
+<tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">1</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">QA</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">TRQ / 320</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;"><b>TRDK924987</b></td></tr>
+<tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">2</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">PRD</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Production / 999</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;"><b>TRDK924987</b></td></tr>
+</table>
+
+<p><b>Objek di dalam CR:</b></p>
+<table style="border-collapse: collapse; font-family: Calibri, sans-serif; font-size: 11pt;">
+<tr><th style="border: 1px solid #000; padding: 4px; background: #D9E1F2; font-family: Calibri, sans-serif; font-size: 11pt;">No</th><th style="border: 1px solid #000; padding: 4px; background: #D9E1F2; font-family: Calibri, sans-serif; font-size: 11pt;">Tipe</th><th style="border: 1px solid #000; padding: 4px; background: #D9E1F2; font-family: Calibri, sans-serif; font-size: 11pt;">Objek</th><th style="border: 1px solid #000; padding: 4px; background: #D9E1F2; font-family: Calibri, sans-serif; font-size: 11pt;">T-Code</th></tr>
+<tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">1</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">R3TR PROG</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZQMI_COA_F01</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZQM002 / ZQM003</td></tr>
+<tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">2</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">R3TR PROG</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZQMI_COA_F02</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZQM002</td></tr>
+<tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">3</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">R3TR PROG</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZMAP_COA_BATCH</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZQM001B</td></tr>
+<tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">4</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">R3TR PROG</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZMAP_COA_MIC</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZQM001A</td></tr>
+<tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">5</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">LIMU REPS</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZQMI_COA_TOP</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZQM002</td></tr>
+<tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">6</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">R3TR PROG</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZQMI_COA (termasuk layar 0100 / 0200)</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZQM002</td></tr>
+<tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">7</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">R3TR PROG</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZQMI_COA_ALV</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZQM003</td></tr>
+<tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">8</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">LIMU REPS</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZQMI_PENDING_BARRIER</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZQM004</td></tr>
+</table>
+
+<p><b>Urutan import terhadap CR sebelumnya (objek yang sama):</b></p>
+<table style="border-collapse: collapse; font-family: Calibri, sans-serif; font-size: 11pt;">
+<tr><th style="border: 1px solid #000; padding: 4px; background: #D9E1F2; font-family: Calibri, sans-serif; font-size: 11pt;">Urutan Import</th><th style="border: 1px solid #000; padding: 4px; background: #D9E1F2; font-family: Calibri, sans-serif; font-size: 11pt;">CR</th><th style="border: 1px solid #000; padding: 4px; background: #D9E1F2; font-family: Calibri, sans-serif; font-size: 11pt;">Keterangan</th><th style="border: 1px solid #000; padding: 4px; background: #D9E1F2; font-family: Calibri, sans-serif; font-size: 11pt;">Status (cek 10 Des)</th></tr>
+<tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">1</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">TRDK924981</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZMAP_COA_MIC / ZMAP_COA_BATCH (lebar kolom ALV)</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Sudah di QA (7 Des) dan PRD (7 Des)</td></tr>
+<tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">2</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">TRDK924983</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Perf ZQM002 + Smart Form kop 4,5 cm</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Sudah di QA (8 Des) dan PRD (8 Des)</td></tr>
+<tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">3</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;"><b>TRDK924987</b></td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">CR ini</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Belum di QA dan PRD</td></tr>
+</table>
+
+<p><b>Catatan:</b></p>
+<ul>
+  <li>Mohon import ke <b>QA</b> terlebih dahulu, lalu ke <b>PRD</b> setelah uji QA selesai dan kami konfirmasi.</li>
+  <li>CR prasyarat (TRDK924981 dan TRDK924983) sudah ada di QA dan PRD, jadi tidak ada CR lain yang perlu di-import lebih dulu. Urutan tetap wajib dijaga karena objek yang sama (ZQMI_COA_F01/F02, ZMAP_COA_MIC, ZMAP_COA_BATCH).</li>
+  <li><b>ZQMI_COA_TOP</b> dan program <b>ZQMI_COA</b> (berisi layar 0100 / 0200) wajib ikut satu transport (panjang field ikon Out Limit); mohon dicek tidak ada objek inaktif atau error generate setelah import.</li>
+  <li>Tidak ada perubahan tabel. Ada perubahan tampilan layar ZQM002 (field ikon Out Limit) dan perilaku ZQM001A/ZQM001B (validasi), sehingga setelah import user QA akan diminta uji.</li>
+  <li>Setelah import selesai, mohon kabari kami agar bisa lanjut verifikasi di QA dan PRD.</li>
+</ul>
+
+<p>Best Regards,<br>J. Budi</p>
+</div>

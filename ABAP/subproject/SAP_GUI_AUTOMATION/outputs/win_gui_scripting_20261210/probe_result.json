@@ -1,0 +1,17 @@
+{
+  "time": "2026-12-10 14:57:43",
+  "sessions": [
+    {
+      "conn": 1,
+      "sess": 0,
+      "conn_desc": "Development AIX",
+      "sid": "TRD",
+      "client": "130",
+      "user": "TRST-BUDI",
+      "tcode": "SESSION_MANAGER",
+      "title": "SAP Easy Access",
+      "hardcopy": "C:\\Users\\User\\sapgui_probe\\out\\hardcopy_TRD_130_c1s0.png"
+    }
+  ],
+  "error": null
+}

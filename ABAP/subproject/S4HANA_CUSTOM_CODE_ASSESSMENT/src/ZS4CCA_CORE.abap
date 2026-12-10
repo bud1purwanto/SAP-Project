@@ -1566,7 +1566,34 @@ CLASS lcl_fixer IMPLEMENTATION.
     ev_ok = abap_false.
     lt_src = VALUE #( FOR l IN it_lines ( line = l ) ).
 
-    SELECT SINGLE name FROM trdir WHERE name = @iv_name INTO @DATA(lv_exist).
+    SELECT SINGLE name, subc FROM trdir WHERE name = @iv_name INTO @DATA(ls_exist).
+    IF sy-subrc = 0 AND ls_exist-subc <> iv_type.
+      " salinan lama bertipe salah (mis. utama tersimpan sebagai include):
+      " TRDIR read-only di S/4: ubah tipe + source lewat RPY_PROGRAM_UPDATE
+      lv_title = |S4 salinan { iv_orig }|.
+      CALL FUNCTION 'RPY_PROGRAM_UPDATE'
+        EXPORTING
+          program_name      = iv_name
+          title_string      = lv_title
+          development_class = '$TMP'
+          transport_number  = ' '
+          program_type      = iv_type
+          save_inactive     = 'A'
+        TABLES
+          source_extended   = lt_src
+        EXCEPTIONS
+          cancelled         = 1
+          permission_error  = 2
+          not_found         = 3
+          OTHERS            = 4.
+      IF sy-subrc = 0.
+        ev_ok  = abap_true.
+        ev_msg = |salinan diperbarui, tipe { ls_exist-subc } menjadi { iv_type }|.
+      ELSE.
+        ev_msg = |ubah tipe salinan gagal (subrc { sy-subrc })|.
+      ENDIF.
+      RETURN.
+    ENDIF.
     IF sy-subrc = 0.
       INSERT REPORT iv_name FROM it_lines.
       IF sy-subrc = 0.
@@ -1658,6 +1685,7 @@ CLASS lcl_fixer IMPLEMENTATION.
 
       " tipe objek dari kalimat pertama
       lv_typ = 'I'.
+      DATA(lv_has_rep) = abap_false.
       LOOP AT lt_out INTO DATA(lv_t1).
         DATA(lv_cp) = to_upper( lcl_util=>code_part( lv_t1 ) ).
         IF lv_cp IS INITIAL.
@@ -1665,11 +1693,22 @@ CLASS lcl_fixer IMPLEMENTATION.
         ENDIF.
         IF lv_cp CP 'REPORT*' OR lv_cp CP 'PROGRAM*'.
           lv_typ = '1'.
+          lv_has_rep = abap_true.
         ELSEIF lv_cp CP 'FUNCTION-POOL*'.
           lv_typ = 'F'.
         ENDIF.
         EXIT.
       ENDLOOP.
+      " program utama selalu executable, walau REPORT ada di include TOP
+      " (pola ZPPI_SR_PROCESS: utama diawali INCLUDE _TOP, REPORT di _TOP).
+      " Include yang memuat REPORT (TOP) tetap bertipe include.
+      IF lv_typ <> 'F'.
+        IF line_exists( io_conv->mt_mains[ table_line = condense( CONV string( ls_unit-name ) ) ] ).
+          lv_typ = '1'.
+        ELSE.
+          lv_typ = 'I'.
+        ENDIF.
+      ENDIF.
       IF lv_typ = 'F'.
         APPEND VALUE #( unit = ls_unit-name ok = abap_false
                         msg = `function pool belum didukung, dilewati` ) TO rt_res.
@@ -1688,7 +1727,7 @@ CLASS lcl_fixer IMPLEMENTATION.
           DATA(lv_incn) = condense( CONV string( copy_name( lv_inc ) ) ).
           REPLACE FIRST OCCURRENCE OF lv_incs IN <lv_o> WITH lv_incn IGNORING CASE.
         ENDIF.
-        IF lv_seen = abap_false AND lv_typ = '1'.
+        IF lv_seen = abap_false AND lv_has_rep = abap_true.
           DATA(lv_c2) = to_upper( lcl_util=>code_part( <lv_o> ) ).
           IF lv_c2 CP 'REPORT*' OR lv_c2 CP 'PROGRAM*'.
             DATA(lv_orig) = condense( CONV string( ls_unit-name ) ).

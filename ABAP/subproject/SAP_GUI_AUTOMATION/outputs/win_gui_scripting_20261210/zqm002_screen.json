@@ -1,0 +1,177 @@
+{
+  "error": null,
+  "title": "Print Certificate of Analysis & Batch List",
+  "tcode": "ZQM002",
+  "hardcopy": "C:\\Users\\User\\sapgui_probe\\out\\zqm002_selscreen.jpg",
+  "tree": [
+    {
+      "id": "/app/con[5]/ses[1]/wnd[0]/usr",
+      "type": "GuiUserArea",
+      "name": "usr",
+      "text": ""
+    },
+    {
+      "id": "/app/con[5]/ses[1]/wnd[0]/usr/box%BABC000_BLOCK_1000",
+      "type": "GuiBox",
+      "name": "%BABC000_BLOCK_1000",
+      "text": "Selection"
+    },
+    {
+      "id": "/app/con[5]/ses[1]/wnd[0]/usr/txt%_P_CHARG_%_APP_%-TEXT",
+      "type": "GuiTextField",
+      "name": "%_P_CHARG_%_APP_%-TEXT",
+      "text": "Batch"
+    },
+    {
+      "id": "/app/con[5]/ses[1]/wnd[0]/usr/ctxtP_CHARG-LOW",
+      "type": "GuiCTextField",
+      "name": "P_CHARG-LOW",
+      "text": ""
+    },
+    {
+      "id": "/app/con[5]/ses[1]/wnd[0]/usr/txt%_P_CHARG_%_APP_%-TO_TEXT",
+      "type": "GuiTextField",
+      "name": "%_P_CHARG_%_APP_%-TO_TEXT",
+      "text": "to"
+    },
+    {
+      "id": "/app/con[5]/ses[1]/wnd[0]/usr/ctxtP_CHARG-HIGH",
+      "type": "GuiCTextField",
+      "name": "P_CHARG-HIGH",
+      "text": ""
+    },
+    {
+      "id": "/app/con[5]/ses[1]/wnd[0]/usr/btn%_P_CHARG_%_APP_%-VALU_PUSH",
+      "type": "GuiButton",
+      "name": "%_P_CHARG_%_APP_%-VALU_PUSH",
+      "text": ""
+    },
+    {
+      "id": "/app/con[5]/ses[1]/wnd[0]/usr/txt%_P_ATWRT_%_APP_%-TEXT",
+      "type": "GuiTextField",
+      "name": "%_P_ATWRT_%_APP_%-TEXT",
+      "text": "Nomor SR"
+    },
+    {
+      "id": "/app/con[5]/ses[1]/wnd[0]/usr/txtP_ATWRT-LOW",
+      "type": "GuiTextField",
+      "name": "P_ATWRT-LOW",
+      "text": ""
+    },
+    {
+      "id": "/app/con[5]/ses[1]/wnd[0]/usr/txt%_P_ATWRT_%_APP_%-TO_TEXT",
+      "type": "GuiTextField",
+      "name": "%_P_ATWRT_%_APP_%-TO_TEXT",
+      "text": "to"
+    },
+    {
+      "id": "/app/con[5]/ses[1]/wnd[0]/usr/txtP_ATWRT-HIGH",
+      "type": "GuiTextField",
+      "name": "P_ATWRT-HIGH",
+      "text": ""
+    },
+    {
+      "id": "/app/con[5]/ses[1]/wnd[0]/usr/btn%_P_ATWRT_%_APP_%-VALU_PUSH",
+      "type": "GuiButton",
+      "name": "%_P_ATWRT_%_APP_%-VALU_PUSH",
+      "text": ""
+    },
+    {
+      "id": "/app/con[5]/ses[1]/wnd[0]/usr/txt%_P_MATNR_%_APP_%-TEXT",
+      "type": "GuiTextField",
+      "name": "%_P_MATNR_%_APP_%-TEXT",
+      "text": "Material"
+    },
+    {
+      "id": "/app/con[5]/ses[1]/wnd[0]/usr/ctxtP_MATNR-LOW",
+      "type": "GuiCTextField",
+      "name": "P_MATNR-LOW",
+      "text": ""
+    },
+    {
+      "id": "/app/con[5]/ses[1]/wnd[0]/usr/txt%_P_MATNR_%_APP_%-TO_TEXT",
+      "type": "GuiTextField",
+      "name": "%_P_MATNR_%_APP_%-TO_TEXT",
+      "text": "to"
+    },
+    {
+      "id": "/app/con[5]/ses[1]/wnd[0]/usr/ctxtP_MATNR-HIGH",
+      "type": "GuiCTextField",
+      "name": "P_MATNR-HIGH",
+      "text": ""
+    },
+    {
+      "id": "/app/con[5]/ses[1]/wnd[0]/usr/btn%_P_MATNR_%_APP_%-VALU_PUSH",
+      "type": "GuiButton",
+      "name": "%_P_MATNR_%_APP_%-VALU_PUSH",
+      "text": ""
+    },
+    {
+      "id": "/app/con[5]/ses[1]/wnd[0]/usr/txt%_P_VBELN_%_APP_%-TEXT",
+      "type": "GuiTextField",
+      "name": "%_P_VBELN_%_APP_%-TEXT",
+      "text": "Nomor ODO"
+    },
+    {
+      "id": "/app/con[5]/ses[1]/wnd[0]/usr/ctxtP_VBELN-LOW",
+      "type": "GuiCTextField",
+      "name": "P_VBELN-LOW",
+      "text": ""
+    },
+    {
+      "id": "/app/con[5]/ses[1]/wnd[0]/usr/txt%_P_VBELN_%_APP_%-TO_TEXT",
+      "type": "GuiTextField",
+      "name": "%_P_VBELN_%_APP_%-TO_TEXT",
+      "text": "to"
+    },
+    {
+      "id": "/app/con[5]/ses[1]/wnd[0]/usr/ctxtP_VBELN-HIGH",
+      "type": "GuiCTextField",
+      "name": "P_VBELN-HIGH",
+      "text": ""
+    },
+    {
+      "id": "/app/con[5]/ses[1]/wnd[0]/usr/btn%_P_VBELN_%_APP_%-VALU_PUSH",
+      "type": "GuiButton",
+      "name": "%_P_VBELN_%_APP_%-VALU_PUSH",
+      "text": ""
+    },
+    {
+      "id": "/app/con[5]/ses[1]/wnd[0]/usr/txt%_P_POSNR_%_APP_%-TEXT",
+      "type": "GuiTextField",
+      "name": "%_P_POSNR_%_APP_%-TEXT",
+      "text": "Item"
+    },
+    {
+      "id": "/app/con[5]/ses[1]/wnd[0]/usr/ctxtP_POSNR-LOW",
+      "type": "GuiCTextField",
+      "name": "P_POSNR-LOW",
+      "text": ""
+    },
+    {
+      "id": "/app/con[5]/ses[1]/wnd[0]/usr/txt%_P_POSNR_%_APP_%-TO_TEXT",
+      "type": "GuiTextField",
+      "name": "%_P_POSNR_%_APP_%-TO_TEXT",
+      "text": "to"
+    },
+    {
+      "id": "/app/con[5]/ses[1]/wnd[0]/usr/ctxtP_POSNR-HIGH",
+      "type": "GuiCTextField",
+      "name": "P_POSNR-HIGH",
+      "text": ""
+    },
+    {
+      "id": "/app/con[5]/ses[1]/wnd[0]/usr/btn%_P_POSNR_%_APP_%-VALU_PUSH",
+      "type": "GuiButton",
+      "name": "%_P_POSNR_%_APP_%-VALU_PUSH",
+      "text": ""
+    },
+    {
+      "id": "/app/con[5]/ses[1]/wnd[0]/usr/btnINFO",
+      "type": "GuiButton",
+      "name": "INFO",
+      "text": "Program Information"
+    }
+  ],
+  "popups": 1
+}

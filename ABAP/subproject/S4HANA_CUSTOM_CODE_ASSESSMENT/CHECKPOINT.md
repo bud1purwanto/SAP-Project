@@ -9,6 +9,8 @@
 ## Log Sesi (terbaru di atas, wajib — lihat [08](../../00_RULES/08_Checkpoint_Wajib.md))
 | Waktu | AI / device | Pekerjaan | Status | Next step |
 |---|---|---|---|---|
+| 2026-12-10 16:52 | Claude Code / server | Catat DEC-S107 (penetapan Sponsor S2–S4 Q-Gate 1, PoC sandbox): Budi = Test Lead (paraf Test Plan Log; Alfa & Yunita pelaksana uji), penandatangan custom code = William + Budi, PM = Pak Yuda merangkap. Target 24 skrip G1/G4 dieksekusi resmi 17 Des; SteerCo dua mingguan mulai 18 Des. Hanya untuk PoC sandbox, sebelum Explore wajib penandatangan bisnis | Dicatat | Minta skrip G1/G4, cek langkah yang menyentuh custom code/output |
+| 2026-12-10 | Claude Code / server | Pertanyaan Pak Yuda: 8 objek ZSDF_* (17 baris TNAPR Z) belum ada di ADB, masuk scope PoC? Analisa: tidak ada di Fase 1 maupun kandidat Alfa (inventaris per T-code, cetak VF02/VT02N tercatat standar). Satu-satunya cetak SD = ZSD003/ZSDF_FAKTUR_PAJAK (report mandiri, kandidat). Usulan: form standar dulu, ZSDF_* kandidat Fase 2. `docs/2026-12-10_ANALISA_ZSDF_OUTPUT_SD_UNTUK_YUDA.md`. Cek TNAPR PRD (read-only): 7 print program + ZSDF_DO_NEW (FONAM, objek tidak ada), 9 SF, ±15 rb baris, ADB 0 objek, 6 tabel Z belum ada. Draft WA `docs/2026-12-10_DRAFT_WA_YUDA_ZSDF.txt` | Draft | Baginda review & kirim WA ke Pak Yuda |
 | 2026-12-07 | Claude Code / server | Rencana port + estimasi ZPP001 (`ZPPI_SR_PROCESS`, varian ZPP001N/L/C, ±42 rb baris) ke ADB 130 untuk W4 slitting: daftar tabel/objek Z + status ADB (DD02L/DD03L/TADIR, read-only PRD & ADB), risiko S/4, langkah ATC lokal, estimasi 14,5 hari (inti) / 27,5 hari (semua varian). `docs/2026-12-07_RENCANA_PORT_ZPP001_ZPPI_SR_PROCESS.md`. Spec v2 tidak ditemukan | Draft | Lead putuskan scope varian & label; Basis perbaiki INCL_EEW_AUFK_PS + TADIR 6 tabel |
 | 2026-12-07 09:13 | Antigravity / Linux | Analisa CO Substitution `ZTR01` (`TSCO` / `OKC9` / `GGB1`) & user exit `U001`, `U002`, Step `003` di `ZRGGBS000` (ECC `TRP` 999 read-only) untuk M20 CO-PA Fase C & uji billing `ZDIN` W3; backup `outputs/ZRGGBS000_TRP_20261207.abap` + laporan `docs/2026-12-07_ANALISA_SUBSTITUTION_CO_ZTR01_ZRGGBS000.md` | Selesai | Serahkan ringkasan ke Baginda & Yunita (Fase C / W3) |
 | 2026-11-26 | Claude Code / server | Permintaan manager "Timeframe Conversion Migrasi, Fase 1 5 zprogram". File Alfa (ekstraksi 50 T-code, 24 Nov, dari folder manager) disalin ke `src/alfa_20261124/`: 11 T-code memanggil program standar, sisa 39 Z. Fase 1 disetujui Baginda: ZFI103, ZSD008, ZQM014, ZMM056, ZPP005. Timeframe 30 Nov–30 Des 2026: `docs/Timeframe_Konversi_S4_Fase1_v1.xlsx` (script `scripts/build_timeframe_fase1.py`) | Draft | Baginda review lalu kirim ke manager |
@@ -36,6 +38,7 @@
 ## 3. Keputusan Baginda
 | Tanggal | Keputusan |
 |---|---|
+| 2026-12-10 | DEC-S107 (Sponsor Pak Adi Yuda): Budi Test Lead PoC; keputusan scope custom code PoC sandbox di William + Budi |
 | 2026-11-24 | Tidak ada support SAP / S-user. Remote ATC, Simplification DB, dan SCMON tidak tersedia. Pakai ATC lokal di ADB dan ST03N |
 | 2026-11-24 | ECC Production AIX = sistem as-is yang dimigrasi. Target memakai server S/4HANA |
 

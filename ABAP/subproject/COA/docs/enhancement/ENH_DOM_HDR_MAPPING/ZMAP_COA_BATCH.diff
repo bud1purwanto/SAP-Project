@@ -1,0 +1,34 @@
+--- ZMAP_COA_BATCH (DEV AIX 10 Des 2026)
++++ ZMAP_COA_BATCH + ENH-DOMHDR
+@@ -280,6 +280,8 @@
+     _ADD_F 'PI_NUMBER'         'PI Number'          'Utama'    'M'.
+     _ADD_F 'PRODUCT'           'Product'            'Utama'    'M'.
+     _ADD_F 'QUANTITY'          'Quantity'           'Utama'    'M'.
++* ENH-DOMHDR: hanya dipakai DO domestik (export mengabaikan field ini)
++    _ADD_F 'DELIVERY_NUMBER'   'Delivery Number'    'Domestik' 'M'.
+     _ADD_F 'CONTAINER_NUMBER'  'Container Number'   'Tambahan' 'M'.
+     _ADD_F 'DELIVERY_DATE'     'Delivery Date'      'Tambahan' 'M'.
+     _ADD_F 'THICKNESS'         'Thickness'          'Tambahan' 'M'.
+@@ -403,9 +405,8 @@
+   SORT GT_COL_ALL BY COA_GRP SEQ_NO FIELD_NAME.
+ 
+   REFRESH GT_GRP.
+-  IF P_MODE <> 'H'.
+-    PERFORM ENSURE_GROUP USING GC_DOM_G.
+-  ENDIF.
++* ENH-DOMHDR: DOM-G juga tampil di mode Header (default DO domestik).
++  PERFORM ENSURE_GROUP USING GC_DOM_G.
+   PERFORM ENSURE_GROUP USING GC_EXP_G.
+   LOOP AT GT_COL_ALL INTO LS_COL.
+     PERFORM ENSURE_GROUP USING LS_COL-COA_GRP.
+@@ -1558,6 +1559,10 @@
+   PV_OK = 'X'.
+   PERFORM REFRESH_GROUPS.
+   LOOP AT GT_GRP INTO LS_GRP.
++* ENH-DOMHDR: DOM-G header boleh kosong = pakai header bawaan program.
++    IF P_MODE = 'H' AND LS_GRP-COA_GRP = GC_DOM_G AND LS_GRP-N_COL = 0.
++      CONTINUE.
++    ENDIF.
+     IF LS_GRP-N_COL = 0.
+       CONCATENATE 'Group' LS_GRP-COA_GRP
+         'belum punya kolom aktif. Tambah kolom atau hapus group.'

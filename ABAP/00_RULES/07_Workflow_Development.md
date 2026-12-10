@@ -29,7 +29,7 @@
 
 - Brainstormer tidak pernah menyatakan setuju sendiri. `AGREED` hanya dari kalimat Baginda.
 - Perubahan scope setelah AGREED → status `REOPENED`, putaran baru.
-- Semua write hanya ke `sandbox-new`, package `$TMP` kecuali Baginda menyebut lain. Transport ke DEV/QAS/PRD dikerjakan Baginda / tim Basis.
+- Semua write hanya ke `sandbox-new`, package `$TMP` kecuali Baginda menyebut lain. Transport ke DEV/QAS/PRD dikerjakan Baginda / tim Basis. Untuk permintaan CR, release, dan transport via ITSM GLPI, ikuti [09_CR_Release_dan_Transport_GLPI.md](09_CR_Release_dan_Transport_GLPI.md).
 - Objek SAP standar tidak diubah kecuali Baginda menyetujui objek itu secara eksplisit.
 - Penghapusan objek / data: lihat [Delete rule](03_Push_Program_dan_SmartForm.md#delete-rule-hapus-hanya-dengan-perintah-eksplisit).
 

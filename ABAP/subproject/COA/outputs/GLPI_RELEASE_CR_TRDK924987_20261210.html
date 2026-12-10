@@ -1,0 +1,155 @@
+<!--
+Tujuan : Balasan tiket GLPI (permintaan release CR)
+Kepada : Pak William Febrian Piktono
+URL GLPI: https://itsm.trst.co.id/front/ticket.form.php?id=20485
+Issue  : 26032-10
+Judul  : Release CR TRDK924987 (task TRDK924988)
+-->
+<div style="font-family: Calibri, sans-serif; font-size: 11pt; color: #000000; line-height: 1.4;">
+<p>Dear Pak William,</p>
+
+<p>Terima kasih atas CR-nya. Perbaikan untuk <b>Issue no 26032-10</b> sudah dipasang di DEV, sudah diuji, dan seluruh objek sudah terikat di task <b>TRDK924988</b>. Mohon bantuannya untuk <b>release CR TRDK924987</b> (task <b>TRDK924988</b>) agar bisa lanjut ke QA.</p>
+
+<ul>
+  <li><b>CR no.:</b> TRDK924987</li>
+  <li><b>CR Description:</b> AB - Update ZQM001A ZQM002 case MIC mapping exp date etc</li>
+  <li><b>SAP Object List (task TRDK924988):</b></li>
+</ul>
+
+<table style="border-collapse: collapse; font-family: Calibri, sans-serif; font-size: 11pt;">
+  <tr>
+    <th style="border: 1px solid #000; padding: 4px; background: #D9E1F2; font-family: Calibri, sans-serif; font-size: 11pt;">No</th>
+    <th style="border: 1px solid #000; padding: 4px; background: #D9E1F2; font-family: Calibri, sans-serif; font-size: 11pt;">Tipe</th>
+    <th style="border: 1px solid #000; padding: 4px; background: #D9E1F2; font-family: Calibri, sans-serif; font-size: 11pt;">Objek</th>
+    <th style="border: 1px solid #000; padding: 4px; background: #D9E1F2; font-family: Calibri, sans-serif; font-size: 11pt;">T-Code</th>
+    <th style="border: 1px solid #000; padding: 4px; background: #D9E1F2; font-family: Calibri, sans-serif; font-size: 11pt;">Perubahan / Keterangan</th>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">1</td>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">R3TR PROG</td>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZQMI_COA_F01</td>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZQM002 / ZQM003</td>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Mapping MIC per customer berdiri sendiri, kolom Item per material, Expired Date / Expired Days Batch List, MIC versi inspection plan (valid from terbaru), data lot penyusun untuk ZQM003</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">2</td>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">R3TR PROG</td>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZQMI_COA_F02</td>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZQM002</td>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Centang massal per DO + material, tooltip pada ikon Out Limit</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">3</td>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">R3TR PROG</td>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZMAP_COA_BATCH</td>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZQM001B</td>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Kolom Expired Days; group default General (DOM-G / EXP-G) tidak bisa di-assign customer</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">4</td>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">R3TR PROG</td>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZMAP_COA_MIC</td>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZQM001A</td>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Tolak baris bila Lower Limit &gt; Upper Limit (Create, Upload, Edit)</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">5</td>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">LIMU REPS</td>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZQMI_COA_TOP</td>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZQM002</td>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Field ikon Out Limit diperpanjang (tooltip) <i>(Tambahan, belum di daftar objek GLPI awal)</i></td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">6</td>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">LIMU DYNP</td>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZQMI_COA 0100</td>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZQM002</td>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Panjang field Out Limit 60 (wajib satu transport dengan TOP) <i>(Tambahan, belum di daftar objek GLPI awal)</i></td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">7</td>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">LIMU DYNP</td>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZQMI_COA 0200</td>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZQM002</td>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Sama dengan layar 0100 <i>(Tambahan, belum di daftar objek GLPI awal)</i></td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">8</td>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">R3TR PROG</td>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZQMI_COA</td>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZQM002</td>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Program utama (source tidak berubah, ikut karena layar) <i>(Tambahan, belum di daftar objek GLPI awal)</i></td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">9</td>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">R3TR PROG</td>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZQMI_COA_ALV</td>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZQM003</td>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Klik Insp. Lot menampilkan popup lot penyusun Value + mapping <i>(Tambahan, belum di daftar objek GLPI awal)</i></td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">10</td>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">LIMU REPS</td>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZQMI_PENDING_BARRIER</td>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZQM004</td>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Toleransi barrier dari inspection plan sesuai version dan valid from <i>(Tambahan, belum di daftar objek GLPI awal)</i></td>
+  </tr>
+</table>
+
+<p><b>Ringkasan hasil uji:</b></p>
+<table style="border-collapse: collapse; font-family: Calibri, sans-serif; font-size: 11pt;">
+  <tr>
+    <th style="border: 1px solid #000; padding: 4px; background: #D9E1F2; font-family: Calibri, sans-serif; font-size: 11pt;">No</th>
+    <th style="border: 1px solid #000; padding: 4px; background: #D9E1F2; font-family: Calibri, sans-serif; font-size: 11pt;">Lingkup Uji</th>
+    <th style="border: 1px solid #000; padding: 4px; background: #D9E1F2; font-family: Calibri, sans-serif; font-size: 11pt;">Data / Skenario</th>
+    <th style="border: 1px solid #000; padding: 4px; background: #D9E1F2; font-family: Calibri, sans-serif; font-size: 11pt;">Hasil</th>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">1</td>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Mapping customer + kolom Item (ZQM002/ZQM003)</td>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Regresi 26 DO skenario COA di DEV + GUI DEV DO 0085006289</td>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Sesuai: 19 DO identik, sisanya hanya kolom Item / MIC yang hanya ada di mapping umum tidak tampil; tidak ada nilai/limit yang berubah</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">2</td>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">MIC versi inspection plan (ZQM002 + ZQM004)</td>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Regresi 26 DO + uji unit 8 MIC</td>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">0 beda pada data DEV</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">3</td>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Popup lot ZQM003</td>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Harness 25 DO + GUI DEV DO 0085006279, 0085006241, 0085006277</td>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZQM002/ZQM003 identik, popup sesuai</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">4</td>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZQM001A Lower &gt; Upper</td>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Harness 13 kasus + GUI Upload/Edit</td>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Baris terbalik ditolak, Lower = Upper diterima</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">5</td>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Out Limit ZQM002 (logic lama tetap)</td>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Regresi 24 DO di DEV</td>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Nilai, Insp. Lot dan penanda Out Limit identik dengan sebelumnya</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">6</td>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Syntax check</td>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Semua objek</td>
+    <td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">RC 0</td>
+  </tr>
+</table>
+
+<p><b>Pengecekan teknis di DEV (client 130) &amp; catatan urutan import:</b></p>
+<ul>
+  <li>Seluruh 10 objek terikat di task <b>TRDK924988</b> (LOCKFLAG = X), CR dan task masih Modifiable.</li>
+  <li>Tidak ada objek inaktif (DWINACTIV kosong) dan tidak ada short dump dari program COA.</li>
+  <li><b>ZQMI_COA_TOP</b> dan layar <b>0100 / 0200</b> wajib satu transport (panjang field ikon Out Limit).</li>
+  <li>Import setelah <b>TRDK924983</b> dan <b>TRDK924981</b>.</li>
+  <li>Setelah import QA, akan diuji ulang di QA sebelum lanjut ke PRD.</li>
+</ul>
+
+<p>Best Regards,<br>J. Budi</p>
+</div>

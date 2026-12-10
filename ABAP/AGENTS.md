@@ -65,6 +65,7 @@ routing tetap otomatis.
 | 10 | **Jawaban:** Bahasa Indonesia, gaya caveman. TCODE, kode 7.31, catatan performa, dampak transport **jika relevan**; peringatan risiko data **selalu**. | [05](00_RULES/05_Cara_Menjawab_dan_Gaya.md) |
 | 11 | **Wajib pull source terbaru dari `sandbox-new` sebelum push.** `src/*.abap` bukan sumber kebenaran (Baginda bisa ubah manual di SE38). Beda dengan base lokal → STOP, lapor Baginda. | [03](00_RULES/03_Push_Program_dan_SmartForm.md#wajib-pull-source-terbaru-sebelum-push) |
 | 12 | **Draft & Kirim Email:** Wajib font Calibri 11pt, bullet/indentasi rapi, bold secukupnya, matriks dalam tabel, signature: `Best Regards,\nJ. Budi`. | [01](00_RULES/01_Landscape_dan_Server.md) / [05](00_RULES/05_Cara_Menjawab_dan_Gaya.md) |
+| 13 | **CR, Release & Transport via GLPI:** Ikuti alur 3 tahap (minta CR → release DEV → transport Basis) via ITSM GLPI; verifikasi DEV (`E071`, `DWINACTIV`, syntax, diff) sebelum release; draft HTML Calibri 11pt di `outputs/`; kirim/post hanya atas izin Baginda. | [09](00_RULES/09_CR_Release_dan_Transport_GLPI.md) |
 
 
 ---
@@ -85,6 +86,7 @@ ABAP/
 │   ├── 06_Aturan_Khusus_Subproject.md
 │   ├── 07_Workflow_Development.md
 │   ├── 08_Checkpoint_Wajib.md
+│   ├── 09_CR_Release_dan_Transport_GLPI.md
 │   └── _backup/              <- backup sebelum restrukturisasi & merge
 ├── 01_TEMPLATE/              <- template README sub-project, Design Brief, FS, analisa, RCA, checkpoint, checklist review
 ├── 02_AGENTS/                <- agent per peran + peta tool ADT → MCP SAP
@@ -109,6 +111,7 @@ Catatan: nama folder `subproject/` dan subfolder standarnya **jangan diganti** �
 | [06_Aturan_Khusus_Subproject.md](00_RULES/06_Aturan_Khusus_Subproject.md) | Indeks aturan khusus (isi di README sub-project, mis. COA) | Kerja di sub-project yang terdaftar |
 | [07_Workflow_Development.md](00_RULES/07_Workflow_Development.md) | Alur Intake → Brainstorm → Agreement → Development → Verifikasi → Report | Development / enhancement program |
 | [08_Checkpoint_Wajib.md](00_RULES/08_Checkpoint_Wajib.md) | Checkpoint root + sub-project setelah setiap pekerjaan, format log | Awal & akhir setiap pekerjaan |
+| [09_CR_Release_dan_Transport_GLPI.md](00_RULES/09_CR_Release_dan_Transport_GLPI.md) | Alur 3 tahap permintaan CR, release DEV, transport QA/PRD via ITSM GLPI, checklist DEV, format HTML draft & penamaan | Saat minta CR, release CR, atau transport QA/PRD |
 
 ---
 
@@ -149,6 +152,7 @@ Tidak butuh ADT — memakai MCP SAP (RFC). Peta tool, keterbatasan, dan cara ins
 | Backup source sebelum ubah | `<PROGRAM>_<server>_before_<perubahan>_<YYYYMMDD>.abap` di `outputs/` | `ZPPR_GI_JR_CLOSING_backup_20260910_TRS_before_cutoff.abap` |
 | Checkpoint | `CHECKPOINT.md` (root sub-project) atau `docs/checkpoint-YYYY-MM-DD.md` | `DAILY_ABAP_BRIEFING/docs/checkpoint-2026-11-01.md` |
 | Source kerja (salinan, bukan sumber kebenaran — pull server dulu sebelum push) | `src/<PROGRAM>.abap` (include: `_TOP`, `_F01`, ...) | `src/ZPPI_COHVPI.abap` |
+| Draft GLPI (CR / Release / Transport) | `GLPI_<PERMINTAAN_CR\|RELEASE_CR\|UPDATE_CR\|PERMINTAAN_TRANSPORT>_<TOPIK\|CR>_<YYYYMMDD>.html` di `outputs/` | `GLPI_RELEASE_CR_TRDK924983_20261208.html` |
 
 ---
 

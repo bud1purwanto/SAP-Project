@@ -34,3 +34,9 @@ Urutan stabil:
 ## Monitor
 
 x11vnc hanya bind localhost, view-only, port 5999. Tidak diekspos publik.
+
+## Metode B — SAP GUI Scripting (Windows)
+Alternatif dari display :120/xdotool: COM `win32com` ke SAP GUI for Windows, baca nilai sel langsung + `HardCopy`.
+Bisa dijalankan dari server (via SSH ke PC, `schtasks /IT`) atau langsung di PC Windows.
+Panduan lengkap, aturan keras (whitelist TRD/TRQ, hanya baca) dan pola: `docs/GUI_SCRIPTING_WINDOWS.md`.
+Skrip: `scripts/win_gui_scripting/`. Hasil uji: `outputs/win_gui_scripting_<tanggal>/`.

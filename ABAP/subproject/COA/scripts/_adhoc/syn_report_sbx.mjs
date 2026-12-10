@@ -1,0 +1,19 @@
+// Syntax check satu REPORT utuh (source lokal) di sandbox-new, inline tanpa simpan.
+import { readFileSync } from 'node:fs';
+import { serverManager } from 'file:///var/www/MCP/MCP%20SAP/sap-leader-mcp/src/server-manager.js';
+import { call_function } from 'file:///var/www/MCP/MCP%20SAP/sap-leader-mcp/src/tools/query-tools.js';
+const [prog, file] = process.argv.slice(2);
+const src = readFileSync(file,'utf8').split(/\r?\n/); if (src.at(-1)==='') src.pop();
+await serverManager.loadConfig(); await serverManager.setActiveServer('sandbox-new');
+const lit = s => "'" + s.replace(/'/g,"''") + "'";
+const p = ['REPORT ZTMP_SYNRPT.','TYPES TL(255).','DATA: LM TYPE TABLE OF TL, LS TYPE TL, LV_MSG TYPE STRING,',
+ '  LV_INC TYPE SYREPID, LV_LINE TYPE SY-TABIX, LV_RC TYPE SY-SUBRC.'];
+for (const l of src) { let rest=l, off=0; p.push('CLEAR LS.');
+  while (rest.length) { const c=rest.slice(0,50); rest=rest.slice(50); p.push(`LS+${off}(${c.length}) = ${lit(c)}.`); off+=c.length; }
+  p.push('APPEND LS TO LM.'); }
+p.push("CALL FUNCTION 'RS_SYNTAX_CHECK'", `  EXPORTING I_PROGRAM = '${prog}'`, `    I_GLOBAL_PROGRAM = '${prog}'`,
+ "  IMPORTING O_ERROR_INCLUDE = LV_INC", "    O_ERROR_LINE = LV_LINE", "    O_ERROR_MESSAGE = LV_MSG", "    O_ERROR_SUBRC = LV_RC",
+ "  TABLES I_SOURCE = LM EXCEPTIONS OTHERS = 1.", "WRITE: / 'RC', LV_RC, LV_INC, LV_LINE.", "WRITE: / LV_MSG.");
+const c = await call_function({function_name:'RFC_ABAP_INSTALL_AND_RUN',parameters:{PROGRAM:p.map(LINE=>({LINE}))}});
+console.log((c.result?.WRITES||[]).map(w=>w.ZEILE).join('\n'), c.result?.ERRORMESSAGE||'');
+process.exit(0);
