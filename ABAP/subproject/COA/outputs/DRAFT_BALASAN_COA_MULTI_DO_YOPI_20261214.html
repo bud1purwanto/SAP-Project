@@ -1,0 +1,61 @@
+<html>
+<body>
+<div style="font-family: Calibri, sans-serif; font-size: 11pt; color: #000000; line-height: 1.4;">
+<p>Dear Mbak Aisyah,</p>
+
+<p>Berikut usulan draft balasan untuk email Pak Yopi hari ini (14 Desember 2026, 11:25 WIB) terkait pertanyaan cetak 1 COA Export gabungan dari beberapa DO dalam 1 PI (<b>REF. PI/MG-OOO 1217/</b>).</p>
+
+<p><b>Catatan Internal IT (Hasil Verifikasi):</b></p>
+<ul>
+<li>Di program SAP <b>ZQM002</b> baru (<code>ZQMI_COA</code>) maupun program <b>ZQM002</b> lama (<code>ZQMI_CERTIFICATE</code>), validasi sistem sejak awal mengunci 1 COA per <b>1 ODO + 1 Tipe Film</b> (pesan <b>"Pilih 1 ODO!"</b>).</li>
+<li>Di <b>Final Blueprint Confirmation</b> dan <b>EUT/UAT</b> (Skenario 7 &amp; 8), penggabungan yang masuk scope adalah beberapa tipe film produksi dengan alias sama <b>dalam 1 DO</b>, bukan penggabungan <b>lintas beberapa DO dalam 1 PI</b>.</li>
+<li>Proses existing yang dimaksud Pak Yopi merupakan proses manual (AS-IS) di luar SAP. Apabila dibutuhkan di SAP, perlu dicatat sebagai <b>Change Request / penambahan scope baru</b> dengan persetujuan dan kesepakatan aturan bisnis bersama Tim QA.</li>
+</ul>
+
+<div style="border: 1px solid #BFBFBF; background-color: #FAFAFA; padding: 12px 16px; margin: 12px 0; font-family: Calibri, sans-serif; font-size: 11pt; color: #000000; line-height: 1.4;">
+<p style="margin-top: 0;"><b>--- Draft Balasan untuk Thread "RE: Go Live Enhancement: SAP Enhancement Streamlined COA" ---</b></p>
+
+<p>Dear Pak Yopi,</p>
+
+<p>Terima kasih atas konfirmasi <i>case close</i> untuk kendala sebelumnya serta pertanyaan lanjutannya terkait pencetakan COA Export untuk <b>REF. PI/MG-OOO 1217/</b> (<b>DURA PRINTING MATERIALS TRADING (LLC)</b>) dengan rincian DO sebagai berikut:</p>
+
+<table style="border-collapse: collapse; border: 1px solid #000000; font-family: Calibri, sans-serif; font-size: 11pt;">
+<tr>
+<th style="border: 1px solid #000000; padding: 4px 8px; background-color: #F2F2F2; text-align: left; font-family: Calibri, sans-serif; font-size: 11pt;">Tipe Film</th>
+<th style="border: 1px solid #000000; padding: 4px 8px; background-color: #F2F2F2; text-align: left; font-family: Calibri, sans-serif; font-size: 11pt;">Thickness</th>
+<th style="border: 1px solid #000000; padding: 4px 8px; background-color: #F2F2F2; text-align: left; font-family: Calibri, sans-serif; font-size: 11pt;">Nomor DO (Qty Roll)</th>
+<th style="border: 1px solid #000000; padding: 4px 8px; background-color: #F2F2F2; text-align: left; font-family: Calibri, sans-serif; font-size: 11pt;">Total Qty Roll</th>
+</tr>
+<tr>
+<td style="border: 1px solid #000000; padding: 4px 8px; font-family: Calibri, sans-serif; font-size: 11pt;"><b>ELF03</b></td>
+<td style="border: 1px solid #000000; padding: 4px 8px; font-family: Calibri, sans-serif; font-size: 11pt;">18</td>
+<td style="border: 1px solid #000000; padding: 4px 8px; font-family: Calibri, sans-serif; font-size: 11pt;"><b>85462078</b> (792), <b>85462090</b> (372), <b>85462091</b> (276)</td>
+<td style="border: 1px solid #000000; padding: 4px 8px; font-family: Calibri, sans-serif; font-size: 11pt;">1.440</td>
+</tr>
+<tr>
+<td style="border: 1px solid #000000; padding: 4px 8px; font-family: Calibri, sans-serif; font-size: 11pt;"><b>LC02*</b></td>
+<td style="border: 1px solid #000000; padding: 4px 8px; font-family: Calibri, sans-serif; font-size: 11pt;">20</td>
+<td style="border: 1px solid #000000; padding: 4px 8px; font-family: Calibri, sans-serif; font-size: 11pt;"><b>85462001</b> (756), <b>85462083</b> (300)</td>
+<td style="border: 1px solid #000000; padding: 4px 8px; font-family: Calibri, sans-serif; font-size: 11pt;">1.056</td>
+</tr>
+</table>
+
+<ol>
+<li><b>Ketentuan Sistem ZQM002 Saat Ini:</b> Pada transaksi <b>ZQM002</b> (mengikuti desain SAP sebelumnya dan spesifikasi <b>Final Blueprint Confirmation</b> serta <b>EUT/UAT</b> yang telah disepakati), pencetakan COA diproses per <b>1 ODO (Delivery Order) untuk 1 tipe film</b> (atau 1 tipe alias apabila terdiri dari beberapa tipe film produksi di dalam 1 ODO yang sama). Apabila lebih dari 1 ODO dipilih bersamaan, sistem akan menampilkan pesan <b>"Pilih 1 ODO!"</b> karena perhitungan nilai rata-rata inspeksi, header COA (Quantity, Width, PO/PI), Batch List, serta pencatatan log cetak/revisi seluruhnya terikat pada masing-masing ODO. Penggabungan lintas beberapa DO dalam 1 PI menjadi 1 COA belum termasuk dalam scope <b>Final Blueprint Confirmation</b>.</li>
+<li><b>Penanganan Operasional Saat Ini:</b> Melalui <b>ZQM002</b>, pencetakan COA dilakukan terpisah per masing-masing DO (3 COA untuk <b>ELF03</b> dan 2 COA untuk <b>LC02*</b>). Selama masa paralel dengan proses existing (AS-IS), apabila customer tetap mensyaratkan 1 dokumen COA rangkuman dari beberapa DO untuk 1 PI, sementara masih dapat menggunakan prosedur manual existing terlebih dahulu.</li>
+<li><b>Tindak Lanjut Jika Dibutuhkan di SAP:</b> Apabila fitur penggabungan lintas beberapa DO dalam 1 PI menjadi 1 COA diperlukan secara permanen di SAP, hal ini perlu diajukan sebagai <b>usulan perubahan scope / Change Request</b> baru di luar scope Go-Live saat ini. Mohon konfirmasi dari Tim QA (Pak Abram / Pak Mugi) agar dapat dijadwalkan pembahasan kesepakatan aturan bisnisnya terlebih dahulu (antara lain kriteria pengelompokan DO, perhitungan Quantity/Width dan rata-rata hasil inspeksi gabungan, penanganan jika ada parameter <i>out-limit</i> pada salah satu DO, format Batch List lintas DO, serta pencatatan log cetak/revisi).</li>
+</ol>
+
+<p>Mohon konfirmasi dan arahannya dari Pak Yopi dan Tim QA.</p>
+
+<p>Demikian yang dapat kami sampaikan, Terima Kasih.</p>
+
+<p style="margin-bottom: 0;">Kind Regards,<br>Siti Aisyah<br>Ext. 357</p>
+</div>
+
+<p>Silakan direview dan disesuaikan seperlunya sebelum dibalas ke Pak Yopi.</p>
+
+<p>Best Regards,<br>J. Budi</p>
+</div>
+</body>
+</html>

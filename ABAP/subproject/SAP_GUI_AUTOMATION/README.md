@@ -3,10 +3,11 @@
 PoC pengendalian SAP GUI for Java lewat display X11 khusus.
 
 ## Aturan Eksekusi GUI — WAJIB DIPATUHI
-- Jika support SAP atau user secara eksplisit meminta GUI: **WAJIB** pakai stack Virtual VNC display `:99` + `cua-driver`.
+- Jika Baginda meminta sesi PCR pribadi, gunakan portal PCR dan baca nomor screen dari label noVNC setelah badge akun cocok. Lihat [prompt akses PCR](docs/PROMPT_AKSES_PCR.md).
+- Untuk layar bersama gunakan Virtual VNC display `:99` + `cua-driver` sesuai instruksi tugas.
 - Dilarang keras mengalihkan ke RFC / BAPI jika permintaan eksplisit GUI, agar Baginda dapat memantau langsung via browser.
 - Endpoint Monitor: `https://pc.abap.web.id`
-- Endpoint Override: `https://pcr.abap.web.id` (Auth Basic: `abap`)
+- Endpoint Override: `https://pcr.abap.web.id` (login akun MCP)
 
 ## Start
 

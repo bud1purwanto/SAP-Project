@@ -1,0 +1,2385 @@
+{
+  "mode": "LIVE",
+  "active_server": "Development AIX",
+  "sid": "TRD",
+  "function_name": "RS_CUA_INTERNAL_FETCH",
+  "result": {
+    "ADM": {
+      "ACTCODE": "000004",
+      "MENCODE": "",
+      "PFKCODE": "000009",
+      "DEFAULTACT": "",
+      "DEFAULTPFK": "",
+      "MOD_LANGU": ""
+    },
+    "AUTHOR": "PST_ABAP",
+    "CAUTHOR": "TRSTDEV",
+    "CDATE": "20231105",
+    "CTIME": "210602",
+    "DATE": "20120814",
+    "GDATE": "20240522",
+    "GTIME": "100659",
+    "LANGU": "E",
+    "TIME": "130549",
+    "LANGUAGE": "E",
+    "PROGRAM": "ZPPI_SR_PROCESS",
+    "STATE": "",
+    "WITHOUT_TEXTS": "",
+    "WITH_SECOND_LANGUAGE": "",
+    "ACT": [],
+    "BIV": [],
+    "BUT": [
+      {
+        "PFK_CODE": "000001",
+        "CODE": "0001",
+        "NO": "01",
+        "PFNO": "08"
+      },
+      {
+        "PFK_CODE": "000001",
+        "CODE": "0001",
+        "NO": "02",
+        "PFNO": "16"
+      },
+      {
+        "PFK_CODE": "000001",
+        "CODE": "0001",
+        "NO": "03",
+        "PFNO": "09"
+      },
+      {
+        "PFK_CODE": "000001",
+        "CODE": "0001",
+        "NO": "04",
+        "PFNO": "14"
+      },
+      {
+        "PFK_CODE": "000001",
+        "CODE": "0001",
+        "NO": "05",
+        "PFNO": "17"
+      },
+      {
+        "PFK_CODE": "000001",
+        "CODE": "0001",
+        "NO": "06",
+        "PFNO": "18"
+      },
+      {
+        "PFK_CODE": "000002",
+        "CODE": "0001",
+        "NO": "01",
+        "PFNO": "13"
+      },
+      {
+        "PFK_CODE": "000002",
+        "CODE": "0001",
+        "NO": "02",
+        "PFNO": "05"
+      },
+      {
+        "PFK_CODE": "000002",
+        "CODE": "0001",
+        "NO": "03",
+        "PFNO": "07"
+      },
+      {
+        "PFK_CODE": "000002",
+        "CODE": "0001",
+        "NO": "04",
+        "PFNO": "02"
+      },
+      {
+        "PFK_CODE": "000003",
+        "CODE": "0001",
+        "NO": "01",
+        "PFNO": "00"
+      },
+      {
+        "PFK_CODE": "000003",
+        "CODE": "0001",
+        "NO": "02",
+        "PFNO": "12"
+      },
+      {
+        "PFK_CODE": "000004",
+        "CODE": "0001",
+        "NO": "01",
+        "PFNO": "08"
+      },
+      {
+        "PFK_CODE": "000004",
+        "CODE": "0001",
+        "NO": "02",
+        "PFNO": "07"
+      },
+      {
+        "PFK_CODE": "000005",
+        "CODE": "0001",
+        "NO": "01",
+        "PFNO": "08"
+      },
+      {
+        "PFK_CODE": "000005",
+        "CODE": "0001",
+        "NO": "02",
+        "PFNO": "12"
+      },
+      {
+        "PFK_CODE": "000007",
+        "CODE": "0001",
+        "NO": "01",
+        "PFNO": "12"
+      },
+      {
+        "PFK_CODE": "000008",
+        "CODE": "0001",
+        "NO": "01",
+        "PFNO": "00"
+      },
+      {
+        "PFK_CODE": "000008",
+        "CODE": "0001",
+        "NO": "02",
+        "PFNO": "37"
+      },
+      {
+        "PFK_CODE": "000008",
+        "CODE": "0001",
+        "NO": "03",
+        "PFNO": "05"
+      },
+      {
+        "PFK_CODE": "000008",
+        "CODE": "0001",
+        "NO": "04",
+        "PFNO": "06"
+      },
+      {
+        "PFK_CODE": "000008",
+        "CODE": "0001",
+        "NO": "05",
+        "PFNO": "28"
+      },
+      {
+        "PFK_CODE": "000008",
+        "CODE": "0001",
+        "NO": "06",
+        "PFNO": "40"
+      },
+      {
+        "PFK_CODE": "000008",
+        "CODE": "0001",
+        "NO": "07",
+        "PFNO": "71"
+      },
+      {
+        "PFK_CODE": "000008",
+        "CODE": "0001",
+        "NO": "08",
+        "PFNO": "29"
+      },
+      {
+        "PFK_CODE": "000008",
+        "CODE": "0001",
+        "NO": "09",
+        "PFNO": "86"
+      },
+      {
+        "PFK_CODE": "000008",
+        "CODE": "0001",
+        "NO": "10",
+        "PFNO": "01"
+      },
+      {
+        "PFK_CODE": "000009",
+        "CODE": "0001",
+        "NO": "01",
+        "PFNO": "16"
+      }
+    ],
+    "DOC": [
+      {
+        "OBJ_TYPE": "A",
+        "OBJ_CODE": "000001",
+        "SUB_CODE": "",
+        "MODAL": "D",
+        "NORM": "",
+        "INT_NOTE": "First Screen Display"
+      },
+      {
+        "OBJ_TYPE": "P",
+        "OBJ_CODE": "000001",
+        "SUB_CODE": "",
+        "MODAL": "D",
+        "NORM": "",
+        "INT_NOTE": "First Screen Display"
+      },
+      {
+        "OBJ_TYPE": "B",
+        "OBJ_CODE": "000001",
+        "SUB_CODE": "0001",
+        "MODAL": "D",
+        "NORM": "",
+        "INT_NOTE": "First Screen Display"
+      },
+      {
+        "OBJ_TYPE": "A",
+        "OBJ_CODE": "000002",
+        "SUB_CODE": "",
+        "MODAL": "D",
+        "NORM": "",
+        "INT_NOTE": "Screen display boxer"
+      },
+      {
+        "OBJ_TYPE": "P",
+        "OBJ_CODE": "000002",
+        "SUB_CODE": "",
+        "MODAL": "D",
+        "NORM": "",
+        "INT_NOTE": "Screen display boxer"
+      },
+      {
+        "OBJ_TYPE": "B",
+        "OBJ_CODE": "000002",
+        "SUB_CODE": "0001",
+        "MODAL": "D",
+        "NORM": "",
+        "INT_NOTE": "Screen display boxer"
+      },
+      {
+        "OBJ_TYPE": "P",
+        "OBJ_CODE": "000003",
+        "SUB_CODE": "",
+        "MODAL": "P",
+        "NORM": "X",
+        "INT_NOTE": "Standard Dialog Box"
+      },
+      {
+        "OBJ_TYPE": "B",
+        "OBJ_CODE": "000003",
+        "SUB_CODE": "0001",
+        "MODAL": "P",
+        "NORM": "",
+        "INT_NOTE": "Standard Dialog Box"
+      },
+      {
+        "OBJ_TYPE": "P",
+        "OBJ_CODE": "000004",
+        "SUB_CODE": "",
+        "MODAL": "P",
+        "NORM": "X",
+        "INT_NOTE": "Standard Dialog Box"
+      },
+      {
+        "OBJ_TYPE": "B",
+        "OBJ_CODE": "000004",
+        "SUB_CODE": "0001",
+        "MODAL": "P",
+        "NORM": "",
+        "INT_NOTE": "Standard Dialog Box"
+      },
+      {
+        "OBJ_TYPE": "P",
+        "OBJ_CODE": "000005",
+        "SUB_CODE": "",
+        "MODAL": "P",
+        "NORM": "X",
+        "INT_NOTE": "Demo - List in Dialog Box"
+      },
+      {
+        "OBJ_TYPE": "B",
+        "OBJ_CODE": "000005",
+        "SUB_CODE": "0001",
+        "MODAL": "P",
+        "NORM": "",
+        "INT_NOTE": "Demo - List in Dialog Box"
+      },
+      {
+        "OBJ_TYPE": "A",
+        "OBJ_CODE": "000003",
+        "SUB_CODE": "",
+        "MODAL": "D",
+        "NORM": "",
+        "INT_NOTE": "PF status log message"
+      },
+      {
+        "OBJ_TYPE": "P",
+        "OBJ_CODE": "000006",
+        "SUB_CODE": "",
+        "MODAL": "D",
+        "NORM": "",
+        "INT_NOTE": "PF status log message"
+      },
+      {
+        "OBJ_TYPE": "B",
+        "OBJ_CODE": "000006",
+        "SUB_CODE": "0001",
+        "MODAL": "D",
+        "NORM": "",
+        "INT_NOTE": "PF status log message"
+      },
+      {
+        "OBJ_TYPE": "P",
+        "OBJ_CODE": "000007",
+        "SUB_CODE": "",
+        "MODAL": "P",
+        "NORM": "",
+        "INT_NOTE": "First Screen Display"
+      },
+      {
+        "OBJ_TYPE": "B",
+        "OBJ_CODE": "000007",
+        "SUB_CODE": "0001",
+        "MODAL": "P",
+        "NORM": "",
+        "INT_NOTE": "First Screen Display"
+      },
+      {
+        "OBJ_TYPE": "P",
+        "OBJ_CODE": "000008",
+        "SUB_CODE": "",
+        "MODAL": "P",
+        "NORM": "X",
+        "INT_NOTE": "Standard Fullscreen Dialog Box"
+      },
+      {
+        "OBJ_TYPE": "B",
+        "OBJ_CODE": "000008",
+        "SUB_CODE": "0001",
+        "MODAL": "P",
+        "NORM": "",
+        "INT_NOTE": "Standard Fullscreen Dialog Box"
+      },
+      {
+        "OBJ_TYPE": "A",
+        "OBJ_CODE": "000004",
+        "SUB_CODE": "",
+        "MODAL": "D",
+        "NORM": "",
+        "INT_NOTE": "Standard Dialog Box"
+      },
+      {
+        "OBJ_TYPE": "P",
+        "OBJ_CODE": "000009",
+        "SUB_CODE": "",
+        "MODAL": "D",
+        "NORM": "",
+        "INT_NOTE": "Standard Dialog Box"
+      },
+      {
+        "OBJ_TYPE": "B",
+        "OBJ_CODE": "000009",
+        "SUB_CODE": "0001",
+        "MODAL": "D",
+        "NORM": "",
+        "INT_NOTE": "Standard Dialog Box"
+      }
+    ],
+    "FUN": [
+      {
+        "CODE": "%EX",
+        "TEXTNO": "001",
+        "TYPE": "",
+        "MODIF": "",
+        "TEXT_TYPE": "S",
+        "TEXT_NAME": "ICON_OKAY",
+        "ICON_ID": "@0V@",
+        "FUN_TEXT": "YES",
+        "ICON_TEXT": "",
+        "INFO_TEXT": "",
+        "PATH": "",
+        "SFW_SWITCHID": "",
+        "SFW_SHOWHIDE": ""
+      },
+      {
+        "CODE": "%SC",
+        "TEXTNO": "001",
+        "TYPE": "",
+        "MODIF": "",
+        "TEXT_TYPE": "S",
+        "TEXT_NAME": "ICON_SEARCH",
+        "ICON_ID": "@13@",
+        "FUN_TEXT": "Find",
+        "ICON_TEXT": "",
+        "INFO_TEXT": "",
+        "PATH": "N",
+        "SFW_SWITCHID": "",
+        "SFW_SHOWHIDE": ""
+      },
+      {
+        "CODE": "%SC+",
+        "TEXTNO": "001",
+        "TYPE": "",
+        "MODIF": "",
+        "TEXT_TYPE": "S",
+        "TEXT_NAME": "ICON_SEARCH_NEXT",
+        "ICON_ID": "@4E@",
+        "FUN_TEXT": "Find next",
+        "ICON_TEXT": "",
+        "INFO_TEXT": "",
+        "PATH": "",
+        "SFW_SWITCHID": "",
+        "SFW_SHOWHIDE": ""
+      },
+      {
+        "CODE": "&AC1",
+        "TEXTNO": "001",
+        "TYPE": "",
+        "MODIF": "",
+        "TEXT_TYPE": "S",
+        "TEXT_NAME": "ICON_CANCEL",
+        "ICON_ID": "@0W@",
+        "FUN_TEXT": "Cancel",
+        "ICON_TEXT": "",
+        "INFO_TEXT": "",
+        "PATH": "",
+        "SFW_SWITCHID": "",
+        "SFW_SHOWHIDE": ""
+      },
+      {
+        "CODE": "&ALL",
+        "TEXTNO": "001",
+        "TYPE": "",
+        "MODIF": "",
+        "TEXT_TYPE": "S",
+        "TEXT_NAME": "ICON_SELECT_ALL",
+        "ICON_ID": "@4B@",
+        "FUN_TEXT": "Select all",
+        "ICON_TEXT": "",
+        "INFO_TEXT": "",
+        "PATH": "S",
+        "SFW_SWITCHID": "",
+        "SFW_SHOWHIDE": ""
+      },
+      {
+        "CODE": "&AVE",
+        "TEXTNO": "001",
+        "TYPE": "",
+        "MODIF": "",
+        "TEXT_TYPE": "S",
+        "TEXT_NAME": "ICON_ALV_VARIANT_SAVE",
+        "ICON_ID": "@DN@",
+        "FUN_TEXT": "Save layout...",
+        "ICON_TEXT": "",
+        "INFO_TEXT": "",
+        "PATH": "",
+        "SFW_SWITCHID": "",
+        "SFW_SHOWHIDE": ""
+      },
+      {
+        "CODE": "&CRB",
+        "TEXTNO": "001",
+        "TYPE": "",
+        "MODIF": "",
+        "TEXT_TYPE": "S",
+        "TEXT_NAME": "ICON_TOTAL_LEFT",
+        "ICON_ID": "@0B@",
+        "FUN_TEXT": "First Column",
+        "ICON_TEXT": "",
+        "INFO_TEXT": "",
+        "PATH": "",
+        "SFW_SWITCHID": "",
+        "SFW_SHOWHIDE": ""
+      },
+      {
+        "CODE": "&CRE",
+        "TEXTNO": "001",
+        "TYPE": "",
+        "MODIF": "",
+        "TEXT_TYPE": "S",
+        "TEXT_NAME": "ICON_TOTAL_RIGHT",
+        "ICON_ID": "@0C@",
+        "FUN_TEXT": "Last column",
+        "ICON_TEXT": "",
+        "INFO_TEXT": "",
+        "PATH": "",
+        "SFW_SWITCHID": "",
+        "SFW_SHOWHIDE": ""
+      },
+      {
+        "CODE": "&CRL",
+        "TEXTNO": "001",
+        "TYPE": "",
+        "MODIF": "",
+        "TEXT_TYPE": "S",
+        "TEXT_NAME": "ICON_COLUMN_LEFT",
+        "ICON_ID": "@0D@",
+        "FUN_TEXT": "Column left",
+        "ICON_TEXT": "",
+        "INFO_TEXT": "",
+        "PATH": "",
+        "SFW_SWITCHID": "",
+        "SFW_SHOWHIDE": ""
+      },
+      {
+        "CODE": "&CRR",
+        "TEXTNO": "001",
+        "TYPE": "",
+        "MODIF": "",
+        "TEXT_TYPE": "S",
+        "TEXT_NAME": "ICON_COLUMN_RIGHT",
+        "ICON_ID": "@0E@",
+        "FUN_TEXT": "Column right",
+        "ICON_TEXT": "",
+        "INFO_TEXT": "",
+        "PATH": "",
+        "SFW_SWITCHID": "",
+        "SFW_SHOWHIDE": ""
+      },
+      {
+        "CODE": "&EB9",
+        "TEXTNO": "001",
+        "TYPE": "",
+        "MODIF": "",
+        "TEXT_TYPE": "S",
+        "TEXT_NAME": "ICON_TABLE_SETTINGS",
+        "ICON_ID": "@36@",
+        "FUN_TEXT": "Call Up Report",
+        "ICON_TEXT": "",
+        "INFO_TEXT": "",
+        "PATH": "C",
+        "SFW_SWITCHID": "",
+        "SFW_SHOWHIDE": ""
+      },
+      {
+        "CODE": "&ELP",
+        "TEXTNO": "001",
+        "TYPE": "",
+        "MODIF": "",
+        "TEXT_TYPE": "S",
+        "TEXT_NAME": "ICON_SYSTEM_HELP",
+        "ICON_ID": "@35@",
+        "FUN_TEXT": "Help",
+        "ICON_TEXT": "",
+        "INFO_TEXT": "",
+        "PATH": "",
+        "SFW_SWITCHID": "",
+        "SFW_SHOWHIDE": ""
+      },
+      {
+        "CODE": "&ERW",
+        "TEXTNO": "001",
+        "TYPE": "",
+        "MODIF": "",
+        "TEXT_TYPE": "S",
+        "TEXT_NAME": "",
+        "ICON_ID": "",
+        "FUN_TEXT": "Layout Management",
+        "ICON_TEXT": "",
+        "INFO_TEXT": "",
+        "PATH": "L",
+        "SFW_SWITCHID": "",
+        "SFW_SHOWHIDE": ""
+      },
+      {
+        "CODE": "&ETA",
+        "TEXTNO": "001",
+        "TYPE": "",
+        "MODIF": "",
+        "TEXT_TYPE": "S",
+        "TEXT_NAME": "ICON_SELECT_DETAIL",
+        "ICON_ID": "@16@",
+        "FUN_TEXT": "Details",
+        "ICON_TEXT": "",
+        "INFO_TEXT": "",
+        "PATH": "",
+        "SFW_SWITCHID": "",
+        "SFW_SHOWHIDE": ""
+      },
+      {
+        "CODE": "&GRAPH",
+        "TEXTNO": "001",
+        "TYPE": "",
+        "MODIF": "",
+        "TEXT_TYPE": "S",
+        "TEXT_NAME": "ICON_GRAPHICS",
+        "ICON_ID": "@0N@",
+        "FUN_TEXT": "Graphic",
+        "ICON_TEXT": "",
+        "INFO_TEXT": "",
+        "PATH": "G",
+        "SFW_SWITCHID": "",
+        "SFW_SHOWHIDE": ""
+      },
+      {
+        "CODE": "&IC1",
+        "TEXTNO": "001",
+        "TYPE": "",
+        "MODIF": "",
+        "TEXT_TYPE": "S",
+        "TEXT_NAME": "ICON_SELECT_DETAIL",
+        "ICON_ID": "@16@",
+        "FUN_TEXT": "Choose",
+        "ICON_TEXT": "",
+        "INFO_TEXT": "",
+        "PATH": "",
+        "SFW_SWITCHID": "",
+        "SFW_SHOWHIDE": ""
+      },
+      {
+        "CODE": "&ILT",
+        "TEXTNO": "001",
+        "TYPE": "",
+        "MODIF": "",
+        "TEXT_TYPE": "S",
+        "TEXT_NAME": "ICON_FILTER",
+        "ICON_ID": "@4G@",
+        "FUN_TEXT": "Set filter",
+        "ICON_TEXT": "",
+        "INFO_TEXT": "",
+        "PATH": "F",
+        "SFW_SWITCHID": "",
+        "SFW_SHOWHIDE": ""
+      },
+      {
+        "CODE": "&LFO",
+        "TEXTNO": "001",
+        "TYPE": "",
+        "MODIF": "",
+        "TEXT_TYPE": "S",
+        "TEXT_NAME": "ICON_INFORMATION",
+        "ICON_ID": "@0S@",
+        "FUN_TEXT": "List status...",
+        "ICON_TEXT": "",
+        "INFO_TEXT": "",
+        "PATH": "",
+        "SFW_SWITCHID": "",
+        "SFW_SHOWHIDE": ""
+      },
+      {
+        "CODE": "&NFO",
+        "TEXTNO": "001",
+        "TYPE": "",
+        "MODIF": "",
+        "TEXT_TYPE": "S",
+        "TEXT_NAME": "ICON_INFORMATION",
+        "ICON_ID": "@0S@",
+        "FUN_TEXT": "Selections...",
+        "ICON_TEXT": "Selections",
+        "INFO_TEXT": "",
+        "PATH": "E",
+        "SFW_SWITCHID": "",
+        "SFW_SHOWHIDE": ""
+      },
+      {
+        "CODE": "&OAD",
+        "TEXTNO": "001",
+        "TYPE": "",
+        "MODIF": "",
+        "TEXT_TYPE": "S",
+        "TEXT_NAME": "ICON_ALV_VARIANT_CHOOSE",
+        "ICON_ID": "@DM@",
+        "FUN_TEXT": "Select layout...",
+        "ICON_TEXT": "",
+        "INFO_TEXT": "",
+        "PATH": "",
+        "SFW_SWITCHID": "",
+        "SFW_SHOWHIDE": ""
+      },
+      {
+        "CODE": "&ODN",
+        "TEXTNO": "001",
+        "TYPE": "",
+        "MODIF": "",
+        "TEXT_TYPE": "S",
+        "TEXT_NAME": "ICON_SORT_DOWN",
+        "ICON_ID": "@3F@",
+        "FUN_TEXT": "Sort in descending order",
+        "ICON_TEXT": "",
+        "INFO_TEXT": "",
+        "PATH": "O",
+        "SFW_SWITCHID": "",
+        "SFW_SHOWHIDE": ""
+      },
+      {
+        "CODE": "&OL0",
+        "TEXTNO": "001",
+        "TYPE": "",
+        "MODIF": "",
+        "TEXT_TYPE": "S",
+        "TEXT_NAME": "ICON_ALV_VARIANTS",
+        "ICON_ID": "@LZ@",
+        "FUN_TEXT": "Change layout...",
+        "ICON_TEXT": "",
+        "INFO_TEXT": "",
+        "PATH": "",
+        "SFW_SWITCHID": "",
+        "SFW_SHOWHIDE": ""
+      },
+      {
+        "CODE": "&OMP",
+        "TEXTNO": "001",
+        "TYPE": "",
+        "MODIF": "",
+        "TEXT_TYPE": "S",
+        "TEXT_NAME": "ICON_COLLAPSE",
+        "ICON_ID": "@3T@",
+        "FUN_TEXT": "Collapse",
+        "ICON_TEXT": "",
+        "INFO_TEXT": "",
+        "PATH": "",
+        "SFW_SWITCHID": "",
+        "SFW_SHOWHIDE": ""
+      },
+      {
+        "CODE": "&ONT",
+        "TEXTNO": "001",
+        "TYPE": "",
+        "MODIF": "",
+        "TEXT_TYPE": "S",
+        "TEXT_NAME": "ICON_OKAY",
+        "ICON_ID": "@0V@",
+        "FUN_TEXT": "Continue",
+        "ICON_TEXT": "",
+        "INFO_TEXT": "",
+        "PATH": "",
+        "SFW_SWITCHID": "",
+        "SFW_SHOWHIDE": ""
+      },
+      {
+        "CODE": "&OUP",
+        "TEXTNO": "001",
+        "TYPE": "",
+        "MODIF": "",
+        "TEXT_TYPE": "S",
+        "TEXT_NAME": "ICON_SORT_UP",
+        "ICON_ID": "@3E@",
+        "FUN_TEXT": "Sort in Ascending Order",
+        "ICON_TEXT": "",
+        "INFO_TEXT": "",
+        "PATH": "I",
+        "SFW_SWITCHID": "",
+        "SFW_SHOWHIDE": ""
+      },
+      {
+        "CODE": "&RNT",
+        "TEXTNO": "001",
+        "TYPE": "",
+        "MODIF": "",
+        "TEXT_TYPE": "S",
+        "TEXT_NAME": "ICON_PRINT",
+        "ICON_ID": "@0X@",
+        "FUN_TEXT": "Print",
+        "ICON_TEXT": "",
+        "INFO_TEXT": "",
+        "PATH": "P",
+        "SFW_SWITCHID": "",
+        "SFW_SHOWHIDE": ""
+      },
+      {
+        "CODE": "&SAL",
+        "TEXTNO": "001",
+        "TYPE": "",
+        "MODIF": "",
+        "TEXT_TYPE": "S",
+        "TEXT_NAME": "ICON_DESELECT_ALL",
+        "ICON_ID": "@4D@",
+        "FUN_TEXT": "Deselect all",
+        "ICON_TEXT": "",
+        "INFO_TEXT": "",
+        "PATH": "D",
+        "SFW_SWITCHID": "",
+        "SFW_SHOWHIDE": ""
+      },
+      {
+        "CODE": "&SUM",
+        "TEXTNO": "001",
+        "TYPE": "",
+        "MODIF": "",
+        "TEXT_TYPE": "S",
+        "TEXT_NAME": "ICON_INTERMEDIATE_SUM",
+        "ICON_ID": "@5V@",
+        "FUN_TEXT": "Subtotals...",
+        "ICON_TEXT": "",
+        "INFO_TEXT": "",
+        "PATH": "U",
+        "SFW_SWITCHID": "",
+        "SFW_SHOWHIDE": ""
+      },
+      {
+        "CODE": "&UMC",
+        "TEXTNO": "001",
+        "TYPE": "",
+        "MODIF": "",
+        "TEXT_TYPE": "S",
+        "TEXT_NAME": "ICON_SUM",
+        "ICON_ID": "@3Z@",
+        "FUN_TEXT": "Total",
+        "ICON_TEXT": "",
+        "INFO_TEXT": "",
+        "PATH": "T",
+        "SFW_SWITCHID": "",
+        "SFW_SHOWHIDE": ""
+      },
+      {
+        "CODE": "&XPA",
+        "TEXTNO": "001",
+        "TYPE": "",
+        "MODIF": "",
+        "TEXT_TYPE": "S",
+        "TEXT_NAME": "ICON_EXPAND",
+        "ICON_ID": "@3S@",
+        "FUN_TEXT": "Expand",
+        "ICON_TEXT": "",
+        "INFO_TEXT": "",
+        "PATH": "",
+        "SFW_SWITCHID": "",
+        "SFW_SHOWHIDE": ""
+      },
+      {
+        "CODE": "BACK",
+        "TEXTNO": "001",
+        "TYPE": "",
+        "MODIF": "",
+        "TEXT_TYPE": "S",
+        "TEXT_NAME": "",
+        "ICON_ID": "",
+        "FUN_TEXT": "Back",
+        "ICON_TEXT": "",
+        "INFO_TEXT": "",
+        "PATH": "",
+        "SFW_SWITCHID": "",
+        "SFW_SHOWHIDE": ""
+      },
+      {
+        "CODE": "BACKL",
+        "TEXTNO": "001",
+        "TYPE": "",
+        "MODIF": "",
+        "TEXT_TYPE": "S",
+        "TEXT_NAME": "",
+        "ICON_ID": "",
+        "FUN_TEXT": "Back",
+        "ICON_TEXT": "",
+        "INFO_TEXT": "",
+        "PATH": "",
+        "SFW_SWITCHID": "",
+        "SFW_SHOWHIDE": ""
+      },
+      {
+        "CODE": "CANC",
+        "TEXTNO": "001",
+        "TYPE": "",
+        "MODIF": "",
+        "TEXT_TYPE": "S",
+        "TEXT_NAME": "",
+        "ICON_ID": "@0W@",
+        "FUN_TEXT": "Cancel",
+        "ICON_TEXT": "",
+        "INFO_TEXT": "",
+        "PATH": "",
+        "SFW_SWITCHID": "",
+        "SFW_SHOWHIDE": ""
+      },
+      {
+        "CODE": "CLOSE",
+        "TEXTNO": "001",
+        "TYPE": "",
+        "MODIF": "",
+        "TEXT_TYPE": "S",
+        "TEXT_NAME": "ICON_CANCEL",
+        "ICON_ID": "@0W@",
+        "FUN_TEXT": "Close",
+        "ICON_TEXT": "Close",
+        "INFO_TEXT": "",
+        "PATH": "",
+        "SFW_SWITCHID": "",
+        "SFW_SHOWHIDE": ""
+      },
+      {
+        "CODE": "COMMIT",
+        "TEXTNO": "001",
+        "TYPE": "",
+        "MODIF": "",
+        "TEXT_TYPE": "S",
+        "TEXT_NAME": "ICON_EXECUTE_OBJECT",
+        "ICON_ID": "@15@",
+        "FUN_TEXT": "Execute",
+        "ICON_TEXT": "1. Execute",
+        "INFO_TEXT": "",
+        "PATH": "",
+        "SFW_SWITCHID": "ORIGINAL",
+        "SFW_SHOWHIDE": ""
+      },
+      {
+        "CODE": "DETAIL",
+        "TEXTNO": "001",
+        "TYPE": "",
+        "MODIF": "",
+        "TEXT_TYPE": "S",
+        "TEXT_NAME": "ICON_DISPLAY_TEXT",
+        "ICON_ID": "@0P@",
+        "FUN_TEXT": "DETAIL",
+        "ICON_TEXT": "Get Batch Detail",
+        "INFO_TEXT": "",
+        "PATH": "",
+        "SFW_SWITCHID": "ORIGINAL",
+        "SFW_SHOWHIDE": ""
+      },
+      {
+        "CODE": "DISPLAY",
+        "TEXTNO": "001",
+        "TYPE": "",
+        "MODIF": "",
+        "TEXT_TYPE": "S",
+        "TEXT_NAME": "ICON_DETAIL",
+        "ICON_ID": "@3R@",
+        "FUN_TEXT": "Display Batch",
+        "ICON_TEXT": "2. Display Batch - Order",
+        "INFO_TEXT": "",
+        "PATH": "",
+        "SFW_SWITCHID": "ORIGINAL",
+        "SFW_SHOWHIDE": ""
+      },
+      {
+        "CODE": "LOG",
+        "TEXTNO": "001",
+        "TYPE": "",
+        "MODIF": "",
+        "TEXT_TYPE": "S",
+        "TEXT_NAME": "ICON_PROTOCOL",
+        "ICON_ID": "@DH@",
+        "FUN_TEXT": "Log Document",
+        "ICON_TEXT": "Log Table",
+        "INFO_TEXT": "",
+        "PATH": "",
+        "SFW_SWITCHID": "ORIGINAL",
+        "SFW_SHOWHIDE": ""
+      },
+      {
+        "CODE": "NO",
+        "TEXTNO": "001",
+        "TYPE": "",
+        "MODIF": "",
+        "TEXT_TYPE": "S",
+        "TEXT_NAME": "ICON_CANCEL",
+        "ICON_ID": "@0W@",
+        "FUN_TEXT": "NO",
+        "ICON_TEXT": "Tidak",
+        "INFO_TEXT": "",
+        "PATH": "",
+        "SFW_SWITCHID": "ORIGINAL",
+        "SFW_SHOWHIDE": ""
+      },
+      {
+        "CODE": "P+",
+        "TEXTNO": "001",
+        "TYPE": "",
+        "MODIF": "",
+        "TEXT_TYPE": "S",
+        "TEXT_NAME": "",
+        "ICON_ID": "",
+        "FUN_TEXT": "Next page",
+        "ICON_TEXT": "",
+        "INFO_TEXT": "",
+        "PATH": "",
+        "SFW_SWITCHID": "",
+        "SFW_SHOWHIDE": ""
+      },
+      {
+        "CODE": "P+",
+        "TEXTNO": "002",
+        "TYPE": "",
+        "MODIF": "",
+        "TEXT_TYPE": "S",
+        "TEXT_NAME": "ICON_NEXT_PAGE",
+        "ICON_ID": "@30@",
+        "FUN_TEXT": "Next page",
+        "ICON_TEXT": "",
+        "INFO_TEXT": "",
+        "PATH": "",
+        "SFW_SWITCHID": "",
+        "SFW_SHOWHIDE": ""
+      },
+      {
+        "CODE": "P++",
+        "TEXTNO": "001",
+        "TYPE": "",
+        "MODIF": "",
+        "TEXT_TYPE": "S",
+        "TEXT_NAME": "",
+        "ICON_ID": "",
+        "FUN_TEXT": "Last Page",
+        "ICON_TEXT": "",
+        "INFO_TEXT": "",
+        "PATH": "",
+        "SFW_SWITCHID": "",
+        "SFW_SHOWHIDE": ""
+      },
+      {
+        "CODE": "P++",
+        "TEXTNO": "002",
+        "TYPE": "",
+        "MODIF": "",
+        "TEXT_TYPE": "S",
+        "TEXT_NAME": "ICON_LAST_PAGE",
+        "ICON_ID": "@31@",
+        "FUN_TEXT": "Last page",
+        "ICON_TEXT": "",
+        "INFO_TEXT": "",
+        "PATH": "",
+        "SFW_SWITCHID": "",
+        "SFW_SHOWHIDE": ""
+      },
+      {
+        "CODE": "P-",
+        "TEXTNO": "001",
+        "TYPE": "",
+        "MODIF": "",
+        "TEXT_TYPE": "S",
+        "TEXT_NAME": "",
+        "ICON_ID": "",
+        "FUN_TEXT": "Previous Page",
+        "ICON_TEXT": "",
+        "INFO_TEXT": "",
+        "PATH": "",
+        "SFW_SWITCHID": "",
+        "SFW_SHOWHIDE": ""
+      },
+      {
+        "CODE": "P-",
+        "TEXTNO": "002",
+        "TYPE": "",
+        "MODIF": "",
+        "TEXT_TYPE": "S",
+        "TEXT_NAME": "ICON_PREVIOUS_PAGE",
+        "ICON_ID": "@2Z@",
+        "FUN_TEXT": "Previous Page",
+        "ICON_TEXT": "",
+        "INFO_TEXT": "",
+        "PATH": "",
+        "SFW_SWITCHID": "",
+        "SFW_SHOWHIDE": ""
+      },
+      {
+        "CODE": "P--",
+        "TEXTNO": "001",
+        "TYPE": "",
+        "MODIF": "",
+        "TEXT_TYPE": "S",
+        "TEXT_NAME": "",
+        "ICON_ID": "",
+        "FUN_TEXT": "First Page",
+        "ICON_TEXT": "",
+        "INFO_TEXT": "",
+        "PATH": "",
+        "SFW_SWITCHID": "",
+        "SFW_SHOWHIDE": ""
+      },
+      {
+        "CODE": "P--",
+        "TEXTNO": "002",
+        "TYPE": "",
+        "MODIF": "",
+        "TEXT_TYPE": "S",
+        "TEXT_NAME": "ICON_FIRST_PAGE",
+        "ICON_ID": "@2Y@",
+        "FUN_TEXT": "First Page",
+        "ICON_TEXT": "",
+        "INFO_TEXT": "",
+        "PATH": "",
+        "SFW_SWITCHID": "",
+        "SFW_SHOWHIDE": ""
+      },
+      {
+        "CODE": "PRI",
+        "TEXTNO": "001",
+        "TYPE": "",
+        "MODIF": "",
+        "TEXT_TYPE": "S",
+        "TEXT_NAME": "ICON_PRINT",
+        "ICON_ID": "@0X@",
+        "FUN_TEXT": "Print",
+        "ICON_TEXT": "",
+        "INFO_TEXT": "",
+        "PATH": "P",
+        "SFW_SWITCHID": "",
+        "SFW_SHOWHIDE": ""
+      },
+      {
+        "CODE": "PRINTING",
+        "TEXTNO": "001",
+        "TYPE": "",
+        "MODIF": "",
+        "TEXT_TYPE": "S",
+        "TEXT_NAME": "ICON_PRINT",
+        "ICON_ID": "@0X@",
+        "FUN_TEXT": "Print_Label",
+        "ICON_TEXT": "3. Print Label",
+        "INFO_TEXT": "",
+        "PATH": "",
+        "SFW_SWITCHID": "ORIGINAL",
+        "SFW_SHOWHIDE": ""
+      },
+      {
+        "CODE": "REFRESH",
+        "TEXTNO": "001",
+        "TYPE": "",
+        "MODIF": "",
+        "TEXT_TYPE": "S",
+        "TEXT_NAME": "ICON_REFRESH",
+        "ICON_ID": "@42@",
+        "FUN_TEXT": "Refresh",
+        "ICON_TEXT": "Refresh Order",
+        "INFO_TEXT": "",
+        "PATH": "R",
+        "SFW_SWITCHID": "ORIGINAL",
+        "SFW_SHOWHIDE": ""
+      },
+      {
+        "CODE": "RW",
+        "TEXTNO": "001",
+        "TYPE": "",
+        "MODIF": "",
+        "TEXT_TYPE": "S",
+        "TEXT_NAME": "ICON_CANCEL",
+        "ICON_ID": "@0W@",
+        "FUN_TEXT": "Cancel",
+        "ICON_TEXT": "Tidak",
+        "INFO_TEXT": "",
+        "PATH": "A",
+        "SFW_SWITCHID": "",
+        "SFW_SHOWHIDE": ""
+      },
+      {
+        "CODE": "SELE",
+        "TEXTNO": "001",
+        "TYPE": "",
+        "MODIF": "",
+        "TEXT_TYPE": "S",
+        "TEXT_NAME": "",
+        "ICON_ID": "",
+        "FUN_TEXT": "SELECT",
+        "ICON_TEXT": "",
+        "INFO_TEXT": "",
+        "PATH": "E",
+        "SFW_SWITCHID": "",
+        "SFW_SHOWHIDE": ""
+      },
+      {
+        "CODE": "SELE05",
+        "TEXTNO": "001",
+        "TYPE": "",
+        "MODIF": "",
+        "TEXT_TYPE": "S",
+        "TEXT_NAME": "ICON_BOOKING_STOP",
+        "ICON_ID": "@B2@",
+        "FUN_TEXT": "Start/Stop Confirmation",
+        "ICON_TEXT": "Start/Stop",
+        "INFO_TEXT": "Start/Stop",
+        "PATH": "T",
+        "SFW_SWITCHID": "ORIGINAL",
+        "SFW_SHOWHIDE": ""
+      },
+      {
+        "CODE": "SELE06",
+        "TEXTNO": "001",
+        "TYPE": "",
+        "MODIF": "",
+        "TEXT_TYPE": "S",
+        "TEXT_NAME": "ICON_DELIVERY_NO_CONFIRMATION",
+        "ICON_ID": "@PB@",
+        "FUN_TEXT": "Cancel Confirmation",
+        "ICON_TEXT": "Batal Start/Stop",
+        "INFO_TEXT": "Cancel Confirmation",
+        "PATH": "",
+        "SFW_SWITCHID": "ORIGINAL",
+        "SFW_SHOWHIDE": ""
+      },
+      {
+        "CODE": "SELE_1",
+        "TEXTNO": "001",
+        "TYPE": "",
+        "MODIF": "",
+        "TEXT_TYPE": "S",
+        "TEXT_NAME": "ICON_SELECT_ALL",
+        "ICON_ID": "@4B@",
+        "FUN_TEXT": "Select",
+        "ICON_TEXT": "",
+        "INFO_TEXT": "",
+        "PATH": "",
+        "SFW_SWITCHID": "ORIGINAL",
+        "SFW_SHOWHIDE": ""
+      },
+      {
+        "CODE": "SELE_2",
+        "TEXTNO": "001",
+        "TYPE": "",
+        "MODIF": "",
+        "TEXT_TYPE": "S",
+        "TEXT_NAME": "ICON_DESELECT_ALL",
+        "ICON_ID": "@4D@",
+        "FUN_TEXT": "Deselect",
+        "ICON_TEXT": "",
+        "INFO_TEXT": "",
+        "PATH": "",
+        "SFW_SWITCHID": "",
+        "SFW_SHOWHIDE": ""
+      },
+      {
+        "CODE": "SIMPAN",
+        "TEXTNO": "001",
+        "TYPE": "",
+        "MODIF": "",
+        "TEXT_TYPE": "S",
+        "TEXT_NAME": "ICON_SYSTEM_SAVE",
+        "ICON_ID": "@2L@",
+        "FUN_TEXT": "SIMPAN",
+        "ICON_TEXT": "Save",
+        "INFO_TEXT": "",
+        "PATH": "",
+        "SFW_SWITCHID": "",
+        "SFW_SHOWHIDE": ""
+      },
+      {
+        "CODE": "TECO",
+        "TEXTNO": "001",
+        "TYPE": "",
+        "MODIF": "",
+        "TEXT_TYPE": "S",
+        "TEXT_NAME": "ICON_COMPLETE",
+        "ICON_ID": "@DF@",
+        "FUN_TEXT": "TECO",
+        "ICON_TEXT": "TECO",
+        "INFO_TEXT": "",
+        "PATH": "",
+        "SFW_SWITCHID": "ORIGINAL",
+        "SFW_SHOWHIDE": ""
+      },
+      {
+        "CODE": "WEITER",
+        "TEXTNO": "001",
+        "TYPE": "",
+        "MODIF": "",
+        "TEXT_TYPE": "S",
+        "TEXT_NAME": "ICON_OKAY",
+        "ICON_ID": "@0V@",
+        "FUN_TEXT": "Continue",
+        "ICON_TEXT": "Ya",
+        "INFO_TEXT": "",
+        "PATH": "",
+        "SFW_SWITCHID": "",
+        "SFW_SHOWHIDE": ""
+      },
+      {
+        "CODE": "YA",
+        "TEXTNO": "001",
+        "TYPE": "",
+        "MODIF": "",
+        "TEXT_TYPE": "S",
+        "TEXT_NAME": "ICON_OKAY",
+        "ICON_ID": "@0V@",
+        "FUN_TEXT": "YES",
+        "ICON_TEXT": "Ya",
+        "INFO_TEXT": "",
+        "PATH": "",
+        "SFW_SWITCHID": "",
+        "SFW_SHOWHIDE": ""
+      },
+      {
+        "CODE": "YES",
+        "TEXTNO": "001",
+        "TYPE": "",
+        "MODIF": "",
+        "TEXT_TYPE": "S",
+        "TEXT_NAME": "ICON_OKAY",
+        "ICON_ID": "@0V@",
+        "FUN_TEXT": "YES",
+        "ICON_TEXT": "Ya",
+        "INFO_TEXT": "",
+        "PATH": "",
+        "SFW_SWITCHID": "",
+        "SFW_SHOWHIDE": ""
+      }
+    ],
+    "MEN": [],
+    "MTX": [],
+    "PFK": [
+      {
+        "CODE": "000001",
+        "PFNO": "03",
+        "FUNCODE": "BACK",
+        "FUNNO": "001"
+      },
+      {
+        "CODE": "000001",
+        "PFNO": "08",
+        "FUNCODE": "SELE05",
+        "FUNNO": "001"
+      },
+      {
+        "CODE": "000001",
+        "PFNO": "09",
+        "FUNCODE": "SELE06",
+        "FUNNO": "001"
+      },
+      {
+        "CODE": "000001",
+        "PFNO": "14",
+        "FUNCODE": "TECO",
+        "FUNNO": "001"
+      },
+      {
+        "CODE": "000001",
+        "PFNO": "16",
+        "FUNCODE": "REFRESH",
+        "FUNNO": "001"
+      },
+      {
+        "CODE": "000001",
+        "PFNO": "17",
+        "FUNCODE": "SELE_1",
+        "FUNNO": "001"
+      },
+      {
+        "CODE": "000001",
+        "PFNO": "18",
+        "FUNCODE": "SELE_2",
+        "FUNNO": "001"
+      },
+      {
+        "CODE": "000002",
+        "PFNO": "02",
+        "FUNCODE": "DETAIL",
+        "FUNNO": "001"
+      },
+      {
+        "CODE": "000002",
+        "PFNO": "03",
+        "FUNCODE": "BACK",
+        "FUNNO": "001"
+      },
+      {
+        "CODE": "000002",
+        "PFNO": "05",
+        "FUNCODE": "DISPLAY",
+        "FUNNO": "001"
+      },
+      {
+        "CODE": "000002",
+        "PFNO": "07",
+        "FUNCODE": "PRINTING",
+        "FUNNO": "001"
+      },
+      {
+        "CODE": "000002",
+        "PFNO": "08",
+        "FUNCODE": "LOG",
+        "FUNNO": "001"
+      },
+      {
+        "CODE": "000002",
+        "PFNO": "13",
+        "FUNCODE": "COMMIT",
+        "FUNNO": "001"
+      },
+      {
+        "CODE": "000003",
+        "PFNO": "00",
+        "FUNCODE": "&ONT",
+        "FUNNO": "001"
+      },
+      {
+        "CODE": "000003",
+        "PFNO": "02",
+        "FUNCODE": "YA",
+        "FUNNO": "001"
+      },
+      {
+        "CODE": "000003",
+        "PFNO": "12",
+        "FUNCODE": "&AC1",
+        "FUNNO": "001"
+      },
+      {
+        "CODE": "000004",
+        "PFNO": "01",
+        "FUNCODE": "NO",
+        "FUNNO": "001"
+      },
+      {
+        "CODE": "000004",
+        "PFNO": "07",
+        "FUNCODE": "RW",
+        "FUNNO": "001"
+      },
+      {
+        "CODE": "000004",
+        "PFNO": "08",
+        "FUNCODE": "YES",
+        "FUNNO": "001"
+      },
+      {
+        "CODE": "000004",
+        "PFNO": "09",
+        "FUNCODE": "BACK",
+        "FUNNO": "001"
+      },
+      {
+        "CODE": "000005",
+        "PFNO": "00",
+        "FUNCODE": "WEITER",
+        "FUNNO": "001"
+      },
+      {
+        "CODE": "000005",
+        "PFNO": "02",
+        "FUNCODE": "SELE",
+        "FUNNO": "001"
+      },
+      {
+        "CODE": "000005",
+        "PFNO": "08",
+        "FUNCODE": "YES",
+        "FUNNO": "001"
+      },
+      {
+        "CODE": "000005",
+        "PFNO": "12",
+        "FUNCODE": "RW",
+        "FUNNO": "001"
+      },
+      {
+        "CODE": "000005",
+        "PFNO": "71",
+        "FUNCODE": "%SC",
+        "FUNNO": "001"
+      },
+      {
+        "CODE": "000005",
+        "PFNO": "80",
+        "FUNCODE": "P--",
+        "FUNNO": "002"
+      },
+      {
+        "CODE": "000005",
+        "PFNO": "81",
+        "FUNCODE": "P-",
+        "FUNNO": "002"
+      },
+      {
+        "CODE": "000005",
+        "PFNO": "82",
+        "FUNCODE": "P+",
+        "FUNNO": "002"
+      },
+      {
+        "CODE": "000005",
+        "PFNO": "83",
+        "FUNCODE": "P++",
+        "FUNNO": "002"
+      },
+      {
+        "CODE": "000005",
+        "PFNO": "84",
+        "FUNCODE": "%SC+",
+        "FUNNO": "001"
+      },
+      {
+        "CODE": "000005",
+        "PFNO": "86",
+        "FUNCODE": "PRI",
+        "FUNNO": "001"
+      },
+      {
+        "CODE": "000006",
+        "PFNO": "03",
+        "FUNCODE": "BACKL",
+        "FUNNO": "001"
+      },
+      {
+        "CODE": "000007",
+        "PFNO": "12",
+        "FUNCODE": "CLOSE",
+        "FUNNO": "001"
+      },
+      {
+        "CODE": "000008",
+        "PFNO": "00",
+        "FUNCODE": "&ONT",
+        "FUNNO": "001"
+      },
+      {
+        "CODE": "000008",
+        "PFNO": "01",
+        "FUNCODE": "&ELP",
+        "FUNNO": "001"
+      },
+      {
+        "CODE": "000008",
+        "PFNO": "02",
+        "FUNCODE": "&IC1",
+        "FUNNO": "001"
+      },
+      {
+        "CODE": "000008",
+        "PFNO": "05",
+        "FUNCODE": "&ALL",
+        "FUNNO": "001"
+      },
+      {
+        "CODE": "000008",
+        "PFNO": "06",
+        "FUNCODE": "&SAL",
+        "FUNNO": "001"
+      },
+      {
+        "CODE": "000008",
+        "PFNO": "12",
+        "FUNCODE": "&AC1",
+        "FUNNO": "001"
+      },
+      {
+        "CODE": "000008",
+        "PFNO": "21",
+        "FUNCODE": "P--",
+        "FUNNO": "001"
+      },
+      {
+        "CODE": "000008",
+        "PFNO": "22",
+        "FUNCODE": "P-",
+        "FUNNO": "001"
+      },
+      {
+        "CODE": "000008",
+        "PFNO": "23",
+        "FUNCODE": "P+",
+        "FUNNO": "001"
+      },
+      {
+        "CODE": "000008",
+        "PFNO": "24",
+        "FUNCODE": "P++",
+        "FUNNO": "001"
+      },
+      {
+        "CODE": "000008",
+        "PFNO": "28",
+        "FUNCODE": "&OUP",
+        "FUNNO": "001"
+      },
+      {
+        "CODE": "000008",
+        "PFNO": "29",
+        "FUNCODE": "&ILT",
+        "FUNNO": "001"
+      },
+      {
+        "CODE": "000008",
+        "PFNO": "30",
+        "FUNCODE": "&UMC",
+        "FUNNO": "001"
+      },
+      {
+        "CODE": "000008",
+        "PFNO": "32",
+        "FUNCODE": "&OL0",
+        "FUNNO": "001"
+      },
+      {
+        "CODE": "000008",
+        "PFNO": "33",
+        "FUNCODE": "&OAD",
+        "FUNNO": "001"
+      },
+      {
+        "CODE": "000008",
+        "PFNO": "34",
+        "FUNCODE": "&AVE",
+        "FUNNO": "001"
+      },
+      {
+        "CODE": "000008",
+        "PFNO": "37",
+        "FUNCODE": "&EB9",
+        "FUNNO": "001"
+      },
+      {
+        "CODE": "000008",
+        "PFNO": "39",
+        "FUNCODE": "&ETA",
+        "FUNNO": "001"
+      },
+      {
+        "CODE": "000008",
+        "PFNO": "40",
+        "FUNCODE": "&ODN",
+        "FUNNO": "001"
+      },
+      {
+        "CODE": "000008",
+        "PFNO": "42",
+        "FUNCODE": "&SUM",
+        "FUNNO": "001"
+      },
+      {
+        "CODE": "000008",
+        "PFNO": "47",
+        "FUNCODE": "&GRAPH",
+        "FUNNO": "001"
+      },
+      {
+        "CODE": "000008",
+        "PFNO": "71",
+        "FUNCODE": "%SC",
+        "FUNNO": "001"
+      },
+      {
+        "CODE": "000008",
+        "PFNO": "80",
+        "FUNCODE": "P--",
+        "FUNNO": "001"
+      },
+      {
+        "CODE": "000008",
+        "PFNO": "81",
+        "FUNCODE": "P-",
+        "FUNNO": "001"
+      },
+      {
+        "CODE": "000008",
+        "PFNO": "82",
+        "FUNCODE": "P+",
+        "FUNNO": "001"
+      },
+      {
+        "CODE": "000008",
+        "PFNO": "83",
+        "FUNCODE": "P++",
+        "FUNNO": "001"
+      },
+      {
+        "CODE": "000008",
+        "PFNO": "86",
+        "FUNCODE": "&RNT",
+        "FUNNO": "001"
+      },
+      {
+        "CODE": "000009",
+        "PFNO": "16",
+        "FUNCODE": "SIMPAN",
+        "FUNNO": "001"
+      }
+    ],
+    "SET": [
+      {
+        "STATUS": "PFST_01",
+        "FUNCTION": "BACK"
+      },
+      {
+        "STATUS": "PFST_01",
+        "FUNCTION": "REFRESH"
+      },
+      {
+        "STATUS": "PFST_01",
+        "FUNCTION": "SELE05"
+      },
+      {
+        "STATUS": "PFST_01",
+        "FUNCTION": "SELE06"
+      },
+      {
+        "STATUS": "PFST_01",
+        "FUNCTION": "SELE_1"
+      },
+      {
+        "STATUS": "PFST_01",
+        "FUNCTION": "SELE_2"
+      },
+      {
+        "STATUS": "PFST_01",
+        "FUNCTION": "TECO"
+      },
+      {
+        "STATUS": "PFST_LOG",
+        "FUNCTION": "CLOSE"
+      },
+      {
+        "STATUS": "SIGN",
+        "FUNCTION": "BACK"
+      },
+      {
+        "STATUS": "SIGN",
+        "FUNCTION": "COMMIT"
+      },
+      {
+        "STATUS": "SIGN",
+        "FUNCTION": "DETAIL"
+      },
+      {
+        "STATUS": "SIGN",
+        "FUNCTION": "DISPLAY"
+      },
+      {
+        "STATUS": "SIGN",
+        "FUNCTION": "LOG"
+      },
+      {
+        "STATUS": "SIGN",
+        "FUNCTION": "PRINTING"
+      },
+      {
+        "STATUS": "STCONF",
+        "FUNCTION": "BACK"
+      },
+      {
+        "STATUS": "STCONF",
+        "FUNCTION": "NO"
+      },
+      {
+        "STATUS": "STCONF",
+        "FUNCTION": "RW"
+      },
+      {
+        "STATUS": "STCONF",
+        "FUNCTION": "YES"
+      },
+      {
+        "STATUS": "STCONFCORE",
+        "FUNCTION": "SIMPAN"
+      },
+      {
+        "STATUS": "STDPOPUP_FULLSCREEN",
+        "FUNCTION": "%CH"
+      },
+      {
+        "STATUS": "STDPOPUP_FULLSCREEN",
+        "FUNCTION": "%PC"
+      },
+      {
+        "STATUS": "STDPOPUP_FULLSCREEN",
+        "FUNCTION": "%SC"
+      },
+      {
+        "STATUS": "STDPOPUP_FULLSCREEN",
+        "FUNCTION": "%SL"
+      },
+      {
+        "STATUS": "STDPOPUP_FULLSCREEN",
+        "FUNCTION": "&AC1"
+      },
+      {
+        "STATUS": "STDPOPUP_FULLSCREEN",
+        "FUNCTION": "&AVE"
+      },
+      {
+        "STATUS": "STDPOPUP_FULLSCREEN",
+        "FUNCTION": "&EB3"
+      },
+      {
+        "STATUS": "STDPOPUP_FULLSCREEN",
+        "FUNCTION": "&EB9"
+      },
+      {
+        "STATUS": "STDPOPUP_FULLSCREEN",
+        "FUNCTION": "&ELP"
+      },
+      {
+        "STATUS": "STDPOPUP_FULLSCREEN",
+        "FUNCTION": "&ETA"
+      },
+      {
+        "STATUS": "STDPOPUP_FULLSCREEN",
+        "FUNCTION": "&GRAPH"
+      },
+      {
+        "STATUS": "STDPOPUP_FULLSCREEN",
+        "FUNCTION": "&IC1"
+      },
+      {
+        "STATUS": "STDPOPUP_FULLSCREEN",
+        "FUNCTION": "&ILT"
+      },
+      {
+        "STATUS": "STDPOPUP_FULLSCREEN",
+        "FUNCTION": "&OAD"
+      },
+      {
+        "STATUS": "STDPOPUP_FULLSCREEN",
+        "FUNCTION": "&ODN"
+      },
+      {
+        "STATUS": "STDPOPUP_FULLSCREEN",
+        "FUNCTION": "&OL0"
+      },
+      {
+        "STATUS": "STDPOPUP_FULLSCREEN",
+        "FUNCTION": "&ONT"
+      },
+      {
+        "STATUS": "STDPOPUP_FULLSCREEN",
+        "FUNCTION": "&OUP"
+      },
+      {
+        "STATUS": "STDPOPUP_FULLSCREEN",
+        "FUNCTION": "&RNT"
+      },
+      {
+        "STATUS": "STDPOPUP_FULLSCREEN",
+        "FUNCTION": "&SUM"
+      },
+      {
+        "STATUS": "STDPOPUP_FULLSCREEN",
+        "FUNCTION": "&UMC"
+      },
+      {
+        "STATUS": "STDPOPUP_FULLSCREEN",
+        "FUNCTION": "BAC1"
+      },
+      {
+        "STATUS": "STDPOPUP_FULLSCREEN",
+        "FUNCTION": "BACK"
+      },
+      {
+        "STATUS": "STDPOPUP_FULLSCREEN",
+        "FUNCTION": "BEB1"
+      },
+      {
+        "STATUS": "STDPOPUP_FULLSCREEN",
+        "FUNCTION": "BEB2"
+      },
+      {
+        "STATUS": "STDPOPUP_FULLSCREEN",
+        "FUNCTION": "BEB9"
+      },
+      {
+        "STATUS": "STDPOPUP_FULLSCREEN",
+        "FUNCTION": "BEBA"
+      },
+      {
+        "STATUS": "STDPOPUP_FULLSCREEN",
+        "FUNCTION": "BEBB"
+      },
+      {
+        "STATUS": "STDPOPUP_FULLSCREEN",
+        "FUNCTION": "BEBC"
+      },
+      {
+        "STATUS": "STDPOPUP_FULLSCREEN",
+        "FUNCTION": "BEBD"
+      },
+      {
+        "STATUS": "STDPOPUP_FULLSCREEN",
+        "FUNCTION": "BEBN"
+      },
+      {
+        "STATUS": "STDPOPUP_FULLSCREEN",
+        "FUNCTION": "DRUK"
+      },
+      {
+        "STATUS": "STDPOPUP_FULLSCREEN",
+        "FUNCTION": "DSAL"
+      },
+      {
+        "STATUS": "STDPOPUP_FULLSCREEN",
+        "FUNCTION": "EXIT"
+      },
+      {
+        "STATUS": "STDPOPUP_FULLSCREEN",
+        "FUNCTION": "EXPA"
+      },
+      {
+        "STATUS": "STDPOPUP_FULLSCREEN",
+        "FUNCTION": "GLIS"
+      },
+      {
+        "STATUS": "STDPOPUP_FULLSCREEN",
+        "FUNCTION": "KOMP"
+      },
+      {
+        "STATUS": "STDPOPUP_FULLSCREEN",
+        "FUNCTION": "P+"
+      },
+      {
+        "STATUS": "STDPOPUP_FULLSCREEN",
+        "FUNCTION": "P++"
+      },
+      {
+        "STATUS": "STDPOPUP_FULLSCREEN",
+        "FUNCTION": "P-"
+      },
+      {
+        "STATUS": "STDPOPUP_FULLSCREEN",
+        "FUNCTION": "P--"
+      },
+      {
+        "STATUS": "STDPOPUP_FULLSCREEN",
+        "FUNCTION": "PF09"
+      },
+      {
+        "STATUS": "STDPOPUP_FULLSCREEN",
+        "FUNCTION": "PF13"
+      },
+      {
+        "STATUS": "STDPOPUP_FULLSCREEN",
+        "FUNCTION": "PIC1"
+      },
+      {
+        "STATUS": "STDPOPUP_FULLSCREEN",
+        "FUNCTION": "PICK"
+      },
+      {
+        "STATUS": "STDPOPUP_FULLSCREEN",
+        "FUNCTION": "PRI"
+      },
+      {
+        "STATUS": "STDPOPUP_FULLSCREEN",
+        "FUNCTION": "PRIN"
+      },
+      {
+        "STATUS": "STDPOPUP_FULLSCREEN",
+        "FUNCTION": "PRNT"
+      },
+      {
+        "STATUS": "STDPOPUP_FULLSCREEN",
+        "FUNCTION": "RW"
+      },
+      {
+        "STATUS": "STDPOPUP_FULLSCREEN",
+        "FUNCTION": "SALL"
+      },
+      {
+        "STATUS": "STDPOPUP_FULLSCREEN",
+        "FUNCTION": "SCRB"
+      },
+      {
+        "STATUS": "STDPOPUP_FULLSCREEN",
+        "FUNCTION": "SCRE"
+      },
+      {
+        "STATUS": "STDPOPUP_FULLSCREEN",
+        "FUNCTION": "SCRL"
+      },
+      {
+        "STATUS": "STDPOPUP_FULLSCREEN",
+        "FUNCTION": "SCRR"
+      },
+      {
+        "STATUS": "STDPOPUP_FULLSCREEN",
+        "FUNCTION": "SODN"
+      },
+      {
+        "STATUS": "STDPOPUP_FULLSCREEN",
+        "FUNCTION": "SOUP"
+      },
+      {
+        "STATUS": "STDPOPUP_FULLSCREEN",
+        "FUNCTION": "SUMC"
+      },
+      {
+        "STATUS": "STDPOPUP_FULLSCREEN",
+        "FUNCTION": "ZSUM"
+      },
+      {
+        "STATUS": "ZSTDPOPUP",
+        "FUNCTION": "%CH"
+      },
+      {
+        "STATUS": "ZSTDPOPUP",
+        "FUNCTION": "%PC"
+      },
+      {
+        "STATUS": "ZSTDPOPUP",
+        "FUNCTION": "%SL"
+      },
+      {
+        "STATUS": "ZSTDPOPUP",
+        "FUNCTION": "&AC1"
+      },
+      {
+        "STATUS": "ZSTDPOPUP",
+        "FUNCTION": "&EB3"
+      },
+      {
+        "STATUS": "ZSTDPOPUP",
+        "FUNCTION": "&ONT"
+      },
+      {
+        "STATUS": "ZSTDPOPUP",
+        "FUNCTION": "BAC1"
+      },
+      {
+        "STATUS": "ZSTDPOPUP",
+        "FUNCTION": "BACK"
+      },
+      {
+        "STATUS": "ZSTDPOPUP",
+        "FUNCTION": "BEB1"
+      },
+      {
+        "STATUS": "ZSTDPOPUP",
+        "FUNCTION": "BEB2"
+      },
+      {
+        "STATUS": "ZSTDPOPUP",
+        "FUNCTION": "BEB9"
+      },
+      {
+        "STATUS": "ZSTDPOPUP",
+        "FUNCTION": "BEBA"
+      },
+      {
+        "STATUS": "ZSTDPOPUP",
+        "FUNCTION": "BEBB"
+      },
+      {
+        "STATUS": "ZSTDPOPUP",
+        "FUNCTION": "BEBC"
+      },
+      {
+        "STATUS": "ZSTDPOPUP",
+        "FUNCTION": "BEBD"
+      },
+      {
+        "STATUS": "ZSTDPOPUP",
+        "FUNCTION": "BEBN"
+      },
+      {
+        "STATUS": "ZSTDPOPUP",
+        "FUNCTION": "DRUK"
+      },
+      {
+        "STATUS": "ZSTDPOPUP",
+        "FUNCTION": "DSAL"
+      },
+      {
+        "STATUS": "ZSTDPOPUP",
+        "FUNCTION": "EXIT"
+      },
+      {
+        "STATUS": "ZSTDPOPUP",
+        "FUNCTION": "EXPA"
+      },
+      {
+        "STATUS": "ZSTDPOPUP",
+        "FUNCTION": "GLIS"
+      },
+      {
+        "STATUS": "ZSTDPOPUP",
+        "FUNCTION": "KOMP"
+      },
+      {
+        "STATUS": "ZSTDPOPUP",
+        "FUNCTION": "PF09"
+      },
+      {
+        "STATUS": "ZSTDPOPUP",
+        "FUNCTION": "PF13"
+      },
+      {
+        "STATUS": "ZSTDPOPUP",
+        "FUNCTION": "PIC1"
+      },
+      {
+        "STATUS": "ZSTDPOPUP",
+        "FUNCTION": "PICK"
+      },
+      {
+        "STATUS": "ZSTDPOPUP",
+        "FUNCTION": "PRI"
+      },
+      {
+        "STATUS": "ZSTDPOPUP",
+        "FUNCTION": "PRIN"
+      },
+      {
+        "STATUS": "ZSTDPOPUP",
+        "FUNCTION": "PRNT"
+      },
+      {
+        "STATUS": "ZSTDPOPUP",
+        "FUNCTION": "RW"
+      },
+      {
+        "STATUS": "ZSTDPOPUP",
+        "FUNCTION": "SALL"
+      },
+      {
+        "STATUS": "ZSTDPOPUP",
+        "FUNCTION": "SCRB"
+      },
+      {
+        "STATUS": "ZSTDPOPUP",
+        "FUNCTION": "SCRE"
+      },
+      {
+        "STATUS": "ZSTDPOPUP",
+        "FUNCTION": "SCRL"
+      },
+      {
+        "STATUS": "ZSTDPOPUP",
+        "FUNCTION": "SCRR"
+      },
+      {
+        "STATUS": "ZSTDPOPUP",
+        "FUNCTION": "SODN"
+      },
+      {
+        "STATUS": "ZSTDPOPUP",
+        "FUNCTION": "SOUP"
+      },
+      {
+        "STATUS": "ZSTDPOPUP",
+        "FUNCTION": "SUMC"
+      },
+      {
+        "STATUS": "ZSTDPOPUP",
+        "FUNCTION": "ZSUM"
+      },
+      {
+        "STATUS": "ZSTDPOPUP2",
+        "FUNCTION": "%CH"
+      },
+      {
+        "STATUS": "ZSTDPOPUP2",
+        "FUNCTION": "%PC"
+      },
+      {
+        "STATUS": "ZSTDPOPUP2",
+        "FUNCTION": "%SL"
+      },
+      {
+        "STATUS": "ZSTDPOPUP2",
+        "FUNCTION": "&AC1"
+      },
+      {
+        "STATUS": "ZSTDPOPUP2",
+        "FUNCTION": "&EB3"
+      },
+      {
+        "STATUS": "ZSTDPOPUP2",
+        "FUNCTION": "&ONT"
+      },
+      {
+        "STATUS": "ZSTDPOPUP2",
+        "FUNCTION": "BAC1"
+      },
+      {
+        "STATUS": "ZSTDPOPUP2",
+        "FUNCTION": "BACK"
+      },
+      {
+        "STATUS": "ZSTDPOPUP2",
+        "FUNCTION": "BEB1"
+      },
+      {
+        "STATUS": "ZSTDPOPUP2",
+        "FUNCTION": "BEB2"
+      },
+      {
+        "STATUS": "ZSTDPOPUP2",
+        "FUNCTION": "BEB9"
+      },
+      {
+        "STATUS": "ZSTDPOPUP2",
+        "FUNCTION": "BEBA"
+      },
+      {
+        "STATUS": "ZSTDPOPUP2",
+        "FUNCTION": "BEBB"
+      },
+      {
+        "STATUS": "ZSTDPOPUP2",
+        "FUNCTION": "BEBC"
+      },
+      {
+        "STATUS": "ZSTDPOPUP2",
+        "FUNCTION": "BEBD"
+      },
+      {
+        "STATUS": "ZSTDPOPUP2",
+        "FUNCTION": "BEBN"
+      },
+      {
+        "STATUS": "ZSTDPOPUP2",
+        "FUNCTION": "CANC"
+      },
+      {
+        "STATUS": "ZSTDPOPUP2",
+        "FUNCTION": "DRUK"
+      },
+      {
+        "STATUS": "ZSTDPOPUP2",
+        "FUNCTION": "DSAL"
+      },
+      {
+        "STATUS": "ZSTDPOPUP2",
+        "FUNCTION": "EXIT"
+      },
+      {
+        "STATUS": "ZSTDPOPUP2",
+        "FUNCTION": "EXPA"
+      },
+      {
+        "STATUS": "ZSTDPOPUP2",
+        "FUNCTION": "GLIS"
+      },
+      {
+        "STATUS": "ZSTDPOPUP2",
+        "FUNCTION": "KOMP"
+      },
+      {
+        "STATUS": "ZSTDPOPUP2",
+        "FUNCTION": "PF09"
+      },
+      {
+        "STATUS": "ZSTDPOPUP2",
+        "FUNCTION": "PF13"
+      },
+      {
+        "STATUS": "ZSTDPOPUP2",
+        "FUNCTION": "PIC1"
+      },
+      {
+        "STATUS": "ZSTDPOPUP2",
+        "FUNCTION": "PICK"
+      },
+      {
+        "STATUS": "ZSTDPOPUP2",
+        "FUNCTION": "PRI"
+      },
+      {
+        "STATUS": "ZSTDPOPUP2",
+        "FUNCTION": "PRIN"
+      },
+      {
+        "STATUS": "ZSTDPOPUP2",
+        "FUNCTION": "PRNT"
+      },
+      {
+        "STATUS": "ZSTDPOPUP2",
+        "FUNCTION": "RW"
+      },
+      {
+        "STATUS": "ZSTDPOPUP2",
+        "FUNCTION": "SALL"
+      },
+      {
+        "STATUS": "ZSTDPOPUP2",
+        "FUNCTION": "SCRB"
+      },
+      {
+        "STATUS": "ZSTDPOPUP2",
+        "FUNCTION": "SCRE"
+      },
+      {
+        "STATUS": "ZSTDPOPUP2",
+        "FUNCTION": "SCRL"
+      },
+      {
+        "STATUS": "ZSTDPOPUP2",
+        "FUNCTION": "SCRR"
+      },
+      {
+        "STATUS": "ZSTDPOPUP2",
+        "FUNCTION": "SODN"
+      },
+      {
+        "STATUS": "ZSTDPOPUP2",
+        "FUNCTION": "SOUP"
+      },
+      {
+        "STATUS": "ZSTDPOPUP2",
+        "FUNCTION": "SUMC"
+      },
+      {
+        "STATUS": "ZSTDPOPUP2",
+        "FUNCTION": "ZSUM"
+      }
+    ],
+    "STA": [
+      {
+        "CODE": "PFST_01",
+        "MODAL": "D",
+        "ACTCODE": "000001",
+        "PFKCODE": "000001",
+        "BUTCODE": "0001",
+        "INT_NOTE": "First Screen Display",
+        "CTXCODE": ""
+      },
+      {
+        "CODE": "PFST_LOG",
+        "MODAL": "P",
+        "ACTCODE": "",
+        "PFKCODE": "000007",
+        "BUTCODE": "0001",
+        "INT_NOTE": "First Screen Display",
+        "CTXCODE": ""
+      },
+      {
+        "CODE": "SIGN",
+        "MODAL": "D",
+        "ACTCODE": "000002",
+        "PFKCODE": "000002",
+        "BUTCODE": "0001",
+        "INT_NOTE": "Screen display boxer",
+        "CTXCODE": ""
+      },
+      {
+        "CODE": "STCONF",
+        "MODAL": "P",
+        "ACTCODE": "",
+        "PFKCODE": "000004",
+        "BUTCODE": "0001",
+        "INT_NOTE": "Standard Dialog Box",
+        "CTXCODE": ""
+      },
+      {
+        "CODE": "STCONFCORE",
+        "MODAL": "D",
+        "ACTCODE": "000004",
+        "PFKCODE": "000009",
+        "BUTCODE": "0001",
+        "INT_NOTE": "Standard Dialog Box",
+        "CTXCODE": ""
+      },
+      {
+        "CODE": "STDPOPUP_FULLSCREEN",
+        "MODAL": "P",
+        "ACTCODE": "",
+        "PFKCODE": "000008",
+        "BUTCODE": "0001",
+        "INT_NOTE": "Standard Fullscreen Grid for Gen. List Output in Dialog Box",
+        "CTXCODE": ""
+      },
+      {
+        "CODE": "ZSTDPOPUP",
+        "MODAL": "P",
+        "ACTCODE": "",
+        "PFKCODE": "000003",
+        "BUTCODE": "0001",
+        "INT_NOTE": "Standard for General List Output in Dialog Box",
+        "CTXCODE": ""
+      },
+      {
+        "CODE": "ZSTDPOPUP2",
+        "MODAL": "P",
+        "ACTCODE": "",
+        "PFKCODE": "000003",
+        "BUTCODE": "0001",
+        "INT_NOTE": "Standard for General List Output in Dialog Box",
+        "CTXCODE": ""
+      }
+    ],
+    "TIT": [
+      {
+        "CODE": "TADDCORE",
+        "TEXT": "Masukkan Core Type"
+      },
+      {
+        "CODE": "TCONF",
+        "TEXT": "Anda Akan Melakukan Eksekusi :"
+      },
+      {
+        "CODE": "TLOG",
+        "TEXT": "Log Message Sliting Process"
+      },
+      {
+        "CODE": "TLOGC",
+        "TEXT": "Log Message Batal Start-Stop Process"
+      }
+    ]
+  }
+}

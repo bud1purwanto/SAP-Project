@@ -1,0 +1,65 @@
+{
+  "source": "ECC DEV TRD 130",
+  "method": "MCP SAP read-only; text source and dynpro inventory",
+  "reports": [
+    {
+      "tcode": "ZPP003P",
+      "program": "ZPPC_UPLOAD_SLITROLL",
+      "lines": 1491,
+      "sha256": "784b6119b9c60ea475a8bc040392c819e42b4fd65ea569b17be4b8b50b20a59b",
+      "matchesAlfaIgnoringTrailingWhitespace": false
+    },
+    {
+      "tcode": "ZPP003P",
+      "program": "ZBDCREX3",
+      "lines": 291,
+      "sha256": "6f72d261a317d4fb3030f13d975be3d60965c4fb5eb842e3101b0e4ff2d3117a",
+      "matchesAlfaIgnoringTrailingWhitespace": false
+    },
+    {
+      "tcode": "ZPP003P",
+      "program": "ZTPPI_PLANNINGDATA_AGS",
+      "lines": 991,
+      "sha256": "1cba0fe68fe7062b373663e06d6140614ff10798162f9e83d501db226cf33ebf",
+      "matchesAlfaIgnoringTrailingWhitespace": false
+    },
+    {
+      "tcode": "ZPP003P",
+      "program": "ZINCL_AGS_SQL",
+      "lines": 399,
+      "sha256": "4f7e38ebcbbca6d0d998bc2ed906e10b500a55ac9a2583671ac16b31ad3e1d2f",
+      "matchesAlfaIgnoringTrailingWhitespace": false
+    },
+    {
+      "tcode": "ZPP001",
+      "program": "ZPPI_SR_PROCESS",
+      "lines": 34,
+      "sha256": "fe0a2027eb2af3d4deb13fb1e67d2f908cce350cb67f91c0b79c3146d2a06cf5",
+      "matchesAlfaIgnoringTrailingWhitespace": false
+    },
+    {
+      "tcode": "ZPP001",
+      "program": "ZPPI_SR_PROCESS_TOP",
+      "lines": 1585,
+      "sha256": "1755efe1b140abeb3b1707be88cb75d909c0864d15a978a1af49c34a080eef68",
+      "matchesAlfaIgnoringTrailingWhitespace": true
+    },
+    {
+      "tcode": "ZPP001",
+      "program": "ZPPI_SR_PROCESS_F01",
+      "lines": 16605,
+      "sha256": "2fcf52e58faf0d64f1260c0af76bc5857303c4e5565ef3da6371d1460b27f142",
+      "matchesAlfaIgnoringTrailingWhitespace": false
+    }
+  ],
+  "dynpro": {
+    "ZPP003P": [
+      "1000"
+    ],
+    "ZPP001": [
+      "1000",
+      "2000",
+      "3000"
+    ]
+  }
+}

@@ -2467,21 +2467,53 @@ FORM NV_GET_SEL USING PO_GRID TYPE REF TO CL_GUI_ALV_GRID
 ENDFORM.                    "NV_GET_SEL
 
 *&---------------------------------------------------------------------*
-*&      Form  NV_MAT_ADD : material baru / copy MIC dari material terpilih
+*&      Form  NV_MAT_ADD : popup rekomendasi material SR / copy MIC
 *&---------------------------------------------------------------------*
 FORM NV_MAT_ADD USING PV_COPY TYPE C.
-  DATA: LT_FLD  TYPE STANDARD TABLE OF SVAL,
-        LS_FLD  TYPE SVAL,
-        LV_RC   TYPE C LENGTH 1,
-        LV_MAT  TYPE ZMAP_COA-MATNR,
-        LV_CHK  TYPE MARA-MATNR,
-        LV_TTL  TYPE C LENGTH 60,
-        LV_OUT  TYPE C LENGTH 40,
-        LS_M    TYPE TY_NV_MAT,
-        LS_A    TYPE TY_NV_ALL,
-        LT_NEW  TYPE STANDARD TABLE OF TY_NV_ALL,
-        LT_DB   TYPE STANDARD TABLE OF ZMAP_COA,
-        LS_DB   TYPE ZMAP_COA.
+  TYPES: BEGIN OF LTY_PICK_MAT,
+           SEL      TYPE C LENGTH 1,
+           PRIO     TYPE N LENGTH 1,
+           SUMBER   TYPE C LENGTH 16,
+           MATNR    TYPE MARA-MATNR,
+           MAKTX    TYPE MAKT-MAKTX,
+           MATKL    TYPE MARA-MATKL,
+           WGBEZ    TYPE T023T-WGBEZ,
+           ROWCOLOR TYPE C LENGTH 4,
+         END OF LTY_PICK_MAT,
+         BEGIN OF LTY_MAKT,
+           MATNR TYPE MAKT-MATNR,
+           MAKTX TYPE MAKT-MAKTX,
+         END OF LTY_MAKT,
+         BEGIN OF LTY_MATKEY,
+           MATNR TYPE MARA-MATNR,
+         END OF LTY_MATKEY.
+  DATA: LT_PICK  TYPE STANDARD TABLE OF LTY_PICK_MAT,
+        LS_PICK  TYPE LTY_PICK_MAT,
+        LT_SEL   TYPE STANDARD TABLE OF LTY_PICK_MAT,
+        LT_MAKT  TYPE STANDARD TABLE OF LTY_MAKT,
+        LS_MAKT  TYPE LTY_MAKT,
+        LT_MAPL  TYPE STANDARD TABLE OF LTY_MATKEY,
+        LT_EXIST TYPE STANDARD TABLE OF LTY_MATKEY,
+        LT_FC    TYPE LVC_T_FCAT,
+        LS_FC    TYPE LVC_S_FCAT,
+        LV_OK    TYPE C LENGTH 1,
+        LV_TITLE TYPE LVC_TITLE,
+        LV_OUT   TYPE C LENGTH 40,
+        LV_MAT   TYPE ZMAP_COA-MATNR,
+        LV_SRC   TYPE ZMAP_COA-MATNR,
+        LV_FIRST TYPE ZMAP_COA-MATNR,
+        LS_M     TYPE TY_NV_MAT,
+        LS_A     TYPE TY_NV_ALL,
+        LT_NEW   TYPE STANDARD TABLE OF TY_NV_ALL,
+        LT_DB    TYPE STANDARD TABLE OF ZMAP_COA,
+        LS_DB    TYPE ZMAP_COA,
+        LV_DBEX  TYPE C LENGTH 1,
+        LV_CNT   TYPE I,
+        LV_SKIP  TYPE I,
+        LV_N1    TYPE C LENGTH 10,
+        LV_N2    TYPE C LENGTH 10,
+        LV_MSG   TYPE C LENGTH 140.
+  FIELD-SYMBOLS <P> TYPE LTY_PICK_MAT.
 
   IF PV_COPY = 'X'.
     IF GV_NV_MAT IS INITIAL.
@@ -2489,98 +2521,246 @@ FORM NV_MAT_ADD USING PV_COPY TYPE C.
       RETURN.
     ENDIF.
     PERFORM NV_MAT_OUT USING GV_NV_MAT CHANGING LV_OUT.
-    CONCATENATE 'Copy MIC dari' LV_OUT 'ke material'
-      INTO LV_TTL SEPARATED BY SPACE.
+    CONDENSE LV_OUT.
+    CONCATENATE 'Copy MIC' LV_OUT 'ke Material SR (Hijau=Insp.Plan)'
+      INTO LV_TITLE SEPARATED BY SPACE.
   ELSE.
-    LV_TTL = 'Material baru'.
+    LV_TITLE = 'Pilih Material SR (Hijau = Inspection Plan)'.
   ENDIF.
 
-  LS_FLD-TABNAME   = 'MARA'.
-  LS_FLD-FIELDNAME = 'MATNR'.
-  LS_FLD-FIELD_OBL = 'X'.
-  APPEND LS_FLD TO LT_FLD.
-  CALL FUNCTION 'POPUP_GET_VALUES'
-    EXPORTING
-      POPUP_TITLE     = LV_TTL
-    IMPORTING
-      RETURNCODE      = LV_RC
-    TABLES
-      FIELDS          = LT_FLD
-    EXCEPTIONS
-      ERROR_IN_FIELDS = 1
-      OTHERS          = 2.
-  IF SY-SUBRC <> 0 OR LV_RC = 'A'.
+* Ambil material Slitt Roll (SR*) aktif sesuai grup SR-* (T023T)
+  SELECT M~MATNR M~MATKL T~WGBEZ
+    FROM MARA AS M
+    INNER JOIN T023T AS T
+      ON T~MATKL = M~MATKL
+     AND T~SPRAS = 'E'
+    INTO CORRESPONDING FIELDS OF TABLE LT_PICK
+    WHERE M~MATNR LIKE 'SR%'
+      AND M~LVORM = SPACE
+      AND T~WGBEZ LIKE 'SR-%'.
+  IF LT_PICK IS INITIAL.
+    MESSAGE 'Tidak ada material Slitt Roll (SR*) aktif di MARA'
+      TYPE 'S' DISPLAY LIKE 'W'.
     RETURN.
   ENDIF.
-  READ TABLE LT_FLD INTO LS_FLD INDEX 1.
-  CALL FUNCTION 'CONVERSION_EXIT_MATN1_INPUT'
-    EXPORTING
-      INPUT        = LS_FLD-VALUE
-    IMPORTING
-      OUTPUT       = LV_MAT
-    EXCEPTIONS
-      LENGTH_ERROR = 1
-      OTHERS       = 2.
-  SELECT SINGLE MATNR INTO LV_CHK FROM MARA WHERE MATNR = LV_MAT.
-  IF SY-SUBRC <> 0.
-    MESSAGE 'Material tidak ditemukan di MARA' TYPE 'S' DISPLAY LIKE 'E'.
-    RETURN.
+  SORT LT_PICK BY MATNR.
+  DELETE ADJACENT DUPLICATES FROM LT_PICK COMPARING MATNR.
+
+* Deskripsi material (MAKT) dan Inspection Plan aktif (MAPL PLNTY=Q)
+  IF LT_PICK IS NOT INITIAL.
+    SELECT MATNR MAKTX
+      FROM MAKT
+      INTO TABLE LT_MAKT
+      FOR ALL ENTRIES IN LT_PICK
+      WHERE MATNR = LT_PICK-MATNR
+        AND SPRAS = 'E'.
+    SORT LT_MAKT BY MATNR.
+
+    SELECT MATNR
+      FROM MAPL
+      INTO TABLE LT_MAPL
+      FOR ALL ENTRIES IN LT_PICK
+      WHERE MATNR = LT_PICK-MATNR
+        AND PLNTY = 'Q'
+        AND LOEKZ = SPACE.
+    SORT LT_MAPL BY MATNR.
+    DELETE ADJACENT DUPLICATES FROM LT_MAPL COMPARING MATNR.
   ENDIF.
 
-* Material sudah ada (di layar atau di DB tapi tersaring filter)
-  READ TABLE GT_NV_MAT TRANSPORTING NO FIELDS WITH KEY MATNR = LV_MAT.
-  IF SY-SUBRC <> 0.
-    SELECT * FROM ZMAP_COA INTO TABLE LT_DB WHERE MATNR = LV_MAT.
-    LOOP AT LT_DB INTO LS_DB.
-      CLEAR LS_A.
-      MOVE-CORRESPONDING LS_DB TO LS_A.
-      ADD 1 TO GV_NV_ROWID.
-      LS_A-ROWID = GV_NV_ROWID.
-      IF LS_A-KUNNR IS INITIAL.
-        LS_A-PANEL = 'I'.
-      ELSE.
-        LS_A-PANEL = 'K'.
-      ENDIF.
-      APPEND LS_A TO GT_NV_ALL.
-    ENDLOOP.
-    IF LT_DB IS NOT INITIAL.
-      PERFORM NV_FILL_NAME1.
-    ENDIF.
-    CLEAR LS_M.
-    LS_M-MATNR = LV_MAT.
-    APPEND LS_M TO GT_NV_MAT.
-    PERFORM NV_FILL_MAKTX.
-    SORT GT_NV_MAT BY MATNR.
-  ENDIF.
+* Material yang sudah punya mapping di ZMAP_COA
+  SELECT MATNR
+    FROM ZMAP_COA
+    INTO TABLE LT_EXIST.
+  SORT LT_EXIST BY MATNR.
+  DELETE ADJACENT DUPLICATES FROM LT_EXIST COMPARING MATNR.
 
-  IF PV_COPY = 'X'.
-    READ TABLE GT_NV_ALL TRANSPORTING NO FIELDS
-      WITH KEY MATNR = LV_MAT.
+* Beri rekomendasi & saring material yang tidak relevan
+  LOOP AT LT_PICK ASSIGNING <P>.
+    CLEAR LS_MAKT.
+    READ TABLE LT_MAKT INTO LS_MAKT
+      WITH KEY MATNR = <P>-MATNR BINARY SEARCH.
     IF SY-SUBRC = 0.
-      GV_NV_MAT = LV_MAT.
-      CLEAR GV_NV_CTX.
-      MESSAGE 'Material tujuan sudah punya mapping, copy dibatalkan'
-        TYPE 'S' DISPLAY LIKE 'E'.
-      RETURN.
+      <P>-MAKTX = LS_MAKT-MAKTX.
     ENDIF.
-    LOOP AT GT_NV_ALL INTO LS_A
-      WHERE MATNR = GV_NV_MAT AND DELETION <> 'X'.
-      LS_A-MATNR = LV_MAT.
-      ADD 1 TO GV_NV_ROWID.
-      LS_A-ROWID = GV_NV_ROWID.
-      LS_A-STAT  = 'N'.
-      CLEAR: LS_A-CPUDT, LS_A-CPUTM, LS_A-USNAM, LS_A-TERM1,
-             LS_A-AEDAT, LS_A-PSOTM, LS_A-AENAM, LS_A-TERM2,
-             LS_A-ERR, LS_A-REMARK.
-      APPEND LS_A TO LT_NEW.
-    ENDLOOP.
-    APPEND LINES OF LT_NEW TO GT_NV_ALL.
-    IF LT_NEW IS NOT INITIAL.
-      GV_NV_DIRTY = 'X'.
+
+    CLEAR LV_DBEX.
+    READ TABLE LT_EXIST TRANSPORTING NO FIELDS
+      WITH KEY MATNR = <P>-MATNR BINARY SEARCH.
+    IF SY-SUBRC = 0.
+      LV_DBEX = 'X'.
     ENDIF.
+
+    IF PV_COPY = 'X'.
+      IF <P>-MATNR = GV_NV_MAT OR LV_DBEX = 'X'.
+        <P>-PRIO = '9'.
+        CONTINUE.
+      ENDIF.
+      READ TABLE GT_NV_ALL TRANSPORTING NO FIELDS
+        WITH KEY MATNR = <P>-MATNR.
+      IF SY-SUBRC = 0.
+        <P>-PRIO = '9'.
+        CONTINUE.
+      ENDIF.
+    ELSE.
+      READ TABLE GT_NV_MAT TRANSPORTING NO FIELDS
+        WITH KEY MATNR = <P>-MATNR.
+      IF SY-SUBRC = 0.
+        <P>-PRIO = '9'.
+        CONTINUE.
+      ENDIF.
+    ENDIF.
+
+    IF LV_DBEX = 'X'.
+      <P>-PRIO     = '3'.
+      <P>-SUMBER   = 'Ada di ZMAP_COA'.
+      <P>-ROWCOLOR = 'C300'.
+    ELSE.
+      READ TABLE LT_MAPL TRANSPORTING NO FIELDS
+        WITH KEY MATNR = <P>-MATNR BINARY SEARCH.
+      IF SY-SUBRC = 0.
+        <P>-PRIO     = '1'.
+        <P>-SUMBER   = 'Inspection Plan'.
+        <P>-ROWCOLOR = 'C500'.
+      ELSE.
+        <P>-PRIO     = '2'.
+        <P>-SUMBER   = 'Master MARA'.
+        <P>-ROWCOLOR = SPACE.
+      ENDIF.
+    ENDIF.
+  ENDLOOP.
+  DELETE LT_PICK WHERE PRIO = '9'.
+  SORT LT_PICK BY PRIO MATNR.
+
+  IF LT_PICK IS INITIAL.
+    IF PV_COPY = 'X'.
+      MESSAGE 'Semua material Slitt Roll (SR*) sudah punya mapping'
+        TYPE 'S' DISPLAY LIKE 'W'.
+    ELSE.
+      MESSAGE 'Semua material Slitt Roll (SR*) sudah ada di daftar'
+        TYPE 'S' DISPLAY LIKE 'W'.
+    ENDIF.
+    RETURN.
   ENDIF.
-  GV_NV_MAT = LV_MAT.
-  CLEAR GV_NV_CTX.
+
+  DEFINE _NV_PFM.
+    CLEAR LS_FC.
+    LS_FC-FIELDNAME = &1.
+    LS_FC-COLTEXT   = &2.
+    LS_FC-OUTPUTLEN = &3.
+    APPEND LS_FC TO LT_FC.
+  END-OF-DEFINITION.
+
+  REFRESH LT_FC.
+  _NV_PFM 'SEL'    'Pilih'              5.
+  _NV_PFM 'SUMBER' 'Rekomendasi'       16.
+  _NV_PFM 'MATNR'  'Material'          14.
+  _NV_PFM 'MAKTX'  'Deskripsi Material' 38.
+  _NV_PFM 'MATKL'  'Mat. Group'        10.
+  _NV_PFM 'WGBEZ'  'Nama Group'        22.
+
+  PERFORM NV_POPUP_GRID_PICK USING LV_TITLE LT_FC
+                             CHANGING LT_PICK LV_OK.
+  IF LV_OK IS INITIAL.
+    RETURN.
+  ENDIF.
+
+  LOOP AT LT_PICK INTO LS_PICK WHERE SEL = 'X'.
+    APPEND LS_PICK TO LT_SEL.
+  ENDLOOP.
+  IF LT_SEL IS INITIAL.
+    MESSAGE 'Tidak ada material yang dicentang'
+      TYPE 'S' DISPLAY LIKE 'W'.
+    RETURN.
+  ENDIF.
+
+  LV_SRC = GV_NV_MAT.
+  LOOP AT LT_SEL INTO LS_PICK.
+    LV_MAT = LS_PICK-MATNR.
+    IF LV_FIRST IS INITIAL.
+      LV_FIRST = LV_MAT.
+    ENDIF.
+
+*   Material sudah ada (di layar atau di DB tapi tersaring filter)
+    READ TABLE GT_NV_MAT TRANSPORTING NO FIELDS
+      WITH KEY MATNR = LV_MAT.
+    IF SY-SUBRC <> 0.
+      REFRESH LT_DB.
+      SELECT * FROM ZMAP_COA INTO TABLE LT_DB
+        WHERE MATNR = LV_MAT.
+      LOOP AT LT_DB INTO LS_DB.
+        CLEAR LS_A.
+        MOVE-CORRESPONDING LS_DB TO LS_A.
+        ADD 1 TO GV_NV_ROWID.
+        LS_A-ROWID = GV_NV_ROWID.
+        IF LS_A-KUNNR IS INITIAL.
+          LS_A-PANEL = 'I'.
+        ELSE.
+          LS_A-PANEL = 'K'.
+        ENDIF.
+        APPEND LS_A TO GT_NV_ALL.
+      ENDLOOP.
+      IF LT_DB IS NOT INITIAL.
+        PERFORM NV_FILL_NAME1.
+      ENDIF.
+      CLEAR LS_M.
+      LS_M-MATNR = LV_MAT.
+      LS_M-MAKTX = LS_PICK-MAKTX.
+      APPEND LS_M TO GT_NV_MAT.
+    ENDIF.
+
+    IF PV_COPY = 'X'.
+      READ TABLE GT_NV_ALL TRANSPORTING NO FIELDS
+        WITH KEY MATNR = LV_MAT.
+      IF SY-SUBRC = 0.
+        ADD 1 TO LV_SKIP.
+        CONTINUE.
+      ENDIF.
+      LOOP AT GT_NV_ALL INTO LS_A
+        WHERE MATNR = LV_SRC AND DELETION <> 'X'.
+        LS_A-MATNR = LV_MAT.
+        ADD 1 TO GV_NV_ROWID.
+        LS_A-ROWID = GV_NV_ROWID.
+        LS_A-STAT  = 'N'.
+        CLEAR: LS_A-CPUDT, LS_A-CPUTM, LS_A-USNAM, LS_A-TERM1,
+               LS_A-AEDAT, LS_A-PSOTM, LS_A-AENAM, LS_A-TERM2,
+               LS_A-ERR, LS_A-REMARK.
+        APPEND LS_A TO LT_NEW.
+      ENDLOOP.
+      ADD 1 TO LV_CNT.
+    ELSE.
+      ADD 1 TO LV_CNT.
+    ENDIF.
+  ENDLOOP.
+
+  PERFORM NV_FILL_MAKTX.
+  SORT GT_NV_MAT BY MATNR.
+  IF LT_NEW IS NOT INITIAL.
+    APPEND LINES OF LT_NEW TO GT_NV_ALL.
+    GV_NV_DIRTY = 'X'.
+  ENDIF.
+  IF LV_FIRST IS NOT INITIAL.
+    GV_NV_MAT = LV_FIRST.
+    CLEAR GV_NV_CTX.
+  ENDIF.
+
+  WRITE LV_CNT TO LV_N1 LEFT-JUSTIFIED.
+  IF PV_COPY = 'X'.
+    IF LV_SKIP > 0.
+      WRITE LV_SKIP TO LV_N2 LEFT-JUSTIFIED.
+      CONCATENATE LV_N1 'material di-copy,' LV_N2
+                  'dilewati (sudah punya mapping).'
+        INTO LV_MSG SEPARATED BY SPACE.
+    ELSE.
+      CONCATENATE LV_N1
+                  'material tujuan diisi salinan MIC. Cek lalu Simpan.'
+        INTO LV_MSG SEPARATED BY SPACE.
+    ENDIF.
+    MESSAGE LV_MSG TYPE 'S'.
+  ELSEIF LV_CNT > 1.
+    CONCATENATE LV_N1 'material SR ditambahkan ke daftar.'
+      INTO LV_MSG SEPARATED BY SPACE.
+    MESSAGE LV_MSG TYPE 'S'.
+  ENDIF.
 ENDFORM.                    "NV_MAT_ADD
 
 *&---------------------------------------------------------------------*

@@ -1,0 +1,67 @@
+{
+  "mode": "LIVE",
+  "active_server": "Development AIX",
+  "sid": "TRD",
+  "tool": "call_function",
+  "function_name": "Z_RFC_DYNPRO_READ",
+  "result": {
+    "EV_MESSAGE": "Dynpro Screen read successfully.",
+    "EV_SUCCESS": "X",
+    "HEADER_TITLE": "Confirmation Screen",
+    "HEADER_TYPE": "M",
+    "NEXT_SCREEN": "2000",
+    "DYNNR": "2000",
+    "PROGNAME": "ZPPI_SR_PROCESS",
+    "CONTAINERS_JSON": [
+      {
+        "LINE": "﻿<?xml version=\"1.0\" encoding=\"utf-16\"?><asx:abap xmlns:asx=\"http://www.sap.com/abapxml\" version=\"1.0\"><asx:values><DATA><RPY_DYCATT><TYPE>SCREEN</TYPE><NAME>SCREEN</NAME><ELEMENT_OF/><LINE>000</LINE><COLUMN>000</COLUMN><LENGTH>000</LENGTH><HEIGHT>000</HE"
+      },
+      {
+        "LINE": "IGHT><LOOP_TYPE/><LOOP_BLOCK>000</LOOP_BLOCK><LOOP_DISP>000</LOOP_DISP><C_RESIZE_V/><C_RESIZE_H/><C_LINE_MIN>000</C_LINE_MIN><C_COLN_MIN>000</C_COLN_MIN><C_SCROLL_V/><C_SCROLL_H/><TC_TABTYPE/><TC_SEPAR_V/><TC_SEPAR_H/><TC_TITLE/><TC_HEADER/><TC_CONFIG/><T"
+      },
+      {
+        "LINE": "C_SEL_LNS/><TC_SEL_CLS/><TC_LSEL_CL/><TC_FIXCOL>000</TC_FIXCOL><CU_CC_NAME/><SFW_SWITCHID/><SFW_SHOWHIDE/><PROPERTIES/></RPY_DYCATT></DATA></asx:values></asx:abap>"
+      }
+    ],
+    "FIELDS_JSON": [
+      {
+        "LINE": "﻿<?xml version=\"1.0\" encoding=\"utf-16\"?><asx:abap xmlns:asx=\"http://www.sap.com/abapxml\" version=\"1.0\"><asx:values><DATA><RPY_DYFATC><CONT_TYPE>SCREEN</CONT_TYPE><CONT_NAME>SCREEN</CONT_NAME><TYPE>OKCODE</TYPE><NAME>OK_CODE</NAME><TEXT>___________________"
+      },
+      {
+        "LINE": "_</TEXT><DROPDOWN/><ICON_NAME/><ICON_QINFO/><ICON_QSPEC/><WITH_ICON/><ROLLING/><LINE>000</LINE><COLUMN>000</COLUMN><LENGTH>020</LENGTH><VISLENGTH>020</VISLENGTH><HEIGHT>001</HEIGHT><GROUP1/><GROUP2/><GROUP3/><GROUP4/><PUSH_FCODE/><PUSH_FTYPE/><CXT_MENON/>"
+      },
+      {
+        "LINE": "<FORMAT>CHAR</FORMAT><FROM_DICT/><MODIFIC/><CONV_EXIT/><PARAM_ID/><SET_PARAM/><GET_PARAM/><UP_LOWER/><NO_TEMPL/><FOREIGNKEY/><INPUT_FLD>X</INPUT_FLD><OUTPUT_FLD/><OUTPUTONLY/><REQU_ENTRY/><POSS_ENTRY/><DROPFROM/><RIGHT_JUST/><LEAD_ZEROS/><_--2A_ENTRY/><NO"
+      },
+      {
+        "LINE": "_RESET/><FIXED_FONT/><BRIGHT/><INVISIBLE/><_--32_DIMENS/><LABELLEFT/><LABELRIGHT/><LTR/><BIDICTRL/><DBLCLICK/><MATCHCODE/><REF_FIELD/><TC_TITLE/><TC_HEADING/><TC_SELCOL/><BUTT_RIGHT/><DICT_I_FKY/><DICT_I_FKD/><DICT_I_SGN/><DICT_I_VAL/><SFW_SWITCHID/><SFW_"
+      },
+      {
+        "LINE": "SHOWHIDE/><PROPERTIES/></RPY_DYFATC></DATA></asx:values></asx:abap>"
+      }
+    ],
+    "FLOW_LOGIC": [
+      {
+        "LINE": "PROCESS BEFORE OUTPUT."
+      },
+      {
+        "LINE": "  MODULE call_list_2000."
+      },
+      {
+        "LINE": "* MODULE STATUS_2000."
+      },
+      {
+        "LINE": "*"
+      },
+      {
+        "LINE": "PROCESS AFTER INPUT."
+      },
+      {
+        "LINE": "  MODULE USER_COMMAND_2000."
+      },
+      {
+        "LINE": "  MODULE EXCOM AT EXIT-COMMAND."
+      }
+    ]
+  }
+}
