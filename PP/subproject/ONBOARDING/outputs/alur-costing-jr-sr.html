@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Costing Jumbo Roll dan Slit Roll</title>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--foreground, CanvasText); font-family: var(--font-sans, system-ui, sans-serif); }
+  main { display: grid; gap: 20px; font-size: 14px; line-height: 1.45; }
+  section { display: grid; gap: 10px; }
+  h2, h3, p { margin: 0; }
+  h2 { font-size: 16px; font-weight: 650; }
+  h3 { font-size: 15px; font-weight: 650; }
+  small { color: var(--muted-foreground, var(--foreground, CanvasText)); font-size: 12px; }
+  .flow { display: grid; grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr) 28px minmax(0, 1fr); align-items: stretch; }
+  .node { display: grid; align-content: start; gap: 5px; padding: 16px; border-radius: var(--radius, 10px); background: var(--secondary, ButtonFace); color: var(--secondary-foreground, var(--foreground, CanvasText)); overflow-wrap: anywhere; }
+  .shared { background: var(--accent-surface, var(--accent, color-mix(in srgb, Highlight 16%, Canvas))); color: var(--accent-foreground, var(--foreground, CanvasText)); }
+  .arrow { display: grid; place-items: center; font-size: 18px; }
+  .amount { font-variant-numeric: tabular-nums; }
+  .split { display: grid; grid-template-columns: 3fr 2fr; gap: 4px; }
+  .split > div { display: grid; gap: 4px; padding: 12px 16px; border-radius: var(--radius, 10px); background: var(--secondary, ButtonFace); color: var(--secondary-foreground, var(--foreground, CanvasText)); min-width: 0; }
+  .split > div:first-child { background: var(--accent-surface, var(--accent, color-mix(in srgb, Highlight 16%, Canvas))); color: var(--accent-foreground, var(--foreground, CanvasText)); }
+  .hint { padding-top: 9px; border-top: 1px solid var(--border, ButtonBorder); }
+  @media (max-width: 545px) {
+    .flow { grid-template-columns: 1fr; }
+    .arrow { height: 25px; transform: rotate(90deg); }
+    .node { padding: 12px; }
+    .split > div { padding: 9px; }
+  }
+</style>
+</head>
+<body>
+<main aria-label="Alur costing dari Jumbo Roll ke Slit Roll">
+  <section aria-labelledby="cost-flow-title">
+    <h2 id="cost-flow-title">Dari Jumbo Roll ke biaya tiap Slit Roll</h2>
+    <small>Simulasi sederhana dalam USD</small>
+    <div class="flow">
+      <div class="node">
+        <h3>Process Order JR</h3>
+        <div>Bahan baku dan aktivitas line dibebankan ke order JR.</div>
+        <div><strong>GR 101</strong> memasukkan Jumbo Roll utuh ke stok.</div>
+      </div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="node shared">
+        <h3>Combine Order SR</h3>
+        <div><strong>GI 261</strong> memindahkan nilai JR yang dipakai ke Combine.</div>
+        <div class="amount">JR <strong>850</strong> + aktivitas slitting <strong>150</strong> = <strong>1.000</strong> biaya bersama</div>
+      </div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="node">
+        <h3>Original Order A dan B</h3>
+        <div><strong>GR 101</strong> memasukkan hasil tiap ORI ke stok.</div>
+        <div><strong>Settlement</strong> mengalokasikan biaya Combine ke A dan B.</div>
+      </div>
+    </div>
+  </section>
+  <section aria-labelledby="example-title">
+    <h2 id="example-title">Simulasi settlement dari Combine ke ORI</h2>
+    <div class="split" role="group" aria-label="Biaya 1.000 dolar dibagi 60 persen ke ORI A dan 40 persen ke ORI B">
+      <div><strong>ORI A · 60%</strong><span class="amount">USD 600</span></div>
+      <div><strong>ORI B · 40%</strong><span class="amount">USD 400</span></div>
+    </div>
+    <small>Persentase ilustrasi. Nilai GR hasil ditentukan oleh valuasi yang berlaku.</small>
+  </section>
+  <section aria-labelledby="trias-title">
+    <h2 id="trias-title">Bukti settlement di Trias DEV</h2>
+    <small>COEP · mata uang controlling area USD</small>
+    <div class="flow">
+      <div class="node">
+        <h3>GI input SR</h3>
+        <div>Batch JR <strong>0000401165</strong></div>
+        <div class="amount">73,530 kg dikonsumsi</div>
+      </div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="node shared">
+        <h3>Combine 100000071077</h3>
+        <div class="amount">GI mendebit <strong>USD 550,74</strong></div>
+        <div class="amount">Settlement mengkredit <strong>USD 550,74</strong></div>
+      </div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="node">
+        <h3>ORI P29000002110</h3>
+        <div class="amount">GR mengkredit <strong>USD 544,54</strong></div>
+        <div class="amount">Settlement mendebit <strong>USD 550,74</strong></div>
+      </div>
+    </div>
+    <small class="hint">Dokumen CO 4000324548 · settlement dari Combine ke ORI</small>
+  </section>
+</main>
+</body>
+</html>
