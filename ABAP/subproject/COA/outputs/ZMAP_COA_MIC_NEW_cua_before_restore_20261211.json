@@ -1,0 +1,2626 @@
+{
+ "ADM": {
+  "ACTCODE": "000006",
+  "MENCODE": "000010",
+  "PFKCODE": "000008",
+  "DEFAULTACT": "",
+  "DEFAULTPFK": "",
+  "MOD_LANGU": ""
+ },
+ "AUTHOR": "TRSTDEV",
+ "CAUTHOR": "",
+ "CDATE": "00000000",
+ "CTIME": "000000",
+ "DATE": "20290714",
+ "GDATE": "20290718",
+ "GTIME": "085932",
+ "LANGU": "D",
+ "TIME": "142630",
+ "LANGUAGE": "E",
+ "PROGRAM": "ZMAP_COA_MIC_NEW",
+ "STATE": "",
+ "WITHOUT_TEXTS": "",
+ "WITH_SECOND_LANGUAGE": "",
+ "ACT": [
+  {
+   "CODE": "000001",
+   "NO": "01",
+   "MENUCODE": "000001"
+  },
+  {
+   "CODE": "000001",
+   "NO": "02",
+   "MENUCODE": "000004"
+  },
+  {
+   "CODE": "000001",
+   "NO": "03",
+   "MENUCODE": "000006"
+  },
+  {
+   "CODE": "000001",
+   "NO": "04",
+   "MENUCODE": "000007"
+  },
+  {
+   "CODE": "000001",
+   "NO": "05",
+   "MENUCODE": "000008"
+  }
+ ],
+ "BIV": [],
+ "BUT": [
+  {
+   "PFK_CODE": "000001",
+   "CODE": "0001",
+   "NO": "01",
+   "PFNO": "39"
+  },
+  {
+   "PFK_CODE": "000001",
+   "CODE": "0001",
+   "NO": "02",
+   "PFNO": "08"
+  },
+  {
+   "PFK_CODE": "000001",
+   "CODE": "0001",
+   "NO": "03",
+   "PFNO": "S"
+  },
+  {
+   "PFK_CODE": "000001",
+   "CODE": "0001",
+   "NO": "04",
+   "PFNO": "05"
+  },
+  {
+   "PFK_CODE": "000001",
+   "CODE": "0001",
+   "NO": "05",
+   "PFNO": "06"
+  },
+  {
+   "PFK_CODE": "000001",
+   "CODE": "0001",
+   "NO": "06",
+   "PFNO": "S"
+  },
+  {
+   "PFK_CODE": "000001",
+   "CODE": "0001",
+   "NO": "07",
+   "PFNO": "28"
+  },
+  {
+   "PFK_CODE": "000001",
+   "CODE": "0001",
+   "NO": "08",
+   "PFNO": "40"
+  },
+  {
+   "PFK_CODE": "000001",
+   "CODE": "0001",
+   "NO": "09",
+   "PFNO": "29"
+  },
+  {
+   "PFK_CODE": "000001",
+   "CODE": "0001",
+   "NO": "10",
+   "PFNO": "S"
+  },
+  {
+   "PFK_CODE": "000001",
+   "CODE": "0001",
+   "NO": "11",
+   "PFNO": "43"
+  },
+  {
+   "PFK_CODE": "000001",
+   "CODE": "0001",
+   "NO": "12",
+   "PFNO": "45"
+  },
+  {
+   "PFK_CODE": "000002",
+   "CODE": "0001",
+   "NO": "01",
+   "PFNO": "22"
+  },
+  {
+   "PFK_CODE": "000002",
+   "CODE": "0002",
+   "NO": "01",
+   "PFNO": "02"
+  },
+  {
+   "PFK_CODE": "000002",
+   "CODE": "0002",
+   "NO": "02",
+   "PFNO": "20"
+  },
+  {
+   "PFK_CODE": "000003",
+   "CODE": "0001",
+   "NO": "01",
+   "PFNO": "02"
+  },
+  {
+   "PFK_CODE": "000003",
+   "CODE": "0001",
+   "NO": "02",
+   "PFNO": "05"
+  },
+  {
+   "PFK_CODE": "000004",
+   "CODE": "0001",
+   "NO": "01",
+   "PFNO": "02"
+  },
+  {
+   "PFK_CODE": "000004",
+   "CODE": "0001",
+   "NO": "02",
+   "PFNO": "05"
+  },
+  {
+   "PFK_CODE": "000004",
+   "CODE": "0001",
+   "NO": "03",
+   "PFNO": "06"
+  },
+  {
+   "PFK_CODE": "000004",
+   "CODE": "0001",
+   "NO": "04",
+   "PFNO": "07"
+  },
+  {
+   "PFK_CODE": "000005",
+   "CODE": "0001",
+   "NO": "01",
+   "PFNO": "02"
+  },
+  {
+   "PFK_CODE": "000005",
+   "CODE": "0001",
+   "NO": "02",
+   "PFNO": "19"
+  },
+  {
+   "PFK_CODE": "000006",
+   "CODE": "0001",
+   "NO": "01",
+   "PFNO": "05"
+  },
+  {
+   "PFK_CODE": "000006",
+   "CODE": "0001",
+   "NO": "02",
+   "PFNO": "06"
+  },
+  {
+   "PFK_CODE": "000006",
+   "CODE": "0001",
+   "NO": "03",
+   "PFNO": "16"
+  },
+  {
+   "PFK_CODE": "000006",
+   "CODE": "0001",
+   "NO": "04",
+   "PFNO": "22"
+  },
+  {
+   "PFK_CODE": "000007",
+   "CODE": "0001",
+   "NO": "01",
+   "PFNO": "05"
+  },
+  {
+   "PFK_CODE": "000007",
+   "CODE": "0001",
+   "NO": "02",
+   "PFNO": "06"
+  },
+  {
+   "PFK_CODE": "000007",
+   "CODE": "0001",
+   "NO": "03",
+   "PFNO": "16"
+  },
+  {
+   "PFK_CODE": "000007",
+   "CODE": "0001",
+   "NO": "04",
+   "PFNO": "22"
+  },
+  {
+   "PFK_CODE": "000008",
+   "CODE": "0001",
+   "NO": "01",
+   "PFNO": "22"
+  }
+ ],
+ "DOC": [
+  {
+   "OBJ_TYPE": "A",
+   "OBJ_CODE": "000001",
+   "SUB_CODE": "",
+   "MODAL": "D",
+   "NORM": "",
+   "INT_NOTE": ""
+  },
+  {
+   "OBJ_TYPE": "P",
+   "OBJ_CODE": "000001",
+   "SUB_CODE": "",
+   "MODAL": "D",
+   "NORM": "X",
+   "INT_NOTE": ""
+  },
+  {
+   "OBJ_TYPE": "B",
+   "OBJ_CODE": "000001",
+   "SUB_CODE": "0001",
+   "MODAL": "",
+   "NORM": "",
+   "INT_NOTE": ""
+  },
+  {
+   "OBJ_TYPE": "A",
+   "OBJ_CODE": "000002",
+   "SUB_CODE": "",
+   "MODAL": "D",
+   "NORM": "",
+   "INT_NOTE": ""
+  },
+  {
+   "OBJ_TYPE": "P",
+   "OBJ_CODE": "000002",
+   "SUB_CODE": "",
+   "MODAL": "D",
+   "NORM": "",
+   "INT_NOTE": ""
+  },
+  {
+   "OBJ_TYPE": "B",
+   "OBJ_CODE": "000002",
+   "SUB_CODE": "0001",
+   "MODAL": "D",
+   "NORM": "",
+   "INT_NOTE": ""
+  },
+  {
+   "OBJ_TYPE": "B",
+   "OBJ_CODE": "000002",
+   "SUB_CODE": "0002",
+   "MODAL": "D",
+   "NORM": "",
+   "INT_NOTE": ""
+  },
+  {
+   "OBJ_TYPE": "P",
+   "OBJ_CODE": "000003",
+   "SUB_CODE": "",
+   "MODAL": "D",
+   "NORM": "",
+   "INT_NOTE": ""
+  },
+  {
+   "OBJ_TYPE": "B",
+   "OBJ_CODE": "000003",
+   "SUB_CODE": "0001",
+   "MODAL": "D",
+   "NORM": "",
+   "INT_NOTE": ""
+  },
+  {
+   "OBJ_TYPE": "P",
+   "OBJ_CODE": "000004",
+   "SUB_CODE": "",
+   "MODAL": "D",
+   "NORM": "",
+   "INT_NOTE": ""
+  },
+  {
+   "OBJ_TYPE": "B",
+   "OBJ_CODE": "000004",
+   "SUB_CODE": "0001",
+   "MODAL": "D",
+   "NORM": "",
+   "INT_NOTE": ""
+  },
+  {
+   "OBJ_TYPE": "A",
+   "OBJ_CODE": "000003",
+   "SUB_CODE": "",
+   "MODAL": "D",
+   "NORM": "",
+   "INT_NOTE": ""
+  },
+  {
+   "OBJ_TYPE": "P",
+   "OBJ_CODE": "000005",
+   "SUB_CODE": "",
+   "MODAL": "D",
+   "NORM": "",
+   "INT_NOTE": ""
+  },
+  {
+   "OBJ_TYPE": "B",
+   "OBJ_CODE": "000005",
+   "SUB_CODE": "0001",
+   "MODAL": "D",
+   "NORM": "",
+   "INT_NOTE": ""
+  },
+  {
+   "OBJ_TYPE": "A",
+   "OBJ_CODE": "000004",
+   "SUB_CODE": "",
+   "MODAL": "D",
+   "NORM": "",
+   "INT_NOTE": ""
+  },
+  {
+   "OBJ_TYPE": "P",
+   "OBJ_CODE": "000006",
+   "SUB_CODE": "",
+   "MODAL": "D",
+   "NORM": "",
+   "INT_NOTE": ""
+  },
+  {
+   "OBJ_TYPE": "B",
+   "OBJ_CODE": "000006",
+   "SUB_CODE": "0001",
+   "MODAL": "D",
+   "NORM": "",
+   "INT_NOTE": ""
+  },
+  {
+   "OBJ_TYPE": "A",
+   "OBJ_CODE": "000005",
+   "SUB_CODE": "",
+   "MODAL": "D",
+   "NORM": "",
+   "INT_NOTE": ""
+  },
+  {
+   "OBJ_TYPE": "P",
+   "OBJ_CODE": "000007",
+   "SUB_CODE": "",
+   "MODAL": "D",
+   "NORM": "",
+   "INT_NOTE": ""
+  },
+  {
+   "OBJ_TYPE": "B",
+   "OBJ_CODE": "000007",
+   "SUB_CODE": "0001",
+   "MODAL": "D",
+   "NORM": "",
+   "INT_NOTE": ""
+  },
+  {
+   "OBJ_TYPE": "A",
+   "OBJ_CODE": "000006",
+   "SUB_CODE": "",
+   "MODAL": "D",
+   "NORM": "",
+   "INT_NOTE": ""
+  },
+  {
+   "OBJ_TYPE": "P",
+   "OBJ_CODE": "000008",
+   "SUB_CODE": "",
+   "MODAL": "D",
+   "NORM": "",
+   "INT_NOTE": ""
+  },
+  {
+   "OBJ_TYPE": "B",
+   "OBJ_CODE": "000008",
+   "SUB_CODE": "0001",
+   "MODAL": "D",
+   "NORM": "",
+   "INT_NOTE": ""
+  }
+ ],
+ "FUN": [
+  {
+   "CODE": "%ML",
+   "TEXTNO": "001",
+   "TYPE": "",
+   "MODIF": "",
+   "TEXT_TYPE": "S",
+   "TEXT_NAME": "",
+   "ICON_ID": "",
+   "FUN_TEXT": "",
+   "ICON_TEXT": "",
+   "INFO_TEXT": "",
+   "PATH": "",
+   "SFW_SWITCHID": "",
+   "SFW_SHOWHIDE": ""
+  },
+  {
+   "CODE": "%PC",
+   "TEXTNO": "001",
+   "TYPE": "",
+   "MODIF": "",
+   "TEXT_TYPE": "S",
+   "TEXT_NAME": "ICON_EXPORT",
+   "ICON_ID": "@49@",
+   "FUN_TEXT": "",
+   "ICON_TEXT": "",
+   "INFO_TEXT": "",
+   "PATH": "",
+   "SFW_SWITCHID": "",
+   "SFW_SHOWHIDE": ""
+  },
+  {
+   "CODE": "%SC",
+   "TEXTNO": "001",
+   "TYPE": "",
+   "MODIF": "",
+   "TEXT_TYPE": "S",
+   "TEXT_NAME": "ICON_SEARCH",
+   "ICON_ID": "@13@",
+   "FUN_TEXT": "",
+   "ICON_TEXT": "",
+   "INFO_TEXT": "",
+   "PATH": "",
+   "SFW_SWITCHID": "",
+   "SFW_SHOWHIDE": ""
+  },
+  {
+   "CODE": "%SC+",
+   "TEXTNO": "001",
+   "TYPE": "",
+   "MODIF": "",
+   "TEXT_TYPE": "S",
+   "TEXT_NAME": "ICON_SEARCH_NEXT",
+   "ICON_ID": "@4E@",
+   "FUN_TEXT": "",
+   "ICON_TEXT": "",
+   "INFO_TEXT": "",
+   "PATH": "",
+   "SFW_SWITCHID": "",
+   "SFW_SHOWHIDE": ""
+  },
+  {
+   "CODE": "%SL",
+   "TEXTNO": "001",
+   "TYPE": "",
+   "MODIF": "",
+   "TEXT_TYPE": "S",
+   "TEXT_NAME": "ICON_MAIL",
+   "ICON_ID": "@1S@",
+   "FUN_TEXT": "",
+   "ICON_TEXT": "",
+   "INFO_TEXT": "",
+   "PATH": "",
+   "SFW_SWITCHID": "",
+   "SFW_SHOWHIDE": ""
+  },
+  {
+   "CODE": "&ABC",
+   "TEXTNO": "001",
+   "TYPE": "",
+   "MODIF": "",
+   "TEXT_TYPE": "S",
+   "TEXT_NAME": "ICON_ABC",
+   "ICON_ID": "@DL@",
+   "FUN_TEXT": "",
+   "ICON_TEXT": "",
+   "INFO_TEXT": "",
+   "PATH": "",
+   "SFW_SWITCHID": "",
+   "SFW_SHOWHIDE": ""
+  },
+  {
+   "CODE": "&ALL",
+   "TEXTNO": "001",
+   "TYPE": "",
+   "MODIF": "",
+   "TEXT_TYPE": "S",
+   "TEXT_NAME": "ICON_SELECT_ALL",
+   "ICON_ID": "@4B@",
+   "FUN_TEXT": "",
+   "ICON_TEXT": "",
+   "INFO_TEXT": "",
+   "PATH": "",
+   "SFW_SWITCHID": "",
+   "SFW_SHOWHIDE": ""
+  },
+  {
+   "CODE": "&AQW",
+   "TEXTNO": "001",
+   "TYPE": "",
+   "MODIF": "",
+   "TEXT_TYPE": "S",
+   "TEXT_NAME": "ICON_WORD_PROCESSING",
+   "ICON_ID": "@DK@",
+   "FUN_TEXT": "",
+   "ICON_TEXT": "",
+   "INFO_TEXT": "",
+   "PATH": "",
+   "SFW_SWITCHID": "",
+   "SFW_SHOWHIDE": ""
+  },
+  {
+   "CODE": "&AUF",
+   "TEXTNO": "001",
+   "TYPE": "",
+   "MODIF": "",
+   "TEXT_TYPE": "S",
+   "TEXT_NAME": "",
+   "ICON_ID": "",
+   "FUN_TEXT": "",
+   "ICON_TEXT": "",
+   "INFO_TEXT": "",
+   "PATH": "",
+   "SFW_SWITCHID": "",
+   "SFW_SHOWHIDE": ""
+  },
+  {
+   "CODE": "&AVE",
+   "TEXTNO": "001",
+   "TYPE": "",
+   "MODIF": "",
+   "TEXT_TYPE": "S",
+   "TEXT_NAME": "",
+   "ICON_ID": "",
+   "FUN_TEXT": "",
+   "ICON_TEXT": "",
+   "INFO_TEXT": "",
+   "PATH": "",
+   "SFW_SWITCHID": "",
+   "SFW_SHOWHIDE": ""
+  },
+  {
+   "CODE": "&AVE",
+   "TEXTNO": "002",
+   "TYPE": "",
+   "MODIF": "",
+   "TEXT_TYPE": "S",
+   "TEXT_NAME": "ICON_ALV_VARIANT_SAVE",
+   "ICON_ID": "@DN@",
+   "FUN_TEXT": "",
+   "ICON_TEXT": "",
+   "INFO_TEXT": "",
+   "PATH": "",
+   "SFW_SWITCHID": "",
+   "SFW_SHOWHIDE": ""
+  },
+  {
+   "CODE": "&AVR",
+   "TEXTNO": "001",
+   "TYPE": "",
+   "MODIF": "",
+   "TEXT_TYPE": "S",
+   "TEXT_NAME": "",
+   "ICON_ID": "",
+   "FUN_TEXT": "",
+   "ICON_TEXT": "",
+   "INFO_TEXT": "",
+   "PATH": "",
+   "SFW_SWITCHID": "",
+   "SFW_SHOWHIDE": ""
+  },
+  {
+   "CODE": "&CDF",
+   "TEXTNO": "001",
+   "TYPE": "",
+   "MODIF": "",
+   "TEXT_TYPE": "S",
+   "TEXT_NAME": "",
+   "ICON_ID": "",
+   "FUN_TEXT": "",
+   "ICON_TEXT": "",
+   "INFO_TEXT": "",
+   "PATH": "",
+   "SFW_SWITCHID": "",
+   "SFW_SHOWHIDE": ""
+  },
+  {
+   "CODE": "&CFI",
+   "TEXTNO": "001",
+   "TYPE": "",
+   "MODIF": "",
+   "TEXT_TYPE": "S",
+   "TEXT_NAME": "",
+   "ICON_ID": "",
+   "FUN_TEXT": "",
+   "ICON_TEXT": "",
+   "INFO_TEXT": "",
+   "PATH": "",
+   "SFW_SWITCHID": "",
+   "SFW_SHOWHIDE": ""
+  },
+  {
+   "CODE": "&DATA_SAVE",
+   "TEXTNO": "001",
+   "TYPE": "",
+   "MODIF": "",
+   "TEXT_TYPE": "S",
+   "TEXT_NAME": "ICON_SYSTEM_SAVE",
+   "ICON_ID": "@2L@",
+   "FUN_TEXT": "",
+   "ICON_TEXT": "",
+   "INFO_TEXT": "",
+   "PATH": "",
+   "SFW_SWITCHID": "",
+   "SFW_SHOWHIDE": ""
+  },
+  {
+   "CODE": "&EB9",
+   "TEXTNO": "001",
+   "TYPE": "",
+   "MODIF": "",
+   "TEXT_TYPE": "S",
+   "TEXT_NAME": "ICON_TABLE_SETTINGS",
+   "ICON_ID": "@36@",
+   "FUN_TEXT": "",
+   "ICON_TEXT": "",
+   "INFO_TEXT": "",
+   "PATH": "",
+   "SFW_SWITCHID": "",
+   "SFW_SHOWHIDE": ""
+  },
+  {
+   "CODE": "&ELP",
+   "TEXTNO": "001",
+   "TYPE": "",
+   "MODIF": "",
+   "TEXT_TYPE": "S",
+   "TEXT_NAME": "ICON_SYSTEM_HELP",
+   "ICON_ID": "@35@",
+   "FUN_TEXT": "",
+   "ICON_TEXT": "",
+   "INFO_TEXT": "",
+   "PATH": "",
+   "SFW_SWITCHID": "",
+   "SFW_SHOWHIDE": ""
+  },
+  {
+   "CODE": "&ERW",
+   "TEXTNO": "001",
+   "TYPE": "",
+   "MODIF": "",
+   "TEXT_TYPE": "S",
+   "TEXT_NAME": "",
+   "ICON_ID": "",
+   "FUN_TEXT": "",
+   "ICON_TEXT": "",
+   "INFO_TEXT": "",
+   "PATH": "",
+   "SFW_SWITCHID": "",
+   "SFW_SHOWHIDE": ""
+  },
+  {
+   "CODE": "&ETA",
+   "TEXTNO": "001",
+   "TYPE": "",
+   "MODIF": "",
+   "TEXT_TYPE": "S",
+   "TEXT_NAME": "ICON_SELECT_DETAIL",
+   "ICON_ID": "@16@",
+   "FUN_TEXT": "",
+   "ICON_TEXT": "",
+   "INFO_TEXT": "",
+   "PATH": "",
+   "SFW_SWITCHID": "",
+   "SFW_SHOWHIDE": ""
+  },
+  {
+   "CODE": "&F03",
+   "TEXTNO": "001",
+   "TYPE": "",
+   "MODIF": "",
+   "TEXT_TYPE": "S",
+   "TEXT_NAME": "",
+   "ICON_ID": "",
+   "FUN_TEXT": "",
+   "ICON_TEXT": "",
+   "INFO_TEXT": "",
+   "PATH": "",
+   "SFW_SWITCHID": "",
+   "SFW_SHOWHIDE": ""
+  },
+  {
+   "CODE": "&F12",
+   "TEXTNO": "001",
+   "TYPE": "",
+   "MODIF": "",
+   "TEXT_TYPE": "S",
+   "TEXT_NAME": "ICON_CANCEL",
+   "ICON_ID": "@0W@",
+   "FUN_TEXT": "",
+   "ICON_TEXT": "",
+   "INFO_TEXT": "",
+   "PATH": "",
+   "SFW_SWITCHID": "",
+   "SFW_SHOWHIDE": ""
+  },
+  {
+   "CODE": "&F15",
+   "TEXTNO": "001",
+   "TYPE": "",
+   "MODIF": "",
+   "TEXT_TYPE": "S",
+   "TEXT_NAME": "",
+   "ICON_ID": "",
+   "FUN_TEXT": "",
+   "ICON_TEXT": "",
+   "INFO_TEXT": "",
+   "PATH": "",
+   "SFW_SWITCHID": "",
+   "SFW_SHOWHIDE": ""
+  },
+  {
+   "CODE": "&F4",
+   "TEXTNO": "001",
+   "TYPE": "",
+   "MODIF": "",
+   "TEXT_TYPE": "S",
+   "TEXT_NAME": "",
+   "ICON_ID": "",
+   "FUN_TEXT": "",
+   "ICON_TEXT": "",
+   "INFO_TEXT": "",
+   "PATH": "",
+   "SFW_SWITCHID": "",
+   "SFW_SHOWHIDE": ""
+  },
+  {
+   "CODE": "&GRAPH",
+   "TEXTNO": "001",
+   "TYPE": "",
+   "MODIF": "",
+   "TEXT_TYPE": "S",
+   "TEXT_NAME": "ICON_GRAPHICS",
+   "ICON_ID": "@0N@",
+   "FUN_TEXT": "",
+   "ICON_TEXT": "",
+   "INFO_TEXT": "",
+   "PATH": "",
+   "SFW_SWITCHID": "",
+   "SFW_SHOWHIDE": ""
+  },
+  {
+   "CODE": "&GRP",
+   "TEXTNO": "001",
+   "TYPE": "",
+   "MODIF": "",
+   "TEXT_TYPE": "S",
+   "TEXT_NAME": "ICON_COLLAPSE",
+   "ICON_ID": "@3T@",
+   "FUN_TEXT": "",
+   "ICON_TEXT": "",
+   "INFO_TEXT": "",
+   "PATH": "",
+   "SFW_SWITCHID": "",
+   "SFW_SHOWHIDE": ""
+  },
+  {
+   "CODE": "&HTML",
+   "TEXTNO": "001",
+   "TYPE": "",
+   "MODIF": "",
+   "TEXT_TYPE": "S",
+   "TEXT_NAME": "ICON_COLOR",
+   "ICON_ID": "@G3@",
+   "FUN_TEXT": "",
+   "ICON_TEXT": "",
+   "INFO_TEXT": "",
+   "PATH": "",
+   "SFW_SWITCHID": "",
+   "SFW_SHOWHIDE": ""
+  },
+  {
+   "CODE": "&IC1",
+   "TEXTNO": "001",
+   "TYPE": "",
+   "MODIF": "",
+   "TEXT_TYPE": "S",
+   "TEXT_NAME": "ICON_SELECT_DETAIL",
+   "ICON_ID": "@16@",
+   "FUN_TEXT": "",
+   "ICON_TEXT": "",
+   "INFO_TEXT": "",
+   "PATH": "",
+   "SFW_SWITCHID": "",
+   "SFW_SHOWHIDE": ""
+  },
+  {
+   "CODE": "&ILD",
+   "TEXTNO": "001",
+   "TYPE": "",
+   "MODIF": "",
+   "TEXT_TYPE": "S",
+   "TEXT_NAME": "",
+   "ICON_ID": "",
+   "FUN_TEXT": "",
+   "ICON_TEXT": "",
+   "INFO_TEXT": "",
+   "PATH": "",
+   "SFW_SWITCHID": "",
+   "SFW_SHOWHIDE": ""
+  },
+  {
+   "CODE": "&ILT",
+   "TEXTNO": "001",
+   "TYPE": "",
+   "MODIF": "",
+   "TEXT_TYPE": "S",
+   "TEXT_NAME": "ICON_FILTER",
+   "ICON_ID": "@4G@",
+   "FUN_TEXT": "",
+   "ICON_TEXT": "",
+   "INFO_TEXT": "",
+   "PATH": "",
+   "SFW_SWITCHID": "",
+   "SFW_SHOWHIDE": ""
+  },
+  {
+   "CODE": "&INFO",
+   "TEXTNO": "001",
+   "TYPE": "",
+   "MODIF": "",
+   "TEXT_TYPE": "S",
+   "TEXT_NAME": "ICON_INFORMATION",
+   "ICON_ID": "@0S@",
+   "FUN_TEXT": "",
+   "ICON_TEXT": "",
+   "INFO_TEXT": "",
+   "PATH": "",
+   "SFW_SWITCHID": "",
+   "SFW_SHOWHIDE": ""
+  },
+  {
+   "CODE": "&MAX",
+   "TEXTNO": "001",
+   "TYPE": "",
+   "MODIF": "",
+   "TEXT_TYPE": "S",
+   "TEXT_NAME": "",
+   "ICON_ID": "",
+   "FUN_TEXT": "",
+   "ICON_TEXT": "",
+   "INFO_TEXT": "",
+   "PATH": "",
+   "SFW_SWITCHID": "",
+   "SFW_SHOWHIDE": ""
+  },
+  {
+   "CODE": "&MIN",
+   "TEXTNO": "001",
+   "TYPE": "",
+   "MODIF": "",
+   "TEXT_TYPE": "S",
+   "TEXT_NAME": "",
+   "ICON_ID": "",
+   "FUN_TEXT": "",
+   "ICON_TEXT": "",
+   "INFO_TEXT": "",
+   "PATH": "",
+   "SFW_SWITCHID": "",
+   "SFW_SHOWHIDE": ""
+  },
+  {
+   "CODE": "&OAD",
+   "TEXTNO": "001",
+   "TYPE": "",
+   "MODIF": "",
+   "TEXT_TYPE": "S",
+   "TEXT_NAME": "",
+   "ICON_ID": "",
+   "FUN_TEXT": "",
+   "ICON_TEXT": "",
+   "INFO_TEXT": "",
+   "PATH": "",
+   "SFW_SWITCHID": "",
+   "SFW_SHOWHIDE": ""
+  },
+  {
+   "CODE": "&OAD",
+   "TEXTNO": "002",
+   "TYPE": "",
+   "MODIF": "",
+   "TEXT_TYPE": "S",
+   "TEXT_NAME": "ICON_ALV_VARIANT_CHOOSE",
+   "ICON_ID": "@DM@",
+   "FUN_TEXT": "",
+   "ICON_TEXT": "",
+   "INFO_TEXT": "",
+   "PATH": "",
+   "SFW_SWITCHID": "",
+   "SFW_SHOWHIDE": ""
+  },
+  {
+   "CODE": "&ODN",
+   "TEXTNO": "001",
+   "TYPE": "",
+   "MODIF": "",
+   "TEXT_TYPE": "S",
+   "TEXT_NAME": "ICON_SORT_DOWN",
+   "ICON_ID": "@3F@",
+   "FUN_TEXT": "",
+   "ICON_TEXT": "",
+   "INFO_TEXT": "",
+   "PATH": "",
+   "SFW_SWITCHID": "",
+   "SFW_SHOWHIDE": ""
+  },
+  {
+   "CODE": "&OL0",
+   "TEXTNO": "001",
+   "TYPE": "",
+   "MODIF": "",
+   "TEXT_TYPE": "S",
+   "TEXT_NAME": "ICON_ALV_VARIANTS",
+   "ICON_ID": "@LZ@",
+   "FUN_TEXT": "",
+   "ICON_TEXT": "",
+   "INFO_TEXT": "",
+   "PATH": "",
+   "SFW_SWITCHID": "",
+   "SFW_SHOWHIDE": ""
+  },
+  {
+   "CODE": "&OLX",
+   "TEXTNO": "001",
+   "TYPE": "",
+   "MODIF": "",
+   "TEXT_TYPE": "S",
+   "TEXT_NAME": "ICON_VARIANTS",
+   "ICON_ID": "@0R@",
+   "FUN_TEXT": "",
+   "ICON_TEXT": "",
+   "INFO_TEXT": "",
+   "PATH": "",
+   "SFW_SWITCHID": "",
+   "SFW_SHOWHIDE": ""
+  },
+  {
+   "CODE": "&OPT",
+   "TEXTNO": "001",
+   "TYPE": "",
+   "MODIF": "",
+   "TEXT_TYPE": "S",
+   "TEXT_NAME": "",
+   "ICON_ID": "",
+   "FUN_TEXT": "",
+   "ICON_TEXT": "",
+   "INFO_TEXT": "",
+   "PATH": "",
+   "SFW_SWITCHID": "",
+   "SFW_SHOWHIDE": ""
+  },
+  {
+   "CODE": "&OUP",
+   "TEXTNO": "001",
+   "TYPE": "",
+   "MODIF": "",
+   "TEXT_TYPE": "S",
+   "TEXT_NAME": "ICON_SORT_UP",
+   "ICON_ID": "@3E@",
+   "FUN_TEXT": "",
+   "ICON_TEXT": "",
+   "INFO_TEXT": "",
+   "PATH": "",
+   "SFW_SWITCHID": "",
+   "SFW_SHOWHIDE": ""
+  },
+  {
+   "CODE": "&REFRESH",
+   "TEXTNO": "001",
+   "TYPE": "",
+   "MODIF": "",
+   "TEXT_TYPE": "S",
+   "TEXT_NAME": "ICON_REFRESH",
+   "ICON_ID": "@42@",
+   "FUN_TEXT": "",
+   "ICON_TEXT": "",
+   "INFO_TEXT": "",
+   "PATH": "",
+   "SFW_SWITCHID": "",
+   "SFW_SHOWHIDE": ""
+  },
+  {
+   "CODE": "&RNT",
+   "TEXTNO": "001",
+   "TYPE": "",
+   "MODIF": "",
+   "TEXT_TYPE": "S",
+   "TEXT_NAME": "ICON_PRINT",
+   "ICON_ID": "@0X@",
+   "FUN_TEXT": "",
+   "ICON_TEXT": "",
+   "INFO_TEXT": "",
+   "PATH": "",
+   "SFW_SWITCHID": "",
+   "SFW_SHOWHIDE": ""
+  },
+  {
+   "CODE": "&RNT_PREV",
+   "TEXTNO": "001",
+   "TYPE": "",
+   "MODIF": "",
+   "TEXT_TYPE": "S",
+   "TEXT_NAME": "ICON_LAYOUT_CONTROL",
+   "ICON_ID": "@3G@",
+   "FUN_TEXT": "",
+   "ICON_TEXT": "",
+   "INFO_TEXT": "",
+   "PATH": "",
+   "SFW_SWITCHID": "",
+   "SFW_SHOWHIDE": ""
+  },
+  {
+   "CODE": "&SAL",
+   "TEXTNO": "001",
+   "TYPE": "",
+   "MODIF": "",
+   "TEXT_TYPE": "S",
+   "TEXT_NAME": "ICON_DESELECT_ALL",
+   "ICON_ID": "@4D@",
+   "FUN_TEXT": "",
+   "ICON_TEXT": "",
+   "INFO_TEXT": "",
+   "PATH": "",
+   "SFW_SWITCHID": "",
+   "SFW_SHOWHIDE": ""
+  },
+  {
+   "CODE": "&SUM",
+   "TEXTNO": "001",
+   "TYPE": "",
+   "MODIF": "",
+   "TEXT_TYPE": "S",
+   "TEXT_NAME": "ICON_INTERMEDIATE_SUM",
+   "ICON_ID": "@5V@",
+   "FUN_TEXT": "",
+   "ICON_TEXT": "",
+   "INFO_TEXT": "",
+   "PATH": "",
+   "SFW_SWITCHID": "",
+   "SFW_SHOWHIDE": ""
+  },
+  {
+   "CODE": "&UMC",
+   "TEXTNO": "001",
+   "TYPE": "",
+   "MODIF": "",
+   "TEXT_TYPE": "S",
+   "TEXT_NAME": "ICON_SUM",
+   "ICON_ID": "@3Z@",
+   "FUN_TEXT": "",
+   "ICON_TEXT": "",
+   "INFO_TEXT": "",
+   "PATH": "",
+   "SFW_SWITCHID": "",
+   "SFW_SHOWHIDE": ""
+  },
+  {
+   "CODE": "&URL",
+   "TEXTNO": "001",
+   "TYPE": "",
+   "MODIF": "",
+   "TEXT_TYPE": "S",
+   "TEXT_NAME": "ICON_URL",
+   "ICON_ID": "@8S@",
+   "FUN_TEXT": "",
+   "ICON_TEXT": "",
+   "INFO_TEXT": "",
+   "PATH": "",
+   "SFW_SWITCHID": "",
+   "SFW_SHOWHIDE": ""
+  },
+  {
+   "CODE": "&VEXCEL",
+   "TEXTNO": "001",
+   "TYPE": "",
+   "MODIF": "",
+   "TEXT_TYPE": "S",
+   "TEXT_NAME": "ICON_XLS",
+   "ICON_ID": "@J2@",
+   "FUN_TEXT": "",
+   "ICON_TEXT": "",
+   "INFO_TEXT": "",
+   "PATH": "",
+   "SFW_SWITCHID": "",
+   "SFW_SHOWHIDE": ""
+  },
+  {
+   "CODE": "&VGRID",
+   "TEXTNO": "001",
+   "TYPE": "",
+   "MODIF": "",
+   "TEXT_TYPE": "S",
+   "TEXT_NAME": "",
+   "ICON_ID": "",
+   "FUN_TEXT": "",
+   "ICON_TEXT": "",
+   "INFO_TEXT": "",
+   "PATH": "",
+   "SFW_SWITCHID": "",
+   "SFW_SHOWHIDE": ""
+  },
+  {
+   "CODE": "&XINT",
+   "TEXTNO": "001",
+   "TYPE": "",
+   "MODIF": "",
+   "TEXT_TYPE": "S",
+   "TEXT_NAME": "",
+   "ICON_ID": "",
+   "FUN_TEXT": "",
+   "ICON_TEXT": "",
+   "INFO_TEXT": "",
+   "PATH": "",
+   "SFW_SWITCHID": "",
+   "SFW_SHOWHIDE": ""
+  },
+  {
+   "CODE": "&XXL",
+   "TEXTNO": "001",
+   "TYPE": "",
+   "MODIF": "",
+   "TEXT_TYPE": "S",
+   "TEXT_NAME": "ICON_XXL",
+   "ICON_ID": "@DJ@",
+   "FUN_TEXT": "",
+   "ICON_TEXT": "",
+   "INFO_TEXT": "",
+   "PATH": "",
+   "SFW_SWITCHID": "",
+   "SFW_SHOWHIDE": ""
+  },
+  {
+   "CODE": "CHANGE",
+   "TEXTNO": "001",
+   "TYPE": "",
+   "MODIF": "",
+   "TEXT_TYPE": "S",
+   "TEXT_NAME": "ICON_RENAME",
+   "ICON_ID": "@4F@",
+   "FUN_TEXT": "",
+   "ICON_TEXT": "",
+   "INFO_TEXT": "",
+   "PATH": "",
+   "SFW_SWITCHID": "",
+   "SFW_SHOWHIDE": ""
+  },
+  {
+   "CODE": "CLEAR",
+   "TEXTNO": "001",
+   "TYPE": "",
+   "MODIF": "",
+   "TEXT_TYPE": "S",
+   "TEXT_NAME": "ICON_REFRESH",
+   "ICON_ID": "@42@",
+   "FUN_TEXT": "",
+   "ICON_TEXT": "",
+   "INFO_TEXT": "",
+   "PATH": "",
+   "SFW_SWITCHID": "",
+   "SFW_SHOWHIDE": ""
+  },
+  {
+   "CODE": "CREATE",
+   "TEXTNO": "001",
+   "TYPE": "",
+   "MODIF": "",
+   "TEXT_TYPE": "S",
+   "TEXT_NAME": "ICON_OKAY",
+   "ICON_ID": "@0V@",
+   "FUN_TEXT": "",
+   "ICON_TEXT": "",
+   "INFO_TEXT": "",
+   "PATH": "",
+   "SFW_SWITCHID": "",
+   "SFW_SHOWHIDE": ""
+  },
+  {
+   "CODE": "DELETE",
+   "TEXTNO": "001",
+   "TYPE": "",
+   "MODIF": "",
+   "TEXT_TYPE": "S",
+   "TEXT_NAME": "ICON_DELETE",
+   "ICON_ID": "@11@",
+   "FUN_TEXT": "",
+   "ICON_TEXT": "",
+   "INFO_TEXT": "",
+   "PATH": "",
+   "SFW_SWITCHID": "",
+   "SFW_SHOWHIDE": ""
+  },
+  {
+   "CODE": "EDIT",
+   "TEXTNO": "001",
+   "TYPE": "",
+   "MODIF": "",
+   "TEXT_TYPE": "S",
+   "TEXT_NAME": "ICON_RENAME",
+   "ICON_ID": "@4F@",
+   "FUN_TEXT": "",
+   "ICON_TEXT": "",
+   "INFO_TEXT": "",
+   "PATH": "",
+   "SFW_SWITCHID": "",
+   "SFW_SHOWHIDE": ""
+  },
+  {
+   "CODE": "EXIT",
+   "TEXTNO": "001",
+   "TYPE": "",
+   "MODIF": "",
+   "TEXT_TYPE": "S",
+   "TEXT_NAME": "",
+   "ICON_ID": "",
+   "FUN_TEXT": "",
+   "ICON_TEXT": "",
+   "INFO_TEXT": "",
+   "PATH": "",
+   "SFW_SWITCHID": "",
+   "SFW_SHOWHIDE": ""
+  },
+  {
+   "CODE": "EXIT",
+   "TEXTNO": "002",
+   "TYPE": "",
+   "MODIF": "",
+   "TEXT_TYPE": "S",
+   "TEXT_NAME": "",
+   "ICON_ID": "",
+   "FUN_TEXT": "",
+   "ICON_TEXT": "",
+   "INFO_TEXT": "",
+   "PATH": "",
+   "SFW_SWITCHID": "",
+   "SFW_SHOWHIDE": ""
+  },
+  {
+   "CODE": "EXIT",
+   "TEXTNO": "003",
+   "TYPE": "",
+   "MODIF": "",
+   "TEXT_TYPE": "S",
+   "TEXT_NAME": "ICON_CANCEL",
+   "ICON_ID": "@0W@",
+   "FUN_TEXT": "",
+   "ICON_TEXT": "",
+   "INFO_TEXT": "",
+   "PATH": "",
+   "SFW_SWITCHID": "",
+   "SFW_SHOWHIDE": ""
+  },
+  {
+   "CODE": "HTML",
+   "TEXTNO": "001",
+   "TYPE": "",
+   "MODIF": "",
+   "TEXT_TYPE": "S",
+   "TEXT_NAME": "ICON_COLOR",
+   "ICON_ID": "@G3@",
+   "FUN_TEXT": "",
+   "ICON_TEXT": "",
+   "INFO_TEXT": "",
+   "PATH": "",
+   "SFW_SWITCHID": "",
+   "SFW_SHOWHIDE": ""
+  },
+  {
+   "CODE": "REF",
+   "TEXTNO": "001",
+   "TYPE": "",
+   "MODIF": "",
+   "TEXT_TYPE": "S",
+   "TEXT_NAME": "ICON_REFRESH",
+   "ICON_ID": "@42@",
+   "FUN_TEXT": "",
+   "ICON_TEXT": "",
+   "INFO_TEXT": "",
+   "PATH": "",
+   "SFW_SWITCHID": "",
+   "SFW_SHOWHIDE": ""
+  },
+  {
+   "CODE": "REFRESH",
+   "TEXTNO": "001",
+   "TYPE": "",
+   "MODIF": "",
+   "TEXT_TYPE": "S",
+   "TEXT_NAME": "ICON_REFRESH",
+   "ICON_ID": "@42@",
+   "FUN_TEXT": "",
+   "ICON_TEXT": "",
+   "INFO_TEXT": "",
+   "PATH": "",
+   "SFW_SWITCHID": "",
+   "SFW_SHOWHIDE": ""
+  },
+  {
+   "CODE": "REFRESH2",
+   "TEXTNO": "001",
+   "TYPE": "",
+   "MODIF": "",
+   "TEXT_TYPE": "S",
+   "TEXT_NAME": "ICON_REFRESH",
+   "ICON_ID": "@42@",
+   "FUN_TEXT": "",
+   "ICON_TEXT": "",
+   "INFO_TEXT": "",
+   "PATH": "",
+   "SFW_SWITCHID": "",
+   "SFW_SHOWHIDE": ""
+  },
+  {
+   "CODE": "RELOAD",
+   "TEXTNO": "001",
+   "TYPE": "",
+   "MODIF": "",
+   "TEXT_TYPE": "S",
+   "TEXT_NAME": "ICON_REFRESH",
+   "ICON_ID": "@42@",
+   "FUN_TEXT": "",
+   "ICON_TEXT": "",
+   "INFO_TEXT": "",
+   "PATH": "",
+   "SFW_SWITCHID": "",
+   "SFW_SHOWHIDE": ""
+  },
+  {
+   "CODE": "SD",
+   "TEXTNO": "001",
+   "TYPE": "",
+   "MODIF": "",
+   "TEXT_TYPE": "S",
+   "TEXT_NAME": "ICON_SYSTEM_PASTE",
+   "ICON_ID": "@2V@",
+   "FUN_TEXT": "",
+   "ICON_TEXT": "",
+   "INFO_TEXT": "",
+   "PATH": "",
+   "SFW_SWITCHID": "",
+   "SFW_SHOWHIDE": ""
+  },
+  {
+   "CODE": "UNDELETE",
+   "TEXTNO": "001",
+   "TYPE": "",
+   "MODIF": "",
+   "TEXT_TYPE": "S",
+   "TEXT_NAME": "ICON_DIFFERENCE",
+   "ICON_ID": "@II@",
+   "FUN_TEXT": "",
+   "ICON_TEXT": "",
+   "INFO_TEXT": "",
+   "PATH": "",
+   "SFW_SWITCHID": "",
+   "SFW_SHOWHIDE": ""
+  }
+ ],
+ "MEN": [
+  {
+   "CODE": "000001",
+   "NO": "01",
+   "REF_TYPE": "F",
+   "REF_CODE": "&RNT_PREV",
+   "REF_NO": "001"
+  },
+  {
+   "CODE": "000001",
+   "NO": "02",
+   "REF_TYPE": "F",
+   "REF_CODE": "&RNT",
+   "REF_NO": "001"
+  },
+  {
+   "CODE": "000001",
+   "NO": "03",
+   "REF_TYPE": "S",
+   "REF_CODE": "",
+   "REF_NO": ""
+  },
+  {
+   "CODE": "000001",
+   "NO": "04",
+   "REF_TYPE": "M",
+   "REF_CODE": "000002",
+   "REF_NO": ""
+  },
+  {
+   "CODE": "000001",
+   "NO": "05",
+   "REF_TYPE": "M",
+   "REF_CODE": "000003",
+   "REF_NO": ""
+  },
+  {
+   "CODE": "000001",
+   "NO": "06",
+   "REF_TYPE": "S",
+   "REF_CODE": "",
+   "REF_NO": ""
+  },
+  {
+   "CODE": "000001",
+   "NO": "07",
+   "REF_TYPE": "F",
+   "REF_CODE": "&F15",
+   "REF_NO": "001"
+  },
+  {
+   "CODE": "000002",
+   "NO": "01",
+   "REF_TYPE": "F",
+   "REF_CODE": "&AQW",
+   "REF_NO": "001"
+  },
+  {
+   "CODE": "000002",
+   "NO": "02",
+   "REF_TYPE": "F",
+   "REF_CODE": "&XXL",
+   "REF_NO": "001"
+  },
+  {
+   "CODE": "000002",
+   "NO": "03",
+   "REF_TYPE": "F",
+   "REF_CODE": "%PC",
+   "REF_NO": "001"
+  },
+  {
+   "CODE": "000002",
+   "NO": "04",
+   "REF_TYPE": "F",
+   "REF_CODE": "&XINT",
+   "REF_NO": "001"
+  },
+  {
+   "CODE": "000002",
+   "NO": "05",
+   "REF_TYPE": "F",
+   "REF_CODE": "&URL",
+   "REF_NO": "001"
+  },
+  {
+   "CODE": "000003",
+   "NO": "01",
+   "REF_TYPE": "F",
+   "REF_CODE": "%SL",
+   "REF_NO": "001"
+  },
+  {
+   "CODE": "000003",
+   "NO": "02",
+   "REF_TYPE": "F",
+   "REF_CODE": "%ML",
+   "REF_NO": "001"
+  },
+  {
+   "CODE": "000004",
+   "NO": "01",
+   "REF_TYPE": "F",
+   "REF_CODE": "&ALL",
+   "REF_NO": "001"
+  },
+  {
+   "CODE": "000004",
+   "NO": "02",
+   "REF_TYPE": "F",
+   "REF_CODE": "&SAL",
+   "REF_NO": "001"
+  },
+  {
+   "CODE": "000004",
+   "NO": "03",
+   "REF_TYPE": "S",
+   "REF_CODE": "",
+   "REF_NO": ""
+  },
+  {
+   "CODE": "000004",
+   "NO": "04",
+   "REF_TYPE": "F",
+   "REF_CODE": "&ILT",
+   "REF_NO": "001"
+  },
+  {
+   "CODE": "000004",
+   "NO": "05",
+   "REF_TYPE": "F",
+   "REF_CODE": "&ILD",
+   "REF_NO": "001"
+  },
+  {
+   "CODE": "000004",
+   "NO": "06",
+   "REF_TYPE": "S",
+   "REF_CODE": "",
+   "REF_NO": ""
+  },
+  {
+   "CODE": "000004",
+   "NO": "07",
+   "REF_TYPE": "F",
+   "REF_CODE": "&OUP",
+   "REF_NO": "001"
+  },
+  {
+   "CODE": "000004",
+   "NO": "08",
+   "REF_TYPE": "F",
+   "REF_CODE": "&ODN",
+   "REF_NO": "001"
+  },
+  {
+   "CODE": "000004",
+   "NO": "09",
+   "REF_TYPE": "S",
+   "REF_CODE": "",
+   "REF_NO": ""
+  },
+  {
+   "CODE": "000004",
+   "NO": "10",
+   "REF_TYPE": "M",
+   "REF_CODE": "000005",
+   "REF_NO": ""
+  },
+  {
+   "CODE": "000004",
+   "NO": "11",
+   "REF_TYPE": "F",
+   "REF_CODE": "&SUM",
+   "REF_NO": "001"
+  },
+  {
+   "CODE": "000004",
+   "NO": "12",
+   "REF_TYPE": "S",
+   "REF_CODE": "",
+   "REF_NO": ""
+  },
+  {
+   "CODE": "000004",
+   "NO": "13",
+   "REF_TYPE": "F",
+   "REF_CODE": "%SC",
+   "REF_NO": "001"
+  },
+  {
+   "CODE": "000004",
+   "NO": "14",
+   "REF_TYPE": "S",
+   "REF_CODE": "",
+   "REF_NO": ""
+  },
+  {
+   "CODE": "000004",
+   "NO": "15",
+   "REF_TYPE": "F",
+   "REF_CODE": "&F12",
+   "REF_NO": "001"
+  },
+  {
+   "CODE": "000005",
+   "NO": "01",
+   "REF_TYPE": "F",
+   "REF_CODE": "&UMC",
+   "REF_NO": "001"
+  },
+  {
+   "CODE": "000005",
+   "NO": "02",
+   "REF_TYPE": "F",
+   "REF_CODE": "&AVR",
+   "REF_NO": "001"
+  },
+  {
+   "CODE": "000005",
+   "NO": "03",
+   "REF_TYPE": "F",
+   "REF_CODE": "&MIN",
+   "REF_NO": "001"
+  },
+  {
+   "CODE": "000005",
+   "NO": "04",
+   "REF_TYPE": "F",
+   "REF_CODE": "&MAX",
+   "REF_NO": "001"
+  },
+  {
+   "CODE": "000006",
+   "NO": "01",
+   "REF_TYPE": "F",
+   "REF_CODE": "&ABC",
+   "REF_NO": "001"
+  },
+  {
+   "CODE": "000006",
+   "NO": "02",
+   "REF_TYPE": "S",
+   "REF_CODE": "",
+   "REF_NO": ""
+  },
+  {
+   "CODE": "000006",
+   "NO": "03",
+   "REF_TYPE": "F",
+   "REF_CODE": "&F03",
+   "REF_NO": "001"
+  },
+  {
+   "CODE": "000007",
+   "NO": "01",
+   "REF_TYPE": "F",
+   "REF_CODE": "&VGRID",
+   "REF_NO": "001"
+  },
+  {
+   "CODE": "000007",
+   "NO": "02",
+   "REF_TYPE": "F",
+   "REF_CODE": "&VEXCEL",
+   "REF_NO": "001"
+  },
+  {
+   "CODE": "000007",
+   "NO": "03",
+   "REF_TYPE": "S",
+   "REF_CODE": "",
+   "REF_NO": ""
+  },
+  {
+   "CODE": "000007",
+   "NO": "04",
+   "REF_TYPE": "F",
+   "REF_CODE": "&GRAPH",
+   "REF_NO": "001"
+  },
+  {
+   "CODE": "000008",
+   "NO": "01",
+   "REF_TYPE": "M",
+   "REF_CODE": "000009",
+   "REF_NO": ""
+  },
+  {
+   "CODE": "000008",
+   "NO": "02",
+   "REF_TYPE": "M",
+   "REF_CODE": "000010",
+   "REF_NO": ""
+  },
+  {
+   "CODE": "000008",
+   "NO": "03",
+   "REF_TYPE": "F",
+   "REF_CODE": "&AUF",
+   "REF_NO": "001"
+  },
+  {
+   "CODE": "000009",
+   "NO": "01",
+   "REF_TYPE": "F",
+   "REF_CODE": "&OLX",
+   "REF_NO": "001"
+  },
+  {
+   "CODE": "000009",
+   "NO": "02",
+   "REF_TYPE": "F",
+   "REF_CODE": "&OAD",
+   "REF_NO": "001"
+  },
+  {
+   "CODE": "000009",
+   "NO": "03",
+   "REF_TYPE": "S",
+   "REF_CODE": "",
+   "REF_NO": ""
+  },
+  {
+   "CODE": "000009",
+   "NO": "04",
+   "REF_TYPE": "F",
+   "REF_CODE": "&AVE",
+   "REF_NO": "001"
+  },
+  {
+   "CODE": "000009",
+   "NO": "05",
+   "REF_TYPE": "S",
+   "REF_CODE": "",
+   "REF_NO": ""
+  },
+  {
+   "CODE": "000009",
+   "NO": "06",
+   "REF_TYPE": "F",
+   "REF_CODE": "&ERW",
+   "REF_NO": "001"
+  },
+  {
+   "CODE": "000010",
+   "NO": "01",
+   "REF_TYPE": "F",
+   "REF_CODE": "&OPT",
+   "REF_NO": "001"
+  },
+  {
+   "CODE": "000010",
+   "NO": "02",
+   "REF_TYPE": "S",
+   "REF_CODE": "",
+   "REF_NO": ""
+  },
+  {
+   "CODE": "000010",
+   "NO": "03",
+   "REF_TYPE": "F",
+   "REF_CODE": "&CFI",
+   "REF_NO": "001"
+  },
+  {
+   "CODE": "000010",
+   "NO": "04",
+   "REF_TYPE": "F",
+   "REF_CODE": "&CDF",
+   "REF_NO": "001"
+  }
+ ],
+ "MTX": [
+  {
+   "CODE": "000001",
+   "TEXT_TYPE": "S",
+   "TEXT_NAME": "",
+   "INC_PROG": "",
+   "INC_STATUS": "",
+   "SFW_SWITCHID": "",
+   "SFW_SHOWHIDE": "",
+   "TEXT": "",
+   "PATH": "",
+   "INT_NOTE": ""
+  },
+  {
+   "CODE": "000002",
+   "TEXT_TYPE": "S",
+   "TEXT_NAME": "",
+   "INC_PROG": "",
+   "INC_STATUS": "",
+   "SFW_SWITCHID": "",
+   "SFW_SHOWHIDE": "",
+   "TEXT": "",
+   "PATH": "",
+   "INT_NOTE": ""
+  },
+  {
+   "CODE": "000003",
+   "TEXT_TYPE": "S",
+   "TEXT_NAME": "",
+   "INC_PROG": "",
+   "INC_STATUS": "",
+   "SFW_SWITCHID": "",
+   "SFW_SHOWHIDE": "",
+   "TEXT": "",
+   "PATH": "",
+   "INT_NOTE": ""
+  },
+  {
+   "CODE": "000004",
+   "TEXT_TYPE": "S",
+   "TEXT_NAME": "",
+   "INC_PROG": "",
+   "INC_STATUS": "",
+   "SFW_SWITCHID": "",
+   "SFW_SHOWHIDE": "",
+   "TEXT": "",
+   "PATH": "",
+   "INT_NOTE": ""
+  },
+  {
+   "CODE": "000005",
+   "TEXT_TYPE": "S",
+   "TEXT_NAME": "",
+   "INC_PROG": "",
+   "INC_STATUS": "",
+   "SFW_SWITCHID": "",
+   "SFW_SHOWHIDE": "",
+   "TEXT": "",
+   "PATH": "",
+   "INT_NOTE": ""
+  },
+  {
+   "CODE": "000006",
+   "TEXT_TYPE": "S",
+   "TEXT_NAME": "",
+   "INC_PROG": "",
+   "INC_STATUS": "",
+   "SFW_SWITCHID": "",
+   "SFW_SHOWHIDE": "",
+   "TEXT": "",
+   "PATH": "",
+   "INT_NOTE": ""
+  },
+  {
+   "CODE": "000007",
+   "TEXT_TYPE": "S",
+   "TEXT_NAME": "",
+   "INC_PROG": "",
+   "INC_STATUS": "",
+   "SFW_SWITCHID": "",
+   "SFW_SHOWHIDE": "",
+   "TEXT": "",
+   "PATH": "",
+   "INT_NOTE": ""
+  },
+  {
+   "CODE": "000008",
+   "TEXT_TYPE": "S",
+   "TEXT_NAME": "",
+   "INC_PROG": "",
+   "INC_STATUS": "",
+   "SFW_SWITCHID": "",
+   "SFW_SHOWHIDE": "",
+   "TEXT": "",
+   "PATH": "",
+   "INT_NOTE": ""
+  },
+  {
+   "CODE": "000009",
+   "TEXT_TYPE": "S",
+   "TEXT_NAME": "",
+   "INC_PROG": "",
+   "INC_STATUS": "",
+   "SFW_SWITCHID": "",
+   "SFW_SHOWHIDE": "",
+   "TEXT": "",
+   "PATH": "",
+   "INT_NOTE": ""
+  },
+  {
+   "CODE": "000010",
+   "TEXT_TYPE": "S",
+   "TEXT_NAME": "",
+   "INC_PROG": "",
+   "INC_STATUS": "",
+   "SFW_SWITCHID": "",
+   "SFW_SHOWHIDE": "",
+   "TEXT": "",
+   "PATH": "",
+   "INT_NOTE": ""
+  }
+ ],
+ "PFK": [
+  {
+   "CODE": "000001",
+   "PFNO": "01",
+   "FUNCODE": "&ELP",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000001",
+   "PFNO": "02",
+   "FUNCODE": "&IC1",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000001",
+   "PFNO": "03",
+   "FUNCODE": "EXIT",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000001",
+   "PFNO": "04",
+   "FUNCODE": "&F4",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000001",
+   "PFNO": "05",
+   "FUNCODE": "&ALL",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000001",
+   "PFNO": "06",
+   "FUNCODE": "&SAL",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000001",
+   "PFNO": "07",
+   "FUNCODE": "&GRP",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000001",
+   "PFNO": "08",
+   "FUNCODE": "&REFRESH",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000001",
+   "PFNO": "12",
+   "FUNCODE": "EXIT",
+   "FUNNO": "003"
+  },
+  {
+   "CODE": "000001",
+   "PFNO": "13",
+   "FUNCODE": "&URL",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000001",
+   "PFNO": "15",
+   "FUNCODE": "EXIT",
+   "FUNNO": "002"
+  },
+  {
+   "CODE": "000001",
+   "PFNO": "19",
+   "FUNCODE": "&HTML",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000001",
+   "PFNO": "20",
+   "FUNCODE": "HTML",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000001",
+   "PFNO": "25",
+   "FUNCODE": "&ABC",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000001",
+   "PFNO": "28",
+   "FUNCODE": "&OUP",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000001",
+   "PFNO": "29",
+   "FUNCODE": "&ILT",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000001",
+   "PFNO": "30",
+   "FUNCODE": "&UMC",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000001",
+   "PFNO": "31",
+   "FUNCODE": "%SL",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000001",
+   "PFNO": "32",
+   "FUNCODE": "&OL0",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000001",
+   "PFNO": "33",
+   "FUNCODE": "&OAD",
+   "FUNNO": "002"
+  },
+  {
+   "CODE": "000001",
+   "PFNO": "34",
+   "FUNCODE": "&AVE",
+   "FUNNO": "002"
+  },
+  {
+   "CODE": "000001",
+   "PFNO": "36",
+   "FUNCODE": "&INFO",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000001",
+   "PFNO": "37",
+   "FUNCODE": "&EB9",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000001",
+   "PFNO": "39",
+   "FUNCODE": "&ETA",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000001",
+   "PFNO": "40",
+   "FUNCODE": "&ODN",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000001",
+   "PFNO": "42",
+   "FUNCODE": "&SUM",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000001",
+   "PFNO": "43",
+   "FUNCODE": "&VEXCEL",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000001",
+   "PFNO": "44",
+   "FUNCODE": "&AQW",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000001",
+   "PFNO": "45",
+   "FUNCODE": "%PC",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000001",
+   "PFNO": "46",
+   "FUNCODE": "&RNT_PREV",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000001",
+   "PFNO": "47",
+   "FUNCODE": "&GRAPH",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000001",
+   "PFNO": "71",
+   "FUNCODE": "%SC",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000001",
+   "PFNO": "84",
+   "FUNCODE": "%SC+",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000002",
+   "PFNO": "02",
+   "FUNCODE": "CREATE",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000002",
+   "PFNO": "03",
+   "FUNCODE": "EXIT",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000002",
+   "PFNO": "05",
+   "FUNCODE": "CHANGE",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000002",
+   "PFNO": "06",
+   "FUNCODE": "DELETE",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000002",
+   "PFNO": "12",
+   "FUNCODE": "EXIT",
+   "FUNNO": "003"
+  },
+  {
+   "CODE": "000002",
+   "PFNO": "14",
+   "FUNCODE": "REFRESH",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000002",
+   "PFNO": "15",
+   "FUNCODE": "EXIT",
+   "FUNNO": "002"
+  },
+  {
+   "CODE": "000002",
+   "PFNO": "16",
+   "FUNCODE": "RELOAD",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000002",
+   "PFNO": "17",
+   "FUNCODE": "REFRESH2",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000002",
+   "PFNO": "20",
+   "FUNCODE": "CLEAR",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000002",
+   "PFNO": "21",
+   "FUNCODE": "SD",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000002",
+   "PFNO": "22",
+   "FUNCODE": "UNDELETE",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000003",
+   "PFNO": "02",
+   "FUNCODE": "CREATE",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000003",
+   "PFNO": "05",
+   "FUNCODE": "CLEAR",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000004",
+   "PFNO": "02",
+   "FUNCODE": "CHANGE",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000004",
+   "PFNO": "05",
+   "FUNCODE": "DELETE",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000004",
+   "PFNO": "06",
+   "FUNCODE": "RELOAD",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000004",
+   "PFNO": "07",
+   "FUNCODE": "UNDELETE",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000005",
+   "PFNO": "02",
+   "FUNCODE": "CREATE",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000005",
+   "PFNO": "03",
+   "FUNCODE": "EXIT",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000005",
+   "PFNO": "05",
+   "FUNCODE": "CHANGE",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000005",
+   "PFNO": "06",
+   "FUNCODE": "DELETE",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000005",
+   "PFNO": "12",
+   "FUNCODE": "EXIT",
+   "FUNNO": "003"
+  },
+  {
+   "CODE": "000005",
+   "PFNO": "13",
+   "FUNCODE": "REFRESH",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000005",
+   "PFNO": "14",
+   "FUNCODE": "RELOAD",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000005",
+   "PFNO": "15",
+   "FUNCODE": "EXIT",
+   "FUNNO": "002"
+  },
+  {
+   "CODE": "000005",
+   "PFNO": "19",
+   "FUNCODE": "CLEAR",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000005",
+   "PFNO": "20",
+   "FUNCODE": "UNDELETE",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000006",
+   "PFNO": "02",
+   "FUNCODE": "CREATE",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000006",
+   "PFNO": "03",
+   "FUNCODE": "EXIT",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000006",
+   "PFNO": "05",
+   "FUNCODE": "CHANGE",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000006",
+   "PFNO": "06",
+   "FUNCODE": "DELETE",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000006",
+   "PFNO": "12",
+   "FUNCODE": "EXIT",
+   "FUNNO": "003"
+  },
+  {
+   "CODE": "000006",
+   "PFNO": "14",
+   "FUNCODE": "REFRESH",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000006",
+   "PFNO": "15",
+   "FUNCODE": "EXIT",
+   "FUNNO": "002"
+  },
+  {
+   "CODE": "000006",
+   "PFNO": "16",
+   "FUNCODE": "RELOAD",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000006",
+   "PFNO": "17",
+   "FUNCODE": "REFRESH2",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000006",
+   "PFNO": "20",
+   "FUNCODE": "CLEAR",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000006",
+   "PFNO": "21",
+   "FUNCODE": "SD",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000006",
+   "PFNO": "22",
+   "FUNCODE": "UNDELETE",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000007",
+   "PFNO": "02",
+   "FUNCODE": "CREATE",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000007",
+   "PFNO": "03",
+   "FUNCODE": "EXIT",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000007",
+   "PFNO": "05",
+   "FUNCODE": "CHANGE",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000007",
+   "PFNO": "06",
+   "FUNCODE": "DELETE",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000007",
+   "PFNO": "12",
+   "FUNCODE": "EXIT",
+   "FUNNO": "003"
+  },
+  {
+   "CODE": "000007",
+   "PFNO": "14",
+   "FUNCODE": "REFRESH",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000007",
+   "PFNO": "15",
+   "FUNCODE": "EXIT",
+   "FUNNO": "002"
+  },
+  {
+   "CODE": "000007",
+   "PFNO": "16",
+   "FUNCODE": "RELOAD",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000007",
+   "PFNO": "17",
+   "FUNCODE": "REFRESH2",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000007",
+   "PFNO": "20",
+   "FUNCODE": "CLEAR",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000007",
+   "PFNO": "21",
+   "FUNCODE": "SD",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000007",
+   "PFNO": "22",
+   "FUNCODE": "UNDELETE",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000008",
+   "PFNO": "02",
+   "FUNCODE": "CREATE",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000008",
+   "PFNO": "03",
+   "FUNCODE": "EXIT",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000008",
+   "PFNO": "05",
+   "FUNCODE": "CHANGE",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000008",
+   "PFNO": "06",
+   "FUNCODE": "DELETE",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000008",
+   "PFNO": "12",
+   "FUNCODE": "EXIT",
+   "FUNNO": "003"
+  },
+  {
+   "CODE": "000008",
+   "PFNO": "14",
+   "FUNCODE": "REFRESH",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000008",
+   "PFNO": "15",
+   "FUNCODE": "EXIT",
+   "FUNNO": "002"
+  },
+  {
+   "CODE": "000008",
+   "PFNO": "16",
+   "FUNCODE": "RELOAD",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000008",
+   "PFNO": "17",
+   "FUNCODE": "REFRESH2",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000008",
+   "PFNO": "20",
+   "FUNCODE": "CLEAR",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000008",
+   "PFNO": "21",
+   "FUNCODE": "SD",
+   "FUNNO": "001"
+  },
+  {
+   "CODE": "000008",
+   "PFNO": "22",
+   "FUNCODE": "UNDELETE",
+   "FUNNO": "001"
+  }
+ ],
+ "SET": [
+  {
+   "STATUS": "MAIN101",
+   "FUNCTION": "CHANGE"
+  },
+  {
+   "STATUS": "MAIN101",
+   "FUNCTION": "CLEAR"
+  },
+  {
+   "STATUS": "MAIN101",
+   "FUNCTION": "CREATE"
+  },
+  {
+   "STATUS": "MAIN101",
+   "FUNCTION": "EDIT"
+  },
+  {
+   "STATUS": "MAIN101",
+   "FUNCTION": "EXIT"
+  },
+  {
+   "STATUS": "MAIN101",
+   "FUNCTION": "REFRESH"
+  },
+  {
+   "STATUS": "MAIN101",
+   "FUNCTION": "RELOAD"
+  },
+  {
+   "STATUS": "MAIN101",
+   "FUNCTION": "UNDELETE"
+  },
+  {
+   "STATUS": "MAIN102",
+   "FUNCTION": "CHANGE"
+  },
+  {
+   "STATUS": "MAIN102",
+   "FUNCTION": "DELETE"
+  },
+  {
+   "STATUS": "MAIN102",
+   "FUNCTION": "EDIT"
+  },
+  {
+   "STATUS": "MAIN102",
+   "FUNCTION": "EXIT"
+  },
+  {
+   "STATUS": "MAIN102",
+   "FUNCTION": "REFRESH2"
+  },
+  {
+   "STATUS": "MAIN102",
+   "FUNCTION": "RELOAD"
+  },
+  {
+   "STATUS": "MAIN102",
+   "FUNCTION": "SD"
+  },
+  {
+   "STATUS": "MAIN103",
+   "FUNCTION": "EDIT"
+  },
+  {
+   "STATUS": "MAIN103",
+   "FUNCTION": "EXIT"
+  },
+  {
+   "STATUS": "MAIN103",
+   "FUNCTION": "UNDELETE"
+  },
+  {
+   "STATUS": "MAIN104",
+   "FUNCTION": "EDIT"
+  },
+  {
+   "STATUS": "MAIN104",
+   "FUNCTION": "EXIT"
+  },
+  {
+   "STATUS": "MAIN104",
+   "FUNCTION": "UNDELETE"
+  }
+ ],
+ "STA": [
+  {
+   "CODE": "MAIN101",
+   "MODAL": "D",
+   "ACTCODE": "000003",
+   "PFKCODE": "000005",
+   "BUTCODE": "0001",
+   "INT_NOTE": "",
+   "CTXCODE": ""
+  },
+  {
+   "CODE": "MAIN102",
+   "MODAL": "D",
+   "ACTCODE": "000004",
+   "PFKCODE": "000006",
+   "BUTCODE": "0001",
+   "INT_NOTE": "",
+   "CTXCODE": ""
+  },
+  {
+   "CODE": "MAIN103",
+   "MODAL": "D",
+   "ACTCODE": "000005",
+   "PFKCODE": "000007",
+   "BUTCODE": "0001",
+   "INT_NOTE": "",
+   "CTXCODE": ""
+  },
+  {
+   "CODE": "MAIN104",
+   "MODAL": "D",
+   "ACTCODE": "000006",
+   "PFKCODE": "000008",
+   "BUTCODE": "0001",
+   "INT_NOTE": "",
+   "CTXCODE": ""
+  }
+ ],
+ "TIT": [
+  {
+   "CODE": "MAIN101",
+   "TEXT": ""
+  },
+  {
+   "CODE": "MAIN102",
+   "TEXT": ""
+  },
+  {
+   "CODE": "MAIN103",
+   "TEXT": ""
+  }
+ ]
+}
