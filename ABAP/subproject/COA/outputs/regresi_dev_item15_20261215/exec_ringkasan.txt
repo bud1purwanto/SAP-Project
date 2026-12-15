@@ -1,0 +1,12 @@
+0085003757 on PRINT_BLOCK: MIC SAAASTTR tidak ada di inspection plan & Inspection Lot JR Base Film. Cek Map
+0085003757 off PRINT_BLOCK: Ada hasil MIC yang belum di-record, COA tidak bisa dicetak. Silakan hubungi Tim
+0085006278 on PRINT_BLOCK: MIC SAAASTTR tidak ada di inspection plan & Inspection Lot JR Base Film. Cek Map
+0085006278 off SCREEN_0200_ALLOWED
+0085006279 on PRINT_BLOCK: Ada hasil MIC yang belum di-record, COA tidak bisa dicetak. Silakan hubungi Tim
+0085006279 off PRINT_BLOCK: Ada value MIC di luar Lower/Upper Limit. Ubah value & Save sebelum Print, atau h
+0085006289 on PRINT_BLOCK: MIC PAABTSMD tidak ada di inspection plan & Inspection Lot JR Base Film. Cek Map
+0085006289 off PRINT_BLOCK: Ada hasil MIC yang belum di-record, COA tidak bisa dicetak. Silakan hubungi Tim
+0085006288 on UNEXPECTED_RFC_ERROR: Tipe film tidak boleh berbeda!
+0085006288 off UNEXPECTED_RFC_ERROR: Tipe film tidak boleh berbeda!
+0085006240 on PRINT_BLOCK: Ada value MIC di luar Lower/Upper Limit. Ubah value & Save sebelum Print, atau h
+0085006240 off PRINT_BLOCK: Ada value MIC di luar Lower/Upper Limit. Ubah value & Save sebelum Print, atau h

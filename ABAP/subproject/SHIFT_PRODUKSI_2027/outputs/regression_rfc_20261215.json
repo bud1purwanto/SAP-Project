@@ -1,0 +1,572 @@
+[
+ {
+  "id": "ZPP016N-B01",
+  "area": "ZPP016N",
+  "obj": "ZPPR_SLITTING_REKAP_PC_V2",
+  "scen": "Legacy: 31.12 22:59:59 aturan lama (CPUDT 20261231 225959)",
+  "exp": "3/20261231",
+  "act": "3/20261231",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "id": "ZPP016N-B02",
+  "area": "ZPP016N",
+  "obj": "ZPPR_SLITTING_REKAP_PC_V2",
+  "scen": "Cutover 31.12 23:00:00 -> Shift I hari berikutnya (CPUDT 20261231 230000)",
+  "exp": "1/20270101",
+  "act": "1/20270101",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "id": "ZPP016N-B03",
+  "area": "ZPP016N",
+  "obj": "ZPPR_SLITTING_REKAP_PC_V2",
+  "scen": "31.12 23:59:59 (CPUDT 20261231 235959)",
+  "exp": "1/20270101",
+  "act": "1/20270101",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "id": "ZPP016N-B04",
+  "area": "ZPP016N",
+  "obj": "ZPPR_SLITTING_REKAP_PC_V2",
+  "scen": "01.01 00:00:00 (CPUDT 20270101 000000)",
+  "exp": "1/20270101",
+  "act": "1/20270101",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "id": "ZPP016N-B05",
+  "area": "ZPP016N",
+  "obj": "ZPPR_SLITTING_REKAP_PC_V2",
+  "scen": "06:59:59 (CPUDT 20270101 065959)",
+  "exp": "1/20270101",
+  "act": "1/20270101",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "id": "ZPP016N-B06",
+  "area": "ZPP016N",
+  "obj": "ZPPR_SLITTING_REKAP_PC_V2",
+  "scen": "07:00:00 (CPUDT 20270101 070000)",
+  "exp": "2/20270101",
+  "act": "2/20270101",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "id": "ZPP016N-B07",
+  "area": "ZPP016N",
+  "obj": "ZPPR_SLITTING_REKAP_PC_V2",
+  "scen": "14:59:59 (CPUDT 20270101 145959)",
+  "exp": "2/20270101",
+  "act": "2/20270101",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "id": "ZPP016N-B08",
+  "area": "ZPP016N",
+  "obj": "ZPPR_SLITTING_REKAP_PC_V2",
+  "scen": "15:00:00 (CPUDT 20270101 150000)",
+  "exp": "3/20270101",
+  "act": "3/20270101",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "id": "ZPP016N-B09",
+  "area": "ZPP016N",
+  "obj": "ZPPR_SLITTING_REKAP_PC_V2",
+  "scen": "15:29:59 (lama = Shift II) (CPUDT 20270101 152959)",
+  "exp": "3/20270101",
+  "act": "3/20270101",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "id": "ZPP016N-B10",
+  "area": "ZPP016N",
+  "obj": "ZPPR_SLITTING_REKAP_PC_V2",
+  "scen": "22:59:59 (CPUDT 20270101 225959)",
+  "exp": "3/20270101",
+  "act": "3/20270101",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "id": "ZPP016N-B11",
+  "area": "ZPP016N",
+  "obj": "ZPPR_SLITTING_REKAP_PC_V2",
+  "scen": "23:00:00 -> hari produksi 02.01 (CPUDT 20270101 230000)",
+  "exp": "1/20270102",
+  "act": "1/20270102",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "id": "ZPP016N-B12",
+  "area": "ZPP016N",
+  "obj": "ZPPR_SLITTING_REKAP_PC_V2",
+  "scen": "Lintas bulan 31.01 23:30 (CPUDT 20270131 233000)",
+  "exp": "1/20270201",
+  "act": "1/20270201",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "id": "ZPP016N-L01",
+  "area": "ZPP016N",
+  "obj": "ZPPR_SLITTING_REKAP_PC_V2",
+  "scen": "Regresi 86.400 detik tanggal lama 15.12.2026 vs batas lama 06:59:59/15:29:59",
+  "exp": "0",
+  "act": "0",
+  "status": "PASS",
+  "note": "Jumlah detik yang berbeda dari logika As-Is"
+ },
+ {
+  "id": "ZPP016N-N01",
+  "area": "ZPP016N",
+  "obj": "ZPPR_SLITTING_REKAP_PC_V2",
+  "scen": "Enumerasi 86.400 detik 05.01.2027: bucket shift aturan baru",
+  "exp": "0",
+  "act": "0",
+  "status": "PASS",
+  "note": "Jumlah detik salah bucket"
+ },
+ {
+  "id": "ZPP016N-N02",
+  "area": "ZPP016N",
+  "obj": "ZPPR_SLITTING_REKAP_PC_V2",
+  "scen": "Enumerasi 86.400 detik 05.01.2027: hari produksi (23:00 ke 06.01)",
+  "exp": "0",
+  "act": "0",
+  "status": "PASS",
+  "note": "Jumlah detik salah tanggal produksi"
+ },
+ {
+  "id": "ZEPP016N-B01",
+  "area": "ZEPP016N",
+  "obj": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "scen": "Legacy: 31.12 22:59:59 aturan lama (CPUDT 20261231 225959)",
+  "exp": "3/20261231",
+  "act": "3/20261231",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "id": "ZEPP016N-B02",
+  "area": "ZEPP016N",
+  "obj": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "scen": "Cutover 31.12 23:00:00 -> Shift I hari berikutnya (CPUDT 20261231 230000)",
+  "exp": "1/20270101",
+  "act": "1/20270101",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "id": "ZEPP016N-B03",
+  "area": "ZEPP016N",
+  "obj": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "scen": "31.12 23:59:59 (CPUDT 20261231 235959)",
+  "exp": "1/20270101",
+  "act": "1/20270101",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "id": "ZEPP016N-B04",
+  "area": "ZEPP016N",
+  "obj": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "scen": "01.01 00:00:00 (CPUDT 20270101 000000)",
+  "exp": "1/20270101",
+  "act": "1/20270101",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "id": "ZEPP016N-B05",
+  "area": "ZEPP016N",
+  "obj": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "scen": "06:59:59 (CPUDT 20270101 065959)",
+  "exp": "1/20270101",
+  "act": "1/20270101",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "id": "ZEPP016N-B06",
+  "area": "ZEPP016N",
+  "obj": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "scen": "07:00:00 (CPUDT 20270101 070000)",
+  "exp": "2/20270101",
+  "act": "2/20270101",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "id": "ZEPP016N-B07",
+  "area": "ZEPP016N",
+  "obj": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "scen": "14:59:59 (CPUDT 20270101 145959)",
+  "exp": "2/20270101",
+  "act": "2/20270101",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "id": "ZEPP016N-B08",
+  "area": "ZEPP016N",
+  "obj": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "scen": "15:00:00 (CPUDT 20270101 150000)",
+  "exp": "3/20270101",
+  "act": "3/20270101",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "id": "ZEPP016N-B09",
+  "area": "ZEPP016N",
+  "obj": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "scen": "15:29:59 (lama = Shift II) (CPUDT 20270101 152959)",
+  "exp": "3/20270101",
+  "act": "3/20270101",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "id": "ZEPP016N-B10",
+  "area": "ZEPP016N",
+  "obj": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "scen": "22:59:59 (CPUDT 20270101 225959)",
+  "exp": "3/20270101",
+  "act": "3/20270101",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "id": "ZEPP016N-B11",
+  "area": "ZEPP016N",
+  "obj": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "scen": "23:00:00 -> hari produksi 02.01 (CPUDT 20270101 230000)",
+  "exp": "1/20270102",
+  "act": "1/20270102",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "id": "ZEPP016N-B12",
+  "area": "ZEPP016N",
+  "obj": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "scen": "Lintas bulan 31.01 23:30 (CPUDT 20270131 233000)",
+  "exp": "1/20270201",
+  "act": "1/20270201",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "id": "ZEPP016N-L01",
+  "area": "ZEPP016N",
+  "obj": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "scen": "Regresi 86.400 detik tanggal lama 15.12.2026 vs batas lama 06:59:59/15:29:59",
+  "exp": "0",
+  "act": "0",
+  "status": "PASS",
+  "note": "Jumlah detik yang berbeda dari logika As-Is"
+ },
+ {
+  "id": "ZEPP016N-N01",
+  "area": "ZEPP016N",
+  "obj": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "scen": "Enumerasi 86.400 detik 05.01.2027: bucket shift aturan baru",
+  "exp": "0",
+  "act": "0",
+  "status": "PASS",
+  "note": "Jumlah detik salah bucket"
+ },
+ {
+  "id": "ZEPP016N-N02",
+  "area": "ZEPP016N",
+  "obj": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "scen": "Enumerasi 86.400 detik 05.01.2027: hari produksi (23:00 ke 06.01)",
+  "exp": "0",
+  "act": "0",
+  "status": "PASS",
+  "note": "Jumlah detik salah tanggal produksi"
+ },
+ {
+  "id": "ZPP060-G01",
+  "area": "ZPP060",
+  "obj": "ZPPI_CHANGE_BOM_PO",
+  "scen": "Roster unik 01.02.2027 12:00 -> B",
+  "exp": "B",
+  "act": "B",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "id": "ZPP060-G02",
+  "area": "ZPP060",
+  "obj": "ZPPI_CHANGE_BOM_PO",
+  "scen": "Batas inklusif 07:00:00 (baris A s/d 07:00:00)",
+  "exp": "A",
+  "act": "A",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "id": "ZPP060-G03",
+  "area": "ZPP060",
+  "obj": "ZPPI_CHANGE_BOM_PO",
+  "scen": "Tengah malam 00:00:00 (strict lama tidak dapat)",
+  "exp": "A",
+  "act": "A",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "id": "ZPP060-G04",
+  "area": "ZPP060",
+  "obj": "ZPPI_CHANGE_BOM_PO",
+  "scen": "Celah roster 07:00:30 -> kode line tetap",
+  "exp": "L2",
+  "act": "L2",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "id": "ZPP060-G05",
+  "area": "ZPP060",
+  "obj": "ZPPI_CHANGE_BOM_PO",
+  "scen": "Overlap A/C 02.02 07:00:00 -> kode line tetap (tidak pilih acak)",
+  "exp": "L2",
+  "act": "L2",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "id": "ZPP060-G06",
+  "area": "ZPP060",
+  "obj": "ZPPI_CHANGE_BOM_PO",
+  "scen": "Celah 23:59:30 (format lama 23:59:00)",
+  "exp": "L2",
+  "act": "L2",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "id": "ZPP060-G07",
+  "area": "ZPP060",
+  "obj": "ZPPI_CHANGE_BOM_PO",
+  "scen": "Cutover tanpa roster 31.12 di TRS -> kode line tetap",
+  "exp": "L2",
+  "act": "L2",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "id": "ZPP060-G08",
+  "area": "ZPP060",
+  "obj": "ZPPI_CHANGE_BOM_PO",
+  "scen": "Konfirmasi kosong -> tidak ubah line",
+  "exp": "L2",
+  "act": "L2",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "id": "ZPP060-L01",
+  "area": "ZPP060",
+  "obj": "ZPPI_CHANGE_BOM_PO",
+  "scen": "Regresi roster TRS tahun 2021: 6,564 titik batas (±1 detik) vs predikat strict lama",
+  "exp": "0",
+  "act": "0",
+  "status": "PASS",
+  "note": "Jumlah titik yang berbeda dari As-Is"
+ },
+ {
+  "id": "ZPP060N1-G01",
+  "area": "ZPP060N1",
+  "obj": "ZPPI_CHANGE_BOM_PO_BC",
+  "scen": "Roster unik 01.02.2027 12:00 -> B",
+  "exp": "B",
+  "act": "B",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "id": "ZPP060N1-G02",
+  "area": "ZPP060N1",
+  "obj": "ZPPI_CHANGE_BOM_PO_BC",
+  "scen": "Batas inklusif 07:00:00 (baris A s/d 07:00:00)",
+  "exp": "A",
+  "act": "A",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "id": "ZPP060N1-G03",
+  "area": "ZPP060N1",
+  "obj": "ZPPI_CHANGE_BOM_PO_BC",
+  "scen": "Tengah malam 00:00:00 (strict lama tidak dapat)",
+  "exp": "A",
+  "act": "A",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "id": "ZPP060N1-G04",
+  "area": "ZPP060N1",
+  "obj": "ZPPI_CHANGE_BOM_PO_BC",
+  "scen": "Celah roster 07:00:30 -> kode line tetap",
+  "exp": "L2",
+  "act": "L2",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "id": "ZPP060N1-G05",
+  "area": "ZPP060N1",
+  "obj": "ZPPI_CHANGE_BOM_PO_BC",
+  "scen": "Overlap A/C 02.02 07:00:00 -> kode line tetap (tidak pilih acak)",
+  "exp": "L2",
+  "act": "L2",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "id": "ZPP060N1-G06",
+  "area": "ZPP060N1",
+  "obj": "ZPPI_CHANGE_BOM_PO_BC",
+  "scen": "Celah 23:59:30 (format lama 23:59:00)",
+  "exp": "L2",
+  "act": "L2",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "id": "ZPP060N1-G07",
+  "area": "ZPP060N1",
+  "obj": "ZPPI_CHANGE_BOM_PO_BC",
+  "scen": "Cutover tanpa roster 31.12 di TRS -> kode line tetap",
+  "exp": "L2",
+  "act": "L2",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "id": "ZPP060N1-G08",
+  "area": "ZPP060N1",
+  "obj": "ZPPI_CHANGE_BOM_PO_BC",
+  "scen": "Konfirmasi kosong -> tidak ubah line",
+  "exp": "L2",
+  "act": "L2",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "id": "ZPP060N1-L01",
+  "area": "ZPP060N1",
+  "obj": "ZPPI_CHANGE_BOM_PO_BC",
+  "scen": "Regresi roster TRS tahun 2021: 6,564 titik batas (±1 detik) vs predikat strict lama",
+  "exp": "0",
+  "act": "0",
+  "status": "PASS",
+  "note": "Jumlah titik yang berbeda dari As-Is"
+ },
+ {
+  "id": "ZTPP060-G01",
+  "area": "ZTPP060",
+  "obj": "ZTPPI_CHANGE_BOM_PO",
+  "scen": "Roster unik 01.02.2027 12:00 -> B",
+  "exp": "B",
+  "act": "B",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "id": "ZTPP060-G02",
+  "area": "ZTPP060",
+  "obj": "ZTPPI_CHANGE_BOM_PO",
+  "scen": "Batas inklusif 07:00:00 (baris A s/d 07:00:00)",
+  "exp": "A",
+  "act": "A",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "id": "ZTPP060-G03",
+  "area": "ZTPP060",
+  "obj": "ZTPPI_CHANGE_BOM_PO",
+  "scen": "Tengah malam 00:00:00 (strict lama tidak dapat)",
+  "exp": "A",
+  "act": "A",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "id": "ZTPP060-G04",
+  "area": "ZTPP060",
+  "obj": "ZTPPI_CHANGE_BOM_PO",
+  "scen": "Celah roster 07:00:30 -> kode line tetap",
+  "exp": "L2",
+  "act": "L2",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "id": "ZTPP060-G05",
+  "area": "ZTPP060",
+  "obj": "ZTPPI_CHANGE_BOM_PO",
+  "scen": "Overlap A/C 02.02 07:00:00 -> kode line tetap (tidak pilih acak)",
+  "exp": "L2",
+  "act": "L2",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "id": "ZTPP060-G06",
+  "area": "ZTPP060",
+  "obj": "ZTPPI_CHANGE_BOM_PO",
+  "scen": "Celah 23:59:30 (format lama 23:59:00)",
+  "exp": "L2",
+  "act": "L2",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "id": "ZTPP060-G07",
+  "area": "ZTPP060",
+  "obj": "ZTPPI_CHANGE_BOM_PO",
+  "scen": "Cutover tanpa roster 31.12 di TRS -> kode line tetap",
+  "exp": "L2",
+  "act": "L2",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "id": "ZTPP060-G08",
+  "area": "ZTPP060",
+  "obj": "ZTPPI_CHANGE_BOM_PO",
+  "scen": "Konfirmasi kosong -> tidak ubah line",
+  "exp": "L2",
+  "act": "L2",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "id": "ZTPP060-L01",
+  "area": "ZTPP060",
+  "obj": "ZTPPI_CHANGE_BOM_PO",
+  "scen": "Regresi roster TRS tahun 2021: 6,564 titik batas (±1 detik) vs predikat strict lama",
+  "exp": "0",
+  "act": "0",
+  "status": "PASS",
+  "note": "Jumlah titik yang berbeda dari As-Is"
+ }
+]

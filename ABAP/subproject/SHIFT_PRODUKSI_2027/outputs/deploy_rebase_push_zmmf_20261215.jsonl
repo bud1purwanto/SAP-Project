@@ -1,0 +1,6 @@
+{"test":"Destination","object":"sandbox-new","status":"PASS","endpoint":"192.168.6.243","aliasSid":"TRS","rfcSid":"TRD","client":"130"}
+{"test":"Source preflight","object":"ZMMF_SCARP","status":"PASS","lines":181,"sha256":"aeadbdc582a7d741bd7a42c25eecb4397dfe8a4c634beb13efe4de2d322455ac"}
+{"test":"Source preflight","object":"ZSF_SCARP","status":"PASS","var1":"CHAR3","active":"X"}
+{"test":"Syntax","object":"ZMMF_SCARP","status":"PASS","lines":221,"messages":["SYNTAXOK"]}
+{"test":"Push","object":"ZSF_SCARP","status":"PASS","saved":"X","active":"X","activated":"X","var1":"CHAR4"}
+{"test":"Push","object":"ZMMF_SCARP","status":"PASS","evSuccess":"X","lines":221,"sha256":"92c2b8a9f40c70d24f7af70a19caa047a7d1f4b85bb8f4e12d881473ff4d58f3","message":"Program source code, Text Elements, dan GUI Titles/Statuses berhasil diperbarui."}

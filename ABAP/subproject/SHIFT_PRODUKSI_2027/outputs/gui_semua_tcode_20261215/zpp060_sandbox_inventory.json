@@ -1,0 +1,212 @@
+[
+  {
+    "TCODE": "ZPP060",
+    "PGMNA": "ZPPI_CHANGE_BOM_PO",
+    "DYPNO": "1000",
+    "param": null
+  },
+  {
+    "TCODE": "ZPP0601",
+    "PGMNA": "ZPPI_CHANGE_BOM_PO",
+    "DYPNO": "1000",
+    "param": "ZPP0601"
+  },
+  {
+    "TCODE": "ZPP0602",
+    "PGMNA": "ZPPI_CHANGE_BOM_PO",
+    "DYPNO": "1000",
+    "param": "ZPP0602"
+  },
+  {
+    "TCODE": "ZPP0603",
+    "PGMNA": "ZPPI_CHANGE_BOM_PO",
+    "DYPNO": "1000",
+    "param": "ZPP0603"
+  },
+  {
+    "TCODE": "ZPP0604",
+    "PGMNA": "ZPPI_CHANGE_BOM_PO",
+    "DYPNO": "1000",
+    "param": "ZPP0604"
+  },
+  {
+    "TCODE": "ZPP0605",
+    "PGMNA": "ZPPI_CHANGE_BOM_PO",
+    "DYPNO": "1000",
+    "param": "ZPP0605"
+  },
+  {
+    "TCODE": "ZPP0606",
+    "PGMNA": "ZPPI_CHANGE_BOM_PO",
+    "DYPNO": "1000",
+    "param": "ZPP0606"
+  },
+  {
+    "TCODE": "ZPP0607",
+    "PGMNA": "ZPPI_CHANGE_BOM_PO",
+    "DYPNO": "1000",
+    "param": "ZPP0607"
+  },
+  {
+    "TCODE": "ZPP060A",
+    "PGMNA": "ZPPI_CHANGE_BOM_PO",
+    "DYPNO": "1000",
+    "param": "ZPP060A"
+  },
+  {
+    "TCODE": "ZPP060B",
+    "PGMNA": "ZPPI_CHANGE_BOM_PO",
+    "DYPNO": "1000",
+    "param": "ZPP060B"
+  },
+  {
+    "TCODE": "ZPP060C",
+    "PGMNA": "ZPPI_CHANGE_BOM_PO",
+    "DYPNO": "1000",
+    "param": "ZPP060C"
+  },
+  {
+    "TCODE": "ZPP060C1",
+    "PGMNA": "ZPPI_CHANGE_BOM_PO",
+    "DYPNO": "1000",
+    "param": "ZPP060C1"
+  },
+  {
+    "TCODE": "ZPP060D",
+    "PGMNA": "ZPPI_CHANGE_BOM_PO",
+    "DYPNO": "1000",
+    "param": "ZPP060D"
+  },
+  {
+    "TCODE": "ZPP060E",
+    "PGMNA": "ZPPI_CHANGE_BOM_PO",
+    "DYPNO": "1000",
+    "param": "ZPP060E"
+  },
+  {
+    "TCODE": "ZPP060E1",
+    "PGMNA": "ZPPI_CHANGE_BOM_PO",
+    "DYPNO": "1000",
+    "param": "ZPP060E1"
+  },
+  {
+    "TCODE": "ZPP060F",
+    "PGMNA": "ZPPI_CHANGE_BOM_PO",
+    "DYPNO": "1000",
+    "param": "ZPP060F"
+  },
+  {
+    "TCODE": "ZPP060G",
+    "PGMNA": "ZPPI_CHANGE_BOM_PO",
+    "DYPNO": "1000",
+    "param": "ZPP060G"
+  },
+  {
+    "TCODE": "ZPP060H",
+    "PGMNA": "ZPPI_CHANGE_BOM_PO",
+    "DYPNO": "1000",
+    "param": "ZPP060H"
+  },
+  {
+    "TCODE": "ZPP060I",
+    "PGMNA": "ZPPI_CHANGE_BOM_PO",
+    "DYPNO": "1000",
+    "param": "ZPP060I"
+  },
+  {
+    "TCODE": "ZPP060J",
+    "PGMNA": "ZPPI_CHANGE_BOM_PO",
+    "DYPNO": "1000",
+    "param": "ZPP060J"
+  },
+  {
+    "TCODE": "ZPP060L",
+    "PGMNA": "ZPPI_CHANGE_BOM_PO",
+    "DYPNO": "1000",
+    "param": "ZPP060L"
+  },
+  {
+    "TCODE": "ZPP060L2",
+    "PGMNA": "ZPPI_CHANGE_BOM_PO",
+    "DYPNO": "1000",
+    "param": "ZPP060L2"
+  },
+  {
+    "TCODE": "ZPP060M",
+    "PGMNA": "ZPPI_CHANGE_BOM_PO",
+    "DYPNO": "1000",
+    "param": "ZPP060M"
+  },
+  {
+    "TCODE": "ZPP060N",
+    "PGMNA": "ZPPI_CHANGE_BOM_PO",
+    "DYPNO": "1000",
+    "param": "ZPP060N"
+  },
+  {
+    "TCODE": "ZPP060P",
+    "PGMNA": "ZPPI_CHANGE_BOM_PO",
+    "DYPNO": "1000",
+    "param": "ZPP060P"
+  },
+  {
+    "TCODE": "ZPP060Q",
+    "PGMNA": "ZPPI_CHANGE_BOM_PO",
+    "DYPNO": "1000",
+    "param": "ZPP060Q"
+  },
+  {
+    "TCODE": "ZPP060R",
+    "PGMNA": "ZPPI_CHANGE_BOM_PO",
+    "DYPNO": "1000",
+    "param": "ZPP060R"
+  },
+  {
+    "TCODE": "ZPP060S",
+    "PGMNA": "ZPPI_CHANGE_BOM_PO",
+    "DYPNO": "1000",
+    "param": "ZPP060S"
+  },
+  {
+    "TCODE": "ZPP060T",
+    "PGMNA": "ZPPI_CHANGE_BOM_PO",
+    "DYPNO": "1000",
+    "param": "ZPP060T"
+  },
+  {
+    "TCODE": "ZPP060U",
+    "PGMNA": "ZPPI_CHANGE_BOM_PO",
+    "DYPNO": "1000",
+    "param": "ZPP060U"
+  },
+  {
+    "TCODE": "ZPP060V",
+    "PGMNA": "ZPPI_CHANGE_BOM_PO",
+    "DYPNO": "1000",
+    "param": "ZPP060V"
+  },
+  {
+    "TCODE": "ZPP060W",
+    "PGMNA": "ZPPI_CHANGE_BOM_PO",
+    "DYPNO": "1000",
+    "param": "ZPP060W"
+  },
+  {
+    "TCODE": "ZPP060X",
+    "PGMNA": "ZPPI_CHANGE_BOM_PO",
+    "DYPNO": "1000",
+    "param": "ZPP060U"
+  },
+  {
+    "TCODE": "ZPP060Z",
+    "PGMNA": "ZPPI_CHANGE_BOM_PO",
+    "DYPNO": "1000",
+    "param": "ZPP060Z"
+  },
+  {
+    "TCODE": "ZPP060Z3",
+    "PGMNA": "ZPPI_CHANGE_BOM_PO",
+    "DYPNO": "1000",
+    "param": "ZPP060Z3"
+  }
+]

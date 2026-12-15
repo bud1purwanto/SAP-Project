@@ -1,0 +1,100 @@
+[
+ {
+  "root": "ZPPI_CHANGE_BOM_PO",
+  "object": "ZPPI_CHANGE_BOM_PO",
+  "dev": 37,
+  "sbx": 37,
+  "same": true
+ },
+ {
+  "root": "ZPPI_CHANGE_BOM_PO",
+  "object": "ZPPI_CHANGE_BOM_PO_TOP",
+  "dev": 321,
+  "sbx": 338,
+  "same": false
+ },
+ {
+  "root": "ZPPI_CHANGE_BOM_PO",
+  "object": "ZPPI_CHANGE_BOM_PO_F01",
+  "dev": 1901,
+  "sbx": 1950,
+  "same": false
+ },
+ {
+  "root": "ZPPI_CHANGE_BOM_PO",
+  "object": "ZPPI_CHANGE_BOM_PO_PBO",
+  "dev": 64,
+  "sbx": 64,
+  "same": true
+ },
+ {
+  "root": "ZPPI_CHANGE_BOM_PO",
+  "object": "ZPPI_CHANGE_BOM_PO_PAI",
+  "dev": 57,
+  "sbx": 57,
+  "same": true
+ },
+ {
+  "root": "ZPPI_CHANGE_BOM_PO",
+  "object": "ZPPI_CHANGE_BOM_PO_F02",
+  "dev": 2475,
+  "sbx": 2475,
+  "same": true
+ },
+ {
+  "root": "ZPPI_CHANGE_BOM_PO_BC",
+  "object": "ZPPI_CHANGE_BOM_PO_BC",
+  "dev": 42,
+  "sbx": 42,
+  "same": true
+ },
+ {
+  "root": "ZPPI_CHANGE_BOM_PO_BC",
+  "object": "ZPPI_CHANGE_BOM_PO_BC_TOP",
+  "dev": 341,
+  "sbx": 341,
+  "same": true
+ },
+ {
+  "root": "ZPPI_CHANGE_BOM_PO_BC",
+  "object": "ZPPI_CHANGE_BOM_PO_BC_F01",
+  "dev": 1906,
+  "sbx": 1935,
+  "same": false
+ },
+ {
+  "root": "ZPPI_CHANGE_BOM_PO_BC",
+  "object": "ZPPI_CHANGE_BOM_PO_BC_PBO",
+  "dev": 64,
+  "sbx": 64,
+  "same": true
+ },
+ {
+  "root": "ZPPI_CHANGE_BOM_PO_BC",
+  "object": "ZPPI_CHANGE_BOM_PO_BC_PAI",
+  "dev": 57,
+  "sbx": 57,
+  "same": true
+ },
+ {
+  "root": "ZPPI_CHANGE_BOM_PO_BC",
+  "object": "ZPPI_CHANGE_BOM_PO_BC_F02",
+  "dev": 2509,
+  "sbx": 2509,
+  "same": true
+ },
+ {
+  "root": "ZTPPI_CHANGE_BOM_PO",
+  "object": "ZTPPI_CHANGE_BOM_PO",
+  "dev": 1436,
+  "sbx": 1465,
+  "same": false
+ },
+ {
+  "root": "ZTPPI_CHANGE_BOM_PO",
+  "object": "ZINCL_ERP_SQL",
+  "dev": 163,
+  "sbx": 163,
+  "same": true
+ }
+]

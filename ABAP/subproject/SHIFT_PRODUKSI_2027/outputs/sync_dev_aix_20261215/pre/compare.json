@@ -1,0 +1,149 @@
+[
+ {
+  "root": "ZMMF_SCARP",
+  "object": "ZMMF_SCARP",
+  "dev": 181,
+  "sbx": 181,
+  "same": true
+ },
+ {
+  "root": "ZPPR_JR_DAILY_PROCESS_CV_TH_LM",
+  "object": "ZPPR_JR_DAILY_PROCESS_CV_TH_LM",
+  "dev": 82,
+  "sbx": 82,
+  "same": true
+ },
+ {
+  "root": "ZPPR_JR_DAILY_PROCESS_CV_TH_LM",
+  "object": "ZPPR_JR_DAILY_TOP",
+  "dev": 143,
+  "sbx": 143,
+  "same": true
+ },
+ {
+  "root": "ZPPR_JR_DAILY_PROCESS_CV_TH_LM",
+  "object": "ZPPR_JR_DAILY_F01",
+  "dev": 871,
+  "sbx": 871,
+  "same": true
+ },
+ {
+  "root": "ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE",
+  "object": "ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE",
+  "dev": 47,
+  "sbx": 47,
+  "same": true
+ },
+ {
+  "root": "ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE",
+  "object": "ZPPR_JR_DAILY_TTE_TOP",
+  "dev": 131,
+  "sbx": 131,
+  "same": true
+ },
+ {
+  "root": "ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE",
+  "object": "ZPPR_JR_DAILY_TTE_F01",
+  "dev": 771,
+  "sbx": 771,
+  "same": true
+ },
+ {
+  "root": "ZTPPR_JR_DAILY_PROCESS_CV_TH",
+  "object": "ZTPPR_JR_DAILY_PROCESS_CV_TH",
+  "dev": 676,
+  "sbx": 676,
+  "same": true
+ },
+ {
+  "root": "ZTPPR_JR_DAILY_PROCESS_CV_TH",
+  "object": "ZINCL_ERP_SQL",
+  "dev": 163,
+  "sbx": 163,
+  "same": true
+ },
+ {
+  "root": "ZPPR_SLITTING_REKAP_PC_V2",
+  "object": "ZPPR_SLITTING_REKAP_PC_V2",
+  "dev": 143,
+  "sbx": 143,
+  "same": true
+ },
+ {
+  "root": "ZPPR_SLITTING_REKAP_PC_V2",
+  "object": "ZPPR_SLITTING_REKAP_PC_V2_TOP",
+  "dev": 310,
+  "sbx": 310,
+  "same": true
+ },
+ {
+  "root": "ZPPR_SLITTING_REKAP_PC_V2",
+  "object": "ZABAPALV",
+  "dev": 660,
+  "sbx": 660,
+  "same": true
+ },
+ {
+  "root": "ZPPR_SLITTING_REKAP_PC_V2",
+  "object": "ZPPR_SLITTING_REKAP_PC_V2_O01",
+  "dev": 66,
+  "sbx": 66,
+  "same": true
+ },
+ {
+  "root": "ZPPR_SLITTING_REKAP_PC_V2",
+  "object": "ZPPR_SLITTING_REKAP_PC_V2_I01",
+  "dev": 76,
+  "sbx": 76,
+  "same": true
+ },
+ {
+  "root": "ZPPR_SLITTING_REKAP_PC_V2",
+  "object": "ZPPR_SLITTING_REKAP_PC_V2_F01",
+  "dev": 2872,
+  "sbx": 2872,
+  "same": true
+ },
+ {
+  "root": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "object": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "dev": 128,
+  "sbx": 128,
+  "same": true
+ },
+ {
+  "root": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "object": "ZPPR_SLITTING_REKAP_PC_TTE_TOP",
+  "dev": 211,
+  "sbx": 211,
+  "same": true
+ },
+ {
+  "root": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "object": "ZABAPALV",
+  "dev": 660,
+  "sbx": 660,
+  "same": true
+ },
+ {
+  "root": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "object": "ZPPR_SLITTING_REKAP_PC_TTE_O01",
+  "dev": 66,
+  "sbx": 66,
+  "same": true
+ },
+ {
+  "root": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "object": "ZPPR_SLITTING_REKAP_PC_TTE_I01",
+  "dev": 76,
+  "sbx": 76,
+  "same": true
+ },
+ {
+  "root": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "object": "ZPPR_SLITTING_REKAP_PC_TTE_F01",
+  "dev": 2112,
+  "sbx": 2112,
+  "same": true
+ }
+]

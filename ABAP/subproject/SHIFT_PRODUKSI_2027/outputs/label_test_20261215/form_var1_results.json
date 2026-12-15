@@ -1,0 +1,32 @@
+[
+ {
+  "var1": "IIID",
+  "rc": "RC     0",
+  "found": true,
+  "text": "TEST SHIFT 100 KG 01 01 27 W 1 IIID NO DOCUMENT 5000099999"
+ },
+ {
+  "var1": "IIIA",
+  "rc": "RC     0",
+  "found": true,
+  "text": "TEST SHIFT 100 KG 01 01 27 W 1 IIIA NO DOCUMENT 5000099999"
+ },
+ {
+  "var1": "IA",
+  "rc": "RC     0",
+  "found": true,
+  "text": "TEST SHIFT 100 KG 01 01 27 W 1 IA NO DOCUMENT 5000099999"
+ },
+ {
+  "var1": "III",
+  "rc": "RC     0",
+  "found": true,
+  "text": "TEST SHIFT 100 KG 01 01 27 W 1 III NO DOCUMENT 5000099999"
+ },
+ {
+  "var1": "IID",
+  "rc": "RC     0",
+  "found": true,
+  "text": "TEST SHIFT 100 KG 01 01 27 W 1 IID NO DOCUMENT 5000099999"
+ }
+]

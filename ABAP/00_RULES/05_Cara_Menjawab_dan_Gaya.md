@@ -66,3 +66,13 @@ Ketika membuat draft email (`create_draft_email`) atau mengirim email (`send_ema
      Best Regards,
      J. Budi
      ```
+6. **Kirim lewat thread email kasus asal (aturan Baginda 15 Des 2026):**
+   - Email lanjutan, permintaan CR, laporan, atau jawaban untuk suatu kasus **wajib dikirim di thread email kasus tersebut**, bukan email baru, agar konteksnya tidak putus.
+   - Gunakan **reply** untuk penerima yang sudah ada di thread dan **forward** untuk penerima baru, misalnya Pak William untuk CR. Sertakan riwayat lengkap di bawah pengantar.
+   - Untuk **forward**, gunakan subjek kasus asal tanpa awalan `Fwd:` atau `FW:`. Jika subjek asal sudah diawali awalan tersebut, hapus awalan itu. Untuk **reply**, gunakan `RE:` seperti biasa.
+   - Cari email asal dengan `search_emails`, lalu kunci dengan **`uid:<n>`** lewat `read_email` dan cocokkan tanggal, pengirim, serta isi dengan yang dimaksud Baginda. Jangan pakai Message-ID langsung: gateway bisa mengembalikan email lain yang me-refer ID itu (header References).
+   - **Jangan pakai `forward_email` / `reply_email` bawaan gateway** untuk membawa riwayat. Dengan param `html`, riwayat hilang. Dengan param `body`, riwayat jadi satu paragraf tanpa baris dan font Times New Roman.
+   - Pakai skrip [`tools/email_thread.py`](tools/email_thread.py). Skrip ini menyusun pengantar (format §1–5), header `From/Sent/To/Cc/Subject`, dan riwayat asli baris per baris dengan pemisah per email. Lalu dikirim lewat `send_email` dengan `inReplyTo` + `references` ke email asal.
+   - **Tes ke email Baginda dulu** (`--to budi.purwanto@trst.co.id --subject-prefix "[TES] "`), minta Baginda cek di Outlook, baru kirim ke penerima. Ini mencegah email berulang ke penerima.
+   - Batasan: gambar inline riwayat tidak tampil di Outlook (ikon gambar rusak). Sudah diterima Baginda; sebutkan saat melapor. Bila gambar wajib, sarankan Baginda forward manual dari Outlook.
+   - Setelah kirim, baca ulang salinan terkirim (`read_email` Message-ID hasil kirim): cek penerima, CC, dan riwayat ikut.

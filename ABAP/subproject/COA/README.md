@@ -47,3 +47,4 @@ Certificate of Analysis mode print & ALV via cabang SY-TCODE, batch list dinamis
      - DO `0084000047` (7 kolom - SRAABI) → ZQMF_COA + ZQMF_COA_BATCH_POTRAIT (2 hal Portrait)
      - DO `0085000140` (10 kolom - SRACLI) → ZQMF_COA + ZQMF_COA_BATCH_LANDSCAPE (Page 1 Port + Page 2 Land)
 - `package.json` di root folder ini dipakai script Node; jangan dipindah.
+- Ajukan permintaan CR lewat email di thread kasus asal (forward ke Pak William dengan riwayat lengkap), ikuti [05 §6](../../00_RULES/05_Cara_Menjawab_dan_Gaya.md#aturan-pembuatan-draft--pengiriman-email-mcp-email) dan `00_RULES/tools/email_thread.py`.

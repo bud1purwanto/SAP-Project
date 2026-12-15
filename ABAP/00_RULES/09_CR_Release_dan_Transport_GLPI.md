@@ -15,7 +15,7 @@
 
 | Tahap | PIC / Tujuan | Kanal | Output / Target |
 |---|---|---|---|
-| **1. Permintaan CR Baru** | **Pak William Febrian Piktono** (`william.fp@trst.co.id`) | Email / GLPI (bila via email: CC functional/requester terkait + `SAP-ABAP`) | Tiket GLPI (`https://itsm.trst.co.id/front/ticket.form.php?id=<ID>`) berisi `Issue no`, `CR no.` (`TRDK...`), `CR Description`, dan `SAP Object List` awal |
+| **1. Permintaan CR Baru** | **Pak William Febrian Piktono** (`william.fp@trst.co.id`) | Email / GLPI (bila via email: **forward/reply di thread email kasus asal**, lihat [05 §6](05_Cara_Menjawab_dan_Gaya.md#aturan-pembuatan-draft--pengiriman-email-mcp-email); CC functional/requester terkait + `SAP-ABAP`) | Tiket GLPI (`https://itsm.trst.co.id/front/ticket.form.php?id=<ID>`) berisi `Issue no`, `CR no.` (`TRDK...`), `CR Description`, dan `SAP Object List` awal |
 | **2. Release CR (DEV)** | **Pak William Febrian Piktono** | **Balas di tiket GLPI CR tersebut** (`Dear Pak William,`) | Balasan Pak William: `CR RELEASED. Silahkan dilanjut untuk proses transport CR oleh tim BASIS` |
 | **3. Transport QA / PRD** | **Tim Basis** | Followup di tiket GLPI atau tiket transport baru (`Transport QA` / `Transport QA PRD`, `Dear Tim Basis,`) | CR ter-import di **QA (`TRQ` client 320)** dan/atau **PRD (`Production` client 999)** |
 

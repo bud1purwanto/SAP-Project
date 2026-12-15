@@ -1,0 +1,20 @@
+<div style="font-family: Calibri, sans-serif; font-size: 11pt; color: #000000; line-height: 1.4;">
+<p>Dear Mbak Alfa,</p>
+<p>Menindaklanjuti pembahasan sebelumnya, terlampir dokumen ringkasan dampak perubahan jam shift Januari 2027 untuk user (Word). Untuk setiap proses, dokumen berisi langkah user, screenshot SAP QA yang sudah ditandai, serta contoh hasil dengan jadwal As-Is dan To-Be.</p>
+<table style="border-collapse: collapse; border: 1px solid #000; font-family: Calibri, sans-serif; font-size: 11pt;">
+<tr><th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Proses</th><th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">T-code</th><th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Perlu perubahan program?</th></tr>
+<tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Label recycle</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZPP_RE (cetak ulang: Report Table Log &gt; Print Label)</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Ya</td></tr>
+<tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Laporan jumbo roll harian</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZPP011, ZEPP011</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Ya</td></tr>
+<tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Rekap slitting per shift</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZPP016N, ZPP016A, ZEPP016N</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Ya</td></tr>
+<tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Feeding / ubah GI bahan baku</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZPP060</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Tidak, cukup update jadwal di tabel ZGROUP</td></tr>
+</table>
+<p>Untuk pengisian jadwal Group (ZGROUP) Januari 2027, mohon jam keluar baris malam diisi <b>23:59:59</b> (bukan 23:59:00) dan jam antar-shift ditulis bersambung (07:00, 15:00, 23:00). Dengan begitu tidak ada transaksi yang kehilangan Group di menit terakhir.</p>
+<p>Mohon bantuan Mbak untuk konfirmasi ke user tiga keputusan berikut (bagian 7 dokumen):</p>
+<ol>
+<li>Jadwal baru mulai 31 Des 2026 pukul 23:00 (Shift I pertama) atau 1 Jan 2027 pukul 07:00?</li>
+<li>Jika jadwal Group untuk suatu tanggal atau jam belum ada di SAP, transaksi tetap jalan dengan Group kosong (seperti sekarang), jalan dengan peringatan, atau ditolak sampai jadwal diisi?</li>
+<li>Laporan di luar SAP yang membagi shift sendiri (mis. UXTOOL Report Jumbo Roll Harian, rekap Excel per Group): laporan apa saja yang masih memakai jam 15:30, dan siapa PIC-nya?</li>
+</ol>
+<p>Setelah ada jawaban, kami sesuaikan program dan uji di DEV/QA sebelum jadwal baru berlaku.</p>
+<p>Best Regards,<br>J. Budi</p>
+</div>

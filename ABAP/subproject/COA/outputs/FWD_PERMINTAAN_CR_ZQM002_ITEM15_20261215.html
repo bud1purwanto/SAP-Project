@@ -1,0 +1,41 @@
+<div style="font-family: Calibri, sans-serif; font-size: 11pt; color: #000000; line-height: 1.4;">
+<p>Dear Pak William,</p>
+
+<p>Berikut saya forward email Pak Mugi beserta riwayat lengkapnya. Email ini menggantikan dua email permintaan sebelumnya yang riwayatnya terpotong.</p>
+
+<p>Menindaklanjuti permintaan Pak Mugi di email ini, mohon dibuatkan <b>CR ABAP baru</b> untuk aktivasi validasi hasil inspeksi saat cetak COA di <b>ZQM002</b>, item 15 <a href="https://docs.google.com/spreadsheets/d/16-9VdGVVX1lRBak6_D7N227ElLG-pgnTMad6VjsE5dg/edit?gid=0#gid=0&amp;range=A16:I16">tracker Support After Go Live COA</a>. CR sebelumnya, <b>TRDK924987</b>, sudah <i>Released</i>. Aktivasi ini sudah dipasang dan diuji di sandbox.</p>
+
+<table style="border-collapse: collapse; font-family: Calibri, sans-serif; font-size: 11pt;">
+  <tr><th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">No</th><th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">T-Code</th><th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">Objek</th><th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">Perubahan</th><th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">Sumber</th></tr>
+  <tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">1</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZQM002</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">R3TR PROG<br>ZQMI_COA_F01</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Aktifkan kembali pengisian status hasil inspeksi. Saat hasil MIC yang dipilih untuk dicetak belum ditemukan atau belum direkam, ZQM002 menolak cetak dan memberi indikator serta pesan sesuai statusnya.</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Email Pak Mugi, 8 Desember 2026. Tracker COA item 15.</td></tr>
+</table>
+
+<p><b>Dampak untuk QA</b></p>
+<ul style="margin-top: 0; padding-left: 22pt;">
+  <li>Hasil inspeksi yang benar-benar tercatat sebagai <b>0,00</b> tetap mengikuti batas spesifikasi dan bisa lolos validasi cetak jika masuk limit.</li>
+  <li>Jika hasil belum ditemukan, QA dapat memeriksa <i>Mapping for Get Insp.</i> di ZQM001A dan hasil inspeksi pada lot yang dirujuk.</li>
+</ul>
+
+<p><b>Hasil uji di sandbox-new client 130</b></p>
+<table style="border-collapse: collapse; font-family: Calibri, sans-serif; font-size: 11pt;">
+  <tr><th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">Skenario</th><th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">Data uji</th><th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">Hasil</th></tr>
+  <tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Nol terukur</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Lot <b>040000002323</b>, MIC PCADSHTD. Tiga pengukuran tercatat, rata-rata 0,00%, limit lot 0,00–0,50%.</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Lolos validasi baris.</td></tr>
+  <tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Hasil inspeksi belum tercatat</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">DO <b>0085003757</b>, lot 040000009460, MIC PAAASHTD. COA menampilkan nol pengganti.</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Validasi baris memblokir cetak.</td></tr>
+  <tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Aktivasi dan syntax</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZQMI_COA_F01 cocok dengan versi yang dikirim. Syntax check ZQMI_COA RC 0.</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Lulus. Uji GUI cetak satu DO lengkap dijadwalkan di QA.</td></tr>
+</table>
+
+<p><b>Detail CR yang diminta</b></p>
+<table style="border-collapse: collapse; font-family: Calibri, sans-serif; font-size: 11pt;">
+  <tr><th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">Item</th><th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">Isi</th></tr>
+  <tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Judul CR usulan</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">AB - Aktivasi Validasi Hasil Inspeksi Cetak COA ZQM002 (Item 15)</td></tr>
+  <tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Objek</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">R3TR PROG ZQMI_COA_F01</td></tr>
+  <tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Package DEV</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZTRD</td></tr>
+  <tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Alur</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">DEV TRD client 130, dilanjutkan ke QA TRQ client 320, lalu PRD setelah uji QA lulus.</td></tr>
+  <tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Urutan import</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Pastikan TRDK924987 sudah ter-import di sistem tujuan sebelum CR ini. CR tersebut membawa komponen status lot dan validasi cetak yang digunakan oleh aktivasi ini.</td></tr>
+  <tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Uji QA</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Uji cetak COA satu DO lengkap melalui ZQM002. Pastikan nol terukur dalam limit bisa dicetak dan hasil inspeksi yang belum tersedia memblokir cetak dengan pesan yang sesuai.</td></tr>
+</table>
+
+<p>Mohon share nomor CR dan task agar perubahan dapat dipasang di DEV dan objek diikat ke task tersebut.</p>
+
+<p>Best Regards,<br>J. Budi</p>
+</div>

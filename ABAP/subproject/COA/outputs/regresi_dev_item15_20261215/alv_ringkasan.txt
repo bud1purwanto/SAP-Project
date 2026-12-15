@@ -1,0 +1,4 @@
+0085006278 on=100 off=100 delta=0 urutan_sama=True
+0085006279 on=100 off=100 delta=0 urutan_sama=True
+0085003757 on=66 off=66 delta=0 urutan_sama=True
+0085006240 on=441 off=441 delta=0 urutan_sama=True

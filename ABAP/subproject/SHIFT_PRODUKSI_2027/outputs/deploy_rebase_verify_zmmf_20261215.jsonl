@@ -1,0 +1,4 @@
+{"test":"Destination","object":"sandbox-new","status":"PASS","endpoint":"192.168.6.243","aliasSid":"TRS","rfcSid":"TRD","client":"130"}
+{"test":"Active readback","object":"ZMMF_SCARP","status":"PASS","lines":221,"sha256":"92c2b8a9f40c70d24f7af70a19caa047a7d1f4b85bb8f4e12d881473ff4d58f3"}
+{"test":"Active readback","object":"ZSF_SCARP","status":"PASS","var1":"CHAR4","active":"X"}
+{"test":"Syntax","object":"ZMMF_SCARP","status":"PASS","lines":221,"messages":["SYNTAXOK"]}

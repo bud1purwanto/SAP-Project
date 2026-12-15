@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <title>RE: Standard COA</title>
+</head>
+<body>
+  <div style="font-family: Calibri, sans-serif; font-size: 11pt; color: #000000; line-height: 1.4;">
+    <p>Dear Mbak Aisyah,</p>
+    <p>Mohon review draf balasan untuk Pak Mugi di bawah ini. Saya sudah cek lampiran <em>Cross cek COA SAP vs Manual.xlsx</em>. Mohon dibantu pilih contoh DO untuk uji di SAP sebelum kita membalas Pak Mugi.</p>
+    <hr style="border: 0; border-top: 1px solid #b0b0b0; margin: 14px 0;">
+    <p>Dear Pak Mugi,</p>
+    <p>Terima kasih atas file cross-check-nya. Untuk standar yang tercetak di COA, batas dari Quality Spec (QS) yang sudah disetujui QA dapat diisi pada kolom <strong>Lower Limit</strong> dan <strong>Upper Limit</strong> di transaksi <strong>ZQM001A</strong>. Saat cetak melalui <strong>ZQM002</strong>, batas yang diisi pada mapping akan dipakai. Jika salah satu sisi kosong, SAP dapat mengambil batas untuk sisi tersebut dari spesifikasi inspeksi.</p>
+    <p>Kami membandingkan 1.110 baris parameter pada sheet <em>data</em>. Hasilnya sebagai berikut.</p>
+    <table style="border-collapse: collapse; font-family: Calibri, sans-serif; font-size: 11pt;">
+      <thead>
+        <tr>
+          <th scope="col" style="border: 1px solid #777; padding: 5px 8px; text-align: left; font-family: Calibri, sans-serif; font-size: 11pt;">Hasil cek</th>
+          <th scope="col" style="border: 1px solid #777; padding: 5px 8px; text-align: right; font-family: Calibri, sans-serif; font-size: 11pt;">Baris</th>
+          <th scope="col" style="border: 1px solid #777; padding: 5px 8px; text-align: left; font-family: Calibri, sans-serif; font-size: 11pt;">Tindak lanjut</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="border: 1px solid #777; padding: 5px 8px; font-family: Calibri, sans-serif; font-size: 11pt;">Batas SAP dan QS sama</td>
+          <td style="border: 1px solid #777; padding: 5px 8px; text-align: right; font-family: Calibri, sans-serif; font-size: 11pt;">620</td>
+          <td style="border: 1px solid #777; padding: 5px 8px; font-family: Calibri, sans-serif; font-size: 11pt;">Cek lebih lanjut bila ada perbedaan pada hasil cetak.</td>
+        </tr>
+        <tr>
+          <td style="border: 1px solid #777; padding: 5px 8px; font-family: Calibri, sans-serif; font-size: 11pt;">Batas numerik berbeda</td>
+          <td style="border: 1px solid #777; padding: 5px 8px; text-align: right; font-family: Calibri, sans-serif; font-size: 11pt;">463</td>
+          <td style="border: 1px solid #777; padding: 5px 8px; font-family: Calibri, sans-serif; font-size: 11pt;">Kandidat penyesuaian di ZQM001A setelah mapping dan QS dikonfirmasi.</td>
+        </tr>
+        <tr>
+          <td style="border: 1px solid #777; padding: 5px 8px; font-family: Calibri, sans-serif; font-size: 11pt;">QS hanya punya satu batas (≤ atau ≥)</td>
+          <td style="border: 1px solid #777; padding: 5px 8px; text-align: right; font-family: Calibri, sans-serif; font-size: 11pt;">11</td>
+          <td style="border: 1px solid #777; padding: 5px 8px; font-family: Calibri, sans-serif; font-size: 11pt;">Perlu uji perlakuan sisi yang kosong, termasuk hasil cetak dan <em>Out Limit</em>.</td>
+        </tr>
+        <tr>
+          <td style="border: 1px solid #777; padding: 5px 8px; font-family: Calibri, sans-serif; font-size: 11pt;">Kedua batas SAP kosong di Excel</td>
+          <td style="border: 1px solid #777; padding: 5px 8px; text-align: right; font-family: Calibri, sans-serif; font-size: 11pt;">16</td>
+          <td style="border: 1px solid #777; padding: 5px 8px; font-family: Calibri, sans-serif; font-size: 11pt;">Perlu cek ketersediaan MIC, hasil inspeksi, dan mapping COA.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>Sebagai contoh, <strong>KZMB-12 Tensile Strength MD</strong> tercatat 18–26 di SAP dan 16–26 di QS. Setelah QS dan mapping dikonfirmasi, batas bawah 16 dapat diisi di ZQM001A. Untuk <strong>SMZ-25 MVTR</strong>, QS hanya menetapkan maksimum 0,25. Jika hanya batas atas yang diisi, batas bawah 0,05 dari SAP masih bisa ikut tercetak. Kasus ini perlu diuji tersendiri.</p>
+    <p>Mohon konfirmasi revisi QS yang berlaku dan nomor DO yang mewakili kedua contoh tersebut. Kami akan cocokkan material, customer, dan MIC dari DO, lalu cek batas pada preview ZQM002 dan status <em>Out Limit</em>. Hasil inspeksi tetap mengacu pada nilai uji yang tercatat di SAP.</p>
+    <p>Terima kasih.</p>
+    <p>Best Regards,<br>J. Budi</p>
+  </div>
+</body>
+</html>

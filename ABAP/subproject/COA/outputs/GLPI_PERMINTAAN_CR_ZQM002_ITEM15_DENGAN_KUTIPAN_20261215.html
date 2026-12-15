@@ -1,0 +1,59 @@
+<!--
+Kepada: William Febrian Piktono <william.fp@trst.co.id>
+Cc: Siti Aisyah <sitiaisyah@trst.co.id>; SAP-ABAP <SAP-ABAP@trst.co.id>
+Subjek: RE: Go Live Enhancement: SAP Enhancement Streamlined COA
+Balas email: Mugi Slamet Priyanto (QA), 8 Desember 2026, 17.19 WIB
+In-Reply-To: <SEYPR04MB679844DA3278719FCCADFC8A82562@SEYPR04MB6798.apcprd04.prod.outlook.com>
+Referensi internal: Support After Go Live COA, item 15
+-->
+<div style="font-family: Calibri, sans-serif; font-size: 11pt; color: #000000; line-height: 1.4;">
+<p>Dear Pak William,</p>
+
+<p>Saya lengkapi permintaan CR item 15 yang sudah dikirim dengan kutipan email Pak Mugi di bawah. Mohon tetap diproses sebagai satu permintaan CR.</p>
+
+<p>Menindaklanjuti permintaan Pak Mugi di email ini, mohon dibuatkan <b>CR ABAP baru</b> untuk aktivasi validasi hasil inspeksi saat cetak COA di <b>ZQM002</b>, item 15 <a href="https://docs.google.com/spreadsheets/d/16-9VdGVVX1lRBak6_D7N227ElLG-pgnTMad6VjsE5dg/edit?gid=0#gid=0&amp;range=A16:I16">tracker Support After Go Live COA</a>. CR sebelumnya, <b>TRDK924987</b>, sudah <i>Released</i>. Aktivasi ini sudah dipasang dan diuji di sandbox.</p>
+
+<table style="border-collapse: collapse; font-family: Calibri, sans-serif; font-size: 11pt;">
+  <tr><th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">No</th><th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">T-Code</th><th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">Objek</th><th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">Perubahan</th><th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">Sumber</th></tr>
+  <tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">1</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZQM002</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">R3TR PROG<br>ZQMI_COA_F01</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Aktifkan kembali pengisian status hasil inspeksi. Saat hasil MIC yang dipilih untuk dicetak belum ditemukan atau belum direkam, ZQM002 menolak cetak dan memberi indikator serta pesan sesuai statusnya.</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Email Pak Mugi, 8 Desember 2026. Tracker COA item 15.</td></tr>
+</table>
+
+<p><b>Dampak untuk QA</b></p>
+<ul style="margin-top: 0; padding-left: 22pt;">
+  <li>Hasil inspeksi yang benar-benar tercatat sebagai <b>0,00</b> tetap mengikuti batas spesifikasi dan bisa lolos validasi cetak jika masuk limit.</li>
+  <li>Jika hasil belum ditemukan, QA dapat memeriksa <i>Mapping for Get Insp.</i> di ZQM001A dan hasil inspeksi pada lot yang dirujuk.</li>
+</ul>
+
+<p><b>Hasil uji di sandbox-new client 130</b></p>
+<table style="border-collapse: collapse; font-family: Calibri, sans-serif; font-size: 11pt;">
+  <tr><th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">Skenario</th><th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">Data uji</th><th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">Hasil</th></tr>
+  <tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Nol terukur</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Lot <b>040000002323</b>, MIC PCADSHTD. Tiga pengukuran tercatat, rata-rata 0,00%, limit lot 0,00–0,50%.</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Lolos validasi baris.</td></tr>
+  <tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Hasil inspeksi belum tercatat</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">DO <b>0085003757</b>, lot 040000009460, MIC PAAASHTD. COA menampilkan nol pengganti.</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Validasi baris memblokir cetak.</td></tr>
+  <tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Aktivasi dan syntax</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZQMI_COA_F01 cocok dengan versi yang dikirim. Syntax check ZQMI_COA RC 0.</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Lulus. Uji GUI cetak satu DO lengkap dijadwalkan di QA.</td></tr>
+</table>
+
+<p><b>Detail CR yang diminta</b></p>
+<table style="border-collapse: collapse; font-family: Calibri, sans-serif; font-size: 11pt;">
+  <tr><th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">Item</th><th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">Isi</th></tr>
+  <tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Judul CR usulan</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">AB - Aktivasi Validasi Hasil Inspeksi Cetak COA ZQM002 (Item 15)</td></tr>
+  <tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Objek</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">R3TR PROG ZQMI_COA_F01</td></tr>
+  <tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Package DEV</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZTRD</td></tr>
+  <tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Alur</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">DEV TRD client 130, dilanjutkan ke QA TRQ client 320, lalu PRD setelah uji QA lulus.</td></tr>
+  <tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Urutan import</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Pastikan TRDK924987 sudah ter-import di sistem tujuan sebelum CR ini. CR tersebut membawa komponen status lot dan validasi cetak yang digunakan oleh aktivasi ini.</td></tr>
+  <tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Uji QA</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Uji cetak COA satu DO lengkap melalui ZQM002. Pastikan nol terukur dalam limit bisa dicetak dan hasil inspeksi yang belum tersedia memblokir cetak dengan pesan yang sesuai.</td></tr>
+</table>
+
+<p>Mohon share nomor CR dan task agar perubahan dapat dipasang di DEV dan objek diikat ke task tersebut.</p>
+
+<p>Best Regards,<br>J. Budi</p>
+
+<hr style="border: 0; border-top: 1px solid #bfbfbf;">
+<p><b>Kutipan email Pak Mugi</b><br>
+Dari Mugi Slamet Priyanto (QA)<br>
+8 Desember 2026, pukul 17.19 WIB<br>
+RE: Go Live Enhancement: SAP Enhancement Streamlined COA</p>
+<blockquote style="margin: 0; padding-left: 12pt; border-left: 2px solid #bfbfbf; font-family: Calibri, sans-serif; font-size: 11pt;">
+  <p>Jika Kolom MIC dan Kolom mapping for Get Insp. Tidak benar / tidak singkron impact nya apa ?</p>
+  <p>Jika ada impactnya ? dan impactnya tdk bisa memunculkan value maka sebaiknya juga harus di tolak sistem / gagal.</p>
+</blockquote>
+</div>
