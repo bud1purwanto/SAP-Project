@@ -1,0 +1,195 @@
+{
+  "system": {
+    "RFCPROTO": "011",
+    "RFCCHARTYP": "4103",
+    "RFCINTTYP": "LIT",
+    "RFCFLOTYP": "IE3",
+    "RFCDEST": "eccdevlinux_TRD_00",
+    "RFCHOST": "eccdevli",
+    "RFCSYSID": "TRD",
+    "RFCDATABS": "TRD",
+    "RFCDBHOST": "eccdevlinux",
+    "RFCDBSYS": "ORACLE",
+    "RFCSAPRL": "731",
+    "RFCMACH": "  390",
+    "RFCOPSYS": "Linux",
+    "RFCTZONE": " 25200",
+    "RFCDAYST": "",
+    "RFCIPADDR": "192.168.6.243",
+    "RFCKERNRL": "721",
+    "RFCHOST2": "eccdevlinux",
+    "RFCSI_RESV": "",
+    "RFCIPV6ADDR": "192.168.6.243"
+  },
+  "group": [
+    {
+      "ZZTANGGAL": "20261222",
+      "ZZJAM_MASUK": "000000",
+      "ZZJAM_KELUAR": "070000",
+      "ZZGROUP": "A"
+    },
+    {
+      "ZZTANGGAL": "20261222",
+      "ZZJAM_MASUK": "070001",
+      "ZZJAM_KELUAR": "153000",
+      "ZZGROUP": "B"
+    },
+    {
+      "ZZTANGGAL": "20261222",
+      "ZZJAM_MASUK": "153001",
+      "ZZJAM_KELUAR": "235959",
+      "ZZGROUP": "C"
+    },
+    {
+      "ZZTANGGAL": "20270122",
+      "ZZJAM_MASUK": "000000",
+      "ZZJAM_KELUAR": "070000",
+      "ZZGROUP": "B"
+    },
+    {
+      "ZZTANGGAL": "20270122",
+      "ZZJAM_MASUK": "070000",
+      "ZZJAM_KELUAR": "150000",
+      "ZZGROUP": "C"
+    },
+    {
+      "ZZTANGGAL": "20270122",
+      "ZZJAM_MASUK": "150000",
+      "ZZJAM_KELUAR": "230000",
+      "ZZGROUP": "A"
+    },
+    {
+      "ZZTANGGAL": "20270122",
+      "ZZJAM_MASUK": "230000",
+      "ZZJAM_KELUAR": "000000",
+      "ZZGROUP": "B"
+    },
+    {
+      "ZZTANGGAL": "20270429",
+      "ZZJAM_MASUK": "000000",
+      "ZZJAM_KELUAR": "070000",
+      "ZZGROUP": "B"
+    },
+    {
+      "ZZTANGGAL": "20270429",
+      "ZZJAM_MASUK": "070000",
+      "ZZJAM_KELUAR": "150000",
+      "ZZGROUP": "D"
+    },
+    {
+      "ZZTANGGAL": "20270429",
+      "ZZJAM_MASUK": "150000",
+      "ZZJAM_KELUAR": "230000",
+      "ZZGROUP": "A"
+    },
+    {
+      "ZZTANGGAL": "20270429",
+      "ZZJAM_MASUK": "230000",
+      "ZZJAM_KELUAR": "000000",
+      "ZZGROUP": "C"
+    },
+    {
+      "ZZTANGGAL": "20270929",
+      "ZZJAM_MASUK": "000000",
+      "ZZJAM_KELUAR": "070000",
+      "ZZGROUP": "A"
+    },
+    {
+      "ZZTANGGAL": "20270929",
+      "ZZJAM_MASUK": "070000",
+      "ZZJAM_KELUAR": "150000",
+      "ZZGROUP": "B"
+    },
+    {
+      "ZZTANGGAL": "20270929",
+      "ZZJAM_MASUK": "150000",
+      "ZZJAM_KELUAR": "230000",
+      "ZZGROUP": "D"
+    },
+    {
+      "ZZTANGGAL": "20270929",
+      "ZZJAM_MASUK": "230000",
+      "ZZJAM_KELUAR": "000000",
+      "ZZGROUP": "A"
+    }
+  ],
+  "afru": [
+    {
+      "AUFNR": "100000066782",
+      "LTXA1": "5000067850",
+      "IEDD": "20251101",
+      "IEDZ": "025249",
+      "STOKZ": "",
+      "STZHL": "00000000"
+    },
+    {
+      "AUFNR": "100000066783",
+      "LTXA1": "5000067851",
+      "IEDD": "20251101",
+      "IEDZ": "030305",
+      "STOKZ": "",
+      "STZHL": "00000000"
+    },
+    {
+      "AUFNR": "100000068109",
+      "LTXA1": "5000070667",
+      "IEDD": "20270927",
+      "IEDZ": "153723",
+      "STOKZ": "",
+      "STZHL": "00000000"
+    },
+    {
+      "AUFNR": "100000068109",
+      "LTXA1": "5000070668",
+      "IEDD": "20270927",
+      "IEDZ": "153931",
+      "STOKZ": "",
+      "STZHL": "00000000"
+    },
+    {
+      "AUFNR": "100000068109",
+      "LTXA1": "5000070689",
+      "IEDD": "20270929",
+      "IEDZ": "221205",
+      "STOKZ": "",
+      "STZHL": "00000000"
+    },
+    {
+      "AUFNR": "100000068109",
+      "LTXA1": "5000070691",
+      "IEDD": "20271003",
+      "IEDZ": "201319",
+      "STOKZ": "",
+      "STZHL": "00000000"
+    },
+    {
+      "AUFNR": "100000068109",
+      "LTXA1": "5000070659",
+      "IEDD": "20270926",
+      "IEDZ": "143750",
+      "STOKZ": "",
+      "STZHL": "00000000"
+    }
+  ],
+  "tstc": [
+    {
+      "TCODE": "ZTPP011",
+      "PGMNA": "ZTPPR_JR_DAILY_PROCESS_CV_TH",
+      "DYPNO": "1000"
+    },
+    {
+      "TCODE": "ZTPP060",
+      "PGMNA": "ZTPPI_CHANGE_BOM_PO",
+      "DYPNO": "1000"
+    },
+    {
+      "TCODE": "ZTPP_RE",
+      "PGMNA": "ZTPPR_REC_EXEC_REPORT",
+      "DYPNO": "1000"
+    }
+  ],
+  "ags": [
+    "INCLUDE ZINCL_AGS_SQL.",
+    "  PERFORM AGS_CHECK_SERVER."
+  ]
+}

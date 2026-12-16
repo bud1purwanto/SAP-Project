@@ -1,0 +1,614 @@
+[
+ {
+  "prog": "ZMMF_SCARP",
+  "date": "20261230",
+  "cases": null,
+  "fail": 0,
+  "samples": [
+   "S 070000   I   B",
+   "S 150000   II  D",
+   "S 153000   II  D",
+   "S 230000   -   C",
+   "S 070000   I   B",
+   "S 150000   II  D",
+   "S 153000   II  D",
+   "S 230000   -   C"
+  ],
+  "diffs": []
+ },
+ {
+  "prog": "ZMMF_SCARP",
+  "date": "20261231",
+  "cases": null,
+  "fail": 0,
+  "samples": [
+   "S 070000   I   B",
+   "S 150000   II  D",
+   "S 153000   II  D",
+   "S 230000 X I   A",
+   "S 070000   I   B",
+   "S 150000   II  D",
+   "S 153000   II  D",
+   "S 230000 X I   A"
+  ],
+  "diffs": []
+ },
+ {
+  "prog": "ZMMF_SCARP",
+  "date": "20270101",
+  "cases": null,
+  "fail": 0,
+  "samples": [
+   "S 070000 X II  B",
+   "S 150000 X III D",
+   "S 153000 X III D",
+   "S 230000 X I   A",
+   "S 070000 X II  B",
+   "S 150000 X III D",
+   "S 153000 X III D",
+   "S 230000 X I   A"
+  ],
+  "diffs": []
+ },
+ {
+  "prog": "ZMMF_SCARP",
+  "date": "20270105",
+  "cases": null,
+  "fail": 0,
+  "samples": [
+   "S 070000 X II  C",
+   "S 150000 X III A",
+   "S 153000 X III A",
+   "S 230000 X I   B",
+   "S 070000 X II  C",
+   "S 150000 X III A",
+   "S 153000 X III A",
+   "S 230000 X I   B"
+  ],
+  "diffs": []
+ },
+ {
+  "prog": "ZMMF_SCARP",
+  "date": "20270301",
+  "cases": null,
+  "fail": 0,
+  "samples": [
+   "S 070000 X II  D",
+   "S 150000 X III A",
+   "S 153000 X III A",
+   "S 230000 X I   C",
+   "S 070000 X II  D",
+   "S 150000 X III A",
+   "S 153000 X III A",
+   "S 230000 X I   C"
+  ],
+  "diffs": []
+ },
+ {
+  "prog": "ZMMF_SCARP",
+  "date": "20290723",
+  "cases": null,
+  "fail": 0,
+  "samples": [
+   "S 070000 X II  C",
+   "S 150000 X III D",
+   "S 153000 X III D",
+   "S 230000 X I   B",
+   "S 070000 X II  C",
+   "S 150000 X III D",
+   "S 153000 X III D",
+   "S 230000 X I   B"
+  ],
+  "diffs": []
+ },
+ {
+  "prog": "ZTPPR_REC_EXEC_REPORT",
+  "date": "20261230",
+  "cases": null,
+  "fail": 0,
+  "samples": [
+   "S 070000       B",
+   "S 150000       D",
+   "S 153000       D",
+   "S 230000       C",
+   "S 070000       B",
+   "S 150000       D",
+   "S 153000       D",
+   "S 230000       C"
+  ],
+  "diffs": []
+ },
+ {
+  "prog": "ZTPPR_REC_EXEC_REPORT",
+  "date": "20261231",
+  "cases": null,
+  "fail": 0,
+  "samples": [
+   "S 070000       B",
+   "S 150000       D",
+   "S 153000       D",
+   "S 230000 X     A",
+   "S 070000       B",
+   "S 150000       D",
+   "S 153000       D",
+   "S 230000 X     A"
+  ],
+  "diffs": []
+ },
+ {
+  "prog": "ZTPPR_REC_EXEC_REPORT",
+  "date": "20270101",
+  "cases": null,
+  "fail": 0,
+  "samples": [
+   "S 070000 X     B",
+   "S 150000 X     D",
+   "S 153000 X     D",
+   "S 230000 X     A",
+   "S 070000 X     B",
+   "S 150000 X     D",
+   "S 153000 X     D",
+   "S 230000 X     A"
+  ],
+  "diffs": []
+ },
+ {
+  "prog": "ZTPPR_REC_EXEC_REPORT",
+  "date": "20270105",
+  "cases": null,
+  "fail": 0,
+  "samples": [
+   "S 070000 X     C",
+   "S 150000 X     A",
+   "S 153000 X     A",
+   "S 230000 X     B",
+   "S 070000 X     C",
+   "S 150000 X     A",
+   "S 153000 X     A",
+   "S 230000 X     B"
+  ],
+  "diffs": []
+ },
+ {
+  "prog": "ZTPPR_REC_EXEC_REPORT",
+  "date": "20270301",
+  "cases": null,
+  "fail": 0,
+  "samples": [
+   "S 070000 X     D",
+   "S 150000 X     A",
+   "S 153000 X     A",
+   "S 230000 X     C",
+   "S 070000 X     D",
+   "S 150000 X     A",
+   "S 153000 X     A",
+   "S 230000 X     C"
+  ],
+  "diffs": []
+ },
+ {
+  "prog": "ZTPPR_REC_EXEC_REPORT",
+  "date": "20290723",
+  "cases": null,
+  "fail": 0,
+  "samples": [
+   "S 070000 X     C",
+   "S 150000 X     D",
+   "S 153000 X     D",
+   "S 230000 X     B",
+   "S 070000 X     C",
+   "S 150000 X     D",
+   "S 153000 X     D",
+   "S 230000 X     B"
+  ],
+  "diffs": []
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO",
+  "date": "20261230",
+  "cases": null,
+  "fail": 0,
+  "samples": [
+   "S 070000",
+   "S 150000       D",
+   "S 153000",
+   "S 230000       C",
+   "S 070000",
+   "S 150000       D",
+   "S 153000",
+   "S 230000       C"
+  ],
+  "diffs": []
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO",
+  "date": "20261231",
+  "cases": null,
+  "fail": 0,
+  "samples": [
+   "S 070000",
+   "S 150000       D",
+   "S 153000",
+   "S 230000 X     A",
+   "S 070000",
+   "S 150000       D",
+   "S 153000",
+   "S 230000 X     A"
+  ],
+  "diffs": []
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO",
+  "date": "20270101",
+  "cases": null,
+  "fail": 0,
+  "samples": [
+   "S 070000 X     B",
+   "S 150000 X     D",
+   "S 153000 X     D",
+   "S 230000 X     A",
+   "S 070000 X     B",
+   "S 150000 X     D",
+   "S 153000 X     D",
+   "S 230000 X     A"
+  ],
+  "diffs": []
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO",
+  "date": "20270105",
+  "cases": null,
+  "fail": 0,
+  "samples": [
+   "S 070000 X     C",
+   "S 150000 X     A",
+   "S 153000 X     A",
+   "S 230000 X     B",
+   "S 070000 X     C",
+   "S 150000 X     A",
+   "S 153000 X     A",
+   "S 230000 X     B"
+  ],
+  "diffs": []
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO",
+  "date": "20270301",
+  "cases": null,
+  "fail": 0,
+  "samples": [
+   "S 070000 X     D",
+   "S 150000 X     A",
+   "S 153000 X     A",
+   "S 230000 X     C",
+   "S 070000 X     D",
+   "S 150000 X     A",
+   "S 153000 X     A",
+   "S 230000 X     C"
+  ],
+  "diffs": []
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO",
+  "date": "20290723",
+  "cases": null,
+  "fail": 0,
+  "samples": [
+   "S 070000 X     C",
+   "S 150000 X     D",
+   "S 153000 X     D",
+   "S 230000 X     B",
+   "S 070000 X     C",
+   "S 150000 X     D",
+   "S 153000 X     D",
+   "S 230000 X     B"
+  ],
+  "diffs": []
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO_BC",
+  "date": "20261230",
+  "cases": null,
+  "fail": 0,
+  "samples": [
+   "S 070000",
+   "S 150000       D",
+   "S 153000",
+   "S 230000       C",
+   "S 070000",
+   "S 150000       D",
+   "S 153000",
+   "S 230000       C"
+  ],
+  "diffs": []
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO_BC",
+  "date": "20261231",
+  "cases": null,
+  "fail": 0,
+  "samples": [
+   "S 070000",
+   "S 150000       D",
+   "S 153000",
+   "S 230000 X     A",
+   "S 070000",
+   "S 150000       D",
+   "S 153000",
+   "S 230000 X     A"
+  ],
+  "diffs": []
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO_BC",
+  "date": "20270101",
+  "cases": null,
+  "fail": 0,
+  "samples": [
+   "S 070000 X     B",
+   "S 150000 X     D",
+   "S 153000 X     D",
+   "S 230000 X     A",
+   "S 070000 X     B",
+   "S 150000 X     D",
+   "S 153000 X     D",
+   "S 230000 X     A"
+  ],
+  "diffs": []
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO_BC",
+  "date": "20270105",
+  "cases": null,
+  "fail": 0,
+  "samples": [
+   "S 070000 X     C",
+   "S 150000 X     A",
+   "S 153000 X     A",
+   "S 230000 X     B",
+   "S 070000 X     C",
+   "S 150000 X     A",
+   "S 153000 X     A",
+   "S 230000 X     B"
+  ],
+  "diffs": []
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO_BC",
+  "date": "20270301",
+  "cases": null,
+  "fail": 0,
+  "samples": [
+   "S 070000 X     D",
+   "S 150000 X     A",
+   "S 153000 X     A",
+   "S 230000 X     C",
+   "S 070000 X     D",
+   "S 150000 X     A",
+   "S 153000 X     A",
+   "S 230000 X     C"
+  ],
+  "diffs": []
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO_BC",
+  "date": "20290723",
+  "cases": null,
+  "fail": 0,
+  "samples": [
+   "S 070000 X     C",
+   "S 150000 X     D",
+   "S 153000 X     D",
+   "S 230000 X     B",
+   "S 070000 X     C",
+   "S 150000 X     D",
+   "S 153000 X     D",
+   "S 230000 X     B"
+  ],
+  "diffs": []
+ },
+ {
+  "prog": "ZTPPI_CHANGE_BOM_PO",
+  "date": "20261230",
+  "cases": null,
+  "fail": 0,
+  "samples": [
+   "S 070000",
+   "S 150000       D",
+   "S 153000",
+   "S 230000       C",
+   "S 070000",
+   "S 150000       D",
+   "S 153000",
+   "S 230000       C"
+  ],
+  "diffs": []
+ },
+ {
+  "prog": "ZTPPI_CHANGE_BOM_PO",
+  "date": "20261231",
+  "cases": null,
+  "fail": 0,
+  "samples": [
+   "S 070000",
+   "S 150000       D",
+   "S 153000",
+   "S 230000 X     A",
+   "S 070000",
+   "S 150000       D",
+   "S 153000",
+   "S 230000 X     A"
+  ],
+  "diffs": []
+ },
+ {
+  "prog": "ZTPPI_CHANGE_BOM_PO",
+  "date": "20270101",
+  "cases": null,
+  "fail": 0,
+  "samples": [
+   "S 070000 X     B",
+   "S 150000 X     D",
+   "S 153000 X     D",
+   "S 230000 X     A",
+   "S 070000 X     B",
+   "S 150000 X     D",
+   "S 153000 X     D",
+   "S 230000 X     A"
+  ],
+  "diffs": []
+ },
+ {
+  "prog": "ZTPPI_CHANGE_BOM_PO",
+  "date": "20270105",
+  "cases": null,
+  "fail": 0,
+  "samples": [
+   "S 070000 X     C",
+   "S 150000 X     A",
+   "S 153000 X     A",
+   "S 230000 X     B",
+   "S 070000 X     C",
+   "S 150000 X     A",
+   "S 153000 X     A",
+   "S 230000 X     B"
+  ],
+  "diffs": []
+ },
+ {
+  "prog": "ZTPPI_CHANGE_BOM_PO",
+  "date": "20270301",
+  "cases": null,
+  "fail": 0,
+  "samples": [
+   "S 070000 X     D",
+   "S 150000 X     A",
+   "S 153000 X     A",
+   "S 230000 X     C",
+   "S 070000 X     D",
+   "S 150000 X     A",
+   "S 153000 X     A",
+   "S 230000 X     C"
+  ],
+  "diffs": []
+ },
+ {
+  "prog": "ZTPPI_CHANGE_BOM_PO",
+  "date": "20290723",
+  "cases": null,
+  "fail": 0,
+  "samples": [
+   "S 070000 X     C",
+   "S 150000 X     D",
+   "S 153000 X     D",
+   "S 230000 X     B",
+   "S 070000 X     C",
+   "S 150000 X     D",
+   "S 153000 X     D",
+   "S 230000 X     B"
+  ],
+  "diffs": []
+ },
+ {
+  "prog": "ZTPPI_RM_CONS_AGS",
+  "date": "20261230",
+  "cases": null,
+  "fail": 0,
+  "samples": [
+   "S 070000",
+   "S 150000       D",
+   "S 153000",
+   "S 230000       C",
+   "S 070000",
+   "S 150000       D",
+   "S 153000",
+   "S 230000       C"
+  ],
+  "diffs": []
+ },
+ {
+  "prog": "ZTPPI_RM_CONS_AGS",
+  "date": "20261231",
+  "cases": null,
+  "fail": 0,
+  "samples": [
+   "S 070000",
+   "S 150000       D",
+   "S 153000",
+   "S 230000 X     A",
+   "S 070000",
+   "S 150000       D",
+   "S 153000",
+   "S 230000 X     A"
+  ],
+  "diffs": []
+ },
+ {
+  "prog": "ZTPPI_RM_CONS_AGS",
+  "date": "20270101",
+  "cases": null,
+  "fail": 0,
+  "samples": [
+   "S 070000 X     B",
+   "S 150000 X     D",
+   "S 153000 X     D",
+   "S 230000 X     A",
+   "S 070000 X     B",
+   "S 150000 X     D",
+   "S 153000 X     D",
+   "S 230000 X     A"
+  ],
+  "diffs": []
+ },
+ {
+  "prog": "ZTPPI_RM_CONS_AGS",
+  "date": "20270105",
+  "cases": null,
+  "fail": 0,
+  "samples": [
+   "S 070000 X     C",
+   "S 150000 X     A",
+   "S 153000 X     A",
+   "S 230000 X     B",
+   "S 070000 X     C",
+   "S 150000 X     A",
+   "S 153000 X     A",
+   "S 230000 X     B"
+  ],
+  "diffs": []
+ },
+ {
+  "prog": "ZTPPI_RM_CONS_AGS",
+  "date": "20270301",
+  "cases": null,
+  "fail": 0,
+  "samples": [
+   "S 070000 X     D",
+   "S 150000 X     A",
+   "S 153000 X     A",
+   "S 230000 X     C",
+   "S 070000 X     D",
+   "S 150000 X     A",
+   "S 153000 X     A",
+   "S 230000 X     C"
+  ],
+  "diffs": []
+ },
+ {
+  "prog": "ZTPPI_RM_CONS_AGS",
+  "date": "20290723",
+  "cases": null,
+  "fail": 0,
+  "samples": [
+   "S 070000 X     C",
+   "S 150000 X     D",
+   "S 153000 X     D",
+   "S 230000 X     B",
+   "S 070000 X     C",
+   "S 150000 X     D",
+   "S 153000 X     D",
+   "S 230000 X     B"
+  ],
+  "diffs": []
+ }
+]

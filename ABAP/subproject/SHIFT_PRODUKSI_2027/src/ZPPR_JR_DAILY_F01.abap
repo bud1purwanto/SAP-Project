@@ -16,25 +16,8 @@ FORM GET_DATA.
   DATA: V_BUDAT_TEMP LIKE V_BUDAT OCCURS 0 WITH HEADER LINE.
   DATA: V_DATE1 LIKE MKPF-BUDAT, V_DATE2 LIKE MKPF-BUDAT.
   DATA : V_COUNT TYPE I.
-  CONSTANTS: LC_SHIFT_DATE TYPE D VALUE '20261231',
-             LC_SHIFT_TIME TYPE T VALUE '230000'.
 
-  TYPES: BEGIN OF TY_SHIFT_CONFIRMATION,
-           IEDD TYPE AFRU-IEDD,
-           IEDZ TYPE AFRU-IEDZ,
-           ISDD TYPE AFRU-ISDD,
-           ISDZ TYPE AFRU-ISDZ,
-           PERNR TYPE AFRU-PERNR,
-           ARBID TYPE AFRU-ARBID,
-           ISM01 TYPE AFRU-ISM01,
-         END OF TY_SHIFT_CONFIRMATION.
-
-  DATA: LT_CONFIRMATION TYPE STANDARD TABLE OF TY_SHIFT_CONFIRMATION,
-        LS_CONFIRMATION TYPE TY_SHIFT_CONFIRMATION,
-        LT_GROUP TYPE STANDARD TABLE OF ZGROUP-ZZGROUP,
-        LV_GROUP TYPE ZGROUP-ZZGROUP,
-        LV_NEW_SHIFT TYPE C,
-        LV_CONFIRMATION_WARNING TYPE C,
+  DATA: LV_CONFIRMATION_WARNING TYPE C,
         LV_GROUP_WARNING TYPE C.
 
   DATA L_EX_REF TYPE REF TO CX_ROOT.
@@ -218,53 +201,10 @@ FORM GET_DATA.
 
   LOOP AT ITAB ASSIGNING <FS_ITAB>.
 
-    CLEAR: LS_CONFIRMATION, LV_NEW_SHIFT.
-    SELECT AFRU~IEDD AFRU~IEDZ AFRU~ISDD AFRU~ISDZ AFRU~PERNR
-           AFRU~ARBID AFRU~ISM01
-      INTO TABLE LT_CONFIRMATION
-      FROM AFRU
-      WHERE AFRU~AUFNR = <FS_ITAB>-AUFNR
-      AND   AFRU~LTXA1 = <FS_ITAB>-MBLNR
-      AND   AFRU~STOKZ = SPACE
-      AND   AFRU~STZHL = '00000000'
-      AND   AFRU~IEDD <> '00000000'
-      ORDER BY AFRU~IEDD DESCENDING AFRU~IEDZ DESCENDING.
-    IF LT_CONFIRMATION IS INITIAL.
-*     Fallback seperti logika lama: konfirmasi GR ini (STOKZ kosong)
-      SELECT AFRU~IEDD AFRU~IEDZ AFRU~ISDD AFRU~ISDZ AFRU~PERNR
-             AFRU~ARBID AFRU~ISM01
-        INTO TABLE LT_CONFIRMATION UP TO 1 ROWS
-        FROM AFRU
-        WHERE AFRU~LTXA1 = <FS_ITAB>-MBLNR AND AFRU~STOKZ = ''.
-    ENDIF.
-    READ TABLE LT_CONFIRMATION INTO LS_CONFIRMATION INDEX 1.
-
-    IF LS_CONFIRMATION-IEDD > LC_SHIFT_DATE OR
-       ( LS_CONFIRMATION-IEDD = LC_SHIFT_DATE AND
-         LS_CONFIRMATION-IEDZ >= LC_SHIFT_TIME ).
-*     Konfirmasi valid terakhir, atau fallback seperti logika lama
-      LV_NEW_SHIFT = 'X'.
-      <FS_ITAB>-ISDD = LS_CONFIRMATION-ISDD.
-      <FS_ITAB>-ISDZ = LS_CONFIRMATION-ISDZ.
-      <FS_ITAB>-IEDD = LS_CONFIRMATION-IEDD.
-      <FS_ITAB>-IEDZ = LS_CONFIRMATION-IEDZ.
-      V_NIK = LS_CONFIRMATION-PERNR.
-      <FS_ITAB>-ARBID = LS_CONFIRMATION-ARBID.
-      <FS_ITAB>-ISM01 = LS_CONFIRMATION-ISM01.
-    ELSEIF LT_CONFIRMATION IS INITIAL AND
-       ( <FS_ITAB>-BUDAT > LC_SHIFT_DATE OR
-         ( <FS_ITAB>-BUDAT = LC_SHIFT_DATE AND
-           <FS_ITAB>-CPUTM >= LC_SHIFT_TIME ) ).
-      LV_CONFIRMATION_WARNING = 'X'.
-      CLEAR V_NIK.
-      LV_NEW_SHIFT = '-'.
-    ELSE.
-      "- Start Time , Finish Time , Personel Number
-      SELECT SINGLE AFRU~ISDD AFRU~ISDZ AFRU~IEDD AFRU~IEDZ AFRU~PERNR AFRU~ARBID AFRU~ISM01
-         INTO (<FS_ITAB>-ISDD, <FS_ITAB>-ISDZ, <FS_ITAB>-IEDD, <FS_ITAB>-IEDZ, V_NIK, <FS_ITAB>-ARBID, <FS_ITAB>-ISM01 )
-         FROM AFRU
-         WHERE AFRU~LTXA1 = <FS_ITAB>-MBLNR AND AFRU~STOKZ = ''.
-    ENDIF.
+*   Konfirmasi + Shift + Group: lihat FORM F_SHIFT_PRODUKSI_2027
+    PERFORM F_SHIFT_PRODUKSI_2027 CHANGING <FS_ITAB> V_NIK
+                                           LV_CONFIRMATION_WARNING
+                                           LV_GROUP_WARNING.
 
     CALL FUNCTION 'CONVERSION_EXIT_ALPHA_OUTPUT'
       EXPORTING
@@ -279,54 +219,6 @@ FORM GET_DATA.
       WHERE CRHD~OBJID = <FS_ITAB>-ARBID.
     ENDIF.
 
-    IF LV_NEW_SHIFT = 'X'.
-      IF <FS_ITAB>-IEDZ < '070000' OR
-         <FS_ITAB>-IEDZ >= LC_SHIFT_TIME.
-        <FS_ITAB>-ZSHIFT = 'Shift1'.
-      ELSEIF <FS_ITAB>-IEDZ < '150000'.
-        <FS_ITAB>-ZSHIFT = 'Shift2'.
-      ELSE.
-        <FS_ITAB>-ZSHIFT = 'Shift3'.
-      ENDIF.
-
-      " ZGROUP is keyed by the calendar date of the confirmation.
-      SELECT ZZGROUP INTO TABLE LT_GROUP UP TO 2 ROWS
-        FROM ZGROUP
-        WHERE ZZTANGGAL = LS_CONFIRMATION-IEDD
-        AND   ZZJAM_MASUK <= <FS_ITAB>-IEDZ
-        AND   ZZJAM_KELUAR >= <FS_ITAB>-IEDZ.
-
-      CLEAR LV_GROUP.
-      IF LINES( LT_GROUP ) = 1.
-        READ TABLE LT_GROUP INTO LV_GROUP INDEX 1.
-      ENDIF.
-
-      IF STRLEN( LV_GROUP ) = 1 AND
-         LV_GROUP(1) CO 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.
-        <FS_ITAB>-ZGROUP = LV_GROUP.
-      ELSE.
-        LV_GROUP_WARNING = 'X'.
-      ENDIF.
-    ELSEIF LV_NEW_SHIFT IS INITIAL.
-      "- Shift
-      IF <FS_ITAB>-IEDZ BETWEEN '000001' AND '070000'.
-        <FS_ITAB>-ZSHIFT = 'Shift1'.
-      ELSEIF <FS_ITAB>-IEDZ BETWEEN '070001' AND '153000'.
-        <FS_ITAB>-ZSHIFT = 'Shift2'.
-      ELSEIF <FS_ITAB>-IEDZ BETWEEN '153001' AND '240000'.
-        <FS_ITAB>-ZSHIFT = 'Shift3'.
-      ELSEIF <FS_ITAB>-IEDZ EQ '000000'.
-        <FS_ITAB>-ZSHIFT = 'Shift1'.
-      ENDIF.
-
-      "- Group
-      SELECT SINGLE ZGROUP~ZZGROUP
-        INTO <FS_ITAB>-ZGROUP
-        FROM ZGROUP
-        WHERE ZGROUP~ZZTANGGAL = <FS_ITAB>-BUDAT
-          AND ZZJAM_MASUK <= <FS_ITAB>-IEDZ
-          AND ZZJAM_KELUAR >= <FS_ITAB>-IEDZ.
-    ENDIF.
 
     "- Storage Location
     SELECT SINGLE MSEG~LGORT
@@ -965,3 +857,151 @@ FORM WRITE_DATA. "Added by J. Budi on 07.05.2020
   MESSAGE 'Penyimpanan Data ke SQL sukses!!!' TYPE 'I'.
 
 ENDFORM.                    " WRITE_DATA
+
+*&---------------------------------------------------------------------*
+*&  Form F_SHIFT_PRODUKSI_2027
+*&---------------------------------------------------------------------*
+*  Semua penentuan Shift dan Group produksi program ini ada di sini.
+*  Jangan menulis aturan jam shift di tempat lain.
+*
+*  CUTOVER jadwal shift : 31.12.2026 jam 23:00:00
+*  (konstanta LC_CUTOVER_DATE / LC_CUTOVER_TIME di bawah)
+*  Waktu acuan program  : tanggal/jam selesai konfirmasi (AFRU-IEDD / IEDZ);
+*                         tanpa konfirmasi: tanggal/jam GR (BUDAT/CPUTM)
+*
+*  A. Waktu >= 31.12.2026 23:00:00 -> JADWAL BARU
+*     Shift I   23:00 - 07:00 (melewati tengah malam)
+*     Shift II  07:00 - 15:00
+*     Shift III 15:00 - 23:00
+*     - Nomor shift dibaca dari tabel ZTMAP_SHIFT, tidak ada jam
+*       yang ditulis di program:
+*       START_TIME <= jam <= END_TIME, nomor shift = COUNTER.
+*       Jadwal berubah cukup ubah isi ZTMAP_SHIFT.
+*     - Group dibaca dari ZGROUP format upload Aisyah:
+*       ZZJAM_MASUK <= jam < ZZJAM_KELUAR, ZZJAM_KELUAR 00:00:00
+*       berarti tengah malam (akhir hari), tanggal = AFRU-IEDD.
+*
+*  B. Waktu <  31.12.2026 23:00:00 -> JADWAL LAMA (blok ELSE)
+*     Shift I 00:00-07:00, Shift II 07:00-15:30, Shift III 15:30-24:00.
+*     Logika lama dibiarkan apa adanya (termasuk cara baca ZGROUP
+*     lama) supaya hasil laporan/label historis tidak berubah.
+*&---------------------------------------------------------------------*
+FORM F_SHIFT_PRODUKSI_2027 CHANGING PS_ITAB LIKE LINE OF ITAB
+                                    PV_NIK LIKE V_NIK
+                                    PV_CONF_WARNING TYPE C
+                                    PV_GROUP_WARNING TYPE C.
+  CONSTANTS: LC_CUTOVER_DATE TYPE D VALUE '20261231',
+             LC_CUTOVER_TIME TYPE T VALUE '230000'.
+  TYPES: BEGIN OF TY_SHIFT_CONFIRMATION,
+           IEDD TYPE AFRU-IEDD,
+           IEDZ TYPE AFRU-IEDZ,
+           ISDD TYPE AFRU-ISDD,
+           ISDZ TYPE AFRU-ISDZ,
+           PERNR TYPE AFRU-PERNR,
+           ARBID TYPE AFRU-ARBID,
+           ISM01 TYPE AFRU-ISM01,
+         END OF TY_SHIFT_CONFIRMATION.
+
+  DATA: LT_CONFIRMATION TYPE STANDARD TABLE OF TY_SHIFT_CONFIRMATION,
+        LS_CONFIRMATION TYPE TY_SHIFT_CONFIRMATION,
+        LS_MAP_SHIFT    TYPE ZTMAP_SHIFT,
+        LV_SHIFT_NO(3)  TYPE C,
+        LT_GROUP TYPE STANDARD TABLE OF ZGROUP-ZZGROUP,
+        LV_GROUP TYPE ZGROUP-ZZGROUP.
+
+*  Konfirmasi valid terakhir (dipakai untuk tahu jadwal baru/lama)
+  CLEAR LS_CONFIRMATION.
+  SELECT AFRU~IEDD AFRU~IEDZ AFRU~ISDD AFRU~ISDZ AFRU~PERNR
+         AFRU~ARBID AFRU~ISM01
+    INTO TABLE LT_CONFIRMATION
+    FROM AFRU
+    WHERE AFRU~AUFNR = PS_ITAB-AUFNR
+    AND   AFRU~LTXA1 = PS_ITAB-MBLNR
+    AND   AFRU~STOKZ = SPACE
+    AND   AFRU~STZHL = '00000000'
+    AND   AFRU~IEDD <> '00000000'
+    ORDER BY AFRU~IEDD DESCENDING AFRU~IEDZ DESCENDING.
+  IF LT_CONFIRMATION IS INITIAL.
+*     Fallback seperti logika lama: konfirmasi GR ini (STOKZ kosong)
+    SELECT AFRU~IEDD AFRU~IEDZ AFRU~ISDD AFRU~ISDZ AFRU~PERNR
+           AFRU~ARBID AFRU~ISM01
+      INTO TABLE LT_CONFIRMATION UP TO 1 ROWS
+      FROM AFRU
+      WHERE AFRU~LTXA1 = PS_ITAB-MBLNR AND AFRU~STOKZ = ''.
+  ENDIF.
+  READ TABLE LT_CONFIRMATION INTO LS_CONFIRMATION INDEX 1.
+
+  IF LS_CONFIRMATION-IEDD > LC_CUTOVER_DATE OR
+     ( LS_CONFIRMATION-IEDD = LC_CUTOVER_DATE AND
+       LS_CONFIRMATION-IEDZ >= LC_CUTOVER_TIME ).
+*   ---- A. JADWAL BARU ------------------------------------------------
+*     Konfirmasi valid terakhir, atau fallback seperti logika lama
+    PS_ITAB-ISDD = LS_CONFIRMATION-ISDD.
+    PS_ITAB-ISDZ = LS_CONFIRMATION-ISDZ.
+    PS_ITAB-IEDD = LS_CONFIRMATION-IEDD.
+    PS_ITAB-IEDZ = LS_CONFIRMATION-IEDZ.
+    PV_NIK = LS_CONFIRMATION-PERNR.
+    PS_ITAB-ARBID = LS_CONFIRMATION-ARBID.
+    PS_ITAB-ISM01 = LS_CONFIRMATION-ISM01.
+
+*   Shift: COUNTER ZTMAP_SHIFT -> 'Shift1' / 'Shift2' / 'Shift3'
+    SELECT SINGLE * FROM ZTMAP_SHIFT INTO LS_MAP_SHIFT
+      WHERE START_TIME <= PS_ITAB-IEDZ
+      AND   END_TIME   >= PS_ITAB-IEDZ.
+    IF SY-SUBRC = 0.
+      LV_SHIFT_NO = LS_MAP_SHIFT-COUNTER.
+      CONDENSE LV_SHIFT_NO.
+      CONCATENATE 'Shift' LV_SHIFT_NO INTO PS_ITAB-ZSHIFT.
+    ENDIF.
+
+*   Group: tanggal kalender konfirmasi, harus tepat 1 baris
+    SELECT ZZGROUP INTO TABLE LT_GROUP UP TO 2 ROWS
+      FROM ZGROUP
+      WHERE ZZTANGGAL = LS_CONFIRMATION-IEDD
+      AND   ZZJAM_MASUK <= PS_ITAB-IEDZ
+      AND ( ZZJAM_KELUAR > PS_ITAB-IEDZ OR ZZJAM_KELUAR = '000000' ).
+    IF LINES( LT_GROUP ) = 1.
+      READ TABLE LT_GROUP INTO LV_GROUP INDEX 1.
+    ENDIF.
+    IF STRLEN( LV_GROUP ) = 1 AND
+       LV_GROUP(1) CO 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.
+      PS_ITAB-ZGROUP = LV_GROUP.
+    ELSE.
+      PV_GROUP_WARNING = 'X'.
+    ENDIF.
+
+*   GR sesudah cutover tapi konfirmasi tidak ada: kosongkan, beri peringatan
+  ELSEIF LT_CONFIRMATION IS INITIAL AND
+     ( PS_ITAB-BUDAT > LC_CUTOVER_DATE OR
+       ( PS_ITAB-BUDAT = LC_CUTOVER_DATE AND
+         PS_ITAB-CPUTM >= LC_CUTOVER_TIME ) ).
+    PV_CONF_WARNING = 'X'.
+    CLEAR PV_NIK.
+  ELSE.
+*   ---- B. JADWAL LAMA (logika asli, jangan diubah) --------------------
+    "- Start Time , Finish Time , Personel Number
+    SELECT SINGLE AFRU~ISDD AFRU~ISDZ AFRU~IEDD AFRU~IEDZ AFRU~PERNR AFRU~ARBID AFRU~ISM01
+       INTO (PS_ITAB-ISDD, PS_ITAB-ISDZ, PS_ITAB-IEDD, PS_ITAB-IEDZ, PV_NIK, PS_ITAB-ARBID, PS_ITAB-ISM01 )
+       FROM AFRU
+       WHERE AFRU~LTXA1 = PS_ITAB-MBLNR AND AFRU~STOKZ = ''.
+
+    "- Shift
+    IF PS_ITAB-IEDZ BETWEEN '000001' AND '070000'.
+      PS_ITAB-ZSHIFT = 'Shift1'.
+    ELSEIF PS_ITAB-IEDZ BETWEEN '070001' AND '153000'.
+      PS_ITAB-ZSHIFT = 'Shift2'.
+    ELSEIF PS_ITAB-IEDZ BETWEEN '153001' AND '240000'.
+      PS_ITAB-ZSHIFT = 'Shift3'.
+    ELSEIF PS_ITAB-IEDZ EQ '000000'.
+      PS_ITAB-ZSHIFT = 'Shift1'.
+    ENDIF.
+
+    "- Group
+    SELECT SINGLE ZGROUP~ZZGROUP
+      INTO PS_ITAB-ZGROUP
+      FROM ZGROUP
+      WHERE ZGROUP~ZZTANGGAL = PS_ITAB-BUDAT
+        AND ZZJAM_MASUK <= PS_ITAB-IEDZ
+        AND ZZJAM_KELUAR >= PS_ITAB-IEDZ.
+  ENDIF.
+ENDFORM.                    "F_SHIFT_PRODUKSI_2027

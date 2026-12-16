@@ -1,0 +1,26 @@
+{"test":"Destination","object":"sandbox-new","status":"PASS","endpoint":"192.168.6.243","aliasSid":"TRS","rfcSid":"TRD","client":"130"}
+{"test":"Source preflight","object":"ZPPR_JR_DAILY_F01","status":"PASS","lines":967,"sha256":"8c080d20060de03539e4162640b3d67858b7a32fa74818e6a7b5e88fe2d80203"}
+{"test":"Source preflight","object":"ZPPR_JR_DAILY_TTE_F01","status":"PASS","lines":861,"sha256":"e8d6d00266df1cbf3bf28ba8eafacd86fc8eccde275e1703154fc9407834910c"}
+{"test":"Source preflight","object":"ZTPPR_JR_DAILY_PROCESS_CV_TH","status":"PASS","lines":766,"sha256":"1395f5ac22cb256214d83c9016a24e70930bdc3d10913f4b4f5c71b0d86df02b"}
+{"test":"Source preflight","object":"ZPPI_CHANGE_BOM_PO_F01","status":"PASS","lines":1901,"sha256":"32f134863f7f2ad83da950866dcf22c4f85350165cc0f9b46837e9551e922b6c"}
+{"test":"Source preflight","object":"ZPPI_CHANGE_BOM_PO_BC_F01","status":"PASS","lines":1906,"sha256":"24aea11e8981db12b5ba9b357e97b6a707ed9f233807d7ae39ee3f31cc04dc3d"}
+{"test":"Source preflight","object":"ZTPPI_CHANGE_BOM_PO","status":"PASS","lines":1436,"sha256":"e44904fa52a9f7da7361e268e75bbdb7091a0ee2a509f164f263aa4b18ac5083"}
+{"test":"Source preflight","object":"ZMMF_SCARP","status":"PASS","lines":221,"sha256":"92c2b8a9f40c70d24f7af70a19caa047a7d1f4b85bb8f4e12d881473ff4d58f3"}
+{"test":"Source preflight","object":"ZTPPR_REC_EXEC_REPORT","status":"PASS","lines":607,"sha256":"642fc27521078a3da2707b13f3399121c725b26d8f7d80dba7ca9ad041b2dbc9"}
+{"test":"Source preflight","object":"ZTPPI_RM_CONS_AGS","status":"PASS","lines":939,"sha256":"9114446b59443294cb33dc31a866923dc55628aa59db3a26d690ef9132e4292b"}
+{"test":"Syntax","object":"ZPPR_JR_DAILY_PROCESS_CV_TH_LM","status":"PASS","lines":1048,"messages":["SYNTAXOK"]}
+{"test":"Syntax","object":"ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE","status":"PASS","lines":907,"messages":["SYNTAXOK"]}
+{"test":"Syntax","object":"ZTPPR_JR_DAILY_PROCESS_CV_TH","status":"PASS","lines":766,"messages":["SYNTAXOK"]}
+{"test":"Syntax","object":"ZPPI_CHANGE_BOM_PO","status":"PASS","lines":1957,"messages":["SYNTAXOK"]}
+{"test":"Syntax","object":"ZPPI_CHANGE_BOM_PO_BC","status":"PASS","lines":1967,"messages":["SYNTAXOK"]}
+{"test":"Syntax","object":"ZTPPI_CHANGE_BOM_PO","status":"PASS","lines":1456,"messages":["SYNTAXOK"]}
+{"test":"Syntax","object":"ZMMF_SCARP","status":"PASS","lines":221,"messages":["SYNTAXOK"]}
+{"test":"Syntax","object":"ZTPPR_REC_EXEC_REPORT","status":"PASS","lines":617,"messages":["SYNTAXOK"]}
+{"test":"Syntax","object":"ZTPPI_RM_CONS_AGS","status":"PASS","lines":949,"messages":["SYNTAXOK"]}
+{"test":"Push","object":"ZPPR_JR_DAILY_F01","status":"PASS","evSuccess":"X","lines":967,"sha256":"6f13d915c6d8e22c6eb549bb8d41e51309dc300ae4ab516fa94a5e8cf4a4ab54","message":"Program source code, Text Elements, dan GUI Titles/Statuses berhasil diperbarui."}
+{"test":"Push","object":"ZPPR_JR_DAILY_TTE_F01","status":"PASS","evSuccess":"X","lines":861,"sha256":"9fc95debbca01e9c33b9767c995f1e0142914a5cc7248c982efa1ed96d408b7d","message":"Program source code, Text Elements, dan GUI Titles/Statuses berhasil diperbarui."}
+{"test":"Push","object":"ZTPPR_JR_DAILY_PROCESS_CV_TH","status":"PASS","evSuccess":"X","lines":766,"sha256":"6c34cc951593878382bdbc4c5b1c2228a6428bd3e9e179fd0497d91f50617fd3","message":"Program source code, Text Elements, dan GUI Titles/Statuses berhasil diperbarui."}
+{"test":"Push","object":"ZPPI_CHANGE_BOM_PO_F01","status":"PASS","evSuccess":"X","lines":1921,"sha256":"98dc150d4ef509791089c4e05953f25e39a21c663f9bf1be71f084a9ff985313","message":"Program source code, Text Elements, dan GUI Titles/Statuses berhasil diperbarui."}
+{"test":"Push","object":"ZPPI_CHANGE_BOM_PO_BC_F01","status":"PASS","evSuccess":"X","lines":1926,"sha256":"bc1cfed83fbfb4aa95a3759007bb86a8024e21d0cb5ea2f9951036fbec3d7c9a","message":"Program source code, Text Elements, dan GUI Titles/Statuses berhasil diperbarui."}
+{"test":"Push","object":"ZTPPI_CHANGE_BOM_PO","status":"PASS","evSuccess":"X","lines":1456,"sha256":"3712123f04802e44c9ab6fffeba1bd63b45dd27e4c7d023fd4bb673af4ab9cee","message":"Program source code, Text Elements, dan GUI Titles/Statuses berhasil diperbarui."}
+{"test":"Gate","object":"push","status":"FAIL","message":"Cannot read properties of undefined (reading 'toString')"}

@@ -1,0 +1,7 @@
+{"test":"Destination","object":"sandbox-new","status":"PASS","endpoint":"192.168.6.243","aliasSid":"TRS","rfcSid":"TRD","client":"130"}
+{"test":"Active readback","object":"ZPPR_SLITTING_REKAP_PC_V2_TOP","status":"PASS","lines":313,"sha256":"f03ad3d36ff752b54fa88dc3a4250f27491fe71d8775ffa930a8d6464ca6b100"}
+{"test":"Active readback","object":"ZPPR_SLITTING_REKAP_PC_V2_F01","status":"PASS","lines":2953,"sha256":"97333022f8a5dbbc123298566b161cf6413fd65107dbf9a8bb63ea89380c7bae"}
+{"test":"Active readback","object":"ZPPR_SLITTING_REKAP_PC_TTE_TOP","status":"PASS","lines":214,"sha256":"f219897cafe4cc92ffe96c0bcf448b43ed3fdac7daa9cc7190aebdf647e4865c"}
+{"test":"Active readback","object":"ZPPR_SLITTING_REKAP_PC_TTE_F01","status":"PASS","lines":2175,"sha256":"a6219f276c29868be5139e206ec97da8ad4729b7406f37ce3953ff9c43f7ddb0"}
+{"test":"Syntax","object":"ZPPR_SLITTING_REKAP_PC_V2","status":"PASS","lines":143,"messages":["SYNTAXOK"]}
+{"test":"Syntax","object":"ZPPR_SLITTING_REKAP_PC_TTE_V2","status":"PASS","lines":128,"messages":["SYNTAXOK"]}

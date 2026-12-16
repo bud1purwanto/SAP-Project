@@ -47,6 +47,8 @@ DATA: CREATED2 TYPE C LENGTH 50.
 DATA: BOX(1).
 DATA: REMARK(100).
 DATA: LINE_COLOR TYPE C LENGTH 4.
+DATA: CELLCOL TYPE LVC_T_SCOL.   "16/12/2026: warna sel (Upload Edit)
+DATA: UE_REJ(1).                 "16/12/2026: X = ditolak saat preview
 DATA: END OF ITAB.
 
 DATA: IT_CHAR     TYPE STANDARD TABLE OF ZMAP_COA.
@@ -261,17 +263,23 @@ DATA: GO_NV_DOCK   TYPE REF TO CL_GUI_DOCKING_CONTAINER,
 *----------------------------------------------------------------------*
 * Pilihan mode (lama / baru)
 *----------------------------------------------------------------------*
-* Tombol toolbar FC01 = pindah ke "Panel Terpadu" (langsung masuk, tanpa parameter)
-SELECTION-SCREEN FUNCTION KEY 1.
+* Akses Panel Terpadu lewat menu Goto -> Panel Terpadu (status SEL1000)
 
 SELECTION-SCREEN BEGIN OF BLOCK BLK0 WITH FRAME TITLE TEXT-001.
 
 
 
+* 16/12/2026: menu dikelompokkan per kebutuhan + Upload Edit (no.24)
+SELECTION-SCREEN COMMENT /1(40) C_ADD.
 PARAMETERS : R_UPL RADIOBUTTON GROUP R_UP USER-COMMAND AC DEFAULT 'X' MODIF ID OLD, " >>> NEW CODE: Radiobutton Upload
-             R_CRT RADIOBUTTON GROUP R_UP MODIF ID OLD,
-             R_EDT RADIOBUTTON GROUP R_UP MODIF ID OLD,
-             R_DSP RADIOBUTTON GROUP R_UP MODIF ID OLD.
+             R_CRT RADIOBUTTON GROUP R_UP MODIF ID OLD.
+SELECTION-SCREEN SKIP 1.
+SELECTION-SCREEN COMMENT /1(40) C_CHG.
+PARAMETERS : R_UPE RADIOBUTTON GROUP R_UP MODIF ID OLD,
+             R_EDT RADIOBUTTON GROUP R_UP MODIF ID OLD.
+SELECTION-SCREEN SKIP 1.
+SELECTION-SCREEN COMMENT /1(40) C_DSP.
+PARAMETERS : R_DSP RADIOBUTTON GROUP R_UP MODIF ID OLD.
 SELECTION-SCREEN END OF BLOCK BLK0.
 
 * >>> NEW CODE: Parameter untuk file upload
@@ -482,7 +490,9 @@ ENDCLASS.                    "LCL_NV_HANDLER IMPLEMENTATION
 
 INITIALIZATION.
   MOVE 'Download Template' TO TEMPL.
-  PERFORM MODE_BTN_TEXT.
+  C_ADD = 'Tambah Data'.
+  C_CHG = 'Ubah Data'.
+  C_DSP = 'Lihat Data'.
 
 AT SELECTION-SCREEN.
   IF SY-DYNNR = '9000'.
@@ -501,7 +511,7 @@ AT SELECTION-SCREEN.
     ENDCASE.
     CLEAR SSCRFIELDS-UCOMM.
   ELSE.
-    IF SSCRFIELDS-UCOMM = 'FC01'.
+    IF SY-UCOMM = 'NV_OPEN' OR SSCRFIELDS-UCOMM = 'NV_OPEN'.
       CLEAR SSCRFIELDS-UCOMM.
       PERFORM NV_MAIN.
     ENDIF.
@@ -525,12 +535,14 @@ AT SELECTION-SCREEN OUTPUT.
     PERFORM NV_PBO_9000.
     RETURN.
   ENDIF.
-  PERFORM MODE_BTN_TEXT.
+  IF SY-DYNNR = '1000'.
+    PERFORM SEL_PBO_1000.
+  ENDIF.
 
 * >>> NEW CODE: Hide/Show screen group based on radio button
   LOOP AT SCREEN.
     IF SCREEN-GROUP1 = 'UPL'.
-      IF R_UPL = 'X'.
+      IF R_UPL = 'X' OR R_UPE = 'X'.
         SCREEN-INPUT = 1.
         SCREEN-ACTIVE = 1.
       ELSE.
@@ -541,7 +553,7 @@ AT SELECTION-SCREEN OUTPUT.
     ENDIF.
 
     IF SCREEN-GROUP1 = 'PRM'.
-      IF R_CRT = 'X' OR R_UPL = 'X'.
+      IF R_CRT = 'X' OR R_UPL = 'X' OR R_UPE = 'X'.
         SCREEN-INPUT = 0.
         SCREEN-ACTIVE = 0.
       ELSE.
@@ -578,6 +590,18 @@ START-OF-SELECTION.
     PERFORM F_UPLOAD_DATA.
     PERFORM F_CREATE_DATA. "Langsung run CREATE setelah upload
 * <<< END OF NEW CODE
+* 16/12/2026: Upload Edit -> preview dulu, simpan lewat Save (no.24)
+  ELSEIF R_UPE = 'X'.
+    IF P_FILE IS INITIAL.
+      MESSAGE 'Please select a file to upload!' TYPE 'S' DISPLAY LIKE 'E'.
+      EXIT.
+    ENDIF.
+    PERFORM F_UPLOAD_DATA.
+    IF ITAB[] IS INITIAL.
+      MESSAGE 'Tidak ada baris data di file upload!' TYPE 'S' DISPLAY LIKE 'E'.
+      EXIT.
+    ENDIF.
+    PERFORM F_UPLOAD_EDIT_PREVIEW.
   ELSE.
     PERFORM GET_DATA.
     IF ITAB[] IS NOT INITIAL.
@@ -595,20 +619,36 @@ END-OF-SELECTION.
 * MODULE awal OUTPUT
 *----------------------------------------------------------------------*
 *----------------------------------------------------------------------*
-* Teks tombol toolbar layar pilihan
+* GUI status layar pilihan 1000 (menu Goto -> Panel Terpadu, tanpa FC01)
 *----------------------------------------------------------------------*
-FORM MODE_BTN_TEXT.
-  PERFORM BTN_FILL USING ICON_OVERVIEW 'Panel Terpadu'
-                   CHANGING SSCRFIELDS-FUNCTXT_01.
+FORM SEL_PBO_1000.
+  DATA LT_EXCL TYPE STANDARD TABLE OF SY-UCOMM.
+  APPEND 'FC01' TO LT_EXCL.
+  APPEND 'FC02' TO LT_EXCL.
+  APPEND 'FC03' TO LT_EXCL.
+  APPEND 'FC04' TO LT_EXCL.
+  APPEND 'FC05' TO LT_EXCL.
+  CALL FUNCTION 'RS_SET_SELSCREEN_STATUS'
+    EXPORTING
+      P_STATUS  = 'SEL1000'
+      P_PROGRAM = SY-REPID
+    TABLES
+      P_EXCLUDE = LT_EXCL.
 ENDFORM.
 
 *----------------------------------------------------------------------*
-* Isi tombol function key: ikon '@xx@' + teks (FUNCTXT_nn = field teks)
+* Isi tombol function key via SMP_DYNTXT (ikon, label & quickinfo)
 *----------------------------------------------------------------------*
 FORM BTN_FILL USING    PV_ICON TYPE ANY
                        PV_TEXT TYPE ANY
               CHANGING PS_BTN  TYPE ANY.
-  CONCATENATE PV_ICON PV_TEXT INTO PS_BTN SEPARATED BY SPACE.
+  DATA LS_BTN TYPE SMP_DYNTXT.
+  CLEAR LS_BTN.
+  LS_BTN-ICON_ID   = PV_ICON.
+  LS_BTN-ICON_TEXT = PV_TEXT.
+  LS_BTN-TEXT      = PV_TEXT.
+  LS_BTN-QUICKINFO = PV_TEXT.
+  PS_BTN           = LS_BTN.
 ENDFORM.
 
 MODULE AWAL OUTPUT.
@@ -702,10 +742,19 @@ MODULE USER_COMMAND_0100 INPUT.
 
     WHEN 'CHANGE'.
       PERFORM F_CHANGE_DATA.
+      IF R_UPE = 'X'.
+        PERFORM UE_SAVE_SUMMARY.
+      ENDIF.
       CALL METHOD GRID1->REFRESH_TABLE_DISPLAY.
 
     WHEN 'RELOAD'.
-      PERFORM GET_DATA.
+      IF R_UPE = 'X'.
+        " 16/12/2026: Upload Edit -> baca ulang file & bandingkan lagi
+        PERFORM F_UPLOAD_DATA.
+        PERFORM F_UPLOAD_EDIT_PREVIEW.
+      ELSE.
+        PERFORM GET_DATA.
+      ENDIF.
       CALL METHOD GRID1->REFRESH_TABLE_DISPLAY.
 
     WHEN 'DELETE'.
@@ -733,6 +782,9 @@ FORM F_CREATE_DATA.
   DATA: LV_MATNR TYPE MARA-MATNR,
         LV_KUNNR TYPE KNA1-KUNNR,
         LV_MIC   TYPE QPMK-MKMNR.  " <--- Variabel tambahan untuk cek MIC
+  DATA: LV_KEY   TYPE STRING,      " 08/12/2026: kunci baris untuk pesan
+        LV_KUNNR_OUT TYPE KNA1-KUNNR.
+  DATA: LS_DB    TYPE ZMAP_COA.    " 16/12/2026: ITAB tidak flat (CELLCOL)
 
   LOOP AT ITAB.
     CLEAR: V_MSG, ITAB-REMARK, ITAB-DELETION.
@@ -866,6 +918,16 @@ FORM F_CREATE_DATA.
       CONTINUE.
     ENDIF.
 
+    " 09/12/2026: Lower Limit tidak boleh > Upper Limit (email Mugi 8 Des)
+    PERFORM CHECK_LIMIT_ORDER USING ITAB-LOWER_LIMIT ITAB-UPPER_LIMIT
+                              CHANGING V_MSG.
+    IF V_MSG IS NOT INITIAL.
+      ITAB-REMARK     = V_MSG.
+      ITAB-LINE_COLOR = V_ERR.
+      MODIFY ITAB.
+      CONTINUE.
+    ENDIF.
+
     "Check data is exist (menghilangkan simbol @)
     SELECT SINGLE MATNR DELETION INTO (ITAB-MATNR, ITAB-DELETION)
       FROM ZMAP_COA
@@ -874,14 +936,26 @@ FORM F_CREATE_DATA.
        AND KUNNR   = ITAB-KUNNR.
 
     IF SY-SUBRC EQ 0.
+      " 08/12/2026: pesan menyebut kunci MATNR / customer / MIC
+      CLEAR: LV_KEY, LV_KUNNR_OUT.
+      IF ITAB-KUNNR IS INITIAL.
+        CONCATENATE ITAB-MATNR '/ Umum /' ITAB-MIC INTO LV_KEY SEPARATED BY SPACE.
+      ELSE.
+        CALL FUNCTION 'CONVERSION_EXIT_ALPHA_OUTPUT'
+          EXPORTING
+            INPUT  = ITAB-KUNNR
+          IMPORTING
+            OUTPUT = LV_KUNNR_OUT.
+        CONCATENATE ITAB-MATNR '/' LV_KUNNR_OUT '/' ITAB-MIC INTO LV_KEY SEPARATED BY SPACE.
+      ENDIF.
       IF ITAB-DELETION EQ 'X'.
-        CONCATENATE ITAB-MATNR ': Mapping' ITAB-MAPPING 'is mark for deletion...!' INTO V_MSG SEPARATED BY SPACE.
+        CONCATENATE LV_KEY ': is mark for deletion, use Edit/Undelete...!' INTO V_MSG SEPARATED BY SPACE.
         ITAB-REMARK     = V_MSG.
         ITAB-LINE_COLOR = V_ERR.
         MODIFY ITAB.
         CONTINUE.
       ELSE.
-        CONCATENATE ITAB-MATNR ': Mapping' ITAB-MAPPING 'is exist...!' INTO V_MSG SEPARATED BY SPACE.
+        CONCATENATE LV_KEY ': is exist, use Edit to change...!' INTO V_MSG SEPARATED BY SPACE.
         ITAB-REMARK     = V_MSG.
         ITAB-LINE_COLOR = V_ERR.
         MODIFY ITAB.
@@ -904,7 +978,17 @@ FORM F_CREATE_DATA.
         NO_TERMINAL_FOUND    = 2
         OTHERS               = 3.
 
-    INSERT ZMAP_COA FROM ITAB.
+    CLEAR LS_DB.
+    MOVE-CORRESPONDING ITAB TO LS_DB.
+    INSERT ZMAP_COA FROM LS_DB.
+    " 08/12/2026: cek hasil insert
+    IF SY-SUBRC NE 0.
+      CONCATENATE ITAB-MATNR ': Mapping' ITAB-MAPPING 'failed to save...!' INTO V_MSG SEPARATED BY SPACE.
+      ITAB-REMARK     = V_MSG.
+      ITAB-LINE_COLOR = V_ERR.
+      MODIFY ITAB.
+      CONTINUE.
+    ENDIF.
 
     CONCATENATE ITAB-MATNR ': Mapping' ITAB-MAPPING 'Successfully added...!' INTO V_MSG SEPARATED BY SPACE.
 
@@ -972,6 +1056,312 @@ ENDFORM.                    "F_UPLOAD_DATA
 * <<< END OF NEW CODE
 
 *&---------------------------------------------------------------------*
+*&      Form  F_UPLOAD_EDIT_PREVIEW
+*&---------------------------------------------------------------------*
+* 16/12/2026: Upload Edit (tracker no.24, Pak Mugi).
+* File = template upload biasa. Tiap baris dicari di ZMAP_COA dengan
+* kunci MATNR + MIC + KUNNR, lalu sel yang nilainya berubah diberi
+* warna. Preview TIDAK menyimpan apa pun; simpan lewat tombol Save
+* (F_CHANGE_DATA, validasi sama dengan Edit).
+*----------------------------------------------------------------------*
+FORM F_UPLOAD_EDIT_PREVIEW.
+  TYPES: BEGIN OF LTY_KEY,
+           MATNR TYPE ZMAP_COA-MATNR,
+           MIC   TYPE ZMAP_COA-MIC,
+           KUNNR TYPE ZMAP_COA-KUNNR,
+           CNT   TYPE I,
+         END OF LTY_KEY.
+  DATA: LT_KEY   TYPE SORTED TABLE OF LTY_KEY
+                 WITH UNIQUE KEY MATNR MIC KUNNR,
+        LS_KEY   TYPE LTY_KEY,
+        LS_OLD   TYPE ZMAP_COA,
+        LS_NEW   TYPE ZMAP_COA,
+        LV_KEY   TYPE STRING,
+        LV_KOUT  TYPE KNA1-KUNNR,
+        LV_CHG   TYPE STRING,
+        LV_ERR   TYPE STRING,
+        LV_TOT   TYPE I,
+        LV_NCHG  TYPE I,
+        LV_NSAME TYPE I,
+        LV_NREJ  TYPE I,
+        LV_C1(10) TYPE C,
+        LV_C2(10) TYPE C,
+        LV_C3(10) TYPE C,
+        LV_C4(10) TYPE C.
+
+  REFRESH ITAB_TEMP.
+
+* 1. Normalisasi kunci + hitung kunci dobel di file
+  LOOP AT ITAB.
+    CLEAR: ITAB-REMARK, ITAB-UE_REJ, ITAB-CELLCOL.
+    ITAB-LINE_COLOR = V_OK.
+    CALL FUNCTION 'CONVERSION_EXIT_MATN1_INPUT'
+      EXPORTING
+        INPUT        = ITAB-MATNR
+      IMPORTING
+        OUTPUT       = ITAB-MATNR
+      EXCEPTIONS
+        LENGTH_ERROR = 1
+        OTHERS       = 2.
+    IF ITAB-KUNNR IS NOT INITIAL.
+      CALL FUNCTION 'CONVERSION_EXIT_ALPHA_INPUT'
+        EXPORTING
+          INPUT  = ITAB-KUNNR
+        IMPORTING
+          OUTPUT = ITAB-KUNNR.
+    ENDIF.
+    CONDENSE: ITAB-MAPPING, ITAB-LOWER_LIMIT, ITAB-UPPER_LIMIT.
+    MODIFY ITAB.
+
+    CLEAR LS_KEY.
+    LS_KEY-MATNR = ITAB-MATNR.
+    LS_KEY-MIC   = ITAB-MIC.
+    LS_KEY-KUNNR = ITAB-KUNNR.
+    READ TABLE LT_KEY INTO LS_KEY
+      WITH TABLE KEY MATNR = ITAB-MATNR MIC = ITAB-MIC KUNNR = ITAB-KUNNR.
+    IF SY-SUBRC = 0.
+      LS_KEY-CNT = LS_KEY-CNT + 1.
+      MODIFY TABLE LT_KEY FROM LS_KEY.
+    ELSE.
+      LS_KEY-CNT = 1.
+      INSERT LS_KEY INTO TABLE LT_KEY.
+    ENDIF.
+  ENDLOOP.
+
+* 2. Bandingkan dengan data di ZMAP_COA
+  LOOP AT ITAB.
+    LV_TOT = LV_TOT + 1.
+    CLEAR: LV_CHG, LV_ERR, LV_KEY, LV_KOUT, LS_OLD.
+
+    IF ITAB-KUNNR IS INITIAL.
+      CONCATENATE ITAB-MATNR '/ Umum /' ITAB-MIC INTO LV_KEY SEPARATED BY SPACE.
+    ELSE.
+      CALL FUNCTION 'CONVERSION_EXIT_ALPHA_OUTPUT'
+        EXPORTING
+          INPUT  = ITAB-KUNNR
+        IMPORTING
+          OUTPUT = LV_KOUT.
+      CONCATENATE ITAB-MATNR '/' LV_KOUT '/' ITAB-MIC INTO LV_KEY SEPARATED BY SPACE.
+    ENDIF.
+
+    READ TABLE LT_KEY INTO LS_KEY
+      WITH TABLE KEY MATNR = ITAB-MATNR MIC = ITAB-MIC KUNNR = ITAB-KUNNR.
+    IF LS_KEY-CNT > 1.
+      CONCATENATE LV_KEY ': duplicate key in file, fix the file...!' INTO LV_ERR SEPARATED BY SPACE.
+    ELSE.
+      SELECT SINGLE * INTO LS_OLD FROM ZMAP_COA
+       WHERE MATNR = ITAB-MATNR
+         AND MIC   = ITAB-MIC
+         AND KUNNR = ITAB-KUNNR.
+      IF SY-SUBRC <> 0.
+        CONCATENATE LV_KEY ': not found, use Upload New / Add New...!' INTO LV_ERR SEPARATED BY SPACE.
+      ELSEIF LS_OLD-DELETION = 'X'.
+        CONCATENATE LV_KEY ': is mark for deletion, Undelete first...!' INTO LV_ERR SEPARATED BY SPACE.
+      ENDIF.
+    ENDIF.
+
+    IF LV_ERR IS NOT INITIAL.
+      ITAB-UE_REJ = 'X'.
+      ITAB-REMARK = LV_ERR.
+      PERFORM UE_CELL_COLOR USING 'REMARK' 6 CHANGING ITAB-CELLCOL.
+      LV_NREJ = LV_NREJ + 1.
+      MODIFY ITAB.
+      CONTINUE.
+    ENDIF.
+
+*   Nilai baru dari file disimpan dulu, lalu baris diisi data lama
+*   (kolom admin, Created/Changed By, nama customer).
+    MOVE-CORRESPONDING ITAB TO LS_NEW.
+    MOVE-CORRESPONDING LS_OLD TO ITAB.
+    ITAB-MIC_DESC    = LS_NEW-MIC_DESC.
+    ITAB-LOWER_LIMIT = LS_NEW-LOWER_LIMIT.
+    ITAB-UPPER_LIMIT = LS_NEW-UPPER_LIMIT.
+    ITAB-UOM         = LS_NEW-UOM.
+    ITAB-METHOD      = LS_NEW-METHOD.
+    ITAB-MAPPING     = LS_NEW-MAPPING.
+    ITAB-SEQ_NO      = LS_NEW-SEQ_NO.
+    IF ITAB-KUNNR IS NOT INITIAL.
+      SELECT SINGLE NAME1 INTO ITAB-NAME1 FROM KNA1 WHERE KUNNR = ITAB-KUNNR.
+    ENDIF.
+    CLEAR: ITAB-CREATED1, ITAB-CREATED2.
+    IF ITAB-USNAM IS NOT INITIAL AND ITAB-TERM1 IS NOT INITIAL.
+      CONCATENATE ITAB-USNAM '-' ITAB-TERM1 INTO ITAB-CREATED1.
+    ELSE.
+      ITAB-CREATED1 = ITAB-USNAM.
+    ENDIF.
+    IF ITAB-AENAM IS NOT INITIAL AND ITAB-TERM2 IS NOT INITIAL.
+      CONCATENATE ITAB-AENAM '-' ITAB-TERM2 INTO ITAB-CREATED2.
+    ELSE.
+      ITAB-CREATED2 = ITAB-AENAM.
+    ENDIF.
+
+*   Nilai lama untuk pembanding F_CHANGE_DATA
+    CLEAR ITAB_TEMP.
+    ITAB_TEMP = ITAB.
+    CLEAR ITAB_TEMP-CELLCOL.
+    MOVE-CORRESPONDING LS_OLD TO ITAB_TEMP.
+    APPEND ITAB_TEMP.
+
+*   Tandai sel yang berubah
+    PERFORM UE_COMPARE USING 'MIC_DESC'    'MIC Desc' LS_OLD-MIC_DESC    ITAB-MIC_DESC
+                       CHANGING ITAB-CELLCOL LV_CHG.
+    PERFORM UE_COMPARE USING 'LOWER_LIMIT' 'Lower'    LS_OLD-LOWER_LIMIT ITAB-LOWER_LIMIT
+                       CHANGING ITAB-CELLCOL LV_CHG.
+    PERFORM UE_COMPARE USING 'UPPER_LIMIT' 'Upper'    LS_OLD-UPPER_LIMIT ITAB-UPPER_LIMIT
+                       CHANGING ITAB-CELLCOL LV_CHG.
+    PERFORM UE_COMPARE USING 'UOM'         'UOM'      LS_OLD-UOM         ITAB-UOM
+                       CHANGING ITAB-CELLCOL LV_CHG.
+    PERFORM UE_COMPARE USING 'METHOD'      'Method'   LS_OLD-METHOD      ITAB-METHOD
+                       CHANGING ITAB-CELLCOL LV_CHG.
+    PERFORM UE_COMPARE USING 'MAPPING'     'Mapping'  LS_OLD-MAPPING     ITAB-MAPPING
+                       CHANGING ITAB-CELLCOL LV_CHG.
+    PERFORM UE_COMPARE USING 'SEQ_NO'      'Seq'      LS_OLD-SEQ_NO      ITAB-SEQ_NO
+                       CHANGING ITAB-CELLCOL LV_CHG.
+
+*   Validasi nilai (sama dengan Edit); baris tetap bisa dikoreksi di grid
+    PERFORM UE_CHECK_VALUES CHANGING LV_ERR.
+
+    IF LV_ERR IS NOT INITIAL.
+      ITAB-REMARK = LV_ERR.
+      PERFORM UE_CELL_COLOR USING 'REMARK' 6 CHANGING ITAB-CELLCOL.
+      LV_NREJ = LV_NREJ + 1.
+    ELSEIF LV_CHG IS INITIAL.
+      ITAB-REMARK = 'No change'.
+      LV_NSAME = LV_NSAME + 1.
+    ELSE.
+      CONCATENATE 'Akan diubah:' LV_CHG INTO ITAB-REMARK SEPARATED BY SPACE.
+      LV_NCHG = LV_NCHG + 1.
+    ENDIF.
+    MODIFY ITAB.
+  ENDLOOP.
+
+  WRITE: LV_TOT   TO LV_C1 LEFT-JUSTIFIED,
+         LV_NCHG  TO LV_C2 LEFT-JUSTIFIED,
+         LV_NSAME TO LV_C3 LEFT-JUSTIFIED,
+         LV_NREJ  TO LV_C4 LEFT-JUSTIFIED.
+  CONCATENATE 'Preview:' LV_C1 'baris dibaca,' LV_C2 'berubah,' LV_C3
+              'tidak berubah,' LV_C4 'ditolak. Cek lalu Save.'
+              INTO V_MSG SEPARATED BY SPACE.
+  IF LV_NREJ > 0.
+    MESSAGE V_MSG TYPE 'S' DISPLAY LIKE 'W'.
+  ELSE.
+    MESSAGE V_MSG TYPE 'S'.
+  ENDIF.
+ENDFORM.                    " F_UPLOAD_EDIT_PREVIEW
+
+*&---------------------------------------------------------------------*
+*&      Form  UE_COMPARE : beri warna sel bila nilai lama <> baru
+*&---------------------------------------------------------------------*
+FORM UE_COMPARE USING    PV_FNAME TYPE C
+                         PV_LABEL TYPE C
+                         PV_OLD   TYPE ANY
+                         PV_NEW   TYPE ANY
+                CHANGING PT_COL   TYPE LVC_T_SCOL
+                         CV_CHG   TYPE STRING.
+  DATA: LV_O(40) TYPE C,
+        LV_N(40) TYPE C,
+        LV_T     TYPE STRING.
+
+  CHECK PV_OLD <> PV_NEW.
+
+  WRITE PV_OLD TO LV_O LEFT-JUSTIFIED.
+  WRITE PV_NEW TO LV_N LEFT-JUSTIFIED.
+  CONDENSE: LV_O, LV_N.
+  IF LV_O IS INITIAL. LV_O = '(kosong)'. ENDIF.
+  IF LV_N IS INITIAL. LV_N = '(kosong)'. ENDIF.
+  CONCATENATE PV_LABEL LV_O '->' LV_N INTO LV_T SEPARATED BY SPACE.
+  IF CV_CHG IS INITIAL.
+    CV_CHG = LV_T.
+  ELSE.
+    CONCATENATE CV_CHG ';' INTO CV_CHG.
+    CONCATENATE CV_CHG LV_T INTO CV_CHG SEPARATED BY SPACE.
+  ENDIF.
+
+  PERFORM UE_CELL_COLOR USING PV_FNAME 3 CHANGING PT_COL.
+ENDFORM.                    " UE_COMPARE
+
+*&---------------------------------------------------------------------*
+*&      Form  UE_CELL_COLOR : 3 = kuning (berubah), 6 = merah (ditolak)
+*&---------------------------------------------------------------------*
+FORM UE_CELL_COLOR USING    PV_FNAME TYPE C
+                            PV_COL   TYPE I
+                   CHANGING PT_COL   TYPE LVC_T_SCOL.
+  DATA LS_COL TYPE LVC_S_SCOL.
+  LS_COL-FNAME     = PV_FNAME.
+  LS_COL-COLOR-COL = PV_COL.
+  LS_COL-COLOR-INT = 0.
+  LS_COL-COLOR-INV = 0.
+  APPEND LS_COL TO PT_COL.
+ENDFORM.                    " UE_CELL_COLOR
+
+*&---------------------------------------------------------------------*
+*&      Form  UE_CHECK_VALUES : validasi nilai baris ITAB (sama dgn Edit)
+*&---------------------------------------------------------------------*
+FORM UE_CHECK_VALUES CHANGING CV_MSG TYPE STRING.
+  DATA LV_MSG TYPE STRING.
+  CLEAR CV_MSG.
+
+  IF ITAB-MAPPING IS INITIAL.
+    CV_MSG = 'Please fill the mapping value...!'.
+    EXIT.
+  ENDIF.
+
+  IF ITAB-MAPPING <> 'JR Base Film'
+     AND ITAB-MAPPING <> 'JR Converting'
+     AND ITAB-MAPPING <> 'SR Base Film'
+     AND ITAB-MAPPING <> 'SR Converting'.
+    CV_MSG = 'Mapping wajib: JR Base Film / JR Converting / SR Base Film / SR Converting'.
+    EXIT.
+  ENDIF.
+
+  IF ITAB-LOWER_LIMIT IS NOT INITIAL
+     AND ( NOT ( ITAB-LOWER_LIMIT CO '0123456789., ' )
+           OR NOT ( ITAB-LOWER_LIMIT CA '0123456789' ) ).
+    CV_MSG = 'Lower Limit hanya boleh berisi angka, koma, atau titik!'.
+    EXIT.
+  ENDIF.
+
+  IF ITAB-UPPER_LIMIT IS NOT INITIAL
+     AND ( NOT ( ITAB-UPPER_LIMIT CO '0123456789., ' )
+           OR NOT ( ITAB-UPPER_LIMIT CA '0123456789' ) ).
+    CV_MSG = 'Upper Limit hanya boleh berisi angka, koma, atau titik!'.
+    EXIT.
+  ENDIF.
+
+  PERFORM CHECK_LIMIT_ORDER USING ITAB-LOWER_LIMIT ITAB-UPPER_LIMIT
+                            CHANGING LV_MSG.
+  CV_MSG = LV_MSG.
+ENDFORM.                    " UE_CHECK_VALUES
+
+*&---------------------------------------------------------------------*
+*&      Form  UE_SAVE_SUMMARY : ringkasan setelah Save (Upload Edit)
+*&---------------------------------------------------------------------*
+FORM UE_SAVE_SUMMARY.
+  DATA: LV_OK  TYPE I,
+        LV_REJ TYPE I,
+        LV_C1(10) TYPE C,
+        LV_C2(10) TYPE C.
+
+  LOOP AT ITAB.
+    IF ITAB-REMARK CS 'Successfully updated'.
+      LV_OK = LV_OK + 1.
+    ELSEIF ITAB-UE_REJ = 'X' OR ITAB-LINE_COLOR = V_ERR.
+      LV_REJ = LV_REJ + 1.
+    ENDIF.
+  ENDLOOP.
+
+  WRITE: LV_OK  TO LV_C1 LEFT-JUSTIFIED,
+         LV_REJ TO LV_C2 LEFT-JUSTIFIED.
+  CONCATENATE LV_C1 'baris tersimpan,' LV_C2 'ditolak.'
+              INTO V_MSG SEPARATED BY SPACE.
+  IF LV_REJ > 0.
+    MESSAGE V_MSG TYPE 'S' DISPLAY LIKE 'W'.
+  ELSE.
+    MESSAGE V_MSG TYPE 'S'.
+  ENDIF.
+ENDFORM.                    " UE_SAVE_SUMMARY
+
+*&---------------------------------------------------------------------*
 *&      Form  NORMALIZE_UOM
 *&---------------------------------------------------------------------*
 FORM NORMALIZE_UOM CHANGING CV_UOM TYPE ANY.
@@ -992,12 +1382,55 @@ FORM NORMALIZE_UOM CHANGING CV_UOM TYPE ANY.
 ENDFORM.                    " NORMALIZE_UOM
 
 *&---------------------------------------------------------------------*
+*&      Form  CHECK_LIMIT_ORDER
+*&---------------------------------------------------------------------*
+* 09/12/2026: tolak baris bila Lower Limit > Upper Limit. Koma dibaca
+* sebagai titik desimal (sama dengan PARSE_LIMIT_TO_RAW di ZQM002).
+* Salah satu kosong / tidak bisa dibaca angka -> tidak dicek di sini.
+*----------------------------------------------------------------------*
+FORM CHECK_LIMIT_ORDER USING PV_LOW TYPE ZMAP_COA-LOWER_LIMIT
+                             PV_UPP TYPE ZMAP_COA-UPPER_LIMIT
+                       CHANGING CV_MSG TYPE STRING.
+  DATA: LV_LOW  TYPE STRING,
+        LV_UPP  TYPE STRING,
+        LV_FLOW TYPE F,
+        LV_FUPP TYPE F.
+
+  CLEAR CV_MSG.
+  LV_LOW = PV_LOW.
+  LV_UPP = PV_UPP.
+  CONDENSE LV_LOW NO-GAPS.
+  CONDENSE LV_UPP NO-GAPS.
+  IF LV_LOW IS INITIAL OR LV_UPP IS INITIAL.
+    RETURN.
+  ENDIF.
+  REPLACE ALL OCCURRENCES OF ',' IN LV_LOW WITH '.'.
+  REPLACE ALL OCCURRENCES OF ',' IN LV_UPP WITH '.'.
+  TRY.
+      LV_FLOW = LV_LOW.
+      LV_FUPP = LV_UPP.
+    CATCH CX_ROOT.
+      RETURN.
+  ENDTRY.
+
+  IF LV_FLOW > LV_FUPP.
+    CONCATENATE 'Lower Limit' PV_LOW 'is greater than Upper Limit' PV_UPP
+      INTO CV_MSG SEPARATED BY SPACE.
+    CONCATENATE CV_MSG '!' INTO CV_MSG.
+  ENDIF.
+ENDFORM.                    " CHECK_LIMIT_ORDER
+
+*&---------------------------------------------------------------------*
 *&      Form  F_CHANGE_DATA (Sisa kode ke bawah sama)
 *&---------------------------------------------------------------------*
 FORM F_CHANGE_DATA.
   CALL METHOD GRID1->CHECK_CHANGED_DATA.
 
   LOOP AT ITAB.
+    " 16/12/2026: Upload Edit - baris ditolak saat preview tidak disimpan
+    IF R_UPE = 'X' AND ITAB-UE_REJ = 'X'.
+      CONTINUE.
+    ENDIF.
     CLEAR: V_MSG, ITAB-REMARK.
     ITAB-LINE_COLOR = V_OK.
     PERFORM NORMALIZE_UOM CHANGING ITAB-UOM.
@@ -1036,6 +1469,16 @@ FORM F_CHANGE_DATA.
        AND ( NOT ( ITAB-UPPER_LIMIT CO '0123456789., ' )
              OR NOT ( ITAB-UPPER_LIMIT CA '0123456789' ) ).
       ITAB-REMARK     = 'Upper Limit hanya boleh berisi angka, koma, atau titik!'.
+      ITAB-LINE_COLOR = V_ERR.
+      MODIFY ITAB.
+      CONTINUE.
+    ENDIF.
+
+    " 09/12/2026: Lower Limit tidak boleh > Upper Limit (email Mugi 8 Des)
+    PERFORM CHECK_LIMIT_ORDER USING ITAB-LOWER_LIMIT ITAB-UPPER_LIMIT
+                              CHANGING V_MSG.
+    IF V_MSG IS NOT INITIAL.
+      ITAB-REMARK     = V_MSG.
       ITAB-LINE_COLOR = V_ERR.
       MODIFY ITAB.
       CONTINUE.
@@ -1387,6 +1830,7 @@ FORM PREPARE_LAYOUT  CHANGING P_GS_LAYOUT TYPE LVC_S_LAYO.
   P_GS_LAYOUT-EDIT        = ''.
   P_GS_LAYOUT-SEL_MODE    = 'A'.
   P_GS_LAYOUT-INFO_FNAME  = 'LINE_COLOR'.
+  P_GS_LAYOUT-CTAB_FNAME  = 'CELLCOL'.   "16/12/2026: warna sel
   P_GS_LAYOUT-CWIDTH_OPT  = 'X'.
   GS_VARIANT-REPORT       = SY-REPID.
 ENDFORM.                    " prepare_layout
@@ -1402,7 +1846,7 @@ MODULE STATUS_0100 OUTPUT.
     SET TITLEBAR 'MAIN101'.
     SET PF-STATUS 'MAIN101'.
 * <<< END OF NEW CODE
-  ELSEIF R_EDT = 'X'.
+  ELSEIF R_EDT = 'X' OR R_UPE = 'X'.
     SET TITLEBAR 'MAIN102'.
     SET PF-STATUS 'MAIN102'.
   ELSEIF R_DSP = 'X'.
@@ -1460,7 +1904,7 @@ FORM PREPARE_FIELD_CATALOG  CHANGING P_FCAT TYPE LVC_T_FCAT .
   M_FIELDCAT-REPTEXT    = 'MIC Description'.
   M_FIELDCAT-COL_OPT    = 'X'.
   M_FIELDCAT-LOWERCASE  = 'X'.
-  IF R_CRT = 'X' OR R_EDT = 'X' OR R_UPL = 'X'.
+  IF R_CRT = 'X' OR R_EDT = 'X' OR R_UPL = 'X' OR R_UPE = 'X'.
     M_FIELDCAT-EDIT = 'X'.
   ENDIF.
   APPEND M_FIELDCAT TO P_FCAT.
@@ -1473,7 +1917,7 @@ FORM PREPARE_FIELD_CATALOG  CHANGING P_FCAT TYPE LVC_T_FCAT .
   M_FIELDCAT-REPTEXT    = 'Lower Limit'.
   M_FIELDCAT-COL_OPT    = 'X'.
   M_FIELDCAT-LOWERCASE  = 'X'.
-  IF R_CRT = 'X' OR R_EDT = 'X' OR R_UPL = 'X'.
+  IF R_CRT = 'X' OR R_EDT = 'X' OR R_UPL = 'X' OR R_UPE = 'X'.
     M_FIELDCAT-EDIT = 'X'.
   ENDIF.
   APPEND M_FIELDCAT TO P_FCAT.
@@ -1486,7 +1930,7 @@ FORM PREPARE_FIELD_CATALOG  CHANGING P_FCAT TYPE LVC_T_FCAT .
   M_FIELDCAT-REPTEXT    = 'Upper Limit'.
   M_FIELDCAT-COL_OPT    = 'X'.
   M_FIELDCAT-LOWERCASE  = 'X'.
-  IF R_CRT = 'X' OR R_EDT = 'X' OR R_UPL = 'X'.
+  IF R_CRT = 'X' OR R_EDT = 'X' OR R_UPL = 'X' OR R_UPE = 'X'.
     M_FIELDCAT-EDIT = 'X'.
   ENDIF.
   APPEND M_FIELDCAT TO P_FCAT.
@@ -1499,7 +1943,7 @@ FORM PREPARE_FIELD_CATALOG  CHANGING P_FCAT TYPE LVC_T_FCAT .
   M_FIELDCAT-REPTEXT    = 'Unit of Measure'.
   M_FIELDCAT-F4AVAILABL = 'X'.
   M_FIELDCAT-LOWERCASE  = 'X'.
-  IF R_CRT = 'X' OR R_EDT = 'X' OR R_UPL = 'X'.
+  IF R_CRT = 'X' OR R_EDT = 'X' OR R_UPL = 'X' OR R_UPE = 'X'.
     M_FIELDCAT-EDIT = 'X'.
   ENDIF.
   APPEND M_FIELDCAT TO P_FCAT.
@@ -1532,7 +1976,7 @@ FORM PREPARE_FIELD_CATALOG  CHANGING P_FCAT TYPE LVC_T_FCAT .
   M_FIELDCAT-REPTEXT    = 'Method Testing'.
   M_FIELDCAT-F4AVAILABL = 'X'.
   M_FIELDCAT-LOWERCASE  = 'X'.
-  IF R_CRT = 'X' OR R_EDT = 'X' OR R_UPL = 'X'.
+  IF R_CRT = 'X' OR R_EDT = 'X' OR R_UPL = 'X' OR R_UPE = 'X'.
     M_FIELDCAT-EDIT = 'X'.
   ENDIF.
   APPEND M_FIELDCAT TO P_FCAT.
@@ -1545,7 +1989,7 @@ FORM PREPARE_FIELD_CATALOG  CHANGING P_FCAT TYPE LVC_T_FCAT .
   M_FIELDCAT-REPTEXT    = 'Mapping for Get Insp.'.
   M_FIELDCAT-DRDN_HNDL  = 1.
   M_FIELDCAT-LOWERCASE  = 'X'.
-  IF R_CRT = 'X' OR R_EDT = 'X' OR R_UPL = 'X'.
+  IF R_CRT = 'X' OR R_EDT = 'X' OR R_UPL = 'X' OR R_UPE = 'X'.
     M_FIELDCAT-EDIT = 'X'.
   ENDIF.
   APPEND M_FIELDCAT TO P_FCAT.
@@ -1558,7 +2002,7 @@ FORM PREPARE_FIELD_CATALOG  CHANGING P_FCAT TYPE LVC_T_FCAT .
   M_FIELDCAT-REPTEXT    = 'Sequence'.
   M_FIELDCAT-COL_OPT    = 'X'.
   M_FIELDCAT-JUST       = 'C'.
-  IF R_CRT = 'X' OR R_EDT = 'X' OR R_UPL = 'X'.
+  IF R_CRT = 'X' OR R_EDT = 'X' OR R_UPL = 'X' OR R_UPE = 'X'.
     M_FIELDCAT-EDIT = 'X'.
   ENDIF.
   APPEND M_FIELDCAT TO P_FCAT.

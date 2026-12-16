@@ -20,6 +20,8 @@ const sourceObjects = new Map([
   ['ZPPI_CHANGE_BOM_PO_BC_F01', 'ZPPI_CHANGE_BOM_PO_BC'],
   ['ZTPPI_CHANGE_BOM_PO', 'ZTPPI_CHANGE_BOM_PO'],
   ['ZMMF_SCARP', 'ZMMF_SCARP'],
+  ['ZTPPR_REC_EXEC_REPORT', 'ZTPPR_REC_EXEC_REPORT'],
+  ['ZTPPI_RM_CONS_AGS', 'ZTPPI_RM_CONS_AGS'],
 ]);
 const smartForm = 'ZSF_SCARP';
 const serverRef = 'sandbox-new';
@@ -237,7 +239,7 @@ async function checkAndPush(changed, backups, formCandidate, formBackup) {
   if (!checksPassed) throw new Error('One or more ABAP syntax checks failed');
   if (phase !== 'push') return;
   for (const [object, lines] of changed) {
-    if (object === 'ZMMF_SCARP') await pushForm(formCandidate, formBackup);
+    if (object === 'ZMMF_SCARP' && formCandidate) await pushForm(formCandidate, formBackup);
     await pushProgram(object, lines, backups.get(object));
   }
 }
@@ -285,7 +287,7 @@ async function main() {
     changed.set(object, candidate);
     backups.set(object, backup);
   }
-  if (only.length && !only.includes('ZMMF_SCARP')) { await checkAndPush(changed, backups); return; }
+  if ((only.length && !only.includes('ZMMF_SCARP')) || process.env.SKIP_FORM === '1') { await checkAndPush(changed, backups); return; }
   const formCandidate = readFileSync(artifactPath(smartForm, 'xml'));
   const formBackup = readFileSync(artifactPath(smartForm, 'xml', true));
   if (formParameter(formCandidate) !== 'CHAR4' || formParameter(formBackup) !== 'CHAR3') {

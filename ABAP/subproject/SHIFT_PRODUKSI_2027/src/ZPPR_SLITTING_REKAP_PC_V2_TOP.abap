@@ -82,7 +82,7 @@ TYPES : BEGIN OF TY_MSEG,
           NWEIGHT_A TYPE P DECIMALS 3,           "Final Quantity Actual
           CPUDT     TYPE MKPF-CPUDT,
           PROD_DATE TYPE MKPF-BUDAT,
-          SHIFT_NO  TYPE CHAR1,
+          SHIFT_NO  TYPE ZTMAP_SHIFT-COUNTER,
         END OF TY_MSEG.
 
 TYPES : BEGIN OF TY_CRIT,

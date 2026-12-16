@@ -1,0 +1,4 @@
+{"test":"Destination","object":"sandbox-new","status":"PASS","endpoint":"192.168.6.243","aliasSid":"TRS","rfcSid":"TRD","client":"130"}
+{"test":"Source preflight","object":"ZPPR_SLITTING_REKAP_PC_TTE_F01","status":"PASS","lines":2094,"sha256":"7368e3f74c8fbf06e79a8ea7af70305848944601792f59bb34b9ecd617e063d3"}
+{"test":"Syntax","object":"ZPPR_SLITTING_REKAP_PC_TTE_V2","status":"PASS","lines":2256,"messages":["SYNTAXOK"]}
+{"test":"Push","object":"ZPPR_SLITTING_REKAP_PC_TTE_F01","status":"PASS","evSuccess":"X","lines":2129,"sha256":"fdd1a0b0216beeae7cd198bd3ed8c9ac5228f2d4ac1238c57f93f03e22da6e8f","message":"Program source code, Text Elements, dan GUI Titles/Statuses berhasil diperbarui."}

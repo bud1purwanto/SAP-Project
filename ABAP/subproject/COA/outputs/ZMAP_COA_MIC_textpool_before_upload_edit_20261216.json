@@ -1,0 +1,74 @@
+{
+  "errorMessage": "",
+  "writes": [
+    {
+      "ZEILE": "LANG EN RC     0"
+    },
+    {
+      "ZEILE": "I|001|15|Menu Selection"
+    },
+    {
+      "ZEILE": "I|002|9|Parameter"
+    },
+    {
+      "ZEILE": "I|003|7|Sort By"
+    },
+    {
+      "ZEILE": "I|004|7|Options"
+    },
+    {
+      "ZEILE": "S|P_DESC|23|        MIC Description"
+    },
+    {
+      "ZEILE": "S|P_FILE|19|        Upload File"
+    },
+    {
+      "ZEILE": "S|P_KUNNR|16|        Customer"
+    },
+    {
+      "ZEILE": "S|P_MAP|26|        Mapping Inspection"
+    },
+    {
+      "ZEILE": "S|P_MATNR|16|        Material"
+    },
+    {
+      "ZEILE": "S|P_METH|14|        Method"
+    },
+    {
+      "ZEILE": "S|P_MIC|11|        MIC"
+    },
+    {
+      "ZEILE": "S|P_UOM|23|        Unit of Measure"
+    },
+    {
+      "ZEILE": "S|R_CRT|31|        Add New Master Data COA"
+    },
+    {
+      "ZEILE": "S|R_DEL|26|        Show Deletion Flag"
+    },
+    {
+      "ZEILE": "S|R_DSP|31|        Display Master Data COA"
+    },
+    {
+      "ZEILE": "S|R_EDT|28|        Edit Master Data COA"
+    },
+    {
+      "ZEILE": "S|R_KUNNR|16|        Customer"
+    },
+    {
+      "ZEILE": "S|R_MATNR|16|        Material"
+    },
+    {
+      "ZEILE": "S|R_MIC|11|        MIC"
+    },
+    {
+      "ZEILE": "S|R_UPL|30|        Upload Master Data COA"
+    },
+    {
+      "ZEILE": "R||70|Mapping COA"
+    },
+    {
+      "ZEILE": "LANG IT RC     4"
+    }
+  ]
+}

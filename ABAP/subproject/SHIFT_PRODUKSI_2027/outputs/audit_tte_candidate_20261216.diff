@@ -1,0 +1,83 @@
+--- outputs/ZPPR_SLITTING_REKAP_PC_TTE_F01_sandbox_new_live_audit_20261216.abap	2026-12-16 09:36:22.679709020 +0700
++++ outputs/ZPPR_SLITTING_REKAP_PC_TTE_F01_candidate_rebased_20261216.abap	2026-12-16 09:39:43.070074901 +0700
+@@ -266,8 +266,8 @@
+       CHECK <FS_MSEG>-AUART NOT IN V_AUART.
+ ******End Additional Order Type 8 January 2013
+ 
+-      SELECT SINGLE CPUTM
+-        INTO <FS_MSEG>-CPUTM
++      SELECT SINGLE CPUDT CPUTM
++        INTO (<FS_MSEG>-CPUDT,<FS_MSEG>-CPUTM)
+         FROM MKPF
+        WHERE MBLNR = <FS_MSEG>-MBLNR AND MJAHR = <FS_MSEG>-MJAHR.
+ 
+@@ -608,6 +608,10 @@
+     EXIT.
+   ENDIF.
+ 
++  LOOP AT IT_MSEG ASSIGNING <FS_MSEG>.
++    PERFORM F_SET_PRODUCTION_SHIFT CHANGING <FS_MSEG>.
++  ENDLOOP.
++
+   PERFORM F_FIELD_CATALOG.
+   PERFORM F_LAYOUT.
+   PERFORM F_LIST_DETAIL.
+@@ -1244,6 +1248,37 @@
+     <MARK_FIELD> = SPACE.
+   ENDLOOP.
+ ENDFORM.                                          "fcode_tc_mark_lines
++
++FORM F_SET_PRODUCTION_SHIFT CHANGING PS_MSEG TYPE TY_MSEG.
++  CONSTANTS: LC_CUTOVER_DATE TYPE D VALUE '20261231',
++             LC_CUTOVER_TIME TYPE T VALUE '230000'.
++
++  CLEAR PS_MSEG-SHIFT_NO.
++  PS_MSEG-PROD_DATE = PS_MSEG-BUDAT.
++
++  IF PS_MSEG-CPUDT > LC_CUTOVER_DATE OR
++     ( PS_MSEG-CPUDT = LC_CUTOVER_DATE AND
++       PS_MSEG-CPUTM >= LC_CUTOVER_TIME ).
++    PS_MSEG-PROD_DATE = PS_MSEG-CPUDT.
++    IF PS_MSEG-CPUTM >= '230000' AND PS_MSEG-CPUTM <= '235959'.
++      PS_MSEG-SHIFT_NO = '1'.
++      PS_MSEG-PROD_DATE = PS_MSEG-PROD_DATE + 1.
++    ELSEIF PS_MSEG-CPUTM >= '000000' AND PS_MSEG-CPUTM <= '065959'.
++      PS_MSEG-SHIFT_NO = '1'.
++    ELSEIF PS_MSEG-CPUTM >= '070000' AND PS_MSEG-CPUTM <= '145959'.
++      PS_MSEG-SHIFT_NO = '2'.
++    ELSEIF PS_MSEG-CPUTM >= '150000' AND PS_MSEG-CPUTM <= '225959'.
++      PS_MSEG-SHIFT_NO = '3'.
++    ENDIF.
++  ELSEIF PS_MSEG-CPUTM >= '000000' AND PS_MSEG-CPUTM <= '065959'.
++    PS_MSEG-SHIFT_NO = '1'.
++  ELSEIF PS_MSEG-CPUTM >= '070000' AND PS_MSEG-CPUTM <= '152959'.
++    PS_MSEG-SHIFT_NO = '2'.
++  ELSEIF PS_MSEG-CPUTM >= '153000' AND PS_MSEG-CPUTM <= '235959'.
++    PS_MSEG-SHIFT_NO = '3'.
++  ENDIF.
++ENDFORM.
++
+ *&---------------------------------------------------------------------*
+ *&      Form  COLLECT_DATA_SHIFT
+ *&---------------------------------------------------------------------*
+@@ -1275,17 +1310,17 @@
+     IT_SHIFT-LENGTH = <FS_MSEG2>-LENGTH.
+     CONDENSE <FS_MSEG2>-WIDTH NO-GAPS.
+     IT_SHIFT-WIDTH  =  <FS_MSEG2>-WIDTH.
+-    IF <FS_MSEG2>-CPUTM >= '000000' AND <FS_MSEG2>-CPUTM <=  '065959'.
++    IF <FS_MSEG2>-SHIFT_NO = '1'.
+       IT_SHIFT-MENG1  = <FS_MSEG2>-MENGE.
+ *      v_roll1 = v_roll1 + 1.
+ *      it_shift-roll1  = v_roll1.
+       IT_SHIFT-ROLL1  = 1.
+-    ELSEIF <FS_MSEG2>-CPUTM >= '070000' AND <FS_MSEG2>-CPUTM <=  '152959'.
++    ELSEIF <FS_MSEG2>-SHIFT_NO = '2'.
+       IT_SHIFT-MENG2  =  <FS_MSEG2>-MENGE.
+ *      v_roll2 = v_roll2 + 1.
+ *      it_shift-roll2  = v_roll2.
+       IT_SHIFT-ROLL2  = 1.
+-    ELSEIF <FS_MSEG2>-CPUTM >= '153000' AND <FS_MSEG2>-CPUTM <=  '235959'.
++    ELSEIF <FS_MSEG2>-SHIFT_NO = '3'.
+       IT_SHIFT-MENG3  =  <FS_MSEG2>-MENGE.
+ *      v_roll3 = v_roll3 + 1.
+ *      it_shift-roll3  = v_roll3.

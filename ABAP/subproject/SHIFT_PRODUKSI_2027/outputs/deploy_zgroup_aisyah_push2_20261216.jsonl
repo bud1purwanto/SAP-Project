@@ -1,0 +1,10 @@
+{"test":"Destination","object":"sandbox-new","status":"PASS","endpoint":"192.168.6.243","aliasSid":"TRS","rfcSid":"TRD","client":"130"}
+{"test":"Source preflight","object":"ZMMF_SCARP","status":"PASS","lines":221,"sha256":"92c2b8a9f40c70d24f7af70a19caa047a7d1f4b85bb8f4e12d881473ff4d58f3"}
+{"test":"Source preflight","object":"ZTPPR_REC_EXEC_REPORT","status":"PASS","lines":607,"sha256":"642fc27521078a3da2707b13f3399121c725b26d8f7d80dba7ca9ad041b2dbc9"}
+{"test":"Source preflight","object":"ZTPPI_RM_CONS_AGS","status":"PASS","lines":939,"sha256":"9114446b59443294cb33dc31a866923dc55628aa59db3a26d690ef9132e4292b"}
+{"test":"Syntax","object":"ZMMF_SCARP","status":"PASS","lines":221,"messages":["SYNTAXOK"]}
+{"test":"Syntax","object":"ZTPPR_REC_EXEC_REPORT","status":"PASS","lines":617,"messages":["SYNTAXOK"]}
+{"test":"Syntax","object":"ZTPPI_RM_CONS_AGS","status":"PASS","lines":949,"messages":["SYNTAXOK"]}
+{"test":"Push","object":"ZMMF_SCARP","status":"PASS","evSuccess":"X","lines":221,"sha256":"e11a503885b1c15eccccfd86ccb72925ed60b1f79394ad35536735353893f825","message":"Program source code, Text Elements, dan GUI Titles/Statuses berhasil diperbarui."}
+{"test":"Push","object":"ZTPPR_REC_EXEC_REPORT","status":"PASS","evSuccess":"X","lines":617,"sha256":"b95a844bbcfce8725aa2ae3e880614cc635a588449e2fd92286b36481e608a41","message":"Program source code, Text Elements, dan GUI Titles/Statuses berhasil diperbarui."}
+{"test":"Push","object":"ZTPPI_RM_CONS_AGS","status":"PASS","evSuccess":"X","lines":949,"sha256":"e11cd19b73cfc77f91e2bc747ce99d22fadef129525d30d0ee7176009637eea1","message":"Program source code, Text Elements, dan GUI Titles/Statuses berhasil diperbarui."}

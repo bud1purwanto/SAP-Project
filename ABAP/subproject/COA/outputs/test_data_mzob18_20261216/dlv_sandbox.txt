@@ -1,0 +1,7 @@
+S VL       311
+85004996  has been saved
+S BAPI     000
+OutboundDelivery 85004996 has been created. External reference:
+ITEM 85004996   000010 SREASI                        9.100
+ITEM 85004996   000020 SRGJBI                        9.100
+COMMIT DO 85004996   0001

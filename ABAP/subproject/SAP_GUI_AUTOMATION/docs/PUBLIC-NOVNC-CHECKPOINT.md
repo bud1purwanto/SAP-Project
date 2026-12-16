@@ -134,3 +134,20 @@ Uji nyata 2026-11-20 oleh operator: TRST-BUDI login 14:39:33, VNC tersambung 14:
   - layar bersama tampil view-only;
   - tombol pindah layar bolak-balik berfungsi di desktop dan iPhone.
 - **Cadangan**: `oidc-auth-server.py.bak-20261202`, `mobile-assistant.js.bak-20261202`, `mobile-assistant.css.bak-20261202`.
+
+## 2026-12-16: nomor layar pribadi dikunci per user
+
+- **Masalahnya:** nomor display dulu dipilih yang paling kecil yang kosong, jadi berubah-ubah (contoh: TRST-BUDI pernah dapat :120, :122, lalu :121).
+- **Sekarang:** nomornya tetap per user dan disimpan di `~/.local/opt/pcr-auth-proxy/sap-displays.json` (mode 600).
+  - TRST-WILLIAM :120, TRST-BUDI :121, TRST-YUNITA :122, TRST-FIRGI :123, TRSTDEV :124.
+  - Port x11vnc = 6200 + (display − 120).
+  - User baru otomatis dapat nomor kosong terkecil, lalu nomor itu dikunci.
+  - Untuk mengganti nomor: edit file itu (nomor harus unik), lalu `systemctl --user restart pcr-session-auth`.
+- **Kalau nomornya ternyata sedang dipakai X server lain:** sesi user itu gagal dengan pesan jelas, tidak pindah diam-diam ke nomor lain.
+  - Lock file sisa crash (`/tmp/.X<n>-lock` yang PID-nya sudah mati) dibersihkan otomatis.
+  - Unit `pcr-sap-<n>` yang masih jalan dipakai lagi.
+- **Uji 2026-12-16:**
+  - TEST-A dapat :140, di-stop, lalu TEST-B dapat :141; TEST-A masuk lagi tetap :140.
+  - Setelah gateway di-restart, nomornya tetap sama.
+  - Saat state hilang, unit yang masih jalan dipakai lagi.
+- **Cadangan:** `oidc-auth-server.py.bak-20261216`.

@@ -181,9 +181,6 @@ FORM GET_DATA.
   DATA : BEGIN OF IT_MATNR OCCURS 0,
           MATNR LIKE MARA-MATNR,
          END OF IT_MATNR.
-
-  DATA : IT_AFRU LIKE AFRU OCCURS 0 WITH HEADER LINE.
-
   RANGES :  R_MATNR FOR MARA-MATNR,
             R_BUDAT FOR MKPF-BUDAT.
 
@@ -290,26 +287,11 @@ FORM GET_DATA.
         FROM AFPO
        WHERE MILL_OC_AUFNR_U = <FS_MSEG>-AUFNR.
 
-      " Modified by William at 28.07.2025 (change method get object ID)
-*      CLEAR: V_ARBID.
-*      SELECT SINGLE ARBID
-*        INTO V_ARBID
-*        FROM AFRU
-*       WHERE AUFNR = <FS_MSEG>-COMB.
-
-      CLEAR: IT_AFRU.
-      REFRESH: IT_AFRU.
-
-      SELECT *
-        INTO CORRESPONDING FIELDS OF TABLE IT_AFRU
+      CLEAR: V_ARBID.
+      SELECT SINGLE ARBID
+        INTO V_ARBID
         FROM AFRU
        WHERE AUFNR = <FS_MSEG>-COMB.
-
-      CLEAR: V_ARBID.
-      SORT IT_AFRU DESCENDING.
-      READ TABLE IT_AFRU INDEX 1.
-      V_ARBID = IT_AFRU-ARBID.
-      " End modified by William at 28.07.2025 (change method get object ID)
 
       SELECT SINGLE ARBPL
         INTO <FS_MSEG>-ARBPL
@@ -627,7 +609,8 @@ FORM TO_SCREEN .
   ENDIF.
 
   LOOP AT IT_MSEG ASSIGNING <FS_MSEG>.
-    PERFORM F_SET_PRODUCTION_SHIFT CHANGING <FS_MSEG>.
+*   Shift + tanggal produksi: lihat FORM F_SHIFT_PRODUKSI_2027
+    PERFORM F_SHIFT_PRODUKSI_2027 CHANGING <FS_MSEG>.
   ENDLOOP.
 
   PERFORM F_FIELD_CATALOG.
@@ -1267,9 +1250,40 @@ FORM FCODE_TC_DEMARK_LINES USING P_TC_NAME
   ENDLOOP.
 ENDFORM.                                          "fcode_tc_mark_lines
 
-FORM F_SET_PRODUCTION_SHIFT CHANGING PS_MSEG TYPE TY_MSEG.
+*&---------------------------------------------------------------------*
+*&  Form F_SHIFT_PRODUKSI_2027
+*&---------------------------------------------------------------------*
+*  Semua penentuan Shift dan Group produksi program ini ada di sini.
+*  Jangan menulis aturan jam shift di tempat lain.
+*
+*  CUTOVER jadwal shift : 31.12.2026 jam 23:00:00
+*  (konstanta LC_CUTOVER_DATE / LC_CUTOVER_TIME di bawah)
+*  Waktu acuan program  : tanggal/jam dokumen GR (MKPF-CPUDT / CPUTM)
+*
+*  A. Waktu >= 31.12.2026 23:00:00 -> JADWAL BARU
+*     Shift I   23:00 - 07:00 (melewati tengah malam)
+*     Shift II  07:00 - 15:00
+*     Shift III 15:00 - 23:00
+*     - Nomor shift dibaca dari tabel ZTMAP_SHIFT, tidak ada jam
+*       yang ditulis di program:
+*       START_TIME <= jam <= END_TIME, nomor shift = COUNTER.
+*       Jadwal berubah cukup ubah isi ZTMAP_SHIFT.
+*     - Shift yang melewati tengah malam disimpan 2 baris dengan
+*       COUNTER sama (mis. 23:00-23:59:59 dan 00:00-06:59:59).
+*       Baris malam (bukan yang mulai 00:00) = hari produksi besok.
+*
+*  B. Waktu <  31.12.2026 23:00:00 -> JADWAL LAMA (blok ELSE)
+*     Shift I 00:00-07:00, Shift II 07:00-15:30, Shift III 15:30-24:00.
+*     Logika lama dibiarkan apa adanya (termasuk cara baca ZGROUP
+*     lama) supaya hasil laporan/label historis tidak berubah.
+*&---------------------------------------------------------------------*
+*  Hasil: PS_MSEG-SHIFT_NO dan PS_MSEG-PROD_DATE (tanggal produksi).
+*&---------------------------------------------------------------------*
+FORM F_SHIFT_PRODUKSI_2027 CHANGING PS_MSEG TYPE TY_MSEG.
   CONSTANTS: LC_CUTOVER_DATE TYPE D VALUE '20261231',
              LC_CUTOVER_TIME TYPE T VALUE '230000'.
+  DATA: LS_MAP_SHIFT TYPE ZTMAP_SHIFT,
+        LS_MAP_00    TYPE ZTMAP_SHIFT.
 
   CLEAR PS_MSEG-SHIFT_NO.
   PS_MSEG-PROD_DATE = PS_MSEG-BUDAT.
@@ -1277,25 +1291,35 @@ FORM F_SET_PRODUCTION_SHIFT CHANGING PS_MSEG TYPE TY_MSEG.
   IF PS_MSEG-CPUDT > LC_CUTOVER_DATE OR
      ( PS_MSEG-CPUDT = LC_CUTOVER_DATE AND
        PS_MSEG-CPUTM >= LC_CUTOVER_TIME ).
+*   ---- A. JADWAL BARU ------------------------------------------------
     PS_MSEG-PROD_DATE = PS_MSEG-CPUDT.
-    IF PS_MSEG-CPUTM >= '230000' AND PS_MSEG-CPUTM <= '235959'.
+    SELECT SINGLE * FROM ZTMAP_SHIFT INTO LS_MAP_SHIFT
+      WHERE START_TIME <= PS_MSEG-CPUTM
+      AND   END_TIME   >= PS_MSEG-CPUTM.
+    IF SY-SUBRC = 0.
+      PS_MSEG-SHIFT_NO = LS_MAP_SHIFT-COUNTER.
+*     Bagian malam shift yang melewati tengah malam: shift yang sama
+*     juga punya baris mulai 00:00 -> masuk hari produksi besok
+      IF LS_MAP_SHIFT-START_TIME <> '000000'.
+        SELECT SINGLE * FROM ZTMAP_SHIFT INTO LS_MAP_00
+          WHERE COUNTER    = LS_MAP_SHIFT-COUNTER
+          AND   START_TIME = '000000'.
+        IF SY-SUBRC = 0.
+          PS_MSEG-PROD_DATE = PS_MSEG-PROD_DATE + 1.
+        ENDIF.
+      ENDIF.
+    ENDIF.
+  ELSE.
+*   ---- B. JADWAL LAMA (logika asli, jangan diubah) --------------------
+    IF PS_MSEG-CPUTM >= '000000' AND PS_MSEG-CPUTM <= '065959'.
       PS_MSEG-SHIFT_NO = '1'.
-      PS_MSEG-PROD_DATE = PS_MSEG-PROD_DATE + 1.
-    ELSEIF PS_MSEG-CPUTM >= '000000' AND PS_MSEG-CPUTM <= '065959'.
-      PS_MSEG-SHIFT_NO = '1'.
-    ELSEIF PS_MSEG-CPUTM >= '070000' AND PS_MSEG-CPUTM <= '145959'.
+    ELSEIF PS_MSEG-CPUTM >= '070000' AND PS_MSEG-CPUTM <= '152959'.
       PS_MSEG-SHIFT_NO = '2'.
-    ELSEIF PS_MSEG-CPUTM >= '150000' AND PS_MSEG-CPUTM <= '225959'.
+    ELSEIF PS_MSEG-CPUTM >= '153000' AND PS_MSEG-CPUTM <= '235959'.
       PS_MSEG-SHIFT_NO = '3'.
     ENDIF.
-  ELSEIF PS_MSEG-CPUTM >= '000000' AND PS_MSEG-CPUTM <= '065959'.
-    PS_MSEG-SHIFT_NO = '1'.
-  ELSEIF PS_MSEG-CPUTM >= '070000' AND PS_MSEG-CPUTM <= '152959'.
-    PS_MSEG-SHIFT_NO = '2'.
-  ELSEIF PS_MSEG-CPUTM >= '153000' AND PS_MSEG-CPUTM <= '235959'.
-    PS_MSEG-SHIFT_NO = '3'.
   ENDIF.
-ENDFORM.
+ENDFORM.                    "F_SHIFT_PRODUKSI_2027
 
 *&---------------------------------------------------------------------*
 *&      Form  COLLECT_DATA_SHIFT
@@ -1306,6 +1330,11 @@ ENDFORM.
 *  <--  p2        text
 *----------------------------------------------------------------------*
 FORM COLLECT_DATA_SHIFT .
+  DATA: LV_SHIFT TYPE CHAR3,
+        LV_QTY_FIELD TYPE SLIS_FIELDNAME,
+        LV_ROLL_FIELD TYPE SLIS_FIELDNAME.
+  FIELD-SYMBOLS: <LV_QTY> TYPE MSEG-MENGE,
+                 <LV_ROLL> TYPE P.
 
   CLEAR: IT_SHIFT, IT_MSEG2, V_ROLL1, V_ROLL2, V_ROLL3.
   REFRESH: IT_SHIFT, IT_MSEG2.
@@ -1328,21 +1357,20 @@ FORM COLLECT_DATA_SHIFT .
     IT_SHIFT-LENGTH = <FS_MSEG2>-LENGTH.
     CONDENSE <FS_MSEG2>-WIDTH NO-GAPS.
     IT_SHIFT-WIDTH  =  <FS_MSEG2>-WIDTH.
-    IF <FS_MSEG2>-SHIFT_NO = '1'.
-      IT_SHIFT-MENG1  = <FS_MSEG2>-MENGE.
-*      v_roll1 = v_roll1 + 1.
-*      it_shift-roll1  = v_roll1.
-      IT_SHIFT-ROLL1  = 1.
-    ELSEIF <FS_MSEG2>-SHIFT_NO = '2'.
-      IT_SHIFT-MENG2  =  <FS_MSEG2>-MENGE.
-*      v_roll2 = v_roll2 + 1.
-*      it_shift-roll2  = v_roll2.
-      IT_SHIFT-ROLL2  = 1.
-    ELSEIF <FS_MSEG2>-SHIFT_NO = '3'.
-      IT_SHIFT-MENG3  =  <FS_MSEG2>-MENGE.
-*      v_roll3 = v_roll3 + 1.
-*      it_shift-roll3  = v_roll3.
-      IT_SHIFT-ROLL3  = 1.
+*   Use the mapped COUNTER to find a column on screen 0200.
+*   If the screen has no column for that shift, keep the legacy total.
+    IF <FS_MSEG2>-SHIFT_NO IS NOT INITIAL.
+      WRITE <FS_MSEG2>-SHIFT_NO TO LV_SHIFT LEFT-JUSTIFIED.
+      CONDENSE LV_SHIFT NO-GAPS.
+      CONCATENATE 'MENG' LV_SHIFT INTO LV_QTY_FIELD.
+      CONCATENATE 'ROLL' LV_SHIFT INTO LV_ROLL_FIELD.
+      UNASSIGN: <LV_QTY>, <LV_ROLL>.
+      ASSIGN COMPONENT LV_QTY_FIELD OF STRUCTURE IT_SHIFT TO <LV_QTY>.
+      ASSIGN COMPONENT LV_ROLL_FIELD OF STRUCTURE IT_SHIFT TO <LV_ROLL>.
+      IF <LV_QTY> IS ASSIGNED AND <LV_ROLL> IS ASSIGNED.
+        <LV_QTY> = <FS_MSEG2>-MENGE.
+        <LV_ROLL> = 1.
+      ENDIF.
     ENDIF.
     IT_SHIFT-TOTAL  =  IT_SHIFT-MENG1 + IT_SHIFT-MENG2 + IT_SHIFT-MENG3.
     IT_SHIFT-TROLL  =  IT_SHIFT-ROLL1 + IT_SHIFT-ROLL2 + IT_SHIFT-ROLL3.

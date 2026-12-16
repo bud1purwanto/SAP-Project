@@ -1,0 +1,5 @@
+{"test":"Destination","object":"sandbox-new","status":"PASS","endpoint":"192.168.6.243","aliasSid":"TRS","rfcSid":"TRD","client":"130"}
+{"test":"Backup","object":"ZPPR_SLITTING_REKAP_PC_V2_TOP","status":"PASS","lines":313,"sha256":"058e373ebed8932b870b7531d4bffb575fb8393bda51acac87172c59f035376e"}
+{"test":"Backup","object":"ZPPR_SLITTING_REKAP_PC_V2_F01","status":"PASS","lines":2949,"sha256":"38dd35e919f406948f53ca9010e67cd74362467cae53c7942ed2d779d995f2a9"}
+{"test":"Backup","object":"ZPPR_SLITTING_REKAP_PC_TTE_TOP","status":"PASS","lines":214,"sha256":"5bbc1fd43ce9f197d9ca7e7cf70e29da3374d67ce9335e66f3a15ba309ec08a8"}
+{"test":"Backup","object":"ZPPR_SLITTING_REKAP_PC_TTE_F01","status":"PASS","lines":2171,"sha256":"3eed91cd620b4658744143a6c6e913b605c71c4628aafa6653358dee265adfb4"}

@@ -1,0 +1,991 @@
+*&---------------------------------------------------------------------*
+*& Report  ZTPPI_RM_CONS_AGS
+*&
+*&---------------------------------------------------------------------*
+*&
+*& 04 July 2023: Program Created - Oskar Pra
+*&---------------------------------------------------------------------*
+
+
+REPORT  ZTPPI_RM_CONS_AGS.
+
+INCLUDE ZINCL_AGS_SQL.
+
+TABLES : AUFK, MARA, MCHB, MKPF, MSEG.
+
+TYPES :
+       BEGIN OF T_JUMBOROLL,
+         BKTXT_JR TYPE MKPF-BKTXT,
+         MENGE_GR TYPE MSEG-MENGE,
+         CHARG_JR TYPE AFPO-CHARG,
+         BUDAT TYPE MKPF-BUDAT,
+         BLDAT TYPE MKPF-BLDAT,
+         AUFNR TYPE AUFK-AUFNR,
+         WERKS TYPE AUFK-WERKS,
+         MATNR TYPE AFPO-MATNR,
+         MEINS TYPE MSEG-MEINS,
+         STLTY TYPE AFKO-STLTY,
+         STLST TYPE AFKO-STLST,
+         STLNR TYPE AFKO-STLNR,
+         STLAL TYPE AFKO-STLAL,
+         VORNR TYPE AFRU-VORNR,
+         PERNR TYPE AFRU-PERNR,
+         NOSEQ TYPE P,
+         STLKN TYPE STAS-STLKN,
+         ZZTYPE TYPE STRING,
+         IDNRK_P TYPE STPO-IDNRK,
+         STLNR_P TYPE STPO-STLNR,
+         LGORT_P TYPE STPO-LGORT,
+         MENGE_P TYPE STPO-MENGE,
+         MAKTX_P TYPE MAKT-MAKTX,
+         CHARG_P TYPE MCHB-CHARG,
+         MENGE_A TYPE MSEG-MENGE,
+         CHARG_A TYPE MSEG-CHARG,
+         LGORT_A TYPE MSEG-LGORT,
+         MAKTX_A TYPE MAKT-MAKTX,
+         MATNR_A TYPE MSEG-MATNR,
+         AUFNRID TYPE AUFK-AUFNR,
+         CHARGID TYPE MSEG-CHARG,
+         BKTXTID TYPE MKPF-BKTXT,
+         NOSEQID TYPE P,
+         ZEILE   TYPE MSEG-ZEILE,
+         MBLNR   TYPE MSEG-MBLNR,
+         CHARG_JRD(10),
+         CHARG_PD(10),
+         CHARG_AD(10),
+         ZLINE(5),
+         IGI,
+       END OF T_JUMBOROLL,
+
+       BEGIN OF T_BOM,
+         STLTY TYPE STAS-STLTY,
+         STLAL TYPE STAS-STLAL,
+         IDNRK TYPE STPO-IDNRK,
+         STLNR TYPE STPO-STLNR,
+         LGORT TYPE STPO-LGORT,
+         MENGE TYPE STPO-MENGE,
+         STLKN TYPE STAS-STLKN,
+       END OF T_BOM,
+
+       BEGIN OF T_NEW,
+         CHARG TYPE MSEG-CHARG,
+         AUFNR TYPE MSEG-AUFNR,
+         MENGE TYPE MSEG-MENGE,
+         LGORT TYPE MSEG-LGORT,
+         MATNR TYPE MSEG-MATNR,
+         MBLNR TYPE MSEG-MBLNR,
+         MJAHR TYPE MSEG-MJAHR,
+         ZEILE TYPE MSEG-ZEILE,
+         WERKS TYPE MSEG-WERKS,
+         MEINS TYPE MSEG-MEINS,
+         XABLN TYPE MKPF-XABLN,
+         BUDAT TYPE MKPF-BUDAT,
+       END OF T_NEW.
+
+DATA :
+       IEDD TYPE AFRU-IEDD,
+       IEDZ TYPE AFRU-IEDZ,
+       LINE TYPE I,
+       MBLNR TYPE MSEG-MBLNR,
+       MJAHR TYPE MSEG-MJAHR,
+       ZEILE TYPE MSEG-ZEILE,
+       BMENG TYPE STKO-BMENG,
+       ERRNO TYPE SY-SUBRC,
+       MATKL TYPE MARA-MATKL,
+       AUFNR TYPE AUFK-AUFNR,
+       MENGE TYPE MENGE_D,
+       SUBTOT_A TYPE MENGE_D,
+       CEK,
+       NUM TYPE P,
+       NUM_MAT TYPE I,
+       BWART1 TYPE MSEG-BWART,
+       BWART2 TYPE MSEG-BWART,
+       QTY_JR TYPE P DECIMALS 3.
+
+DATA :
+       IT_ITEM_JR   TYPE TABLE OF T_JUMBOROLL,
+       IT_ITEM_GI   TYPE TABLE OF T_JUMBOROLL,
+       IT_ITEM      TYPE TABLE OF T_JUMBOROLL,
+       IT_ORI       TYPE TABLE OF T_JUMBOROLL,
+       T_CEKLIST    TYPE TABLE OF T_JUMBOROLL,
+       T_FILTER     TYPE T_JUMBOROLL OCCURS 0 WITH HEADER LINE,
+       WA_ITEM_GI   TYPE T_JUMBOROLL,
+       WA_ITEM_JR   TYPE T_JUMBOROLL,
+       WA_ITEM      TYPE T_JUMBOROLL,
+       WA_ORI       TYPE T_JUMBOROLL,
+       W_CEKLIST    TYPE T_JUMBOROLL.
+
+DATA : IT_BOM TYPE TABLE OF T_BOM,
+       WA_BOM TYPE T_BOM.
+
+DATA : NEW_RAWMAT TYPE TABLE OF T_NEW WITH HEADER LINE,
+       T_RAWMAT TYPE TABLE OF T_NEW WITH HEADER LINE,
+       C_RAWMAT TYPE TABLE OF T_NEW WITH HEADER LINE.
+
+DATA : ITAB TYPE T_JUMBOROLL OCCURS 0 WITH HEADER LINE,
+       WAAB TYPE T_JUMBOROLL.
+
+DATA :
+       ITAB_VALUES TYPE TABLE OF API_VALI WITH HEADER LINE.
+
+DATA :
+       BEGIN OF T_CANCEL OCCURS 0,
+         AUFNR TYPE AUFK-AUFNR,
+         CHARG TYPE MSEG-CHARG,
+         MBLNR TYPE MSEG-MBLNR,
+         MJAHR TYPE MSEG-MJAHR,
+         ZEILE TYPE MSEG-ZEILE,
+         MENGE TYPE MSEG-MENGE,
+         BKTXT TYPE MKPF-BKTXT,
+         MATNR TYPE MSEG-MATNR,
+         LGORT TYPE MSEG-LGORT,
+         WERKS TYPE MSEG-WERKS,
+         CHARG_A TYPE MSEG-CHARG,
+         MEINS TYPE MSEG-MEINS,
+         XABLN TYPE MKPF-XABLN,
+         NUM_MAT TYPE I,
+       END OF T_CANCEL,
+
+       BEGIN OF T_MATERIAL OCCURS 0,
+         ZEILE TYPE MSEG-ZEILE,
+         MENGE TYPE MSEG-MENGE,
+         CHARG TYPE MSEG-CHARG,
+       END OF T_MATERIAL.
+
+DATA:  BEGIN OF IT_AGSRMCONS OCCURS 0,
+         ZBKTXT_GR TYPE MKPF-BKTXT,
+         ZBLDAT_GR TYPE MKPF-BLDAT,
+         ZZTYPE_GR TYPE STRING,
+         ZCHARG_GR TYPE AFPO-CHARG,
+         ZMENGE_GR TYPE MSEG-MENGE,
+         ZMATNR_GI TYPE AFPO-MATNR,
+         ZMAKTX_GI TYPE MAKT-MAKTX,
+         ZCHARG_GI TYPE AFPO-CHARG,
+         ZMENGE_GI TYPE MSEG-MENGE,
+         ZLGORT_GI TYPE STPO-LGORT,
+         ZBUDAT_GI TYPE MKPF-BUDAT,
+       END OF IT_AGSRMCONS.
+
+DATA:  WA_AGSRMCONS LIKE LINE OF IT_AGSRMCONS.
+
+DATA:  V_LOGMSG_RMCONS(500) TYPE C .
+DATA:  DATE_FIRST TYPE SY-DATUM.
+
+RANGES:
+       R_ZEILE       FOR MSEG-ZEILE,
+       R_MATNR       FOR MSEG-MATNR,
+       R_AUART       FOR T003O-AUART,
+       R_AUART_GI    FOR T003O-AUART.
+
+
+SELECTION-SCREEN BEGIN OF BLOCK BLOCK1 WITH FRAME TITLE TEXT-001.
+SELECT-OPTIONS: S_BLDAT FOR MKPF-BLDAT,
+                S_ZLINE FOR AUFK-ZLINE.
+SELECTION-SCREEN END OF BLOCK BLOCK1.
+
+START-OF-SELECTION.
+  WAIT UP TO 3 SECONDS.
+
+  PERFORM AGS_CHECK_SERVER.
+
+*  if null fill date and line
+  IF S_BLDAT[] IS INITIAL.
+    DATE_FIRST = SY-DATUM+0(6).
+    CONCATENATE DATE_FIRST '01' INTO DATE_FIRST.
+
+    S_BLDAT-LOW  = DATE_FIRST.
+    S_BLDAT-HIGH = SY-DATUM.
+    S_BLDAT-SIGN = 'I'.
+    S_BLDAT-OPTION = 'BT'.
+    APPEND S_BLDAT.
+
+  ENDIF.
+
+  IF S_ZLINE[] IS INITIAL.
+    S_ZLINE-LOW  = 'E1'.
+    S_ZLINE-SIGN = 'I'.
+    S_ZLINE-OPTION = 'EQ'.
+    APPEND S_ZLINE.
+
+    S_ZLINE-LOW  = 'C1'.
+    S_ZLINE-SIGN = 'I'.
+    S_ZLINE-OPTION = 'EQ'.
+    APPEND S_ZLINE.
+  ENDIF.
+
+  DELETE ADJACENT DUPLICATES FROM S_BLDAT COMPARING LOW.
+  DELETE ADJACENT DUPLICATES FROM S_ZLINE COMPARING LOW.
+
+  IF S_BLDAT[] IS NOT INITIAL AND S_ZLINE[] IS NOT INITIAL.
+    PERFORM F_GET_DATA.
+
+    LOOP AT ITAB INTO WAAB.
+
+      WA_AGSRMCONS-ZBKTXT_GR = WAAB-BKTXT_JR.
+      WA_AGSRMCONS-ZBLDAT_GR = WAAB-BLDAT.
+      WA_AGSRMCONS-ZZTYPE_GR = WAAB-ZZTYPE.
+      WA_AGSRMCONS-ZCHARG_GR = WAAB-CHARGID.
+      WA_AGSRMCONS-ZMENGE_GR = WAAB-MENGE_GR.
+      WA_AGSRMCONS-ZMATNR_GI = WAAB-MATNR_A.
+      WA_AGSRMCONS-ZMAKTX_GI = WAAB-MAKTX_A.
+      WA_AGSRMCONS-ZCHARG_GI = WAAB-CHARG_AD.
+      WA_AGSRMCONS-ZMENGE_GI = WAAB-MENGE_A.
+      WA_AGSRMCONS-ZLGORT_GI = WAAB-LGORT_A.
+      WA_AGSRMCONS-ZBUDAT_GI = WAAB-BUDAT.
+
+      APPEND WA_AGSRMCONS TO IT_AGSRMCONS.
+      CLEAR: WA_AGSRMCONS.
+    ENDLOOP.
+
+    PERFORM F_REPLACEDATE .
+
+    PERFORM AGS_CONNECT_SQL.
+    PERFORM AGS_INSERT_LOG_SQL
+      USING 'ZTPP060_AGS'
+            IT_AGSRMCONS[] .
+
+    PERFORM AGS_COMMIT_ROLLBACK.
+
+    IF AGSCX_MSG IS NOT INITIAL.
+      PERFORM F_UPDATEAGSDRC USING 'FAILED' R_ZDATA[].
+      STOP.
+    ENDIF.
+
+    IF IT_AGSRMCONS[] IS INITIAL.
+
+      PERFORM F_UPDATEAGSDRC USING 'FAILED' R_ZDATA[].
+
+      VLOG_STATUS = '0'.
+      PERFORM AGS_UPDATE_LOG USING VLOG_STATUS V_LOGMSG_RMCONS.
+
+    ELSE.
+
+      PERFORM F_INSERT_RMCONS.
+
+      IF AGSCX_MSG IS NOT INITIAL.
+        PERFORM F_UPDATEAGSDRC USING 'FAILED' R_ZDATA[].
+      ELSE.
+        PERFORM AGS_UPDATE_LOG USING VLOG_STATUS V_LOGMSG_RMCONS.
+        MESSAGE 'AGS logging complete.' TYPE 'S'.
+      ENDIF.
+
+    ENDIF.
+
+    PERFORM AGS_COMMIT_ROLLBACK.
+
+    PERFORM AGS_DISCONNECT.
+  ENDIF.
+
+
+
+END-OF-SELECTION.
+
+*&---------------------------------------------------------------------*
+*&      Form  F_GET_DATA
+*&---------------------------------------------------------------------*
+*       text
+*----------------------------------------------------------------------*
+FORM F_GET_DATA.
+
+  SELECT  MKPF~BKTXT MKPF~BLDAT AUFM~MENGE AUFM~CHARG AUFM~MBLNR AUFM~MJAHR AUFM~ZEILE AUFM~AUFNR AUFM~MATNR AUFK~WERKS AUFK~ZLINE AUFM~MEINS
+    INTO (WA_ITEM_JR-BKTXT_JR, WA_ITEM_JR-BLDAT, WA_ITEM_JR-MENGE_GR, WA_ITEM_JR-CHARG_JR,
+          MBLNR, MJAHR, ZEILE, WA_ITEM_JR-AUFNR, WA_ITEM_JR-MATNR, WA_ITEM_JR-WERKS, WA_ITEM_JR-ZLINE, WA_ITEM_JR-MEINS)
+    FROM MKPF JOIN AUFM ON MKPF~MBLNR = AUFM~MBLNR JOIN AUFK ON AUFM~AUFNR = AUFK~AUFNR
+      WHERE AUFM~BWART = '101' AND AUFK~ZLINE IN S_ZLINE AND MKPF~BLDAT IN S_BLDAT.
+
+    IF MBLNR NE SPACE.
+      SELECT SINGLE MBLNR INTO MBLNR
+        FROM MSEG WHERE SMBLN = MBLNR AND SJAHR = MJAHR AND SMBLP = ZEILE AND BWART = '102'.
+
+      IF SY-SUBRC = 0.
+        CLEAR : WA_ITEM_JR-BKTXT_JR, WA_ITEM_JR-BLDAT, WA_ITEM_JR-MENGE_GR, WA_ITEM_JR-CHARG_JR, MBLNR, MJAHR, ZEILE.
+      ENDIF.
+    ENDIF.
+
+    CLEAR : MBLNR, MJAHR, ZEILE.
+    CHECK WA_ITEM_JR-BLDAT NE '00000000' AND WA_ITEM_JR-BKTXT_JR NE SPACE.
+
+    APPEND WA_ITEM_JR TO IT_ITEM_JR.
+    CLEAR  WA_ITEM_JR.
+  ENDSELECT.
+
+
+  DELETE IT_ITEM_JR WHERE BLDAT = '00000000'.
+  SORT IT_ITEM_JR BY AUFNR CHARG_JR.
+
+  DELETE ADJACENT DUPLICATES FROM IT_ITEM_JR COMPARING AUFNR CHARG_JR.
+
+  LOOP AT IT_ITEM_JR INTO WA_ITEM_JR.
+    SELECT SINGLE AFKO~STLTY AS STLTY AFKO~STLST AS STLST AFKO~STLNR AS STLNR AFKO~STLAL AS STLAL
+      INTO (WA_ITEM_JR-STLTY, WA_ITEM_JR-STLST, WA_ITEM_JR-STLNR, WA_ITEM_JR-STLAL) FROM AFKO WHERE AFKO~AUFNR = WA_ITEM_JR-AUFNR.
+
+    SELECT AFRU~VORNR AFRU~IEDD AFRU~IEDZ INTO (WA_ITEM_JR-VORNR, IEDD, IEDZ)
+      FROM AFRU WHERE AFRU~AUFNR = WA_ITEM_JR-AUFNR ORDER BY VORNR ASCENDING.
+    ENDSELECT.
+
+    SELECT SINGLE AFRU~PERNR INTO WA_ITEM_JR-PERNR FROM AFRU WHERE AFRU~AUFNR = WA_ITEM_JR-AUFNR AND AFRU~VORNR = WA_ITEM_JR-VORNR AND AFRU~PERNR NE SPACE.
+    " Group: lihat FORM F_SHIFT_PRODUKSI_2027
+    PERFORM F_SHIFT_PRODUKSI_2027 USING IEDD IEDZ
+                                  CHANGING WA_ITEM_JR-ZLINE.
+
+    CHECK WA_ITEM_JR-MATNR NE SPACE AND WA_ITEM_JR-CHARG_JR NE SPACE.
+    CLEAR : ITAB_VALUES. REFRESH : ITAB_VALUES.
+
+    CALL FUNCTION 'QC01_BATCH_VALUES_READ'
+      EXPORTING
+        I_VAL_MATNR    = WA_ITEM_JR-MATNR
+        I_VAL_CHARGE   = WA_ITEM_JR-CHARG_JR
+        I_VAL_WERKS    = WA_ITEM_JR-WERKS
+        I_DATE         = SY-DATUM
+      TABLES
+        T_VAL_TAB      = ITAB_VALUES
+      EXCEPTIONS
+        NO_CLASS       = 1
+        INTERNAL_ERROR = 2
+        NO_VALUES      = 3
+        NO_CHARS       = 4
+        OTHERS         = 5.
+
+    CHECK SY-SUBRC = 0.
+    READ TABLE ITAB_VALUES WITH KEY ATNAM = 'ZZTYPE'.
+    IF SY-SUBRC EQ 0.
+      WA_ITEM_JR-ZZTYPE = ITAB_VALUES-ATWRT.
+    ENDIF.
+
+    MOVE-CORRESPONDING WA_ITEM_JR TO WA_ITEM.
+    APPEND WA_ITEM TO IT_ITEM.
+  ENDLOOP.
+
+  SORT IT_ITEM BY AUFNR CHARG_JR .
+  IT_ITEM_JR[] = IT_ITEM[].
+
+  CLEAR IT_ITEM. REFRESH IT_ITEM.
+
+  SELECT STAS~STLTY STAS~STLAL STPO~IDNRK STPO~STLNR STPO~LGORT STPO~MENGE STAS~STLKN
+    INTO TABLE IT_BOM FROM STAS JOIN STPO ON STAS~STLTY = STPO~STLTY AND STAS~STLNR = STPO~STLNR AND STAS~STLKN = STPO~STLKN
+      FOR ALL ENTRIES IN IT_ITEM_JR WHERE STAS~STLTY = IT_ITEM_JR-STLTY AND STAS~STLNR = IT_ITEM_JR-STLNR AND STAS~STLAL = IT_ITEM_JR-STLAL.
+
+  DELETE IT_BOM WHERE MENGE < 0.
+  SORT IT_BOM BY STLTY STLAL STLNR IDNRK MENGE. "STLNR IDNRK.
+  DELETE ADJACENT DUPLICATES FROM IT_BOM COMPARING STLTY STLAL STLNR IDNRK MENGE.
+
+
+  LOOP AT IT_ITEM_JR INTO WA_ITEM_JR.
+    LOOP AT IT_BOM INTO WA_BOM WHERE STLNR = WA_ITEM_JR-STLNR AND STLTY = WA_ITEM_JR-STLTY AND STLAL = WA_ITEM_JR-STLAL.
+      CLEAR  BMENG.
+
+      SELECT SINGLE BMENG INTO BMENG FROM STKO
+        WHERE STLNR = WA_ITEM_JR-STLNR AND STLTY = WA_ITEM_JR-STLTY AND STLAL = WA_ITEM_JR-STLAL.
+      MOVE-CORRESPONDING WA_ITEM_JR TO WA_ITEM_GI.
+
+      WA_ITEM_GI-STLKN   = WA_BOM-STLKN.
+      WA_ITEM_GI-IDNRK_P = WA_BOM-IDNRK.
+      WA_ITEM_GI-STLNR_P = WA_BOM-STLNR.
+      WA_ITEM_GI-LGORT_P = WA_BOM-LGORT.
+      WA_ITEM_GI-MENGE_P = WA_ITEM_JR-MENGE_GR * ( WA_BOM-MENGE / BMENG ).
+
+      PERFORM GET_MAKTX USING WA_ITEM_GI-IDNRK_P CHANGING WA_ITEM_GI-MAKTX_P ERRNO.
+      APPEND WA_ITEM_GI TO IT_ITEM_GI.
+    ENDLOOP.
+  ENDLOOP.
+
+  CLEAR IT_ITEM_JR. REFRESH IT_ITEM_JR.
+  IT_ITEM_JR[] = IT_ITEM_GI[].
+  SORT IT_ITEM_JR BY AUFNR CHARG_JR IDNRK_P.
+  DELETE ADJACENT DUPLICATES FROM IT_ITEM_JR COMPARING AUFNR CHARG_JR.
+
+  SORT IT_ITEM_JR BY NOSEQ AUFNR CHARG_JR ASCENDING NOSEQ.
+
+  LOOP AT IT_ITEM_JR INTO WA_ITEM_JR.
+    NUM_MAT = NUM = 0.
+    SUBTOT_A = 0.
+
+    CLEAR : NEW_RAWMAT, R_ZEILE, R_MATNR. REFRESH : NEW_RAWMAT, R_ZEILE, R_MATNR.
+
+    LOOP AT IT_ITEM_GI INTO WA_ITEM_GI WHERE AUFNR = WA_ITEM_JR-AUFNR AND CHARG_JR = WA_ITEM_JR-CHARG_JR.
+      CLEAR : MBLNR, MJAHR, ZEILE, MENGE, T_CANCEL-LGORT, T_CANCEL-MATNR, T_CANCEL-WERKS, T_CANCEL-MEINS, T_CANCEL-XABLN.
+
+      PERFORM GET_BWART_ALL USING WA_ITEM_JR-AUFNR CHANGING BWART1 BWART2.
+
+      SELECT MSEG~MBLNR MSEG~MJAHR MSEG~ZEILE MSEG~MENGE MSEG~CHARG MSEG~MATNR MSEG~WERKS MSEG~LGORT MSEG~MEINS MKPF~XABLN MKPF~BUDAT
+        INTO (MBLNR, MJAHR, ZEILE, MENGE, WA_ITEM_GI-CHARG_A, T_CANCEL-MATNR, T_CANCEL-WERKS, T_CANCEL-LGORT, T_CANCEL-MEINS, T_CANCEL-XABLN, WA_ITEM_GI-BUDAT) FROM MSEG
+        JOIN MKPF ON MSEG~MBLNR = MKPF~MBLNR WHERE BWART = BWART1 AND MATNR = WA_ITEM_GI-IDNRK_P AND AUFNR = WA_ITEM_GI-AUFNR AND BKTXT = WA_ITEM_JR-BKTXT_JR AND XABLN NE 'Balancing'
+          ORDER BY MSEG~MBLNR ASCENDING.
+      ENDSELECT.
+
+      NUM = NUM + 1.
+      T_FILTER[] = IT_ITEM_GI[].
+      DELETE T_FILTER   WHERE BKTXT_JR NE WA_ITEM_GI-BKTXT_JR.
+      DELETE T_FILTER   WHERE AUFNR    NE WA_ITEM_GI-AUFNR
+                        AND   CHARG_JR NE WA_ITEM_GI-CHARG_JR.
+      DELETE T_FILTER   WHERE IDNRK_P  NE WA_ITEM_GI-IDNRK_P.
+
+      DESCRIBE TABLE T_FILTER LINES LINE.
+      READ TABLE T_FILTER INDEX 1.
+      IF LINE > 1 .
+        NUM_MAT = NUM_MAT  + 1.
+        IF NUM_MAT = 1.
+          SELECT AUFM~ZEILE AUFM~MENGE AUFM~CHARG INTO TABLE T_MATERIAL
+            FROM AUFM JOIN MKPF ON AUFM~MBLNR = MKPF~MBLNR WHERE BWART = BWART1 AND MATNR = WA_ITEM_GI-IDNRK_P AND AUFM~MBLNR = MBLNR.
+        ENDIF.
+
+        READ TABLE T_MATERIAL INDEX 1.
+        IF SY-SUBRC = 0.
+          ZEILE               = T_MATERIAL-ZEILE.
+          MENGE               = T_MATERIAL-MENGE.
+          WA_ITEM_GI-CHARG_A  = T_MATERIAL-CHARG.
+
+          DELETE T_MATERIAL WHERE ZEILE = ZEILE.
+          DESCRIBE TABLE T_MATERIAL LINES LINE.
+          IF LINE = 0.
+            CLEAR : NUM_MAT.
+          ENDIF.
+        ELSE.
+          ZEILE = MENGE = NUM_MAT = 0.
+          CLEAR : T_MATERIAL,MBLNR,LINE.
+        ENDIF.
+      ELSE.
+        CLEAR : T_MATERIAL.
+        NUM_MAT  = 0.
+      ENDIF.
+
+      IF MBLNR = ''.
+        WA_ITEM_GI-MENGE_A = 0 .
+      ELSE.
+
+        SELECT SINGLE ZEILE INTO ZEILE
+          FROM MSEG
+          WHERE BWART = BWART2 " '262'
+          AND   SMBLN = MBLNR
+          AND   SMBLP = ZEILE
+          AND   SJAHR = MJAHR.
+        IF SY-SUBRC = 0.
+          WA_ITEM_GI-MENGE_A = 0 .
+        ELSE.
+          T_CANCEL-AUFNR   = WA_ITEM_JR-AUFNR.
+          T_CANCEL-CHARG   = WA_ITEM_JR-CHARG_JR.
+          T_CANCEL-MBLNR   = MBLNR.
+          T_CANCEL-MJAHR   = MJAHR.
+          T_CANCEL-ZEILE   = ZEILE.
+          T_CANCEL-MENGE   = MENGE.
+          T_CANCEL-CHARG_A = WA_ITEM_GI-CHARG_A.
+          T_CANCEL-BKTXT   = WA_ITEM_JR-BKTXT_JR.
+          APPEND T_CANCEL.
+          WA_ITEM_GI-MENGE_A = MENGE .
+        ENDIF.
+      ENDIF.
+
+**    raw mat sama dengan planning
+      WA_ITEM_GI-CHARGID = WA_ITEM_JR-CHARG_JR.
+      WA_ITEM_GI-AUFNRID = WA_ITEM_JR-AUFNR.
+      WA_ITEM_GI-BKTXTID = WA_ITEM_JR-BKTXT_JR.
+      WA_ITEM_GI-NOSEQID = WA_ITEM_JR-NOSEQ.
+      IF WA_ITEM_GI-CHARG_A = ''.
+        WA_ITEM_GI-CHARG_A = WA_ITEM_GI-CHARG_P.
+      ENDIF.
+
+      IF T_CANCEL-LGORT = ''.
+        WA_ITEM_GI-LGORT_A = WA_ITEM_GI-LGORT_P.
+      ELSE.
+        WA_ITEM_GI-LGORT_A =  T_CANCEL-LGORT.
+      ENDIF.
+      WA_ITEM_GI-MATNR_A = WA_ITEM_GI-IDNRK_P.
+      WA_ITEM_GI-MAKTX_A = WA_ITEM_GI-MAKTX_P.
+
+      IF NUM > 1.
+        CLEAR : WA_ITEM_GI-AUFNR, WA_ITEM_GI-MATNR, WA_ITEM_GI-CHARG_JR, WA_ITEM_GI-ZLINE, WA_ITEM_GI-PERNR, WA_ITEM_GI-NOSEQ.
+      ENDIF.
+
+****  cek item duplicate
+      READ TABLE IT_ITEM INTO WA_ITEM WITH KEY AUFNRID  = WA_ITEM_JR-AUFNR
+                                                CHARGID = WA_ITEM_JR-CHARG_JR
+                                                MATNR_A = WA_ITEM_GI-IDNRK_P
+                                                ZEILE   = ZEILE
+                                                MBLNR   = MBLNR.
+      IF SY-SUBRC = 0.
+        WA_ITEM_GI-MENGE_A = 0.
+      ENDIF.
+
+      MOVE-CORRESPONDING WA_ITEM_GI TO WA_ITEM.
+      WA_ITEM-MBLNR = MBLNR.
+      WA_ITEM-ZEILE = ZEILE.
+      APPEND WA_ITEM TO IT_ITEM.
+
+      SUBTOT_A = SUBTOT_A + WA_ITEM_GI-MENGE_A.
+
+      R_ZEILE-SIGN   = 'I'.
+      R_ZEILE-OPTION = 'EQ'.
+      R_ZEILE-LOW    = ZEILE.
+      APPEND R_ZEILE.
+
+      R_MATNR-SIGN   = 'I'.
+      R_MATNR-OPTION = 'EQ'.
+      R_MATNR-LOW    = WA_ITEM_GI-IDNRK_P.
+      APPEND R_MATNR.
+    ENDLOOP.
+
+    READ TABLE IT_ITEM INTO WA_ITEM WITH KEY AUFNRID = WA_ITEM_GI-AUFNRID
+                                             CHARGID = WA_ITEM_GI-CHARGID.
+    IF SY-SUBRC = 0.
+      "- 18 jan 2013
+      PERFORM GET_BWART_ALL USING WA_ITEM_GI-AUFNRID  CHANGING BWART1 BWART2.
+
+      SORT R_ZEILE BY LOW ASCENDING.
+      DELETE ADJACENT DUPLICATES FROM R_ZEILE COMPARING LOW.
+      SELECT CHARG MENGE LGORT MATNR MEINS ZEILE MBLNR BUDAT
+        INTO (WA_ITEM-CHARG_A, WA_ITEM-MENGE_A, WA_ITEM-LGORT_A, WA_ITEM-MATNR_A, WA_ITEM-MEINS, WA_ITEM-ZEILE, WA_ITEM-MBLNR, WA_ITEM-BUDAT)
+        FROM AUFM WHERE MBLNR = WA_ITEM-MBLNR AND BWART = BWART1 AND ZEILE NOT IN R_ZEILE.
+        IF SY-SUBRC = 0.
+          SUBTOT_A = SUBTOT_A + WA_ITEM-MENGE_A.
+          PERFORM GET_MAKTX USING WA_ITEM-MATNR_A CHANGING WA_ITEM-MAKTX_A ERRNO.
+          WA_ITEM-AUFNRID = WA_ITEM_GI-AUFNRID.
+          WA_ITEM-CHARGID = WA_ITEM_GI-CHARGID.
+          WA_ITEM-BKTXTID = WA_ITEM_GI-BKTXTID.
+          WA_ITEM-NOSEQID = WA_ITEM_GI-NOSEQID.
+
+          CLEAR : WA_ITEM-AUFNR, WA_ITEM-MATNR, WA_ITEM-CHARG_JR, WA_ITEM-BLDAT, WA_ITEM-ZLINE, WA_ITEM-PERNR, WA_ITEM-NOSEQ, WA_ITEM-IDNRK_P, WA_ITEM-MAKTX_P, WA_ITEM-CHARG_P,
+                  WA_ITEM-MENGE_P,WA_ITEM-LGORT_P.
+          WA_ITEM-STLKN = '999'.
+          APPEND WA_ITEM TO IT_ITEM.
+        ENDIF.
+      ENDSELECT.
+
+      IF SY-SUBRC NE 0.
+        PERFORM F_NEW_RAWMAT USING WA_ITEM_GI-AUFNRID  WA_ITEM_GI-BKTXT_JR.
+      ENDIF.
+    ENDIF.
+
+    CLEAR : WA_ITEM.
+    WA_ITEM-MAKTX_A = 'TOTAL'.
+    WA_ITEM-MENGE_A = SUBTOT_A.
+    WA_ITEM-CHARGID = WA_ITEM_JR-CHARG_JR.
+    WA_ITEM-AUFNRID = WA_ITEM_JR-AUFNR.
+    WA_ITEM-BKTXTID = WA_ITEM_JR-BKTXT_JR.
+    WA_ITEM-NOSEQID = WA_ITEM_JR-NOSEQ.
+    APPEND WA_ITEM TO IT_ITEM.
+  ENDLOOP.
+
+  ITAB[] = IT_ITEM[].
+  LOOP AT ITAB.
+    ITAB-CHARG_JRD = ITAB-CHARG_JR.
+    ITAB-CHARG_PD  = ITAB-CHARG_P.
+    ITAB-CHARG_AD  = ITAB-CHARG_A.
+
+    READ TABLE IT_ITEM INTO WA_ITEM WITH KEY AUFNRID = ITAB-AUFNRID
+                             CHARGID = ITAB-CHARGID
+                             MAKTX_A = 'TOTAL'.
+    SUBTOT_A = WA_ITEM-MENGE_A.
+
+    MODIFY ITAB .
+  ENDLOOP.
+
+  T_CEKLIST[] = ITAB[].
+  SORT T_CEKLIST BY AUFNRID CHARGID.
+  DELETE ADJACENT DUPLICATES FROM T_CEKLIST COMPARING AUFNRID CHARGID.
+  LOOP AT T_CEKLIST INTO W_CEKLIST.
+    QTY_JR = 0.
+    LOOP AT ITAB WHERE AUFNRID = W_CEKLIST-AUFNRID AND CHARGID = W_CEKLIST-CHARGID.
+      PERFORM F_GET_MATGROUP  USING ITAB-MATNR_A CHANGING MATKL CEK.
+      IF ( MATKL+0(1) = '2' OR MATKL+0(4) = '4001' ).
+        QTY_JR = QTY_JR + ITAB-MENGE_A.
+      ENDIF.
+    ENDLOOP.
+
+    IF QTY_JR NE 0 AND SY-SUBRC = 0.
+      LOOP AT ITAB.
+        IF ITAB-AUFNRID EQ W_CEKLIST-AUFNRID AND ITAB-CHARGID EQ W_CEKLIST-CHARGID.
+          ITAB-IGI = 'X'.
+          MODIFY ITAB.
+        ENDIF.
+      ENDLOOP.
+    ENDIF.
+  ENDLOOP.
+
+  LOOP AT ITAB.
+    DELETE ITAB WHERE IGI NE 'X' OR MAKTX_A EQ 'TOTAL'.
+  ENDLOOP.
+
+  CLEAR : T_CEKLIST, W_CEKLIST, QTY_JR.
+  REFRESH : T_CEKLIST.
+ENDFORM.                    "F_GET_DATA
+*&---------------------------------------------------------------------*
+*&      Form  F_GET_MATGROUP
+*&---------------------------------------------------------------------*
+*       text
+*----------------------------------------------------------------------*
+*      -->P_MATNR    text
+*      -->P_MATKL    text
+*      -->P_CEK      text
+*----------------------------------------------------------------------*
+FORM F_GET_MATGROUP  USING    P_MATNR
+                     CHANGING P_MATKL
+                              P_CEK.
+  CLEAR : MATKL,P_MATKL,P_CEK.
+  SELECT SINGLE MATKL INTO P_MATKL
+    FROM MARA
+    WHERE MATNR = P_MATNR.
+
+  CHECK MATKL NE ''.
+  IF MATKL+0(1) = '3'.
+    P_CEK = 'X'.
+  ELSEIF MATKL+0(1) = '4'.
+    CASE MATKL.
+      WHEN '400001' OR '400002' OR '400003' OR '400004' OR '400005' OR '400006'
+         OR '400007' OR '40008' OR '400009' OR '400010' OR '400011' OR '400012'.
+        P_CEK = 'X'.
+    ENDCASE.
+  ENDIF.
+ENDFORM.                    "F_GET_MATGROUP
+
+*&---------------------------------------------------------------------*
+*&      Form  F_NEW_RAWMAT
+*&---------------------------------------------------------------------*
+*       text
+*----------------------------------------------------------------------*
+*      -->P_AUFNR    text
+*      -->P_BKTXT    text
+*----------------------------------------------------------------------*
+FORM F_NEW_RAWMAT USING P_AUFNR
+                        P_BKTXT.
+  CLEAR : NEW_RAWMAT, C_RAWMAT, T_RAWMAT.
+  REFRESH : NEW_RAWMAT, C_RAWMAT, T_RAWMAT.
+
+
+  "- 18 jan 2013
+  PERFORM GET_BWART_ALL USING P_AUFNR CHANGING BWART1 BWART2.
+
+  SELECT  AUFM~CHARG AUFM~AUFNR AUFM~MENGE AUFM~LGORT
+          AUFM~MATNR AUFM~MBLNR AUFM~MJAHR AUFM~ZEILE
+          AUFM~WERKS AUFM~MEINS MKPF~XABLN AUFM~BUDAT
+    INTO TABLE NEW_RAWMAT
+    FROM AUFM
+    JOIN MKPF ON AUFM~MBLNR = MKPF~MBLNR
+    WHERE AUFNR = P_AUFNR
+    AND   BWART EQ BWART1 "'261'
+    AND   BKTXT = P_BKTXT
+    AND   XABLN NE 'Balancing'                              "TRDK906283
+    AND   MATNR NOT IN R_MATNR.
+
+* cek material yang duplikat ambil yang matdoc terakhir
+  C_RAWMAT[] = T_RAWMAT[] = NEW_RAWMAT[].
+  SORT T_RAWMAT BY MATNR ZEILE.
+  DELETE ADJACENT DUPLICATES FROM T_RAWMAT COMPARING MATNR ZEILE.
+
+  LOOP AT T_RAWMAT.
+    NEW_RAWMAT[] = C_RAWMAT[].
+    DELETE NEW_RAWMAT WHERE MATNR NE T_RAWMAT-MATNR.
+    DELETE NEW_RAWMAT WHERE ZEILE NE T_RAWMAT-ZEILE.
+    DESCRIBE TABLE NEW_RAWMAT LINES LINE.
+    SORT NEW_RAWMAT BY MBLNR ASCENDING.
+    READ TABLE NEW_RAWMAT INDEX LINE.
+    T_RAWMAT-MENGE = NEW_RAWMAT-MENGE.
+    T_RAWMAT-MBLNR = NEW_RAWMAT-MBLNR.
+    T_RAWMAT-ZEILE = NEW_RAWMAT-ZEILE.
+    T_RAWMAT-MJAHR = NEW_RAWMAT-MJAHR.
+    MODIFY T_RAWMAT.
+  ENDLOOP.
+
+  NEW_RAWMAT[] = T_RAWMAT[].
+
+  DESCRIBE TABLE NEW_RAWMAT LINES LINE.
+  IF LINE > 0.
+    LOOP AT NEW_RAWMAT.
+
+      SELECT SINGLE ZEILE INTO ZEILE
+        FROM MSEG
+        WHERE SMBLN = NEW_RAWMAT-MBLNR
+        AND   SMBLP = NEW_RAWMAT-ZEILE
+        AND   SJAHR = NEW_RAWMAT-MJAHR
+        AND   BWART = BWART2. "'262'.
+
+      CHECK SY-SUBRC NE 0.
+
+      IF NEW_RAWMAT-MENGE = 0 .
+        WA_ITEM_GI-MENGE_A  = 0.
+      ELSE.
+        T_CANCEL-MBLNR   = NEW_RAWMAT-MBLNR.
+        T_CANCEL-MJAHR   = NEW_RAWMAT-MJAHR.
+        T_CANCEL-MATNR   = NEW_RAWMAT-MATNR.
+        T_CANCEL-AUFNR   = WA_ITEM_JR-AUFNR.
+        T_CANCEL-CHARG   = WA_ITEM_JR-CHARG_JR.
+        T_CANCEL-ZEILE   = NEW_RAWMAT-ZEILE.
+        T_CANCEL-MENGE   = NEW_RAWMAT-MENGE.
+        T_CANCEL-BKTXT   = WA_ITEM_JR-BKTXT_JR.
+        T_CANCEL-LGORT   = NEW_RAWMAT-LGORT.
+        T_CANCEL-WERKS   = NEW_RAWMAT-WERKS.
+        T_CANCEL-CHARG_A = NEW_RAWMAT-CHARG.
+        T_CANCEL-MEINS   = NEW_RAWMAT-MEINS.
+        T_CANCEL-XABLN   = NEW_RAWMAT-XABLN.
+        APPEND T_CANCEL.
+
+        WA_ITEM_GI-MENGE_A = NEW_RAWMAT-MENGE.
+        SUBTOT_A = SUBTOT_A + NEW_RAWMAT-MENGE.
+      ENDIF.
+
+      WA_ITEM_GI-CHARGID = WA_ITEM_JR-CHARG_JR.
+      WA_ITEM_GI-AUFNRID = WA_ITEM_JR-AUFNR.
+      WA_ITEM_GI-BKTXTID = WA_ITEM_JR-BKTXT_JR.
+      WA_ITEM_GI-NOSEQID = WA_ITEM_JR-NOSEQ.
+      WA_ITEM_GI-BUDAT = WA_ITEM_JR-BUDAT.
+      WA_ITEM_GI-CHARG_A = NEW_RAWMAT-CHARG.
+      WA_ITEM_GI-LGORT_A = NEW_RAWMAT-LGORT.
+      WA_ITEM_GI-MATNR_A = NEW_RAWMAT-MATNR.
+      WA_ITEM_GI-BUDAT   = NEW_RAWMAT-BUDAT.
+
+      PERFORM GET_MAKTX USING NEW_RAWMAT-MATNR CHANGING WA_ITEM_GI-MAKTX_A ERRNO.
+
+      CLEAR : WA_ITEM_GI-IDNRK_P, WA_ITEM_GI-MAKTX_P, WA_ITEM_GI-CHARG_P,
+              WA_ITEM_GI-MENGE_P, WA_ITEM_GI-LGORT_P.
+
+      MOVE-CORRESPONDING WA_ITEM_GI TO WA_ITEM.
+      WA_ITEM-STLKN = '999'.
+      APPEND WA_ITEM TO IT_ITEM.
+
+    ENDLOOP.
+  ENDIF.
+ENDFORM.                    "F_NEW_RAWMAT
+
+*&---------------------------------------------------------------------*
+*&      Form  GET_BWART_ALL
+*&---------------------------------------------------------------------*
+*       text
+*----------------------------------------------------------------------*
+*      -->P_AUFNR    text
+*      -->P_BWART1   text
+*      -->P_BWART2   text
+*----------------------------------------------------------------------*
+FORM GET_BWART_ALL  USING    P_AUFNR
+                    CHANGING P_BWART1
+                             P_BWART2.
+
+  DATA : AUART TYPE AUFK-AUART.
+
+  SELECT SINGLE AUART INTO AUART
+    FROM AUFK
+    WHERE AUFNR = P_AUFNR.
+
+  READ TABLE R_AUART_GI WITH KEY LOW = AUART.
+  IF SY-SUBRC EQ 0.
+    P_BWART1 = '901'.
+    P_BWART2 = '902'.
+  ELSE.
+    P_BWART1 = '261'.
+    P_BWART2 = '262'.
+  ENDIF.
+ENDFORM.                    "GET_BWART_ALL
+
+*&---------------------------------------------------------------------*
+*&      Form  GET_MAKTX
+*&---------------------------------------------------------------------*
+*       text
+*----------------------------------------------------------------------*
+*      -->P_MATNR    text
+*      -->P_MAKTX    text
+*      -->P_ERRNO    text
+*----------------------------------------------------------------------*
+FORM GET_MAKTX  USING    P_MATNR
+                CHANGING P_MAKTX
+                         P_ERRNO.
+  CLEAR : P_MAKTX, P_ERRNO.
+  SELECT SINGLE MAKTX INTO P_MAKTX
+    FROM MAKT
+    WHERE SPRAS = 'EN'
+    AND   MATNR = P_MATNR.
+  P_ERRNO = SY-SUBRC.
+ENDFORM.                    "GET_MAKTX
+
+*&---------------------------------------------------------------------*
+*&      Form  AGS_INSERT_LOG_SQL
+*&---------------------------------------------------------------------*
+*       text
+*----------------------------------------------------------------------*
+*      -->PIN_TCODE  text
+*      -->VALUE      text
+*      -->(PIN_MCH1) text
+*      -->VALUE      text
+*      -->(PIN_MCHB) text
+*      -->VALUE      text
+*      -->(PIN_AUSP) text
+*      -->VALUE      text
+*      -->(PIN_MKPF) text
+*      -->VALUE      text
+*      -->(PIN_MSEG) text
+*      -->VALUE      text
+*      -->(PIN_AUFK) text
+*      -->VALUE      text
+*      -->(PIN_AFKO) text
+*      -->VALUE      text
+*      -->(PIN_RMCONS) text
+*----------------------------------------------------------------------*
+FORM AGS_INSERT_LOG_SQL
+  USING PIN_TCODE TYPE C
+        VALUE(PIN_RMCONS) TYPE STANDARD TABLE .
+
+  CLEAR: VLOG_DATE,
+         VLOG_TIME,
+         VLOG_STATUS,
+         VLOG_MSG,
+         VLOG_TOTALRECORDS,
+         VLOG_TCODE,
+         VLOG_AGSTABLE,
+         VLOG_TERMINAL,
+         VLOG_TEMP.
+
+  VLOG_DATE = SY-DATUM.               "-- set date
+  WRITE SY-UZEIT TO VLOG_TIME.        "-- set time
+  VLOG_TCODE = SY-TCODE.              "-- set tcode
+  VLOG_STATUS = ''.                   "-- set initial log status
+
+  "-- set computer name
+  CALL FUNCTION 'GUI_GET_DESKTOP_INFO'
+    EXPORTING
+      TYPE   = '1'
+    CHANGING
+      RETURN = VLOG_TERMINAL.
+
+  IF VLOG_TERMINAL IS INITIAL.
+    VLOG_TERMINAL = 'BACKGROUND JOB'.
+  ENDIF.
+
+  PERFORM AGS_CONNECT_SQL.
+  IF AGSCX_MSG IS NOT INITIAL.
+    EXIT.
+  ENDIF.
+
+  "-- process log for AFPO
+  "-- set table name for log
+  VLOG_AGSTABLE = 'ZRM_CONSUMPTION'.
+
+  DESCRIBE TABLE PIN_RMCONS LINES VLOG_TOTALRECORDS.
+  CONDENSE VLOG_TOTALRECORDS.
+
+  "-- set message
+  CONCATENATE VLOG_DATE VLOG_TIME VLOG_TCODE PIN_TCODE VLOG_AGSTABLE VLOG_TERMINAL INTO V_LOGMSG_RMCONS SEPARATED BY '|'.
+  REPLACE ALL OCCURRENCES OF SUBSTRING ':' IN V_LOGMSG_RMCONS WITH ''. "-- remove time separator
+  CONDENSE V_LOGMSG_RMCONS.
+
+  PERFORM AGS_INSERT_LOG USING VLOG_STATUS V_LOGMSG_RMCONS VLOG_TOTALRECORDS.
+  IF AGSCX_MSG IS NOT INITIAL.
+    EXIT.
+  ENDIF.
+
+ENDFORM.                    "AGS_INSERT_LOG_SQL
+
+*&---------------------------------------------------------------------*
+*&      Form  F_INSERT_RMCONS
+*&---------------------------------------------------------------------*
+*       text
+*----------------------------------------------------------------------*
+FORM F_INSERT_RMCONS.
+  LOOP AT IT_AGSRMCONS.
+    TRY.
+        EXEC SQL.
+          INSERT INTO DBO.Y_ZRM_CONSUMPTION
+          (
+            [RollNumber],
+            [GRDate],
+            [FilmType],
+            [BatchGR],
+            [QtyGR],
+            [MaterialGI],
+            [Description],
+            [BatchGI],
+            [QtyGI],
+            [SlocGI],
+            [GIDate]
+          )
+          VALUES
+          (
+            :IT_AGSRMCONS-ZBKTXT_GR,
+            :IT_AGSRMCONS-ZBLDAT_GR,
+            :IT_AGSRMCONS-ZZTYPE_GR,
+            :IT_AGSRMCONS-ZCHARG_GR,
+            :IT_AGSRMCONS-ZMENGE_GR,
+            :IT_AGSRMCONS-ZMATNR_GI,
+            :IT_AGSRMCONS-ZMAKTX_GI,
+            :IT_AGSRMCONS-ZCHARG_GI,
+            :IT_AGSRMCONS-ZMENGE_GI,
+            :IT_AGSRMCONS-ZLGORT_GI,
+            :IT_AGSRMCONS-ZBUDAT_GI
+          )
+        ENDEXEC.
+      CATCH CX_ROOT INTO AGSLEX_ROOT.
+        VLOG_STATUS = '0'.
+        AGSCX_MSG = AGSLEX_ROOT->GET_TEXT( ).
+        MESSAGE AGSCX_MSG TYPE 'S'.
+    ENDTRY.
+
+    IF AGSCX_MSG IS NOT INITIAL.
+      EXIT.
+    ENDIF.
+
+  ENDLOOP.
+
+  IF AGSCX_MSG IS INITIAL.
+    VLOG_STATUS = '1'.
+  ENDIF.
+
+ENDFORM.                    "F_INSERT_RMCONS
+
+*&---------------------------------------------------------------------*
+*&      Form  F_REPLACEDATE
+*&---------------------------------------------------------------------*
+*       text
+*----------------------------------------------------------------------*
+FORM F_REPLACEDATE .
+
+  "-- Change blank date to 19000101
+  AGS_CONVERT_DATE IT_AGSRMCONS ZBLDAT_GR.
+  AGS_CONVERT_DATE IT_AGSRMCONS ZBUDAT_GI.
+
+ENDFORM.                    "F_REPLACEDATE
+
+*&---------------------------------------------------------------------*
+*&  Form F_SHIFT_PRODUKSI_2027
+*&---------------------------------------------------------------------*
+*  Semua penentuan Shift dan Group produksi program ini ada di sini.
+*  Jangan menulis aturan jam shift di tempat lain.
+*
+*  CUTOVER jadwal shift : 31.12.2026 jam 23:00:00
+*  (konstanta LC_CUTOVER_DATE / LC_CUTOVER_TIME di bawah)
+*  Waktu acuan program  : tanggal/jam selesai konfirmasi (AFRU-IEDD / IEDZ)
+*
+*  A. Waktu >= 31.12.2026 23:00:00 -> JADWAL BARU
+*     Shift I   23:00 - 07:00 (melewati tengah malam)
+*     Shift II  07:00 - 15:00
+*     Shift III 15:00 - 23:00
+*     - Group dibaca dari ZGROUP format upload Aisyah:
+*       ZZJAM_MASUK <= jam < ZZJAM_KELUAR, ZZJAM_KELUAR 00:00:00
+*       berarti tengah malam (akhir hari), tanggal = AFRU-IEDD.
+*
+*  B. Waktu <  31.12.2026 23:00:00 -> JADWAL LAMA (blok ELSE)
+*     Shift I 00:00-07:00, Shift II 07:00-15:30, Shift III 15:30-24:00.
+*     Logika lama dibiarkan apa adanya (termasuk cara baca ZGROUP
+*     lama) supaya hasil laporan/label historis tidak berubah.
+*&---------------------------------------------------------------------*
+*  Program ini hanya membaca Group (tanpa nomor shift).
+*&---------------------------------------------------------------------*
+FORM F_SHIFT_PRODUKSI_2027 USING    PV_DATE TYPE D
+                                    PV_TIME TYPE T
+                           CHANGING PV_GROUP.
+  CONSTANTS: LC_CUTOVER_DATE TYPE D VALUE '20261231',
+             LC_CUTOVER_TIME TYPE T VALUE '230000'.
+
+*  Catatan: PV_GROUP sengaja tidak di-CLEAR (sama seperti logika asli:
+*  bila baris ZGROUP tidak ketemu, isi field sebelumnya tetap dipakai).
+  IF PV_DATE > LC_CUTOVER_DATE OR
+     ( PV_DATE = LC_CUTOVER_DATE AND PV_TIME >= LC_CUTOVER_TIME ).
+*   ---- A. JADWAL BARU ------------------------------------------------
+    SELECT SINGLE ZZGROUP INTO PV_GROUP
+      FROM ZGROUP
+      WHERE ZZTANGGAL = PV_DATE
+      AND   ZZJAM_MASUK <= PV_TIME
+      AND ( ZZJAM_KELUAR > PV_TIME OR ZZJAM_KELUAR = '000000' ).
+  ELSE.
+*   ---- B. JADWAL LAMA (logika asli, jangan diubah) --------------------
+    SELECT SINGLE ZZGROUP INTO PV_GROUP
+      FROM ZGROUP
+      WHERE ZZTANGGAL =  PV_DATE
+      AND  ( ZZJAM_MASUK < PV_TIME AND  ZZJAM_KELUAR > PV_TIME ).
+  ENDIF.
+ENDFORM.                    "F_SHIFT_PRODUKSI_2027

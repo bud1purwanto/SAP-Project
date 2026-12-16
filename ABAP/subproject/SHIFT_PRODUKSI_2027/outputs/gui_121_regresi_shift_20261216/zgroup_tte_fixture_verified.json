@@ -1,0 +1,23 @@
+{
+  "before": [],
+  "after": [
+    {
+      "ZZTANGGAL": "20251101",
+      "ZZJAM_MASUK": "000000",
+      "ZZJAM_KELUAR": "070000",
+      "ZZGROUP": "A"
+    },
+    {
+      "ZZTANGGAL": "20251101",
+      "ZZJAM_MASUK": "070001",
+      "ZZJAM_KELUAR": "153000",
+      "ZZGROUP": "B"
+    },
+    {
+      "ZZTANGGAL": "20251101",
+      "ZZJAM_MASUK": "153001",
+      "ZZJAM_KELUAR": "235959",
+      "ZZGROUP": "C"
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+ "ZMMF_SCARP": [
+  {
+   "from": 142,
+   "to": 146,
+   "lines": [
+    "    SELECT SINGLE ZZGROUP INTO Y",
+    "      FROM ZGROUP",
+    "      WHERE ZZTANGGAL = CPUDT",
+    "      AND   ZZJAM_MASUK <= CPUTM",
+    "      AND   ZZJAM_KELUAR >= CPUTM."
+   ]
+  }
+ ],
+ "ZTPPR_REC_EXEC_REPORT": [
+  {
+   "from": 253,
+   "to": 257,
+   "lines": [
+    "    SELECT SINGLE ZZGROUP INTO IT_DISPLAY2-VGROUP",
+    "      FROM ZGROUP",
+    "      WHERE ZZTANGGAL = IT_DISPLAY2-CPUDT",
+    "      AND   ZZJAM_MASUK <= IT_DISPLAY2-CPUTM",
+    "      AND   ZZJAM_KELUAR >= IT_DISPLAY2-CPUTM."
+   ]
+  }
+ ],
+ "ZPPR_JR_DAILY_F01": [
+  {
+   "from": 232,
+   "to": 237,
+   "lines": [
+    "    SELECT SINGLE ZGROUP~ZZGROUP",
+    "      INTO <FS_ITAB>-ZGROUP",
+    "      FROM ZGROUP",
+    "      WHERE ZGROUP~ZZTANGGAL = <FS_ITAB>-BUDAT",
+    "        AND ZZJAM_MASUK <= <FS_ITAB>-IEDZ",
+    "        AND ZZJAM_KELUAR >= <FS_ITAB>-IEDZ."
+   ]
+  }
+ ],
+ "ZPPR_JR_DAILY_TTE_F01": [
+  {
+   "from": 209,
+   "to": 214,
+   "lines": [
+    "    SELECT SINGLE ZGROUP~ZZGROUP",
+    "      INTO <FS_ITAB>-ZGROUP",
+    "      FROM ZGROUP",
+    "      WHERE ZGROUP~ZZTANGGAL = <FS_ITAB>-BUDAT",
+    "        AND ZZJAM_MASUK <= <FS_ITAB>-IEDZ",
+    "        AND ZZJAM_KELUAR >= <FS_ITAB>-IEDZ."
+   ]
+  }
+ ],
+ "ZTPPR_JR_DAILY_PROCESS_CV_TH": [
+  {
+   "from": 271,
+   "to": 276,
+   "lines": [
+    "    SELECT SINGLE ZGROUP~ZZGROUP",
+    "      INTO <FS_ITAB>-ZGROUP",
+    "      FROM ZGROUP",
+    "      WHERE ZGROUP~ZZTANGGAL = <FS_ITAB>-BUDAT",
+    "        AND ZZJAM_MASUK <= <FS_ITAB>-IEDZ",
+    "        AND ZZJAM_KELUAR >= <FS_ITAB>-IEDZ."
+   ]
+  }
+ ],
+ "ZPPI_CHANGE_BOM_PO_F01": [
+  {
+   "from": 928,
+   "to": 931,
+   "lines": [
+    "      SELECT SINGLE ZZGROUP INTO WA_ITEM_JR-ZLINE",
+    "        FROM ZGROUP",
+    "        WHERE ZZTANGGAL =  IEDD",
+    "        AND  ( ZZJAM_MASUK < IEDZ AND  ZZJAM_KELUAR > IEDZ )."
+   ]
+  },
+  {
+   "from": 1111,
+   "to": 1114,
+   "lines": [
+    "    SELECT SINGLE ZZGROUP INTO WA_ITEM_JR-ZLINE",
+    "      FROM ZGROUP",
+    "      WHERE ZZTANGGAL =  IEDD",
+    "      AND  ( ZZJAM_MASUK < IEDZ AND  ZZJAM_KELUAR > IEDZ )."
+   ]
+  }
+ ],
+ "ZPPI_CHANGE_BOM_PO_BC_F01": [
+  {
+   "from": 893,
+   "to": 896,
+   "lines": [
+    "      SELECT SINGLE ZZGROUP INTO WA_ITEM_JR-ZLINE",
+    "        FROM ZGROUP",
+    "        WHERE ZZTANGGAL =  IEDD",
+    "        AND  ( ZZJAM_MASUK < IEDZ AND  ZZJAM_KELUAR > IEDZ )."
+   ]
+  },
+  {
+   "from": 1076,
+   "to": 1079,
+   "lines": [
+    "    SELECT SINGLE ZZGROUP INTO WA_ITEM_JR-ZLINE",
+    "      FROM ZGROUP",
+    "      WHERE ZZTANGGAL =  IEDD",
+    "      AND  ( ZZJAM_MASUK < IEDZ AND  ZZJAM_KELUAR > IEDZ )."
+   ]
+  }
+ ],
+ "ZTPPI_CHANGE_BOM_PO": [
+  {
+   "from": 855,
+   "to": 858,
+   "lines": [
+    "    SELECT SINGLE ZZGROUP INTO WA_ITEM_JR-ZLINE",
+    "      FROM ZGROUP",
+    "      WHERE ZZTANGGAL =  IEDD",
+    "      AND  ( ZZJAM_MASUK < IEDZ AND  ZZJAM_KELUAR > IEDZ )."
+   ]
+  },
+  {
+   "from": 1016,
+   "to": 1019,
+   "lines": [
+    "      SELECT SINGLE ZZGROUP INTO WA_ITEM_JR-ZLINE",
+    "        FROM ZGROUP",
+    "        WHERE ZZTANGGAL =  IEDD",
+    "        AND  ( ZZJAM_MASUK < IEDZ AND  ZZJAM_KELUAR > IEDZ )."
+   ]
+  }
+ ],
+ "ZTPPI_RM_CONS_AGS": [
+  {
+   "from": 327,
+   "to": 327,
+   "lines": [
+    "    SELECT SINGLE ZZGROUP INTO WA_ITEM_JR-ZLINE FROM ZGROUP WHERE ZZTANGGAL = IEDD AND ( ZZJAM_MASUK < IEDZ AND ZZJAM_KELUAR > IEDZ )."
+   ]
+  }
+ ]
+}

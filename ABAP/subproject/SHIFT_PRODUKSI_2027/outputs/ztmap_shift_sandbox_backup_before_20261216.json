@@ -1,0 +1,17 @@
+[
+ {
+  "START_TIME": "000000",
+  "END_TIME": "070000",
+  "COUNTER": "1"
+ },
+ {
+  "START_TIME": "070001",
+  "END_TIME": "153000",
+  "COUNTER": "2"
+ },
+ {
+  "START_TIME": "153001",
+  "END_TIME": "240000",
+  "COUNTER": "3"
+ }
+]

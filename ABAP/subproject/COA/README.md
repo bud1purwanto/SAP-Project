@@ -29,6 +29,7 @@ Certificate of Analysis mode print & ALV via cabang SY-TCODE, batch list dinamis
 |---|---|
 | [ARCHITECTURE_COA_DYNAMIC.md](ARCHITECTURE_COA_DYNAMIC.md) | Arsitektur resmi Smart Forms COA dinamis (wajib) |
 | [docs/COA.md](docs/COA.md) | Ringkasan COA |
+| [Panel Terpadu ZQM001A](docs/BRIEF_PANEL_TERPADU_ZQM001A.md) | Goto → Panel Terpadu di sandbox-new, hasil regresi PCR :121 |
 | [docs/ZQMI_COA_Technical_Specification.md](docs/ZQMI_COA_Technical_Specification.md) | Technical Spec |
 | [docs/WRICEF_ZQM002_Certificate_of_Analysis.md](docs/WRICEF_ZQM002_Certificate_of_Analysis.md) | WRICEF ZQM002 |
 | [docs/STANDAR_SKENARIO_TESTING_COA.md](docs/STANDAR_SKENARIO_TESTING_COA.md) | Standar skenario testing |

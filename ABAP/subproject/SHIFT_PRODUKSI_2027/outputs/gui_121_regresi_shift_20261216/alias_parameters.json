@@ -1,0 +1,154 @@
+[
+  {
+    "TCODE": "ZPP0601",
+    "PARAM": "ZPP0601"
+  },
+  {
+    "TCODE": "ZPP0602",
+    "PARAM": "ZPP0602"
+  },
+  {
+    "TCODE": "ZPP0603",
+    "PARAM": "ZPP0603"
+  },
+  {
+    "TCODE": "ZPP0604",
+    "PARAM": "ZPP0604"
+  },
+  {
+    "TCODE": "ZPP0605",
+    "PARAM": "ZPP0605"
+  },
+  {
+    "TCODE": "ZPP0606",
+    "PARAM": "ZPP0606"
+  },
+  {
+    "TCODE": "ZPP0607",
+    "PARAM": "ZPP0607"
+  },
+  {
+    "TCODE": "ZPP060A",
+    "PARAM": "ZPP060A"
+  },
+  {
+    "TCODE": "ZPP060B",
+    "PARAM": "ZPP060B"
+  },
+  {
+    "TCODE": "ZPP060C",
+    "PARAM": "ZPP060C"
+  },
+  {
+    "TCODE": "ZPP060C1",
+    "PARAM": "ZPP060C1"
+  },
+  {
+    "TCODE": "ZPP060D",
+    "PARAM": "ZPP060D"
+  },
+  {
+    "TCODE": "ZPP060E",
+    "PARAM": "ZPP060E"
+  },
+  {
+    "TCODE": "ZPP060E1",
+    "PARAM": "ZPP060E1"
+  },
+  {
+    "TCODE": "ZPP060F",
+    "PARAM": "ZPP060F"
+  },
+  {
+    "TCODE": "ZPP060G",
+    "PARAM": "ZPP060G"
+  },
+  {
+    "TCODE": "ZPP060H",
+    "PARAM": "ZPP060H"
+  },
+  {
+    "TCODE": "ZPP060I",
+    "PARAM": "ZPP060I"
+  },
+  {
+    "TCODE": "ZPP060J",
+    "PARAM": "ZPP060J"
+  },
+  {
+    "TCODE": "ZPP060L",
+    "PARAM": "ZPP060L"
+  },
+  {
+    "TCODE": "ZPP060L2",
+    "PARAM": "ZPP060L2"
+  },
+  {
+    "TCODE": "ZPP060M",
+    "PARAM": "ZPP060M"
+  },
+  {
+    "TCODE": "ZPP060N",
+    "PARAM": "ZPP060N"
+  },
+  {
+    "TCODE": "ZPP060P",
+    "PARAM": "ZPP060P"
+  },
+  {
+    "TCODE": "ZPP060Q",
+    "PARAM": "ZPP060Q"
+  },
+  {
+    "TCODE": "ZPP060R",
+    "PARAM": "ZPP060R"
+  },
+  {
+    "TCODE": "ZPP060S",
+    "PARAM": "ZPP060S"
+  },
+  {
+    "TCODE": "ZPP060T",
+    "PARAM": "ZPP060T"
+  },
+  {
+    "TCODE": "ZPP060TEST",
+    "PARAM": "/NZPP060 S_ZLINE-LOW=U;"
+  },
+  {
+    "TCODE": "ZPP060TEST02",
+    "PARAM": "@ZPP060 ZTEST03"
+  },
+  {
+    "TCODE": "ZPP060U",
+    "PARAM": "ZPP060U"
+  },
+  {
+    "TCODE": "ZPP060UTEST",
+    "PARAM": "@ZPP060 VARLINEU"
+  },
+  {
+    "TCODE": "ZPP060V",
+    "PARAM": "ZPP060V"
+  },
+  {
+    "TCODE": "ZPP060W",
+    "PARAM": "ZPP060W"
+  },
+  {
+    "TCODE": "ZPP060X",
+    "PARAM": "ZPP060U"
+  },
+  {
+    "TCODE": "ZPP060XX",
+    "PARAM": "@ZPP060 ZPP060U"
+  },
+  {
+    "TCODE": "ZPP060Z",
+    "PARAM": "ZPP060Z"
+  },
+  {
+    "TCODE": "ZPP060Z3",
+    "PARAM": "ZPP060Z3"
+  }
+]

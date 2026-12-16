@@ -1,0 +1,46 @@
+--- sandbox-new aktf
+
++++ pra_rebase
+
+@@ -181,6 +181,9 @@
+
+   DATA : BEGIN OF IT_MATNR OCCURS 0,
+           MATNR LIKE MARA-MATNR,
+          END OF IT_MATNR.
++
++  DATA : IT_AFRU LIKE AFRU OCCURS 0 WITH HEADER LINE.
++
+   RANGES :  R_MATNR FOR MARA-MATNR,
+             R_BUDAT FOR MKPF-BUDAT.
+ 
+@@ -287,11 +290,26 @@
+
+         FROM AFPO
+        WHERE MILL_OC_AUFNR_U = <FS_MSEG>-AUFNR.
+ 
+-      CLEAR: V_ARBID.
+-      SELECT SINGLE ARBID
+-        INTO V_ARBID
++      " Modified by William at 28.07.2025 (change method get object ID)
++*      CLEAR: V_ARBID.
++*      SELECT SINGLE ARBID
++*        INTO V_ARBID
++*        FROM AFRU
++*       WHERE AUFNR = <FS_MSEG>-COMB.
++
++      CLEAR: IT_AFRU.
++      REFRESH: IT_AFRU.
++
++      SELECT *
++        INTO CORRESPONDING FIELDS OF TABLE IT_AFRU
+         FROM AFRU
+        WHERE AUFNR = <FS_MSEG>-COMB.
++
++      CLEAR: V_ARBID.
++      SORT IT_AFRU DESCENDING.
++      READ TABLE IT_AFRU INDEX 1.
++      V_ARBID = IT_AFRU-ARBID.
++      " End modified by William at 28.07.2025 (change method get object ID)
+ 
+       SELECT SINGLE ARBPL
+         INTO <FS_MSEG>-ARBPL

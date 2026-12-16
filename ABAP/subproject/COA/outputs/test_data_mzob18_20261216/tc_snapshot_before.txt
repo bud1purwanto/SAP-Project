@@ -1,0 +1,8 @@
+## sandbox-new
+TSTC     0  ZQM002               ZQMI_COA                                 1000 00
+TSTCC     0
+TSTCC3     0  1 X X
+## Development AIX
+TSTC     0  ZQM002               ZQMI_COA                                 1000 80
+TSTCC     0  1 X X
+TSTCC3     0  1 X X

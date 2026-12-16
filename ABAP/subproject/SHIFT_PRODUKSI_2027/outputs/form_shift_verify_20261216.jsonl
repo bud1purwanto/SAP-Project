@@ -1,0 +1,23 @@
+{"test":"Destination","object":"sandbox-new","status":"PASS","endpoint":"192.168.6.243","aliasSid":"TRS","rfcSid":"TRD","client":"130"}
+{"test":"Active readback","object":"ZPPR_JR_DAILY_F01","status":"PASS","lines":1007,"sha256":"a4b8fdf7c22e1c4b581a56a151a0b312647a8d90214a8227ef32cfb3ff3cc601"}
+{"test":"Active readback","object":"ZPPR_JR_DAILY_TTE_F01","status":"PASS","lines":901,"sha256":"fb58fddba4dcc6c068c675c0ccae045fb07a59e04b4333a13816c91ae03aa8b2"}
+{"test":"Active readback","object":"ZTPPR_JR_DAILY_PROCESS_CV_TH","status":"PASS","lines":806,"sha256":"d13e565184864ad524e96bafa3775dd4a06230ba6e70905daed0b3d25c2d6165"}
+{"test":"Active readback","object":"ZPPR_SLITTING_REKAP_PC_V2_F01","status":"PASS","lines":2949,"sha256":"38dd35e919f406948f53ca9010e67cd74362467cae53c7942ed2d779d995f2a9"}
+{"test":"Active readback","object":"ZPPR_SLITTING_REKAP_PC_TTE_F01","status":"PASS","lines":2171,"sha256":"3eed91cd620b4658744143a6c6e913b605c71c4628aafa6653358dee265adfb4"}
+{"test":"Active readback","object":"ZPPI_CHANGE_BOM_PO_F01","status":"PASS","lines":1949,"sha256":"fc065ba91991033da9e2b79b5c4ada9128823d3ea2a6acf990d3a6b75a50559e"}
+{"test":"Active readback","object":"ZPPI_CHANGE_BOM_PO_BC_F01","status":"PASS","lines":1954,"sha256":"7ecac08404de635fb17afdccb7dfb6b783a94ac271a3cffe811ea8534b466571"}
+{"test":"Active readback","object":"ZTPPI_CHANGE_BOM_PO","status":"PASS","lines":1484,"sha256":"d0d3e811984e45c3f1ea1c1af691ba24f2b9effd47c7020d0c483a873317df5e"}
+{"test":"Active readback","object":"ZMMF_SCARP","status":"PASS","lines":277,"sha256":"29ab0d47f3f24565f4d016e04ed3f5d930a263c412c45bce44a2b3cf372d73ba"}
+{"test":"Active readback","object":"ZTPPR_REC_EXEC_REPORT","status":"PASS","lines":656,"sha256":"29db8814f44d721ebddf74743bbc52ac0f883321ffd50a30a91506cdacf592dc"}
+{"test":"Active readback","object":"ZTPPI_RM_CONS_AGS","status":"PASS","lines":991,"sha256":"9846264fadd27183e1c4df25749474e8797920b3c8e8e777fd6f21c2fbc89380"}
+{"test":"Syntax","object":"ZPPR_JR_DAILY_PROCESS_CV_TH_LM","status":"PASS","lines":82,"messages":["SYNTAXOK"]}
+{"test":"Syntax","object":"ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE","status":"PASS","lines":47,"messages":["SYNTAXOK"]}
+{"test":"Syntax","object":"ZTPPR_JR_DAILY_PROCESS_CV_TH","status":"PASS","lines":806,"messages":["SYNTAXOK"]}
+{"test":"Syntax","object":"ZPPR_SLITTING_REKAP_PC_V2","status":"PASS","lines":143,"messages":["SYNTAXOK"]}
+{"test":"Syntax","object":"ZPPR_SLITTING_REKAP_PC_TTE_V2","status":"PASS","lines":128,"messages":["SYNTAXOK"]}
+{"test":"Syntax","object":"ZPPI_CHANGE_BOM_PO","status":"PASS","lines":37,"messages":["SYNTAXOK"]}
+{"test":"Syntax","object":"ZPPI_CHANGE_BOM_PO_BC","status":"PASS","lines":42,"messages":["SYNTAXOK"]}
+{"test":"Syntax","object":"ZTPPI_CHANGE_BOM_PO","status":"PASS","lines":1484,"messages":["SYNTAXOK"]}
+{"test":"Syntax","object":"ZMMF_SCARP","status":"PASS","lines":277,"messages":["SYNTAXOK"]}
+{"test":"Syntax","object":"ZTPPR_REC_EXEC_REPORT","status":"PASS","lines":656,"messages":["SYNTAXOK"]}
+{"test":"Syntax","object":"ZTPPI_RM_CONS_AGS","status":"PASS","lines":991,"messages":["SYNTAXOK"]}

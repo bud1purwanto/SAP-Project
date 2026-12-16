@@ -1,0 +1,101 @@
+{
+  "mode": "LIVE",
+  "active_server": "Development AIX",
+  "sid": "TRD",
+  "function_name": "RS_CUA_INTERNAL_FETCH",
+  "result": {
+    "ADM": {
+      "ACTCODE": "",
+      "MENCODE": "",
+      "PFKCODE": "000001",
+      "DEFAULTACT": "",
+      "DEFAULTPFK": "",
+      "MOD_LANGU": ""
+    },
+    "AUTHOR": "PST_ABAP",
+    "CAUTHOR": "PST_ABAP",
+    "CDATE": "20120904",
+    "CTIME": "104709",
+    "DATE": "20120904",
+    "GDATE": "20181112",
+    "GTIME": "140923",
+    "LANGU": "E",
+    "TIME": "104400",
+    "LANGUAGE": "E",
+    "PROGRAM": "SAPLZSPO1",
+    "STATE": "",
+    "WITHOUT_TEXTS": "",
+    "WITH_SECOND_LANGUAGE": "",
+    "ACT": [],
+    "BIV": [],
+    "BUT": [],
+    "DOC": [
+      {
+        "OBJ_TYPE": "P",
+        "OBJ_CODE": "000001",
+        "SUB_CODE": "",
+        "MODAL": "P",
+        "NORM": "",
+        "INT_NOTE": "Dialog with paging"
+      },
+      {
+        "OBJ_TYPE": "B",
+        "OBJ_CODE": "000001",
+        "SUB_CODE": "0001",
+        "MODAL": "P",
+        "NORM": "",
+        "INT_NOTE": "Dialog with paging"
+      }
+    ],
+    "FUN": [
+      {
+        "CODE": "CANC",
+        "TEXTNO": "001",
+        "TYPE": "",
+        "MODIF": "",
+        "TEXT_TYPE": "S",
+        "TEXT_NAME": "ICON_CANCEL",
+        "ICON_ID": "@0W@",
+        "FUN_TEXT": "Cancel",
+        "ICON_TEXT": "",
+        "INFO_TEXT": "",
+        "PATH": "A",
+        "SFW_SWITCHID": "",
+        "SFW_SHOWHIDE": ""
+      }
+    ],
+    "MEN": [],
+    "MTX": [],
+    "PFK": [
+      {
+        "CODE": "000001",
+        "PFNO": "12",
+        "FUNCODE": "CANC",
+        "FUNNO": "001"
+      }
+    ],
+    "SET": [
+      {
+        "STATUS": "POPU",
+        "FUNCTION": "CANC"
+      }
+    ],
+    "STA": [
+      {
+        "CODE": "POPU",
+        "MODAL": "P",
+        "ACTCODE": "",
+        "PFKCODE": "000001",
+        "BUTCODE": "0001",
+        "INT_NOTE": "Dialog with paging",
+        "CTXCODE": ""
+      }
+    ],
+    "TIT": [
+      {
+        "CODE": "000",
+        "TEXT": "&"
+      }
+    ]
+  }
+}

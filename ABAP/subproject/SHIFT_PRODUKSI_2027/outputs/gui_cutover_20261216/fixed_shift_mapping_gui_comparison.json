@@ -1,0 +1,14 @@
+{
+  "ZEPP016N": {
+    "identical": true,
+    "difference_bbox": null,
+    "before": "fixed_ZEPP016N_before_qty.png",
+    "after": "fixed_ZEPP016N_after_qty.png"
+  },
+  "ZPP016N": {
+    "identical": true,
+    "difference_bbox": null,
+    "before": "fixed_ZPP016N_before_qty.png",
+    "after": "fixed_ZPP016N_after_qty.png"
+  }
+}

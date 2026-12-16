@@ -50,11 +50,7 @@ DATA : MATNR1 TYPE MSEG-MATNR,
        Y,
        VAR1 TYPE CHAR4.
 
-CONSTANTS: LC_SHIFT_DATE TYPE D VALUE '20261231',
-           LC_SHIFT_TIME TYPE T VALUE '230000'.
-DATA: LT_GROUP TYPE STANDARD TABLE OF ZGROUP-ZZGROUP,
-      LV_GROUP TYPE ZGROUP-ZZGROUP,
-      LV_GROUP_WARNING TYPE C.
+DATA: LV_GROUP_WARNING TYPE C.
 
 SELECTION-SCREEN BEGIN OF BLOCK BLOCK1 WITH FRAME TITLE TEXT-001.
 PARAMETERS : MBLNR TYPE MSEG-MBLNR OBLIGATORY.
@@ -135,50 +131,9 @@ START-OF-SELECTION.
       WHERE MBLNR = TPARAM-MBLNR
       AND   MJAHR = TPARAM-MJAHR.
 
-    IF CPUDT > LC_SHIFT_DATE OR
-       ( CPUDT = LC_SHIFT_DATE AND CPUTM >= LC_SHIFT_TIME ).
-      IF CPUTM < '070000' OR CPUTM >= LC_SHIFT_TIME.
-        X = 'I'.
-      ELSEIF CPUTM < '150000'.
-        X = 'II'.
-      ELSE.
-        X = 'III'.
-      ENDIF.
-
-      SELECT ZZGROUP INTO TABLE LT_GROUP UP TO 2 ROWS
-        FROM ZGROUP
-        WHERE ZZTANGGAL = CPUDT
-        AND   ZZJAM_MASUK <= CPUTM
-        AND   ZZJAM_KELUAR >= CPUTM.
-
-      CLEAR LV_GROUP.
-      IF LINES( LT_GROUP ) = 1.
-        READ TABLE LT_GROUP INTO LV_GROUP INDEX 1.
-      ENDIF.
-
-      IF STRLEN( LV_GROUP ) = 1 AND
-         LV_GROUP(1) CO 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.
-        Y = LV_GROUP.
-      ELSE.
-        LV_GROUP_WARNING = 'X'.
-      ENDIF.
-    ELSE.
-      IF CPUTM BETWEEN '000000' AND '070000'.
-        X = 'I'.
-      ELSEIF CPUTM BETWEEN '070001' AND '153000'.
-        X = 'II'.
-      ELSEIF CPUTM BETWEEN '153001' AND '140000'.
-        X = 'III'.
-      ELSE.
-        X  = '-'.
-      ENDIF.
-
-      SELECT SINGLE ZZGROUP INTO Y
-        FROM ZGROUP
-        WHERE ZZTANGGAL = CPUDT
-        AND   ZZJAM_MASUK <= CPUTM
-        AND   ZZJAM_KELUAR >= CPUTM.
-    ENDIF.
+*   Shift + Group label: lihat FORM F_SHIFT_PRODUKSI_2027
+    PERFORM F_SHIFT_PRODUKSI_2027 USING CPUDT CPUTM
+                                  CHANGING X Y LV_GROUP_WARNING.
 
     CONCATENATE X Y INTO VAR1.
 
@@ -219,3 +174,104 @@ START-OF-SELECTION.
   ENDIF.
 
 END-OF-SELECTION.
+
+*&---------------------------------------------------------------------*
+*&  Form F_SHIFT_PRODUKSI_2027
+*&---------------------------------------------------------------------*
+*  Semua penentuan Shift dan Group produksi program ini ada di sini.
+*  Jangan menulis aturan jam shift di tempat lain.
+*
+*  CUTOVER jadwal shift : 31.12.2026 jam 23:00:00
+*  (konstanta LC_CUTOVER_DATE / LC_CUTOVER_TIME di bawah)
+*  Waktu acuan program  : tanggal/jam dokumen GR (MKPF-CPUDT / CPUTM)
+*
+*  A. Waktu >= 31.12.2026 23:00:00 -> JADWAL BARU
+*     Shift I   23:00 - 07:00 (melewati tengah malam)
+*     Shift II  07:00 - 15:00
+*     Shift III 15:00 - 23:00
+*     - Nomor shift dibaca dari tabel ZTMAP_SHIFT, tidak ada jam
+*       yang ditulis di program:
+*       START_TIME <= jam <= END_TIME, nomor shift = COUNTER.
+*       Jadwal berubah cukup ubah isi ZTMAP_SHIFT.
+*     - Group dibaca dari ZGROUP format upload Aisyah:
+*       ZZJAM_MASUK <= jam < ZZJAM_KELUAR, ZZJAM_KELUAR 00:00:00
+*       berarti tengah malam (akhir hari), tanggal = MKPF-CPUDT.
+*
+*  B. Waktu <  31.12.2026 23:00:00 -> JADWAL LAMA (blok ELSE)
+*     Shift I 00:00-07:00, Shift II 07:00-15:30, Shift III 15:30-24:00.
+*     Logika lama dibiarkan apa adanya (termasuk cara baca ZGROUP
+*     lama) supaya hasil laporan/label historis tidak berubah.
+*&---------------------------------------------------------------------*
+FORM F_SHIFT_PRODUKSI_2027 USING    PV_DATE TYPE D
+                                    PV_TIME TYPE T
+                           CHANGING PV_SHIFT
+                                    PV_GROUP
+                                    PV_GROUP_WARNING TYPE C.
+  CONSTANTS: LC_CUTOVER_DATE TYPE D VALUE '20261231',
+             LC_CUTOVER_TIME TYPE T VALUE '230000'.
+  DATA: LS_MAP_SHIFT TYPE ZTMAP_SHIFT,
+        LV_COUNTER   TYPE I,
+        LV_ROMAN     TYPE TDLINE,
+        LT_GROUP     TYPE STANDARD TABLE OF ZGROUP-ZZGROUP,
+        LV_GROUP     TYPE ZGROUP-ZZGROUP.
+
+*  Catatan: PV_SHIFT/PV_GROUP sengaja tidak di-CLEAR (sama seperti
+*  logika asli: bila Group tidak ketemu, nilai sebelumnya tetap).
+  IF PV_DATE > LC_CUTOVER_DATE OR
+     ( PV_DATE = LC_CUTOVER_DATE AND PV_TIME >= LC_CUTOVER_TIME ).
+*   ---- A. JADWAL BARU ------------------------------------------------
+*   Shift: COUNTER ZTMAP_SHIFT, dicetak angka romawi (I / II / III)
+    SELECT SINGLE * FROM ZTMAP_SHIFT INTO LS_MAP_SHIFT
+      WHERE START_TIME <= PV_TIME
+      AND   END_TIME   >= PV_TIME.
+    IF SY-SUBRC = 0.
+      LV_COUNTER = LS_MAP_SHIFT-COUNTER.
+      CALL FUNCTION 'CONVERT_NUMBER'
+        EXPORTING
+          TDLCOUNT   = LV_COUNTER
+          TDNUMBERIN = 'ROMAN'
+          TDUPPER    = 'X'
+          TDNUMFIXC  = ' '
+          TDNUMOUTL  = 0
+        IMPORTING
+          STRING     = LV_ROMAN.
+      PV_SHIFT = LV_ROMAN.
+    ELSE.
+      PV_SHIFT = '-'.
+    ENDIF.
+
+*   Group: harus tepat 1 baris ZGROUP dan berupa 1 huruf
+    SELECT ZZGROUP INTO TABLE LT_GROUP UP TO 2 ROWS
+      FROM ZGROUP
+      WHERE ZZTANGGAL = PV_DATE
+      AND   ZZJAM_MASUK <= PV_TIME
+      AND ( ZZJAM_KELUAR > PV_TIME OR ZZJAM_KELUAR = '000000' ).
+    IF LINES( LT_GROUP ) = 1.
+      READ TABLE LT_GROUP INTO LV_GROUP INDEX 1.
+    ENDIF.
+    IF STRLEN( LV_GROUP ) = 1 AND
+       LV_GROUP(1) CO 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.
+      PV_GROUP = LV_GROUP.
+    ELSE.
+      PV_GROUP_WARNING = 'X'.
+    ENDIF.
+
+  ELSE.
+*   ---- B. JADWAL LAMA (logika asli, jangan diubah) --------------------
+    IF PV_TIME BETWEEN '000000' AND '070000'.
+      PV_SHIFT = 'I'.
+    ELSEIF PV_TIME BETWEEN '070001' AND '153000'.
+      PV_SHIFT = 'II'.
+    ELSEIF PV_TIME BETWEEN '153001' AND '140000'.
+      PV_SHIFT = 'III'.
+    ELSE.
+      PV_SHIFT  = '-'.
+    ENDIF.
+
+    SELECT SINGLE ZZGROUP INTO PV_GROUP
+      FROM ZGROUP
+      WHERE ZZTANGGAL = PV_DATE
+      AND   ZZJAM_MASUK <= PV_TIME
+      AND   ZZJAM_KELUAR >= PV_TIME.
+  ENDIF.
+ENDFORM.                    "F_SHIFT_PRODUKSI_2027

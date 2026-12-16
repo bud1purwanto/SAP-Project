@@ -1,0 +1,79 @@
+{
+  "id": 47,
+  "name": "Shift Produksi Januari 2027",
+  "description": "Penyesuaian shift produksi Jan 2027 untuk label recycle, laporan Jumbo Roll, dan rekap slitting. ZPP016A/ZPP016NN ikut ZPP016N. ZGROUP dan Group ZPP060 masuk cakupan validasi jadwal.",
+  "status": "ACTIVE",
+  "phase": 1,
+  "sandbox_id": 14,
+  "sandbox_name": "Sandbox New Company",
+  "created_by": "TRST-BUDI",
+  "has_access": true,
+  "members": [
+    "TRST-WILLIAM",
+    "TRST-FANY",
+    "TRST-FIQIH"
+  ],
+  "objects": [
+    {
+      "program_name": "ZMMF_SCARP",
+      "object_type": "PROGRAM",
+      "tcode": "ZPP_RE"
+    },
+    {
+      "program_name": "ZPPR_JR_DAILY_PROCESS_CV_TH_LM",
+      "object_type": "PROGRAM",
+      "tcode": "ZPP011"
+    },
+    {
+      "program_name": "ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE",
+      "object_type": "PROGRAM",
+      "tcode": "ZEPP011"
+    },
+    {
+      "program_name": "ZTPPR_JR_DAILY_PROCESS_CV_TH",
+      "object_type": "PROGRAM",
+      "tcode": "ZTPP011"
+    },
+    {
+      "program_name": "ZPPR_SLITTING_REKAP_PC_V2",
+      "object_type": "PROGRAM",
+      "tcode": "ZPP016N"
+    },
+    {
+      "program_name": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+      "object_type": "PROGRAM",
+      "tcode": "ZEPP016N"
+    },
+    {
+      "program_name": "ZSF_SCARP",
+      "object_type": "SMARTFORM",
+      "tcode": "ZPP_RE"
+    },
+    {
+      "program_name": "ZTPPR_REC_EXEC_REPORT",
+      "object_type": "PROGRAM",
+      "tcode": "ZTPP_RE"
+    },
+    {
+      "program_name": "ZPPI_CHANGE_BOM_PO",
+      "object_type": "PROGRAM",
+      "tcode": "ZPP060"
+    },
+    {
+      "program_name": "ZPPI_CHANGE_BOM_PO_BC",
+      "object_type": "PROGRAM",
+      "tcode": "ZPP060N1"
+    },
+    {
+      "program_name": "ZTPPI_CHANGE_BOM_PO",
+      "object_type": "PROGRAM",
+      "tcode": "ZTPP060"
+    },
+    {
+      "program_name": "ZTPPI_RM_CONS_AGS",
+      "object_type": "PROGRAM",
+      "tcode": "ZTPP060_AGS"
+    }
+  ],
+  "exclusions": []
+}

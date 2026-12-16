@@ -913,7 +913,6 @@ FORM F_FILTER_DATA_2 .
       CHECK WA_ITEM_JR-BLDAT NE '00000000' AND   WA_ITEM_JR-BKTXT_JR NE '' .
 
 *    nik
-      CLEAR: IEDD, IEDZ.
       SELECT  AFRU~VORNR AFRU~IEDD AFRU~IEDZ INTO (WA_ITEM_JR-VORNR,IEDD,IEDZ)
         FROM AFRU
         WHERE AFRU~AUFNR = WA_ITEM_JR-AUFNR
@@ -926,8 +925,9 @@ FORM F_FILTER_DATA_2 .
         AND   AFRU~VORNR = WA_ITEM_JR-VORNR
         AND   AFRU~PERNR NE ''.
 
-      PERFORM F_GET_SHIFT_2027_GROUP USING IEDD IEDZ
-                                  CHANGING WA_ITEM_JR-ZLINE.
+      " Group: lihat FORM F_SHIFT_PRODUKSI_2027
+      PERFORM F_SHIFT_PRODUKSI_2027 USING IEDD IEDZ
+                                    CHANGING WA_ITEM_JR-ZLINE.
 
 *    Characteristic batch jumbo roll
       CLEAR : ITAB_VALUES.
@@ -1039,7 +1039,7 @@ FORM F_FILTER_DATA_1 .
                           " End added by William at 24.07.2022 (OPP7 CPP1)
                           "Added by Ryan at 05.01.2025 (Laminator #2 #3)
                           'ZTRD').
-    "END added by Ryan at 05.01.2025 (Laminator #2 #3)
+                          "END added by Ryan at 05.01.2025 (Laminator #2 #3)
 *    %_HINTS ORACLE 'INDEX("AUFM" "AUFM~Z07")'.
 
 
@@ -1095,7 +1095,6 @@ FORM F_FILTER_DATA_1 .
 *    AND   AUFK~AUART IN ('ZP01','ZP02','ZP03','ZP04','ZP05','ZP06','ZP07','ZP08','ZP09','ZP10','ZTR1','ZTR2').
 
 *    nik
-    CLEAR: IEDD, IEDZ.
     SELECT  AFRU~VORNR AFRU~IEDD AFRU~IEDZ INTO (WA_ITEM_JR-VORNR,IEDD,IEDZ)
       FROM AFRU
       WHERE AFRU~AUFNR = WA_ITEM_JR-AUFNR
@@ -1108,8 +1107,9 @@ FORM F_FILTER_DATA_1 .
       AND   AFRU~VORNR = WA_ITEM_JR-VORNR
       AND   AFRU~PERNR NE ''.
 
-    PERFORM F_GET_SHIFT_2027_GROUP USING IEDD IEDZ
-                                CHANGING WA_ITEM_JR-ZLINE.
+    " Group: lihat FORM F_SHIFT_PRODUKSI_2027
+    PERFORM F_SHIFT_PRODUKSI_2027 USING IEDD IEDZ
+                                  CHANGING WA_ITEM_JR-ZLINE.
 
 *    Characteristic batch jumbo roll
     CHECK WA_ITEM_JR-MATNR NE '' AND WA_ITEM_JR-CHARG_JR NE ''.
@@ -1889,7 +1889,7 @@ FORM GET_BWART_ALL  USING    P_AUFNR
      OR AUART = 'ZTR8' OR AUART = 'ZTR9' OR AUART = 'ZTRA' OR AUART = 'ZTRB' OR AUART = 'ZTRC' " Added by William at 24.07.2022 (OPP7 CPP1)
      "Added by Ryan at 05.01.2025 (Laminator #2 #3)
      OR AUART = 'ZTRD').
-    "END added by Ryan at 05.01.2025 (Laminator #2 #3)
+     "END added by Ryan at 05.01.2025 (Laminator #2 #3)
     P_BWART1 = '901'.
     P_BWART2 = '902'.
   ELSE.
@@ -1897,54 +1897,53 @@ FORM GET_BWART_ALL  USING    P_AUFNR
     P_BWART2 = '262'.
   ENDIF.
 ENDFORM.                    " GET_BWART_ALL
-*&---------------------------------------------------------------------*
-*&      Form  VALIDATION
-*&---------------------------------------------------------------------*
-*       text
-*----------------------------------------------------------------------*
-*  -->  p1        text
-*  <--  p2        text
-*----------------------------------------------------------------------*
-FORM VALIDATION .
-  IF S_BLDAT[] IS INITIAL AND S_ZLINE[] IS INITIAL..
-    MESSAGE 'Please fill the parameters!' TYPE 'S' DISPLAY LIKE 'E'.
-    LEAVE LIST-PROCESSING.
-  ELSEIF S_BLDAT[] IS INITIAL.
-    MESSAGE 'Please fill date parameters!' TYPE 'S' DISPLAY LIKE 'E'.
-    LEAVE LIST-PROCESSING.
-  ELSEIF S_ZLINE[] IS INITIAL.
-    MESSAGE 'Please fill line parameters!' TYPE 'S' DISPLAY LIKE 'E'.
-    LEAVE LIST-PROCESSING.
-  ENDIF.
-ENDFORM.                    " VALIDATION
 
-FORM F_GET_SHIFT_2027_GROUP USING IV_DATE TYPE AFRU-IEDD
-                                  IV_TIME TYPE AFRU-IEDZ
-                         CHANGING CV_LINE LIKE WA_ITEM_JR-ZLINE.
+*&---------------------------------------------------------------------*
+*&  Form F_SHIFT_PRODUKSI_2027
+*&---------------------------------------------------------------------*
+*  Semua penentuan Shift dan Group produksi program ini ada di sini.
+*  Jangan menulis aturan jam shift di tempat lain.
+*
+*  CUTOVER jadwal shift : 31.12.2026 jam 23:00:00
+*  (konstanta LC_CUTOVER_DATE / LC_CUTOVER_TIME di bawah)
+*  Waktu acuan program  : tanggal/jam selesai konfirmasi (AFRU-IEDD / IEDZ)
+*
+*  A. Waktu >= 31.12.2026 23:00:00 -> JADWAL BARU
+*     Shift I   23:00 - 07:00 (melewati tengah malam)
+*     Shift II  07:00 - 15:00
+*     Shift III 15:00 - 23:00
+*     - Group dibaca dari ZGROUP format upload Aisyah:
+*       ZZJAM_MASUK <= jam < ZZJAM_KELUAR, ZZJAM_KELUAR 00:00:00
+*       berarti tengah malam (akhir hari), tanggal = AFRU-IEDD.
+*
+*  B. Waktu <  31.12.2026 23:00:00 -> JADWAL LAMA (blok ELSE)
+*     Shift I 00:00-07:00, Shift II 07:00-15:30, Shift III 15:30-24:00.
+*     Logika lama dibiarkan apa adanya (termasuk cara baca ZGROUP
+*     lama) supaya hasil laporan/label historis tidak berubah.
+*&---------------------------------------------------------------------*
+*  Program ini hanya membaca Group (tanpa nomor shift).
+*&---------------------------------------------------------------------*
+FORM F_SHIFT_PRODUKSI_2027 USING    PV_DATE TYPE D
+                                    PV_TIME TYPE T
+                           CHANGING PV_GROUP.
   CONSTANTS: LC_CUTOVER_DATE TYPE D VALUE '20261231',
-             LC_OLD_LAST_SECOND TYPE T VALUE '225959'.
-  DATA LV_GROUP TYPE ZGROUP-ZZGROUP.
+             LC_CUTOVER_TIME TYPE T VALUE '230000'.
 
-  CHECK IV_DATE IS NOT INITIAL.
-
-* Include the last second of the shortened pre-cutover roster row.
-  IF IV_DATE > LC_CUTOVER_DATE OR
-     ( IV_DATE = LC_CUTOVER_DATE AND IV_TIME >= LC_OLD_LAST_SECOND ).
-    SELECT ZZGROUP INTO LV_GROUP UP TO 2 ROWS
+*  Catatan: PV_GROUP sengaja tidak di-CLEAR (sama seperti logika asli:
+*  bila baris ZGROUP tidak ketemu, isi field sebelumnya tetap dipakai).
+  IF PV_DATE > LC_CUTOVER_DATE OR
+     ( PV_DATE = LC_CUTOVER_DATE AND PV_TIME >= LC_CUTOVER_TIME ).
+*   ---- A. JADWAL BARU ------------------------------------------------
+    SELECT SINGLE ZZGROUP INTO PV_GROUP
       FROM ZGROUP
-      WHERE ZZTANGGAL = IV_DATE
-      AND   ZZJAM_MASUK <= IV_TIME
-      AND   ZZJAM_KELUAR >= IV_TIME.
-    ENDSELECT.
-* Keep the production line when the roster has no unique valid group.
-    IF SY-DBCNT = 1 AND LV_GROUP IS NOT INITIAL.
-      CV_LINE = LV_GROUP.
-    ENDIF.
+      WHERE ZZTANGGAL = PV_DATE
+      AND   ZZJAM_MASUK <= PV_TIME
+      AND ( ZZJAM_KELUAR > PV_TIME OR ZZJAM_KELUAR = '000000' ).
   ELSE.
-    SELECT SINGLE ZZGROUP INTO CV_LINE
+*   ---- B. JADWAL LAMA (logika asli, jangan diubah) --------------------
+    SELECT SINGLE ZZGROUP INTO PV_GROUP
       FROM ZGROUP
-      WHERE ZZTANGGAL = IV_DATE
-      AND   ZZJAM_MASUK < IV_TIME
-      AND   ZZJAM_KELUAR > IV_TIME.
+      WHERE ZZTANGGAL =  PV_DATE
+      AND  ( ZZJAM_MASUK < PV_TIME AND  ZZJAM_KELUAR > PV_TIME ).
   ENDIF.
-ENDFORM.
+ENDFORM.                    "F_SHIFT_PRODUKSI_2027

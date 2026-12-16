@@ -1,0 +1,11 @@
+S V4       233
+ORDER_HEADER_IN has been processed successfully
+S V4       233
+KONVKOM has been processed successfully
+S V4       233
+KONVKOM has been processed successfully
+W V1       555
+The sales document is not yet complete: Edit data
+S V1       311
+Export Sales Order 7214 has been saved
+COMMIT PRICE 7214

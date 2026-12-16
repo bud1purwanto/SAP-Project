@@ -1,0 +1,1 @@
+SRVC2I	PVC2TSTD	Tensile Strength TD			kg/mm2		ASTM D 882	JR Base Film	003

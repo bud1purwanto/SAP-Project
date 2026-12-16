@@ -1,0 +1,378 @@
+{
+  "mode": "LIVE",
+  "active_server": "Development AIX",
+  "sid": "TRD",
+  "tool": "read_function_module",
+  "function_name": "ZPOPUP_TO_CONFIRM",
+  "interface": {
+    "EXCEPTION_CLASSES": "",
+    "GLOBAL_FLAG": "",
+    "REMOTE_BASXML_SUPPORTED": "",
+    "REMOTE_CALL": "",
+    "UPDATE_TASK": "",
+    "FUNCNAME": "ZPOPUP_TO_CONFIRM",
+    "IGNORE_SWITCHES": "",
+    "INACTIVE_VERSION": "",
+    "WITH_ENHANCEMENTS": "",
+    "CHANGING_PARAMETER": [],
+    "ENHA_CHA_PARAMETER": [],
+    "ENHA_DOCU": [],
+    "ENHA_EXP_PARAMETER": [],
+    "ENHA_IMP_PARAMETER": [],
+    "ENHA_TBL_PARAMETER": [],
+    "EXCEPTION_LIST": [
+      {
+        "EXCEPTION": "TEXT_NOT_FOUND",
+        "IS_RESUMABLE": ""
+      }
+    ],
+    "EXPORT_PARAMETER": [
+      {
+        "PARAMETER": "ANSWER",
+        "DBFIELD": "",
+        "TYPES": "",
+        "REFERENCE": "",
+        "TYP": "",
+        "CLASS": "",
+        "REF_CLASS": "",
+        "LINE_OF": "",
+        "TABLE_OF": ""
+      }
+    ],
+    "IMPORT_PARAMETER": [
+      {
+        "PARAMETER": "TITLEBAR",
+        "DBFIELD": "",
+        "DEFAULT": "SPACE",
+        "TYPES": "",
+        "OPTIONAL": "X",
+        "REFERENCE": "",
+        "CHANGING": "",
+        "TYP": "",
+        "CLASS": "",
+        "REF_CLASS": "",
+        "LINE_OF": "",
+        "TABLE_OF": ""
+      },
+      {
+        "PARAMETER": "DIAGNOSE_OBJECT",
+        "DBFIELD": "DOKHL-OBJECT",
+        "DEFAULT": "SPACE",
+        "TYPES": "",
+        "OPTIONAL": "X",
+        "REFERENCE": "",
+        "CHANGING": "",
+        "TYP": "",
+        "CLASS": "",
+        "REF_CLASS": "",
+        "LINE_OF": "",
+        "TABLE_OF": ""
+      },
+      {
+        "PARAMETER": "TEXT_QUESTION",
+        "DBFIELD": "",
+        "DEFAULT": "",
+        "TYPES": "",
+        "OPTIONAL": "",
+        "REFERENCE": "",
+        "CHANGING": "",
+        "TYP": "",
+        "CLASS": "",
+        "REF_CLASS": "",
+        "LINE_OF": "",
+        "TABLE_OF": ""
+      },
+      {
+        "PARAMETER": "TEXT_BUTTON_1",
+        "DBFIELD": "",
+        "DEFAULT": "'Ja'(001)",
+        "TYPES": "",
+        "OPTIONAL": "X",
+        "REFERENCE": "",
+        "CHANGING": "",
+        "TYP": "",
+        "CLASS": "",
+        "REF_CLASS": "",
+        "LINE_OF": "",
+        "TABLE_OF": ""
+      },
+      {
+        "PARAMETER": "ICON_BUTTON_1",
+        "DBFIELD": "ICON-NAME",
+        "DEFAULT": "SPACE",
+        "TYPES": "",
+        "OPTIONAL": "X",
+        "REFERENCE": "",
+        "CHANGING": "",
+        "TYP": "",
+        "CLASS": "",
+        "REF_CLASS": "",
+        "LINE_OF": "",
+        "TABLE_OF": ""
+      },
+      {
+        "PARAMETER": "TEXT_BUTTON_2",
+        "DBFIELD": "",
+        "DEFAULT": "'Nein'(002)",
+        "TYPES": "",
+        "OPTIONAL": "X",
+        "REFERENCE": "",
+        "CHANGING": "",
+        "TYP": "",
+        "CLASS": "",
+        "REF_CLASS": "",
+        "LINE_OF": "",
+        "TABLE_OF": ""
+      },
+      {
+        "PARAMETER": "ICON_BUTTON_2",
+        "DBFIELD": "ICON-NAME",
+        "DEFAULT": "SPACE",
+        "TYPES": "",
+        "OPTIONAL": "X",
+        "REFERENCE": "",
+        "CHANGING": "",
+        "TYP": "",
+        "CLASS": "",
+        "REF_CLASS": "",
+        "LINE_OF": "",
+        "TABLE_OF": ""
+      },
+      {
+        "PARAMETER": "DEFAULT_BUTTON",
+        "DBFIELD": "",
+        "DEFAULT": "'1'",
+        "TYPES": "",
+        "OPTIONAL": "X",
+        "REFERENCE": "",
+        "CHANGING": "",
+        "TYP": "",
+        "CLASS": "",
+        "REF_CLASS": "",
+        "LINE_OF": "",
+        "TABLE_OF": ""
+      },
+      {
+        "PARAMETER": "DISPLAY_CANCEL_BUTTON",
+        "DBFIELD": "",
+        "DEFAULT": "'X'",
+        "TYPES": "",
+        "OPTIONAL": "X",
+        "REFERENCE": "",
+        "CHANGING": "",
+        "TYP": "",
+        "CLASS": "",
+        "REF_CLASS": "",
+        "LINE_OF": "",
+        "TABLE_OF": ""
+      },
+      {
+        "PARAMETER": "USERDEFINED_F1_HELP",
+        "DBFIELD": "DOKHL-OBJECT",
+        "DEFAULT": "SPACE",
+        "TYPES": "",
+        "OPTIONAL": "X",
+        "REFERENCE": "",
+        "CHANGING": "",
+        "TYP": "",
+        "CLASS": "",
+        "REF_CLASS": "",
+        "LINE_OF": "",
+        "TABLE_OF": ""
+      },
+      {
+        "PARAMETER": "START_COLUMN",
+        "DBFIELD": "SY-CUCOL",
+        "DEFAULT": "25",
+        "TYPES": "",
+        "OPTIONAL": "X",
+        "REFERENCE": "",
+        "CHANGING": "",
+        "TYP": "",
+        "CLASS": "",
+        "REF_CLASS": "",
+        "LINE_OF": "",
+        "TABLE_OF": ""
+      },
+      {
+        "PARAMETER": "START_ROW",
+        "DBFIELD": "SY-CUROW",
+        "DEFAULT": "6",
+        "TYPES": "",
+        "OPTIONAL": "X",
+        "REFERENCE": "",
+        "CHANGING": "",
+        "TYP": "",
+        "CLASS": "",
+        "REF_CLASS": "",
+        "LINE_OF": "",
+        "TABLE_OF": ""
+      },
+      {
+        "PARAMETER": "POPUP_TYPE",
+        "DBFIELD": "ICON-NAME",
+        "DEFAULT": "",
+        "TYPES": "",
+        "OPTIONAL": "X",
+        "REFERENCE": "",
+        "CHANGING": "",
+        "TYP": "",
+        "CLASS": "",
+        "REF_CLASS": "",
+        "LINE_OF": "",
+        "TABLE_OF": ""
+      },
+      {
+        "PARAMETER": "IV_QUICKINFO_BUTTON_1",
+        "DBFIELD": "",
+        "DEFAULT": "SPACE",
+        "TYPES": "",
+        "OPTIONAL": "X",
+        "REFERENCE": "X",
+        "CHANGING": "",
+        "TYP": "TEXT132",
+        "CLASS": "",
+        "REF_CLASS": "",
+        "LINE_OF": "",
+        "TABLE_OF": ""
+      },
+      {
+        "PARAMETER": "IV_QUICKINFO_BUTTON_2",
+        "DBFIELD": "",
+        "DEFAULT": "SPACE",
+        "TYPES": "",
+        "OPTIONAL": "X",
+        "REFERENCE": "X",
+        "CHANGING": "",
+        "TYP": "TEXT132",
+        "CLASS": "",
+        "REF_CLASS": "",
+        "LINE_OF": "",
+        "TABLE_OF": ""
+      }
+    ],
+    "P_DOCU": [
+      {
+        "PARAMETER": "TITLEBAR",
+        "KIND": "P",
+        "STEXT": "",
+        "INDEX": " 001"
+      },
+      {
+        "PARAMETER": "DIAGNOSE_OBJECT",
+        "KIND": "P",
+        "STEXT": "",
+        "INDEX": " 002"
+      },
+      {
+        "PARAMETER": "TEXT_QUESTION",
+        "KIND": "P",
+        "STEXT": "",
+        "INDEX": " 003"
+      },
+      {
+        "PARAMETER": "TEXT_BUTTON_1",
+        "KIND": "P",
+        "STEXT": "",
+        "INDEX": " 004"
+      },
+      {
+        "PARAMETER": "ICON_BUTTON_1",
+        "KIND": "P",
+        "STEXT": "",
+        "INDEX": " 005"
+      },
+      {
+        "PARAMETER": "TEXT_BUTTON_2",
+        "KIND": "P",
+        "STEXT": "",
+        "INDEX": " 006"
+      },
+      {
+        "PARAMETER": "ICON_BUTTON_2",
+        "KIND": "P",
+        "STEXT": "",
+        "INDEX": " 007"
+      },
+      {
+        "PARAMETER": "DEFAULT_BUTTON",
+        "KIND": "P",
+        "STEXT": "",
+        "INDEX": " 008"
+      },
+      {
+        "PARAMETER": "DISPLAY_CANCEL_BUTTON",
+        "KIND": "P",
+        "STEXT": "",
+        "INDEX": " 009"
+      },
+      {
+        "PARAMETER": "USERDEFINED_F1_HELP",
+        "KIND": "P",
+        "STEXT": "",
+        "INDEX": " 010"
+      },
+      {
+        "PARAMETER": "START_COLUMN",
+        "KIND": "P",
+        "STEXT": "",
+        "INDEX": " 011"
+      },
+      {
+        "PARAMETER": "START_ROW",
+        "KIND": "P",
+        "STEXT": "",
+        "INDEX": " 012"
+      },
+      {
+        "PARAMETER": "POPUP_TYPE",
+        "KIND": "P",
+        "STEXT": "",
+        "INDEX": " 013"
+      },
+      {
+        "PARAMETER": "IV_QUICKINFO_BUTTON_1",
+        "KIND": "P",
+        "STEXT": "",
+        "INDEX": " 014"
+      },
+      {
+        "PARAMETER": "IV_QUICKINFO_BUTTON_2",
+        "KIND": "P",
+        "STEXT": "",
+        "INDEX": " 015"
+      },
+      {
+        "PARAMETER": "ANSWER",
+        "KIND": "P",
+        "STEXT": "",
+        "INDEX": " 016"
+      },
+      {
+        "PARAMETER": "PARAMETER",
+        "KIND": "P",
+        "STEXT": "",
+        "INDEX": " 017"
+      },
+      {
+        "PARAMETER": "TEXT_NOT_FOUND",
+        "KIND": "X",
+        "STEXT": "",
+        "INDEX": " 018"
+      }
+    ],
+    "TABLES_PARAMETER": [
+      {
+        "PARAMETER": "PARAMETER",
+        "DBSTRUCT": "SPAR",
+        "TYPES": "",
+        "OPTIONAL": "X",
+        "TYP": "",
+        "CLASS": "",
+        "REF_CLASS": "",
+        "LINE_OF": "",
+        "TABLE_OF": ""
+      }
+    ]
+  }
+}

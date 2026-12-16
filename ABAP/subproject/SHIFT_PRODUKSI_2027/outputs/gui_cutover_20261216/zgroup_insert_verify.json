@@ -1,0 +1,120 @@
+{
+  "status": "PASS",
+  "plan": [
+    {
+      "ZZTANGGAL": "20261201",
+      "ZZJAM_MASUK": "000000",
+      "ZZJAM_KELUAR": "070000",
+      "ZZGROUP": "A"
+    },
+    {
+      "ZZTANGGAL": "20261201",
+      "ZZJAM_MASUK": "070001",
+      "ZZJAM_KELUAR": "153000",
+      "ZZGROUP": "B"
+    },
+    {
+      "ZZTANGGAL": "20261201",
+      "ZZJAM_MASUK": "153001",
+      "ZZJAM_KELUAR": "235959",
+      "ZZGROUP": "C"
+    },
+    {
+      "ZZTANGGAL": "20261202",
+      "ZZJAM_MASUK": "000000",
+      "ZZJAM_KELUAR": "070000",
+      "ZZGROUP": "A"
+    },
+    {
+      "ZZTANGGAL": "20261202",
+      "ZZJAM_MASUK": "070001",
+      "ZZJAM_KELUAR": "153000",
+      "ZZGROUP": "B"
+    },
+    {
+      "ZZTANGGAL": "20261202",
+      "ZZJAM_MASUK": "153001",
+      "ZZJAM_KELUAR": "235959",
+      "ZZGROUP": "C"
+    },
+    {
+      "ZZTANGGAL": "20261222",
+      "ZZJAM_MASUK": "000000",
+      "ZZJAM_KELUAR": "070000",
+      "ZZGROUP": "A"
+    },
+    {
+      "ZZTANGGAL": "20261222",
+      "ZZJAM_MASUK": "070001",
+      "ZZJAM_KELUAR": "153000",
+      "ZZGROUP": "B"
+    },
+    {
+      "ZZTANGGAL": "20261222",
+      "ZZJAM_MASUK": "153001",
+      "ZZJAM_KELUAR": "235959",
+      "ZZGROUP": "C"
+    }
+  ],
+  "after": [
+    {
+      "ZZTANGGAL": "20261201",
+      "ZZJAM_MASUK": "000000",
+      "ZZJAM_KELUAR": "070000",
+      "ZZGROUP": "A"
+    },
+    {
+      "ZZTANGGAL": "20261201",
+      "ZZJAM_MASUK": "070001",
+      "ZZJAM_KELUAR": "153000",
+      "ZZGROUP": "B"
+    },
+    {
+      "ZZTANGGAL": "20261201",
+      "ZZJAM_MASUK": "153001",
+      "ZZJAM_KELUAR": "235959",
+      "ZZGROUP": "C"
+    },
+    {
+      "ZZTANGGAL": "20261202",
+      "ZZJAM_MASUK": "000000",
+      "ZZJAM_KELUAR": "070000",
+      "ZZGROUP": "A"
+    },
+    {
+      "ZZTANGGAL": "20261202",
+      "ZZJAM_MASUK": "070001",
+      "ZZJAM_KELUAR": "153000",
+      "ZZGROUP": "B"
+    },
+    {
+      "ZZTANGGAL": "20261202",
+      "ZZJAM_MASUK": "153001",
+      "ZZJAM_KELUAR": "235959",
+      "ZZGROUP": "C"
+    },
+    {
+      "ZZTANGGAL": "20261222",
+      "ZZJAM_MASUK": "000000",
+      "ZZJAM_KELUAR": "070000",
+      "ZZGROUP": "A"
+    },
+    {
+      "ZZTANGGAL": "20261222",
+      "ZZJAM_MASUK": "070001",
+      "ZZJAM_KELUAR": "153000",
+      "ZZGROUP": "B"
+    },
+    {
+      "ZZTANGGAL": "20261222",
+      "ZZJAM_MASUK": "153001",
+      "ZZJAM_KELUAR": "235959",
+      "ZZGROUP": "C"
+    }
+  ],
+  "messages": [
+    {
+      "ZEILE": "         9"
+    }
+  ]
+}

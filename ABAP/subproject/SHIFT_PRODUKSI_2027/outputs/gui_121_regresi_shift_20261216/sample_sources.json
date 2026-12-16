@@ -1,0 +1,393 @@
+{
+  "docs": [
+    {
+      "id": "5000061559",
+      "header": [
+        {
+          "MBLNR": "5000061559",
+          "MJAHR": "2020",
+          "CPUDT": "20200305",
+          "CPUTM": "143851",
+          "BUDAT": "20200305"
+        }
+      ],
+      "items": [
+        {
+          "MBLNR": "5000061559",
+          "AUFNR": "100000060259",
+          "WERKS": "2000",
+          "WEMPF": "REC-KT1",
+          "BWART": "101"
+        }
+      ]
+    },
+    {
+      "id": "5000061618",
+      "header": [
+        {
+          "MBLNR": "5000061618",
+          "MJAHR": "2020",
+          "CPUDT": "20200309",
+          "CPUTM": "105030",
+          "BUDAT": "20200309"
+        }
+      ],
+      "items": [
+        {
+          "MBLNR": "5000061618",
+          "AUFNR": "100000060283",
+          "WERKS": "2000",
+          "WEMPF": "REC-KT1",
+          "BWART": "101"
+        }
+      ]
+    },
+    {
+      "id": "5000070048",
+      "header": [
+        {
+          "MBLNR": "5000070048",
+          "MJAHR": "2027",
+          "CPUDT": "20270429",
+          "CPUTM": "225926",
+          "BUDAT": "20270429"
+        }
+      ],
+      "items": [
+        {
+          "MBLNR": "5000070048",
+          "AUFNR": "100000067852",
+          "WERKS": "1000",
+          "WEMPF": "REC-WP1",
+          "BWART": "101"
+        }
+      ]
+    },
+    {
+      "id": "5000070049",
+      "header": [
+        {
+          "MBLNR": "5000070049",
+          "MJAHR": "2027",
+          "CPUDT": "20270429",
+          "CPUTM": "230014",
+          "BUDAT": "20270429"
+        }
+      ],
+      "items": [
+        {
+          "MBLNR": "5000070049",
+          "AUFNR": "100000067853",
+          "WERKS": "1000",
+          "WEMPF": "REC-WP1",
+          "BWART": "101"
+        }
+      ]
+    },
+    {
+      "id": "5000067835",
+      "header": [
+        {
+          "MBLNR": "5000067835",
+          "MJAHR": "2025",
+          "CPUDT": "20251018",
+          "CPUTM": "083522",
+          "BUDAT": "20251018"
+        }
+      ],
+      "items": [
+        {
+          "MBLNR": "5000067835",
+          "AUFNR": "100000066732",
+          "WERKS": "TTE",
+          "WEMPF": "",
+          "BWART": "101"
+        }
+      ]
+    },
+    {
+      "id": "5000067855",
+      "header": [
+        {
+          "MBLNR": "5000067855",
+          "MJAHR": "2025",
+          "CPUDT": "20251104",
+          "CPUTM": "001621",
+          "BUDAT": "20251104"
+        }
+      ],
+      "items": [
+        {
+          "MBLNR": "5000067855",
+          "AUFNR": "Z27000001048",
+          "WERKS": "TTE",
+          "WEMPF": "",
+          "BWART": "101"
+        },
+        {
+          "MBLNR": "5000067855",
+          "AUFNR": "Z27000001049",
+          "WERKS": "TTE",
+          "WEMPF": "",
+          "BWART": "101"
+        },
+        {
+          "MBLNR": "5000067855",
+          "AUFNR": "Z27000001050",
+          "WERKS": "TTE",
+          "WEMPF": "",
+          "BWART": "101"
+        },
+        {
+          "MBLNR": "5000067855",
+          "AUFNR": "Z27000001051",
+          "WERKS": "TTE",
+          "WEMPF": "",
+          "BWART": "101"
+        },
+        {
+          "MBLNR": "5000067855",
+          "AUFNR": "Z27000001052",
+          "WERKS": "TTE",
+          "WEMPF": "",
+          "BWART": "101"
+        },
+        {
+          "MBLNR": "5000067855",
+          "AUFNR": "Z27000001053",
+          "WERKS": "TTE",
+          "WEMPF": "",
+          "BWART": "101"
+        },
+        {
+          "MBLNR": "5000067855",
+          "AUFNR": "Z27000001054",
+          "WERKS": "TTE",
+          "WEMPF": "",
+          "BWART": "101"
+        },
+        {
+          "MBLNR": "5000067855",
+          "AUFNR": "Z27000001055",
+          "WERKS": "TTE",
+          "WEMPF": "",
+          "BWART": "101"
+        },
+        {
+          "MBLNR": "5000067855",
+          "AUFNR": "Z27000001056",
+          "WERKS": "TTE",
+          "WEMPF": "",
+          "BWART": "101"
+        },
+        {
+          "MBLNR": "5000067855",
+          "AUFNR": "Z27000001057",
+          "WERKS": "TTE",
+          "WEMPF": "",
+          "BWART": "101"
+        }
+      ]
+    }
+  ],
+  "grp": [
+    {
+      "ZZTANGGAL": "20200302",
+      "ZZJAM_MASUK": "000000",
+      "ZZJAM_KELUAR": "070000",
+      "ZZGROUP": "B"
+    },
+    {
+      "ZZTANGGAL": "20200302",
+      "ZZJAM_MASUK": "070100",
+      "ZZJAM_KELUAR": "153000",
+      "ZZGROUP": "C"
+    },
+    {
+      "ZZTANGGAL": "20200302",
+      "ZZJAM_MASUK": "153100",
+      "ZZJAM_KELUAR": "235900",
+      "ZZGROUP": "D"
+    },
+    {
+      "ZZTANGGAL": "20200305",
+      "ZZJAM_MASUK": "000000",
+      "ZZJAM_KELUAR": "070000",
+      "ZZGROUP": "B"
+    },
+    {
+      "ZZTANGGAL": "20200305",
+      "ZZJAM_MASUK": "070100",
+      "ZZJAM_KELUAR": "153000",
+      "ZZGROUP": "D"
+    },
+    {
+      "ZZTANGGAL": "20200305",
+      "ZZJAM_MASUK": "153100",
+      "ZZJAM_KELUAR": "235900",
+      "ZZGROUP": "A"
+    },
+    {
+      "ZZTANGGAL": "20200309",
+      "ZZJAM_MASUK": "000000",
+      "ZZJAM_KELUAR": "070000",
+      "ZZGROUP": "C"
+    },
+    {
+      "ZZTANGGAL": "20200309",
+      "ZZJAM_MASUK": "070100",
+      "ZZJAM_KELUAR": "153000",
+      "ZZGROUP": "D"
+    },
+    {
+      "ZZTANGGAL": "20200309",
+      "ZZJAM_MASUK": "153100",
+      "ZZJAM_KELUAR": "235900",
+      "ZZGROUP": "B"
+    },
+    {
+      "ZZTANGGAL": "20261201",
+      "ZZJAM_MASUK": "000000",
+      "ZZJAM_KELUAR": "070000",
+      "ZZGROUP": "A"
+    },
+    {
+      "ZZTANGGAL": "20261201",
+      "ZZJAM_MASUK": "070001",
+      "ZZJAM_KELUAR": "153000",
+      "ZZGROUP": "B"
+    },
+    {
+      "ZZTANGGAL": "20261201",
+      "ZZJAM_MASUK": "153001",
+      "ZZJAM_KELUAR": "235959",
+      "ZZGROUP": "C"
+    },
+    {
+      "ZZTANGGAL": "20261202",
+      "ZZJAM_MASUK": "000000",
+      "ZZJAM_KELUAR": "070000",
+      "ZZGROUP": "A"
+    },
+    {
+      "ZZTANGGAL": "20261202",
+      "ZZJAM_MASUK": "070001",
+      "ZZJAM_KELUAR": "153000",
+      "ZZGROUP": "B"
+    },
+    {
+      "ZZTANGGAL": "20261202",
+      "ZZJAM_MASUK": "153001",
+      "ZZJAM_KELUAR": "235959",
+      "ZZGROUP": "C"
+    },
+    {
+      "ZZTANGGAL": "20261222",
+      "ZZJAM_MASUK": "000000",
+      "ZZJAM_KELUAR": "070000",
+      "ZZGROUP": "A"
+    },
+    {
+      "ZZTANGGAL": "20261222",
+      "ZZJAM_MASUK": "070001",
+      "ZZJAM_KELUAR": "153000",
+      "ZZGROUP": "B"
+    },
+    {
+      "ZZTANGGAL": "20261222",
+      "ZZJAM_MASUK": "153001",
+      "ZZJAM_KELUAR": "235959",
+      "ZZGROUP": "C"
+    },
+    {
+      "ZZTANGGAL": "20270122",
+      "ZZJAM_MASUK": "000000",
+      "ZZJAM_KELUAR": "070000",
+      "ZZGROUP": "B"
+    },
+    {
+      "ZZTANGGAL": "20270122",
+      "ZZJAM_MASUK": "070000",
+      "ZZJAM_KELUAR": "150000",
+      "ZZGROUP": "C"
+    },
+    {
+      "ZZTANGGAL": "20270122",
+      "ZZJAM_MASUK": "150000",
+      "ZZJAM_KELUAR": "230000",
+      "ZZGROUP": "A"
+    },
+    {
+      "ZZTANGGAL": "20270122",
+      "ZZJAM_MASUK": "230000",
+      "ZZJAM_KELUAR": "000000",
+      "ZZGROUP": "B"
+    },
+    {
+      "ZZTANGGAL": "20270429",
+      "ZZJAM_MASUK": "000000",
+      "ZZJAM_KELUAR": "070000",
+      "ZZGROUP": "B"
+    },
+    {
+      "ZZTANGGAL": "20270429",
+      "ZZJAM_MASUK": "070000",
+      "ZZJAM_KELUAR": "150000",
+      "ZZGROUP": "D"
+    },
+    {
+      "ZZTANGGAL": "20270429",
+      "ZZJAM_MASUK": "150000",
+      "ZZJAM_KELUAR": "230000",
+      "ZZGROUP": "A"
+    },
+    {
+      "ZZTANGGAL": "20270429",
+      "ZZJAM_MASUK": "230000",
+      "ZZJAM_KELUAR": "000000",
+      "ZZGROUP": "C"
+    },
+    {
+      "ZZTANGGAL": "20270929",
+      "ZZJAM_MASUK": "000000",
+      "ZZJAM_KELUAR": "070000",
+      "ZZGROUP": "A"
+    },
+    {
+      "ZZTANGGAL": "20270929",
+      "ZZJAM_MASUK": "070000",
+      "ZZJAM_KELUAR": "150000",
+      "ZZGROUP": "B"
+    },
+    {
+      "ZZTANGGAL": "20270929",
+      "ZZJAM_MASUK": "150000",
+      "ZZJAM_KELUAR": "230000",
+      "ZZGROUP": "D"
+    },
+    {
+      "ZZTANGGAL": "20270929",
+      "ZZJAM_MASUK": "230000",
+      "ZZJAM_KELUAR": "000000",
+      "ZZGROUP": "A"
+    },
+    {
+      "ZZTANGGAL": "20251101",
+      "ZZJAM_MASUK": "000000",
+      "ZZJAM_KELUAR": "070000",
+      "ZZGROUP": "A"
+    },
+    {
+      "ZZTANGGAL": "20251101",
+      "ZZJAM_MASUK": "070001",
+      "ZZJAM_KELUAR": "153000",
+      "ZZGROUP": "B"
+    },
+    {
+      "ZZTANGGAL": "20251101",
+      "ZZJAM_MASUK": "153001",
+      "ZZJAM_KELUAR": "235959",
+      "ZZGROUP": "C"
+    }
+  ]
+}

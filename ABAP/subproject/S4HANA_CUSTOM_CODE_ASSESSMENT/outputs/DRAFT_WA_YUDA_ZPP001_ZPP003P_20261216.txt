@@ -1,0 +1,38 @@
+========================================================================
+OPSI 1 — REKOMENDASI UTAMA (SIAP BALAS PESAN ANALISA ZPP003P/ZPP001 PAK YUDA)
+(Catatan: selaraskan pembagian PIC & target tanggal dengan William sebelum kirim)
+========================================================================
+
+Pak Yuda, berikut update & koreksi untuk analisa ZPP003P / ZPP001 di ADB 130 per hari ini (16 Des):
+
+*1. Koreksi Analisa ZPP001 (ZPPI_SR_PROCESS)*
+- Include F01 sudah terbaca penuh (16.605 baris asli ECC, bukan 77% belum terbaca).
+- VBUP *tidak ditemukan* di program inti ZPP001 (MAIN/_TOP/_F01), jadi tidak perlu perubahan VBUP.
+- STATUS_CHANGE_INTERN dipakai khusus untuk *cabut TECO* (PROCESS_CANCEL), sedangkan pasang TECO sudah pakai BAPI_PROCORD_COMPLETE_TECH.
+- MKPF/MSEG ada di COLLECT_DATA_CANCEL (S/4 tetap jalan via compatibility view MATDOC, nanti kita ukur performa di ST05 & uji reversal SMBLN).
+- Tidak ada akses langsung ACDOCA/CO-PA, namun F_LEPAS_CORE_RTP melakukan MODIFY ZCORER + COMMIT WORK (masuk skenario uji LUW/retry).
+- Asal ZPPI_SR_PROCESS_ECC6 ($TMP 20201231): konvensi salinan assessment tool S/4 internal yang isinya identik ECC (tanggal 20201231 akibat jam server ADB mundur). Sekarang sudah kami buatkan paket resmi baru $ZPP001 dengan nama asli (ZPP001 / ZPP001_WO_VAL).
+
+*2. Status Kesiapan Teknis di ADB 130 (Update 16 Des)*
+- *ZPP001 ($ZPP001):* 5 struktur DDIC, program, layar 1000/2000/3000, CUA, FUGR ZSPO1 (ZPOPUP_TO_CONFIRM), dan mapping W4 (ZTMAP_SLOCRR 1.273 baris + ZTMAP_MATRECYCLE 40 baris) sudah aktif & lengkap. Seluruh *28 P1 ATC sudah turun menjadi 0 P1* (0 P1 / 170 P2 / 111 P3), syntax 0 error, smoke test ZPOPUP_TO_CONFIRM & layar awal /nZPP001 OK (0 dump baru).
+- *Catatan prasyarat uji transaksi F8 ZPP001:* stok JRAANI di MCHB sudah ada (3.000 KG), namun AFPO-LGORT pada order SRAANI masih kosong dan cetak label ZMMR_LABELROL belum ada di ADB (scope terpisah). Uji posting F8 siap dijalankan setelah AFPO-LGORT dilengkapi PP & backup PRE-01 selesai.
+- *ZPP003P:* versi pilot BAPI (ZPPC_UPLOAD_SLITROLL_BAPI) baru masuk di $TMP (16 Des) bersama aktivasi TCUBN-AUTBN=1. Catatan teknis ECC: BAPI_PROCORD_CREATE di ADB tidak punya EXTENSIONIN untuk field ZFILM (perlu pastikan cakupannya, 19 karakteristik batch, MILL_OC, dan scope AGS TTE).
+
+*3. Pembagian PIC, Kelengkapan 18 Des & Tanggal Siap Uji*
+- Usul pembagian dengan Mas @William Febrian Piktono: saya pegang ZPP001 (dan saksi G1/G4 DEC-S127), Mas William pegang ZPP003P (target DoD di log 24 Des).
+- *Yang masih terbuka untuk tagihan 18 Des:* (1) usage data ECC (ST03N/SM37 dari TRP — mohon bantuannya Mas @Riza Akbar Nurhadi bila retensi sudah siap), (2) hasil ATC S4HANA_READINESS atas ZPPC_UPLOAD_SLITROLL_BAPI & rekap paket Z lainnya + cek katalog SYCM, serta (3) rencana custom code per objek termasuk migrasi dari paket lokal ke paket transportable.
+- Mohon konfirmasi scope varian (ZPP001N/L/C), ZMMR_LABELROL, AGS TTE, dan penegasan jadwal W4 vs batas 8 Jan 2027 agar rencana 18 Des bisa langsung kami kunci.
+
+Terima kasih Pak.
+
+
+========================================================================
+OPSI 2 — VERSI SINGKAT EKSEKUTIF
+========================================================================
+
+Pak Yuda, update status ZPP001 & ZPP003P per 16 Des di ADB 130:
+
+1. *ZPP001 (ZPPI_SR_PROCESS)* sudah beres secara teknis ABAP di paket $ZPP001: 5 DDIC, layar, CUA, FUGR ZSPO1 (ZPOPUP_TO_CONFIRM), serta mapping ZTMAP_SLOCRR (1.273 baris) & ZTMAP_MATRECYCLE (40 baris) sudah terisi. *28 P1 ATC sudah turun menjadi 0 P1* (0 P1 / 170 P2 / 111 P3), syntax 0 error, smoke test popup & layar 1000 /nZPP001 OK 0 dump. Koreksi analisa: VBUP tidak ada di program inti, F01 terbaca penuh 16.605 baris, STATUS_CHANGE_INTERN hanya untuk cabut TECO, dan _ECC6 ($TMP 20201231) berasal dari salinan assessment internal.
+2. *Uji posting F8 ZPP001* belum dijalankan karena masih menunggu kelengkapan AFPO-LGORT di order SRAANI (stok JRAANI sudah ada), keputusan scope label ZMMR_LABELROL, dan status backup PRE-01.
+3. *ZPP003P:* pilot ZPPC_UPLOAD_SLITROLL_BAPI sudah masuk $TMP hari ini oleh @William Febrian Piktono (target DoD 24 Des); hasil ATC S4HANA_READINESS dan konfirmasi cakupan ZFILM/19 karakteristik/MILL_OC/AGS masih perlu dilengkapi.
+4. *Yang masih terbuka untuk 18 Des:* ekspor usage ECC ST03N (TRP, via Basis), ATC ZPP003P + rekap seluruh objek Z, validasi SYCM, serta rencana pemindahan objek dari paket lokal ke paket transportable. Usul dengan Mas William: saya pegang ZPP001, Mas William pegang ZPP003P. Mohon arahan scope & target W4 (8 Jan vs 12 Jan). Makasih Pak.

@@ -105,3 +105,50 @@ Setelah agreement, tarik root program beserta include aktual, simpan backup `out
 | 3 | Keputusan JR: konfirmasi valid terakhir; bila tidak ada, fallback konfirmasi apa pun (termasuk STOKZ=X) seperti logika lama; peringatan hanya bila konfirmasi tidak ada. Smart Form `ZSF_SCARP` disimpan dengan TR lokal TRS. | 15 Desember 2026 |
 
 > Konfirmasi Baginda: “push sesuai markdown project, sandbox new company”
+
+## Klarifikasi format roster 16 Desember 2026
+
+Aisyah mengonfirmasi format tetap memakai jam mulai inklusif dan jam pulang sebagai batas pergantian, termasuk baris 23:00–00:00. Uji lokal atas 86.400 detik untuk satu hari dari contoh memberi tepat satu hasil per detik jika jam mulai <= waktu dan jam pulang > waktu, dengan jam pulang 00:00 pada baris 23:00 dimaknai sebagai akhir tanggal tersebut.
+
+Source live sandbox masih inklusif pada kedua ujung untuk label/JR dan ZTPP_RE, serta strict pada kedua ujung untuk ZPP060/N1/ZTPP060. Pembacaan yang perlu disesuaikan harus dikonfirmasi per objek. Pada jalur baru, pertahankan pemeriksaan tepat satu record agar roster tumpang tindih tetap terdeteksi. Pada jalur lama, pertahankan aturan historis. Jam 00:00 memakai tanggal kalender berikutnya. Cutover 31 Desember pukul 23:00 memerlukan baris Shift I sebelum tengah malam dengan Group yang sama seperti baris 1 Januari pukul 00:00.
+
+Status uji adalah simulasi dan baca source. Implementasi serta uji SAP dengan format ini belum dijalankan.
+
+### Opsi kompatibilitas lewat upload
+
+Format file Aisyah dapat dipertahankan. Normalisasi sebelum simpan menjadi jam mulai as-is dan jam akhir dikurangi satu detik, dengan 00:00 pada baris 23:00 dimaknai sebagai 24:00. Empat interval kalender tersimpan menjadi 00:00:00–06:59:59, 07:00:00–14:59:59, 15:00:00–22:59:59, dan 23:00:00–23:59:59. Group dan tanggal kalender tetap mengikuti file.
+
+Simulasi 86.400 detik memberikan satu Group untuk setiap detik pada pembaca inklusif. Pembaca strict ZPP060/N1/ZTPP060 tidak menemukan Group pada detik pertama dan terakhir setiap interval, delapan detik per tanggal lengkap. Pada ZPP060 fallback kolom Group adalah kode line. Jam 00:00:00 tidak dapat masuk lewat predikat strict dengan nilai TIMS yang valid. Pilihan berbasis data saja memerlukan penerimaan atas fallback ini.
+
+Program upload ZGROUP saat ini membaca kolom jam sepanjang lima karakter dan memaksa detik 00. Untuk upload rutin, usulan perubahan terbatas pada uploader, dengan validasi overlap dan penanganan transaksi sebelum commit. Alternatif sekali jalan adalah jalur maintenance yang telah dibuktikan menyimpan detik di sandbox. Baris lama yang overlap dengan cutoff 31 Desember 23:00 perlu disesuaikan sebagai bagian dari satu perubahan roster. Pengujian save di SAP masih terbuka.
+
+### Audit source aktif 2026-12-16 09:36 WIB
+
+Project 47 LIVE berisi 11 program dan satu Smart Form. Pembacaan ulang dan syntax sembilan objek lookup roster pada Excel IT rev2 lulus. Dua include slitting V2 cocok dengan source patch dan syntax program utama lulus. TOP slitting TTE cocok dengan patch. Smart Form ZSF_SCARP terbaca dengan VAR1 CHAR4.
+
+Include aktif ZEPP016N `ZPPR_SLITTING_REKAP_PC_TTE_F01` berbeda dari versi patch rebase. Source live berisi 2.094 baris dan masih memakai CPUTM 07:00–15:29:59 dan 15:30–23:59:59 di COLLECT_DATA_SHIFT. Versi patch berisi 2.147 baris. Source live juga memakai SELECT SINGLE ARBID, berbeda dari backup sebelum rebase. Dry run tiga arah lulus dan mempertahankan lookup ARBID aktif. [Backup source live](../outputs/ZPPR_SLITTING_REKAP_PC_TTE_F01_sandbox_new_live_audit_20261216.abap) · [Diff ke patch sebelumnya](../outputs/audit_tte_live_vs_patch_20261216.diff).
+
+Kandidat ulang ZEPP016N disusun dari baseline live yang lolos perbandingan hash. Diff empat hunk hanya mencakup pembacaan CPUDT, klasifikasi shift, dan agregasi. Syntax program utama dengan include kandidat lulus. [Diff kandidat](../outputs/audit_tte_candidate_20261216.diff) · [Log syntax](../outputs/audit_tte_candidate_syntax_20261216.jsonl).
+
+### Hasil push ulang ZEPP016N 2026-12-16 09:43 WIB
+
+Setelah Baginda mengizinkan push, include TTE_F01 dipasang ke Sandbox New Company client 130 (192.168.6.243, alias TRS, SID RFC TRD). Source sebelum push cocok dengan backup audit. Patch mempertahankan SELECT SINGLE ARBID dari source aktif. FM Z_RFC_PROGRAM_UPDATE mengembalikan EV_SUCCESS=X, readback 2.129 baris cocok dengan kandidat, dan syntax program utama PASS. [Log push](../outputs/restore_tte_push_20261216.jsonl) · [Log verifikasi](../outputs/restore_tte_verify_20261216.jsonl).
+
+Uji rule aktif via RFC lulus 30/30 pada ZEPP016N dan ZPP016N. Cakupan mencakup satu hari penuh sebelum cutover, satu hari penuh setelah cutover, dan jam 23:00 yang masuk hari produksi berikutnya. Uji GUI Global by Shift berstatus NOT RUN. Virtual VNC berhasil membuka koneksi Sandbox New Company, tetapi berhenti di layar logon. [Hasil regresi RFC](../outputs/restore_tte_regression_20261216.json) · [Bukti GUI](../outputs/restore_tte_gui_connection_20261216.png).
+
+### AGREED — Rekap slitting berdasarkan mapping COUNTER
+
+Source aktif sandbox-new menunjukkan `COLLECT_DATA_SHIFT` mengarahkan COUNTER 1–3 ke `MENG1..3` dan `ROLL1..3` pada ZPP016N dan ZEPP016N. Rekap dan unduhan memakai struktur yang sama-sama tetap. COUNTER baru di luar tiga nilai itu dapat lolos klasifikasi, tetapi kuantitas dan roll tidak masuk total rekap. JR membentuk nama Shift dari COUNTER, label mengonversi COUNTER ke Romawi, dan lima program Group tidak membentuk rekap per nomor shift.
+
+Usulan untuk ZPPR_SLITTING_REKAP_PC_V2 dan ZPPR_SLITTING_REKAP_PC_TTE_V2 (include F01 dan TOP) adalah agregasi per nomor shift dengan satu pasang kolom Qty/Roll untuk setiap COUNTER unik. Kolom dan urutan standar saat mapping hanya berisi 1–3 harus tetap cocok dengan layar dan file lama. Untuk report campuran, slot historis 1–3 berasal dari logika sebelum cutover. COUNTER berulang seperti Shift I dihitung sebagai satu shift. Bila ada COUNTER 4, layar dan unduhan menghasilkan pasangan kolom tambahan. Total menjumlahkan shift yang berhasil diklasifikasikan. Uji kuantitas dan roll historis, cutover, kedua interval Shift I, dan skenario COUNTER tambahan dengan data uji terisolasi. Tidak ada perubahan program atau data SAP pada audit ini.
+
+Baginda menyetujui penambahan setelah pembahasan layar dinamis. COUNTER tetap INT1 (1–255), label Romawi adalah representasi tampilan. Rancangan mencakup layar dan unduhan Global by Shift.
+
+Hasil kandidat: empat include TOP/F01 memakai COUNTER sebagai INT1, popup ALV dengan kolom dinamis, dan unduhan DBF yang dibentuk dari daftar kolom yang sama. Header unduhan tetap bernomor dengan urutan kolom yang sama selama mapping berisi 1–3. Untuk data lama saja, rekap mengambil kolom dari jadwal historis. Syntax lulus dua program utama. Uji RFC kandidat lulus klasifikasi cutover, gabungan dua interval Shift I, Qty/Roll counter 4 dan 255, serta total. Uji ALV dan unduhan DBF melalui SAP GUI dilakukan setelah push.
+
+### AGREED — Pemetaan ke kolom Global by Shift yang ada
+
+Keputusan Baginda: “jangan ubah ddinamis deh, cukup samakan hardcode dengan mapping saja”.
+Menggantikan kandidat layar ALV dinamis yang belum dipasang. Target tetap sandbox-new client 130 sesuai persetujuan sebelumnya. Include TOP dan F01 pada ZPP016N serta ZEPP016N memakai COUNTER numerik dari ZTMAP_SHIFT untuk mencari kolom Qty dan Roll yang sudah ada. Tipe data SHIFT_NO mengikuti tipe COUNTER penuh sehingga COUNTER dua atau tiga digit tidak terpotong menjadi shift lain. Dynpro 0200, urutan kolom, total tiga shift, dan struktur DBF tetap dipertahankan. COUNTER tanpa kolom layar berada di luar cakupan rekap lama. Cutover historis dan data ZTMAP_SHIFT tetap seperti basis SAP.
+
+Hasil pemasangan: empat include aktif di sandbox-new client 130 dan readback cocok dengan kandidat. Syntax dua program dan regresi shift RFC 30/30 PASS. Perbandingan gambar Global by Shift di PCR :121 identik piksel untuk ZPP016N plant 2000 tanggal 09.05.2027 serta ZEPP016N plant TTE tanggal 30.07.2028. Kode unduhan DBF sama dengan basis aktif; proses unduhan tidak dijalankan. [Log push](../outputs/fixed_shift_mapping_push_20261216.jsonl) · [Verifikasi source](../outputs/fixed_shift_mapping_verify_20261216.jsonl) · [Perbandingan GUI](../outputs/gui_cutover_20261216/fixed_shift_mapping_gui_comparison.json).
