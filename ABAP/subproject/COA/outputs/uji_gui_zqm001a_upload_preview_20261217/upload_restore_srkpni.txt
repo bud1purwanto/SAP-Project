@@ -1,0 +1,1 @@
+SRKPNI	PCDRTSMD	Tensile Strength MD	11	18	kg/mm2		ASTM D 882	JR Base Film	001

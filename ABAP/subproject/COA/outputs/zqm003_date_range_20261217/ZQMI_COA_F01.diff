@@ -1,0 +1,15 @@
+--- ZQMI_COA_F01 before
++++ ZQMI_COA_F01 after
+@@ -223,8 +223,10 @@
+ 
+ START-OF-SELECTION.
+   IF SY-TCODE = 'ZQM003'.
+-    IF S_ERDAT[] IS INITIAL AND P_VBELN[] IS INITIAL.
+-      MESSAGE 'Isi Nomor ODO atau Delivery Date!' TYPE 'S' DISPLAY LIKE 'E'.
++    " 17/12/2026: tanpa DO, Delivery Date wajib & maks. 7 hari
++    DATA LV_RNG_OK TYPE C.
++    PERFORM RPT_CHECK_DATE_RANGE CHANGING LV_RNG_OK.
++    IF LV_RNG_OK IS INITIAL.
+       EXIT.
+     ENDIF.
+     GV_IND_OFF = 1.

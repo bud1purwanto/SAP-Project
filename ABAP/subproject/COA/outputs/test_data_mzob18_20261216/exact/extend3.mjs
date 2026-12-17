@@ -1,0 +1,11 @@
+import { use, readFullIn } from './full.mjs';
+import { readFileSync, writeFileSync } from 'node:fs';
+await use('prod');
+const A = {}; for (const f of ['manifest.json', 'manifest2.json', 'manifest3.json']) for (const [t, r] of Object.entries(JSON.parse(readFileSync(f)))) (A[t] ||= []).push(...r);
+const lots = [...new Set(A.QALS.map(q => q.PRUEFLOS))];
+const hv = new Set(A.QAMV.map(r => r.PRUEFLOS + r.VORGLFNR + r.MERKNR)); const hr = new Set(A.QAMR.map(r => r.PRUEFLOS + r.VORGLFNR + r.MERKNR));
+const M4 = {};
+M4.QAMV = (await readFullIn('QAMV', 'PRUEFLOS', lots)).filter(r => !hv.has(r.PRUEFLOS + r.VORGLFNR + r.MERKNR));
+M4.QAMR = (await readFullIn('QAMR', 'PRUEFLOS', lots)).filter(r => !hr.has(r.PRUEFLOS + r.VORGLFNR + r.MERKNR));
+console.log('lots', lots.length, 'QAMV', M4.QAMV.length, 'QAMR', M4.QAMR.length);
+writeFileSync('manifest4.json', JSON.stringify(M4)); process.exit(0);

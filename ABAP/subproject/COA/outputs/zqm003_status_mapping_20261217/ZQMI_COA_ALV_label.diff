@@ -1,0 +1,12 @@
+--- subproject/COA/outputs/zqm003_status_mapping_20261217/ZQMI_COA_ALV_before_label.abap	2026-12-17 14:38:58.190142856 +0700
++++ subproject/COA/outputs/zqm003_status_mapping_20261217/ZQMI_COA_ALV_after_label.abap	2026-12-17 14:38:58.200550660 +0700
+@@ -637,7 +637,8 @@
+   PERFORM RPT_FCAT USING 'NOMSR'   'No. Roll SR'.
+   PERFORM RPT_FCAT USING 'ZZTYPE'  'Film Type'.
+   PERFORM RPT_FCAT USING 'MATNR'   'Material'.
+-  PERFORM RPT_FCAT USING 'OUT_ICON' 'Out Limit'.
++  " 17/12/2026: kolom ikon berisi status lot/limit/mapping -> 'Status'
++  PERFORM RPT_FCAT USING 'OUT_ICON' 'Status'.
+   WA_FCATR-ICON = 'X'.
+   MODIFY IT_FCATR FROM WA_FCATR TRANSPORTING ICON
+     WHERE FIELDNAME = 'OUT_ICON'.

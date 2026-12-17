@@ -177,7 +177,8 @@ AT SELECTION-SCREEN OUTPUT.
   " 01/12/2026: judul layar seleksi sesuai tcode (program dipakai 2 tcode)
   IF SY-DYNNR = '1000'.
     IF SY-TCODE = 'ZQM003'.
-      SY-TITLE = 'Report COA'.
+      " 17/12/2026: SY-TITLE tidak dipakai layar seleksi -> GUI title
+      SET TITLEBAR 'T0003'.        " Report Certificate of Analysis
     ELSE.
       SY-TITLE = 'Print Certificate of Analysis & Batch List'.
     ENDIF.
@@ -222,8 +223,10 @@ AT SELECTION-SCREEN OUTPUT.
 
 START-OF-SELECTION.
   IF SY-TCODE = 'ZQM003'.
-    IF S_ERDAT[] IS INITIAL AND P_VBELN[] IS INITIAL.
-      MESSAGE 'Isi Nomor ODO atau Delivery Date!' TYPE 'S' DISPLAY LIKE 'E'.
+    " 17/12/2026: tanpa DO, Delivery Date wajib & maks. 7 hari
+    DATA LV_RNG_OK TYPE C.
+    PERFORM RPT_CHECK_DATE_RANGE CHANGING LV_RNG_OK.
+    IF LV_RNG_OK IS INITIAL.
       EXIT.
     ENDIF.
     GV_IND_OFF = 1.
@@ -258,6 +261,7 @@ FORM GET_DATA.
   DATA: LV_IND_TOT TYPE I,
         LV_IND_IDX TYPE I,
         LV_IND_PRC TYPE I.
+  PERFORM RPT_RESET_NOMAP.
   IF GV_IND_TOT <= 0.
     GV_IND_OFF = 0.
     GV_IND_TOT = 6.
@@ -517,7 +521,7 @@ FORM GET_DATA.
         WHERE VBELN = IT_DATA-VBELN.
       PERFORM ALIAS_FILL_ZMAP USING IT_DATA-VBELN IT_DATA-COA_MAT
                                     IT_DATA-MATNR.
-    ELSEIF L_SUBRC EQ 0.
+    ELSEIF L_SUBRC EQ 0 OR SY-TCODE = 'ZQM003'.
       " Edited by J. Budi (Antigravity) on 28.06.2026
       DATA: IT_ZMAP_GEN LIKE TABLE OF IT_ZMAP WITH HEADER LINE,
             IT_ZMAP_CUS LIKE TABLE OF IT_ZMAP WITH HEADER LINE.
@@ -566,6 +570,10 @@ FORM GET_DATA.
                     'belum ada di Mapping COA (ZQM001A).'
                     'Silakan hubungi Tim QA.'
           INTO LV_NOMAP_MSG SEPARATED BY SPACE.
+        IF SY-TCODE = 'ZQM003'.
+          PERFORM RPT_ADD_NOMAP USING LV_NOMAP_MSG.
+          CONTINUE.
+        ENDIF.
         MESSAGE LV_NOMAP_MSG TYPE 'S' DISPLAY LIKE 'E'.
         STOP.
       ENDIF.
@@ -6670,7 +6678,10 @@ FORM ALIAS_TRANSLATE_GROUP USING    P_VBELN TYPE LIPS-VBELN
         LV_HIT  TYPE I,
         LV_ADSC TYPE STRING,
         LV_BDSC TYPE STRING,
-        LV_LOG  TYPE STRING.
+        LV_LOG  TYPE STRING,
+        LV_ZMIC TYPE ZMAP_COA-MIC,
+        LV_AKUN TYPE LIKP-KUNAG.
+  SELECT SINGLE KUNAG INTO LV_AKUN FROM LIKP WHERE VBELN = P_VBELN.
 
   LOOP AT GT_AROLL INTO LS_AR WHERE VBELN = P_VBELN
                                 AND AMAT  = P_AMAT
@@ -6692,6 +6703,22 @@ FORM ALIAS_TRANSLATE_GROUP USING    P_VBELN TYPE LIPS-VBELN
       IF SY-SUBRC = 0.
         LV_NEW = LV_AMIC.
         LV_HOW = 'EXACT'.
+      ENDIF.
+      " 17/12/2026 MZOB-18: MIC alias yang juga ada di mapping COA
+      " material batch sendiri (umum/customer), mis. MIC base film
+      " PW18*, dipakai apa adanya walau tidak ada di plan SR/JR.
+      IF LV_NEW IS INITIAL.
+        SELECT SINGLE MIC INTO LV_ZMIC FROM ZMAP_COA
+          WHERE MATNR = LV_MAT
+            AND MIC   = LV_AMIC
+            AND ( KUNNR = LV_AKUN OR KUNNR = ' ' )
+            AND DELETION NE 'X'.
+        IF SY-SUBRC = 0.
+          LV_NEW = LV_AMIC.
+          LV_HOW = 'MAP'.
+        ENDIF.
+      ENDIF.
+      IF LV_NEW IS NOT INITIAL.
       ELSEIF STRLEN( LV_AMIC ) = 8.
         CONCATENATE LV_AMIC(1) LV_MAT+2(3) LV_AMIC+4(4) INTO LV_NEW.
         READ TABLE GT_APLAN INTO LS_PL

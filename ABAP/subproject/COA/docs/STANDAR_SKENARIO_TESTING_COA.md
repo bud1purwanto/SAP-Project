@@ -44,6 +44,7 @@ Setiap pembaruan kode ABAP COA **wajib** dibandingkan dengan **semua** skenario 
 | **TTA-CONVERTING** | SRCBUX TTA (9*, Z3) sebagai SR Base Film, jadi input JR converting, lalu SR converting, lalu DO | `0085006286` | SREYAI | §0.6.2 | ✅ 10/10 = lot JR TTA `040000015885` (patch converting; sandbox-new dan DEV 18 Nov, terverifikasi) |
 | **JR-NOLOT** | JR tanpa lot inspeksi sama sekali → ambil lot sequence sebelumnya (bulan sama) | `0085003759` (data lama DEV, 2016) | SRAAAI | §0.6.2 + `outputs/test_data_jrnolot_20261127/MT_jrnolot_existing.txt` | ✅ JR `5 AAA 076 002` (batch `0000353010`, tanpa lot) → lot `040000009481` (`5 AAA 076 001`), 10/10 = QAMR. Program lama: semua 0 |
 | **JR-NOLOT-1MIC** | JR tanpa lot → lot sebelumnya hanya punya hasil 1 MIC di luar mapping | `0085003757` (data lama DEV, 2016) | SRAAAI | §0.6.2 + `outputs/test_data_jrnolot_20261127/MT_jrnolot_existing.txt` | ✅ JR `5 AAA 066 010` (batch `0000352995`) → lot `040000009460` (`5 AAA 066 002`, hasil hanya PAAATH00). Pencarian berhenti di lot ini, nilai COA tetap 0 |
+| **AL-BASEFILM (MZOB-18)** | Alias roll converting beda material (SRE1AI, ZZALIAS `MZOB-18` → SREAII), MIC base film `PW18*` hanya ada di mapping, tidak di plan SR/JR converting. Replika persis DO PRD (nomor DO/SO/batch/lot sama PRD), customer PRIMAPLAS | `0085461246` (sandbox-new + DEV) | SRGA1I, SREAII, SRE1AI | §0.6.2 + `outputs/test_data_mzob18_20261216/` | ⚠️ As-is (= PRD): 3 kelompok, 7 MIC `PW18*` NONE → SRE1AI tidak tergabung. Usulan fix `ALIAS_TRANSLATE_GROUP` (cek `ZMAP_COA` material batch, HOW=`MAP`) → 2 kelompok; simulasi pool DEV 17 Des; **sandbox-new 17 Des** (dipasang ulang setelah review user, tanpa commit ABAP Git; readback identik, live GET_DATA = 2 kelompok = simulasi). **DEV 17 Des (deploy user)**: regresi live 25 DO, 23 DO standar identik, DO ini = simulasi |
 | **PERF-DO-BESAR** | DO besar untuk uji performa ZQM002 + Batch List XLSX (2.300 batch, 7 kolom EXP-G, material SRA9JI + SRAAAI, 3 item) | `0085006288` | SRA9JI, SRAAAI | §0.5 riwayat 30 Nov (GET_DATA) + `outputs/baseline_batchlist_skenario_dev_20261204/raw/0085006288.json` (isi Batch List) | ✅ GET_DATA DEV ±17,5 dtk + siapkan Batch List ±1,2 dtk (4 Des). Batch List XLSX versi lama ±121.900 round trip OLE (>7 menit, laporan Aisyah); patch `NO FLUSH` (sandbox-new 4 Des) = 20 round trip, emulasi sel 0 beda (`outputs/regresi_blfast_20261204/`). Waktu Excel riil belum diukur (perlu SAP GUI Windows) |
 
 > Tabel ini dipetakan lewat batch: sheet `ML-QM01`/`ML-QM02` di Excel memakai batch BF `0000406862`–`0000406919`, sesuai dengan DO 76/77 (SR `0000406885`). Sheet `ML-QM03` memakai batch `0000406686`–`0000406852`, yaitu silsilah DO 78. Di Excel sendiri tidak tertulis nomor DO-nya.
@@ -186,6 +187,7 @@ Catatan ML-QM04 (perlu dikonfirmasi):
 | 2026-12-08 | **Evaluasi perf fase 2 `ZQMI_COA_F01` (sandbox-new 7.422 baris, belum di DEV)**: cache QAMV (`CACHED_QAMV_READ`), ZBATCHISTORY (GET_NEWEST/ORIGINAL_BATCH), QALS Z04 (`CACHED_QALS_Z04`, `PRELOAD_SR_BATCHES`), LIKP, GT_TRACE_DATA hashed. Harness DEV: before = DEV `now20261208` (fase 1), after = DEV + F01 sandbox. Laporan `outputs/regresi_perf2_20261208/HASIL_REGRESI_PERF2_20261208.md` | 24 DO, 2 run: ZQM002 285 baris, nilai asli 285, ZQM003 33.303 baris **0 selisih**. GET_DATA 23 DO 3,33 → 2,62 dtk, DO 6288 16,99 → 14,53 dtk (−14%). Rekomendasi: tidak ikut CR TRDK924983; tunggu SAT PRD setelah fase 1; bila naik, tambah `ORDER BY` di SELECT QAMV per lot dan QALS Z04 FOR ALL ENTRIES |
 | 2026-12-08 | **Regresi live 24 DO `DEV` pasca deploy `width_all` (`11:47`) & pembaruan acuan data**: update barrier `L-QM04` (`SEWEMVTR`/`SEWEO2TR` DO `0085006241` dari edit `QASE` `TRST-AISYAH` `08.12.2026`) serta pemisahan acuan **Opsi 1 (Utama: Nilai asli tanpa override)** vs **Opsi 2 (Opsional: Override `ZLOG_COA`)** termasuk 38 MIC `0085006288` | 24 DO `DEV` **0 regresi kode** (`ZQM002` `263/285` + `ZQM003` `33.263/33.303` identik vs pagi `08:30`; selisih hanya data `0085006241` & `0085006288`), `SYNTAX-CHECK RC 0`, 0 dump `ST22` |
 | 2026-12-08 | **Regresi patch Width semua size (before = backup DEV sebelum width_all, after = DEV sekarang = sandbox, termasuk ALPHA VBELN)**, harness pool 24 DO. Laporan `outputs/regresi_width_20261208/HASIL_REGRESI_WIDTH_20261208.md` | Before vs after: ZQM002 285, nilai asli + limit 309, ZQM003 33.303 baris **0 beda**. Vs acuan pagi (nilai asli QM tanpa ZLOG_COA): hanya **L-QM04** DO 6241 `SEWEMVTR 0.19 → 0.06`, `SEWEO2TR 0.21 → 0.09` (data QASE, sudah di §0.6.1/§0.6.2); limit sama. Raw acuan nilai asli: `outputs/Q_20261208_dev_after_width_asli.txt` |
+| 2026-12-17 | **Kasus MZOB-18 PRIMAPLAS (DO PRD `0085461246`)**: replika persis DO PRD di sandbox-new + DEV (`outputs/test_data_mzob18_20261216/exact/README.md`, 34/35 MIC = PRD; PEAIFDUZ 0.622 vs PRD 0.620 karena urutan baris DB `ZQM_GET_BATCH_JR_BY_SR` tanpa ORDER BY). Usulan fix `ALIAS_TRANSLATE_GROUP`: MIC alias yang ada di `ZMAP_COA` material batch (umum/customer) dipakai apa adanya (HOW=`MAP`) sebelum RULE. Regresi harness pool DEV 25 DO (23 DO standar + 0085461246 + 0085006290), laporan `outputs/test_data_mzob18_20261216/fix/REGRESI_FIX_MZOB18.md` | 23 DO standar orig vs fix **0 beda**; current DEV = regresi 15 Des (`outputs/regresi_dev_item15_20261215/off.txt`) **223/223 sama**. Berubah sesuai tujuan: DO 0085461246 (3 → 2 kelompok) dan DO uji 0085006290 (SRGJBI alias MZOB-50 gabung SREASI). Dipasang di sandbox-new 17 Des setelah review user (tanpa commit ABAP Git, readback identik, live sandbox = simulasi). DEV deploy user 17 Des: F01 DEV = patch, regresi live 25 DO program DEV asli: 23 DO standar identik dengan sebelum patch, 0085461246/0085006290 = prediksi pool (`fix/REG_dev_live.txt`) |
 
 
 ### 0.6 Data acuan per skenario (before alias, 16 Nov 2026) — **acuan compare utama**
@@ -224,6 +226,10 @@ Arti kolom:
 | 24.11.2026 | TRST-AISYAH | ZMAP_COA SREYAI (umum) MIC PEYASTNT | MAPPING diubah menjadi `JR Base Film` (AEDAT 24.11.2026). Ditemukan 27 Nov lewat regresi DEV | TTA-CONVERTING DO 6286: PEYASTNT 0 → **47** (lot JR TTA `040000015885`, PSEFSTNT), limit 0–0 → 44–50. Bukan perubahan program (program sebelum aturan JR 26 Nov sudah memberi 47) |
 | 03 & 08.12.2026 | TRST-AISYAH (03.12), TRST-BUDI (08.12) | ZLOG_COA DO 0085006288 (`PRUEFLOS 000000000000`, `KUNNR 1141000416`) | Override Opsi 2: 14 MIC `SRA9JI` (03.12) + 20 MIC `SRAABI`/`SRAAAI` (08.12) | PERF-DO-BESAR DO 6288 (hanya Opsi 2; nilai utama Opsi 1 tetap nilai asli `0`) |
 | 08.12.2026 | TRST-AISYAH | QASE/QAMR lot `050000014210` (DO 0085006241, batch `0000405611`) | Nilai barrier `0130` (`MVTR`) & `0140` (`O2TR`) `DETAILERG 00000003` diubah menjadi `0.01` (`AENDERDAT 08.12.2026`) | L-QM04 (`SEWEMVTR` `0.19 → 0.06`, `SEWEO2TR` `0.21 → 0.09`) |
+| 08.12.2026 14:44 | TRST-AISYAH | Save manual Print COA DO 0085006278, lot `040000021013` (PAH8TSMD 13, PAH8TSTD 26, PAH8ELMD 170, PAH8ELTD 70) + lot `040000021042` (PGLASHMD 3.62) | 5 MIC berubah dari nilai lot (0 / 0.00 / 2.62); QAMR lot tidak berubah (terakhir 08.10.2026) | ML-QM03 |
+| 08.12.2026 14:44 | TRST-AISYAH | Save manual Print COA DO 0085006286, lot `040000015885` (PEYAELTD 113) | PEYAELTD 123 → 113 | TTA-CONVERTING |
+| 09.12.2026 (program) | CR TRDK924987 | Aturan mapping customer berdiri sendiri (dikonfirmasi Aisyah 9 Des); mapping customer DEV SRAACI × `1141000514` hanya 1 baris (PAACTSTD) | DO 0085006280/6282/6284: 9 MIC → 1 MIC (PAACTSTD) | AL-STRUKTUR, AL-VALUE1, AL-VALUE2 |
+| 09.12 16:04 – 10.12.2026 11:54 | (tidak tercatat) | QASE lot barrier Z04 `050000010863` (batch `0000353052`, SRAAAI) tidak ada lagi di DEV (dicek 17 Des: QASE & QAMR kosong, lot masih ada) | DO 0085003759 SAAASTTR 55 → 0, lot `000000000000` | JR-NOLOT |
 
 #### 0.6.2 Nilai dan limit per skenario
 
@@ -693,6 +699,29 @@ Data lama DEV (Juni 2016). Roll SR `0000352989`–`0000352994` dari JR `5 AAA 06
 | SRAAAI | 999 | PAAATSMD | `000000000000` | 0.00 | 14.50 (TRST-BUDI 08.12.2026) | **14.50** | 11.00 | 18.00 | = asli | = |
 | SRAAAI | 999 | PAAATSTD | `000000000000` | 0.00 | 28.50 (TRST-BUDI 08.12.2026) | **28.50** | 22.00 | 35.00 | = asli | = |
 | SRAAAI | 999 | SAAASTTR | `000000000000` | 0 | 40 (TRST-BUDI 08.12.2026) | **40** | 38 | 42 | = asli | = |
+
+#### AL-BASEFILM (MZOB-18): DO `0085461246` (SRGA1I + SREAII + SRE1AI), customer PRIMAPLAS
+
+Replika persis DO PRD (data PRD disalin ke sandbox-new + DEV 17 Des 2026, log + rollback `outputs/test_data_mzob18_20261216/exact/README.md`). Roll SRE1AI ber-ZZALIAS `MZOB-18` → SREAII. MIC base film `PW18*` tidak ada di plan SR/JR converting SREAII, sehingga program as-is memberi `NONE` dan SRE1AI berdiri sendiri (sama dengan PRD).
+
+| Material COA | SEQ | MIC | Lot | As-is DEV (= PRD) | Fix (simulasi pool) |
+|:--|:-:|:--|:-:|--:|--:|
+| SRGA1I | 001–011 | PGA1TH00 19.00 · PAH6TSMD/TSTD 0.00 · PAH6ELMD/ELTD 0 · PGA1SHMD 2.54 · PGA1SHTD 2.31 · SGA1STCD 58 · SGA1HZ00 2.89 · SGA1MVTR/O2TR 0.00 | 040001071068 / 040001070152 / 050001554982 | sama | sama |
+| SREAII | 001 | PW18TH00 | 040001078680 | 18.02 | **18.00** |
+| SREAII | 002 | PW18TSMD | 040001078680 | 13.50 | 13.50 |
+| SREAII | 003 | PW18TSTD | 040001078680 | 25.24 | 25.24 |
+| SREAII | 004 | PW18ELMD | 040001078680 | 202 | 202 |
+| SREAII | 005 | PW18ELTD | 040001078680 | 84 | 84 |
+| SREAII | 006 | PW18SHMD | 040001078680 | 3.41 | **3.40** |
+| SREAII | 007 | PW18SHTD | 040001078680 | 0.08 | **0.09** |
+| SREAII | 008 | SEAISTUZ | 050001571301 | 42 | **41** |
+| SREAII | 009 | PEAIFDUZ | 040001079710 | 0.622 (PRD 0.620) | **0.626** |
+| SREAII | 010 | SEAIMVTR | 050001571301 | 0.19 | 0.19 |
+| SREAII | 011 | SEAIO2TR | 050001571301 | 13.26 | 13.26 |
+| SREAII | 012 | SEAIODMZ | 050001571301 | 2.68 | 2.68 |
+| SRE1AI | 001–012 | PW18TH00 17.95 · PW18TSMD/TSTD 0.00 · PW18ELMD/ELTD 0 · PW18SHMD 3.40 · PW18SHTD 0.15 · SE1ASTUZ 40 · PE1AFDUZ 0.643 · SE1AMVTR/O2TR 0.00 · SE1AODMZ 2.63 | 040001077114 / 050001568976 / 040001078591 | kelompok sendiri (7 MIC `PW18*` NONE) | **tergabung ke SREAII** (PW18* = MAP, 5 MIC lain = RULE) |
+
+Raw: as-is `outputs/test_data_mzob18_20261216/fix/REG_orig.txt`, fix `REG_fix.txt`; nilai PRD `outputs/test_data_mzob18_20261216/exact/prd_expected.txt`.
 
 #### 0.6.3 ZQM003 vs ZQM002: bug nilai unik dan perbaikannya (16 Nov 2026)
 

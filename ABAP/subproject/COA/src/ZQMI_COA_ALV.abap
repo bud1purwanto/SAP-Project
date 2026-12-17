@@ -22,9 +22,16 @@ TYPES: BEGIN OF TY_ALVR,
         NEW_VALUE TYPE C LENGTH 25,
         NUM(5),                    " Urutan SEQ_NO ZMAP_COA (hidden)
         PRT_LAST TYPE C LENGTH 80, " Pencetak terakhir (ZLOG_PRT_COA)
+        OUT_ICON TYPE C LENGTH 60,
+        REMARKS TYPE C LENGTH 200,
+        COA_MAT LIKE MARA-MATNR,   " Kunci popup Insp. Lot (hidden)
+        ZLOT LIKE QALS-PRUEFLOS,   " Kunci lot ZLOG_COA (hidden)
+        LOG_CNT TYPE I,            " Jumlah riwayat ZLOG_COA (hidden)
+        CELLTAB TYPE LVC_T_STYL,   " Style hotspot per sel (hidden)
       END OF TY_ALVR.
 
-DATA: IT_ALVR TYPE STANDARD TABLE OF TY_ALVR WITH HEADER LINE.
+DATA: IT_ALVR TYPE STANDARD TABLE OF TY_ALVR WITH HEADER LINE,
+      GT_RPT_NOMAP TYPE STANDARD TABLE OF TY_ALVR.
 
 * Log cetak COA: nama NIK dibaca dari PA0001 sesuai tanggal cetak
 TYPES: TT_PRT_LOG TYPE STANDARD TABLE OF ZLOG_PRT_COA.
@@ -35,9 +42,9 @@ TYPES: BEGIN OF TY_PRT_PA,
          ENAME TYPE PA0001-ENAME,
        END OF TY_PRT_PA.
 TYPES: TT_PRT_PA TYPE STANDARD TABLE OF TY_PRT_PA.
-DATA: IT_FCATR TYPE SLIS_T_FIELDCAT_ALV.
-DATA: WA_FCATR TYPE SLIS_FIELDCAT_ALV.
-DATA: WA_LAYR TYPE SLIS_LAYOUT_ALV.
+DATA: IT_FCATR TYPE LVC_T_FCAT.
+DATA: WA_FCATR TYPE LVC_S_FCAT.
+DATA: WA_LAYR TYPE LVC_S_LAYO.
 
 *&---------------------------------------------------------------------*
 *&      Form  RPT_PRESELECT
@@ -88,6 +95,56 @@ FORM RPT_PRESELECT.
 ENDFORM.                    "RPT_PRESELECT
 
 *&---------------------------------------------------------------------*
+*&      Form  RPT_CHECK_DATE_RANGE
+*&---------------------------------------------------------------------*
+*       17/12/2026: ZQM003 tanpa Nomor ODO -> Delivery Date wajib,
+*       1 tanggal atau 1 rentang, maks. LC_MAX_DAYS hari (cegah
+*       time-out PRD). Bila Nomor ODO diisi, rentang tanggal bebas.
+*----------------------------------------------------------------------*
+FORM RPT_CHECK_DATE_RANGE CHANGING P_OK TYPE C.
+  CONSTANTS LC_MAX_DAYS TYPE I VALUE 7.
+  DATA: LV_LINES TYPE I,
+        LV_DAYS  TYPE I,
+        LV_MAXC  TYPE C LENGTH 5,
+        LV_TXT   TYPE STRING,
+        LS_DT    LIKE LINE OF S_ERDAT.
+
+  CLEAR P_OK.
+  IF P_VBELN[] IS NOT INITIAL.
+    P_OK = 'X'.
+    RETURN.
+  ENDIF.
+  IF S_ERDAT[] IS INITIAL.
+    MESSAGE 'Isi Nomor ODO atau Delivery Date!' TYPE 'S'
+      DISPLAY LIKE 'E'.
+    RETURN.
+  ENDIF.
+  WRITE LC_MAX_DAYS TO LV_MAXC.
+  CONDENSE LV_MAXC.
+  DESCRIBE TABLE S_ERDAT LINES LV_LINES.
+  READ TABLE S_ERDAT INTO LS_DT INDEX 1.
+  IF LV_LINES > 1 OR LS_DT-SIGN <> 'I'
+     OR ( LS_DT-OPTION <> 'EQ' AND LS_DT-OPTION <> 'BT' ).
+    CONCATENATE 'Tanpa Nomor ODO, Delivery Date diisi 1 tanggal'
+                'atau 1 rentang (maks.' LV_MAXC 'hari).'
+      INTO LV_TXT SEPARATED BY SPACE.
+    MESSAGE LV_TXT TYPE 'S' DISPLAY LIKE 'E'.
+    RETURN.
+  ENDIF.
+  IF LS_DT-OPTION = 'BT'.
+    LV_DAYS = LS_DT-HIGH - LS_DT-LOW + 1.
+    IF LV_DAYS > LC_MAX_DAYS.
+      CONCATENATE 'Tanpa Nomor ODO, rentang Delivery Date maksimal'
+                  LV_MAXC 'hari.'
+        INTO LV_TXT SEPARATED BY SPACE.
+      MESSAGE LV_TXT TYPE 'S' DISPLAY LIKE 'E'.
+      RETURN.
+    ENDIF.
+  ENDIF.
+  P_OK = 'X'.
+ENDFORM.                    "RPT_CHECK_DATE_RANGE
+
+*&---------------------------------------------------------------------*
 *&      Form  RPT_FILTER
 *&---------------------------------------------------------------------*
 *       text
@@ -95,6 +152,7 @@ ENDFORM.                    "RPT_PRESELECT
 FORM RPT_FILTER.
   IF P_WERKS[] IS NOT INITIAL.
     DELETE IT_MIC1 WHERE NOT ( WERKS IN P_WERKS ).
+    DELETE GT_RPT_NOMAP WHERE NOT ( WERKS IN P_WERKS ).
   ENDIF.
 ENDFORM.                    "RPT_FILTER
 
@@ -103,6 +161,24 @@ ENDFORM.                    "RPT_FILTER
 *&---------------------------------------------------------------------*
 *       text
 *----------------------------------------------------------------------*
+FORM RPT_RESET_NOMAP.
+  REFRESH GT_RPT_NOMAP.
+ENDFORM.
+
+FORM RPT_ADD_NOMAP USING PV_MSG TYPE CLIKE.
+  DATA LS_ROW TYPE TY_ALVR.
+  LS_ROW-VBELN = IT_DATA-VBELN.
+  LS_ROW-POSNR = IT_DATA-POSNR.
+  LS_ROW-CHARG = IT_DATA-CHARG.
+  LS_ROW-NOMSR = IT_DATA-NOMSR.
+  LS_ROW-ZZTYPE = IT_DATA-ZZTYPE.
+  LS_ROW-MATNR = IT_DATA-MATNR.
+  LS_ROW-WERKS = IT_DATA-WERKS.
+  LS_ROW-OUT_ICON = ICON_MESSAGE_WARNING.
+  LS_ROW-REMARKS = PV_MSG.
+  APPEND LS_ROW TO GT_RPT_NOMAP.
+ENDFORM.
+
 FORM RPT_BUILD.
   DATA: LV_DEC TYPE I,
         LV_UOM TYPE C LENGTH 30.
@@ -124,7 +200,15 @@ FORM RPT_BUILD.
           MIC LIKE QAMV-VERWMERKM,
           CMICMIT TYPE C LENGTH 17,
           INSLOT LIKE QALS-PRUEFLOS,  " lot wakil ZQM002 (kunci ZLOG_COA)
+          MICMIN TYPE C LENGTH 17,    " 17/12/2026: limit final ZQM002
+          MICMAX TYPE C LENGTH 17,
+          METHOD TYPE C LENGTH 43,
+          LOT_ST LIKE IT_DATA-LOT_ST,
+          LOT_MAP LIKE IT_DATA-LOT_MAP,
+          MANUAL LIKE IT_DATA-MANUAL,
+          RANGE_FLAG LIKE IT_DATA-RANGE_FLAG,
         END OF LT_FINAL.
+  DATA: LV_CUSON TYPE C.
   DATA: LV_ZLOT LIKE QALS-PRUEFLOS.
 
   DATA: BEGIN OF LT_VBELN OCCURS 0,
@@ -151,7 +235,12 @@ FORM RPT_BUILD.
           SEQ LIKE ZLOG_COA-SEQ,
           VALUE1 LIKE ZLOG_COA-VALUE1,
           VALUE2 LIKE ZLOG_COA-VALUE2,
+          DELETION LIKE ZLOG_COA-DELETION,
         END OF LT_ZLOG.
+  DATA: LS_ZACT LIKE LT_ZLOG,
+        LS_STYL TYPE LVC_S_STYL,
+        LV_ZIDX TYPE SY-TABIX,
+        LV_LCNT TYPE I.
   " Urutan MIC sesuai ZMAP_COA-SEQ_NO (hasil GET_DATA di IT_DATA-NUM)
   DATA: BEGIN OF LT_SEQ OCCURS 0,
           VBELN LIKE LIPS-VBELN,
@@ -183,6 +272,13 @@ FORM RPT_BUILD.
     LT_FINAL-MIC     = IT_DATA-MIC.
     LT_FINAL-CMICMIT = IT_DATA-QM_CMICMIT.
     LT_FINAL-INSLOT  = IT_DATA-INSLOT.
+    LT_FINAL-MICMIN  = IT_DATA-MICMIN.
+    LT_FINAL-MICMAX  = IT_DATA-MICMAX.
+    LT_FINAL-METHOD  = IT_DATA-METHOD.
+    LT_FINAL-LOT_ST = IT_DATA-LOT_ST.
+    LT_FINAL-LOT_MAP = IT_DATA-LOT_MAP.
+    LT_FINAL-MANUAL = IT_DATA-MANUAL.
+    LT_FINAL-RANGE_FLAG = IT_DATA-RANGE_FLAG.
     APPEND LT_FINAL.
   ENDLOOP.
   SORT LT_FINAL BY VBELN MATNR MIC.
@@ -203,6 +299,10 @@ FORM RPT_BUILD.
     LT_ZKEY-PRUEFLOS = LT_FINAL-INSLOT.
     LT_ZKEY-MIC = LT_FINAL-MIC.
     APPEND LT_ZKEY.
+  ENDLOOP.
+  LOOP AT GT_RPT_NOMAP INTO IT_ALVR.
+    LT_VBELN-VBELN = IT_ALVR-VBELN.
+    APPEND LT_VBELN.
   ENDLOOP.
   SORT LT_VBELN BY VBELN.
   DELETE ADJACENT DUPLICATES FROM LT_VBELN COMPARING VBELN.
@@ -226,15 +326,16 @@ FORM RPT_BUILD.
   IF LT_ZKEY[] IS NOT INITIAL.
     " 03/12/2026: kunci lengkap ZLOG_COA (VBELN+PRUEFLOS+MIC+KUNNR)
     " sama dengan ZQM002, supaya New Value tidak bocor antar DO.
-    SELECT VBELN PRUEFLOS MIC KUNNR SEQ VALUE1 VALUE2
+    " 17/12/2026: baca semua SEQ (termasuk DELETION='X') utk hitung
+    " riwayat override (> 1 aktifkan hotspot popup log New Value).
+    SELECT VBELN PRUEFLOS MIC KUNNR SEQ VALUE1 VALUE2 DELETION
       INTO TABLE LT_ZLOG
       FROM ZLOG_COA
       FOR ALL ENTRIES IN LT_ZKEY
       WHERE VBELN = LT_ZKEY-VBELN
         AND PRUEFLOS = LT_ZKEY-PRUEFLOS
-        AND MIC = LT_ZKEY-MIC
-        AND DELETION NE 'X'.
-    SORT LT_ZLOG BY VBELN PRUEFLOS MIC KUNNR SEQ.
+        AND MIC = LT_ZKEY-MIC.
+    SORT LT_ZLOG BY VBELN PRUEFLOS MIC KUNNR SEQ DESCENDING.
   ENDIF.
   REFRESH LT_SEQ.
   LOOP AT IT_DATA WHERE CHK = 'X'.
@@ -305,11 +406,16 @@ FORM RPT_BUILD.
     ENDIF.
     IT_ALVR-METHOD = IT_MIC1-METHOD.
     IF IT_ALVR-METHOD IS INITIAL.
-      READ TABLE LT_METHOD WITH KEY MATNR = IT_MIC1-MATNR
-                                   MIC = IT_MIC1-MIC
-                                   BINARY SEARCH.
-      IF SY-SUBRC = 0.
-        IT_ALVR-METHOD = LT_METHOD-METHOD.
+      " 17/12/2026: mapping customer berdiri sendiri (sama ZQM002)
+      PERFORM CUS_MAP_ON USING IT_MIC1-MATNR IT_ALVR-KUNNR
+                         CHANGING LV_CUSON.
+      IF LV_CUSON IS INITIAL.
+        READ TABLE LT_METHOD WITH KEY MATNR = IT_MIC1-MATNR
+                                     MIC = IT_MIC1-MIC
+                                     BINARY SEARCH.
+        IF SY-SUBRC = 0.
+          IT_ALVR-METHOD = LT_METHOD-METHOD.
+        ENDIF.
       ENDIF.
     ENDIF.
     WRITE IT_MIC1-MICMIN TO IT_ALVR-MICMIN
@@ -329,6 +435,7 @@ FORM RPT_BUILD.
       ENDIF.
     ENDIF.
     IT_ALVR-INS = IT_MIC1-INSLOT.
+    IT_ALVR-COA_MAT = IT_MIC1-COA_MAT.
     CLEAR LT_FINAL.
     READ TABLE LT_FINAL WITH KEY VBELN = IT_MIC1-VBELN
                                  MATNR = IT_MIC1-COA_MAT
@@ -341,6 +448,11 @@ FORM RPT_BUILD.
         LV_ZLOT = LT_FINAL-INSLOT.
       ENDIF.
       IT_ALVR-CMICMIT = LT_FINAL-CMICMIT.
+      " 17/12/2026: limit & method = hasil final ZQM002 (prioritas
+      " ZMAP_COA customer/umum, fallback master SAP), semua jalur
+      IT_ALVR-MICMIN = LT_FINAL-MICMIN.
+      IT_ALVR-MICMAX = LT_FINAL-MICMAX.
+      IT_ALVR-METHOD = LT_FINAL-METHOD.
     ELSE.
       IT_ALVR-CMICMIT = IT_MIC1-CMICMIT.
       IF IT_ALVR-CMICMIT IS INITIAL.
@@ -353,7 +465,11 @@ FORM RPT_BUILD.
         ENDIF.
       ENDIF.
     ENDIF.
-    CLEAR: LT_KUNNR, LT_ZLOG.
+    CLEAR: LT_KUNNR, LT_ZLOG, LS_ZACT, LV_LCNT.
+    PERFORM RPT_OUT_STATUS USING LT_FINAL-LOT_ST LT_FINAL-LOT_MAP
+                         LT_FINAL-MANUAL LT_FINAL-RANGE_FLAG LV_ZLOT
+                         CHANGING IT_ALVR.
+    IT_ALVR-ZLOT = LV_ZLOT.
     READ TABLE LT_KUNNR WITH KEY VBELN = IT_MIC1-VBELN
       BINARY SEARCH.
     IF SY-SUBRC = 0.
@@ -363,11 +479,34 @@ FORM RPT_BUILD.
                                  KUNNR = LT_KUNNR-KUNNR
         BINARY SEARCH.
       IF SY-SUBRC = 0.
-        IF LT_ZLOG-VALUE2 IS NOT INITIAL.
-          IT_ALVR-NEW_VALUE = LT_ZLOG-VALUE2.
-        ELSEIF LT_ZLOG-VALUE1 IS NOT INITIAL.
-          WRITE LT_ZLOG-VALUE1 TO IT_ALVR-NEW_VALUE
-            EXPONENT 0 DECIMALS LV_DEC LEFT-JUSTIFIED.
+        LV_ZIDX = SY-TABIX.
+        LOOP AT LT_ZLOG FROM LV_ZIDX.
+          IF LT_ZLOG-VBELN    <> IT_MIC1-VBELN
+          OR LT_ZLOG-PRUEFLOS <> LV_ZLOT
+          OR LT_ZLOG-MIC      <> IT_MIC1-COA_MIC
+          OR LT_ZLOG-KUNNR    <> LT_KUNNR-KUNNR.
+            EXIT.
+          ENDIF.
+          LV_LCNT = LV_LCNT + 1.
+          IF LT_ZLOG-DELETION <> 'X' AND LS_ZACT IS INITIAL.
+            LS_ZACT = LT_ZLOG.
+          ENDIF.
+        ENDLOOP.
+        IT_ALVR-LOG_CNT = LV_LCNT.
+        IF LS_ZACT IS NOT INITIAL.
+          IF LS_ZACT-VALUE2 IS NOT INITIAL.
+            IT_ALVR-NEW_VALUE = LS_ZACT-VALUE2.
+          ELSEIF LS_ZACT-VALUE1 IS NOT INITIAL.
+            WRITE LS_ZACT-VALUE1 TO IT_ALVR-NEW_VALUE
+              EXPONENT 0 DECIMALS LV_DEC LEFT-JUSTIFIED.
+          ENDIF.
+        ENDIF.
+        " 17/12/2026: hotspot New Value hanya bila log override > 1
+        IF LV_LCNT > 1 AND IT_ALVR-NEW_VALUE IS NOT INITIAL.
+          CLEAR LS_STYL.
+          LS_STYL-FIELDNAME = 'NEW_VALUE'.
+          LS_STYL-STYLE     = CL_GUI_ALV_GRID=>MC_STYLE_HOTSPOT.
+          INSERT LS_STYL INTO TABLE IT_ALVR-CELLTAB.
         ENDIF.
       ENDIF.
     ENDIF.
@@ -383,9 +522,59 @@ FORM RPT_BUILD.
     ENDIF.
     APPEND IT_ALVR.
   ENDLOOP.
+  SORT GT_RPT_NOMAP BY VBELN POSNR CHARG.
+  DELETE ADJACENT DUPLICATES FROM GT_RPT_NOMAP
+    COMPARING VBELN POSNR CHARG.
+  LOOP AT GT_RPT_NOMAP INTO IT_ALVR.
+    READ TABLE LT_KUNNR WITH KEY VBELN = IT_ALVR-VBELN BINARY SEARCH.
+    IF SY-SUBRC = 0.
+      IT_ALVR-KUNNR = LT_KUNNR-KUNNR.
+      READ TABLE LT_CUSTOMERS WITH KEY KUNNR = LT_KUNNR-KUNNR
+        BINARY SEARCH.
+      IF SY-SUBRC = 0.
+        IT_ALVR-NAME1 = LT_CUSTOMERS-NAME1.
+      ENDIF.
+    ENDIF.
+    APPEND IT_ALVR.
+  ENDLOOP.
   SORT IT_ALVR BY VBELN POSNR NUM MIC.
   PERFORM RPT_PRT_LAST.
 ENDFORM.                    "RPT_BUILD
+
+FORM RPT_OUT_STATUS USING PV_STATUS TYPE C
+                          PV_MAP TYPE CLIKE
+                          PV_MANUAL TYPE C
+                          PV_RANGE TYPE C
+                          PV_LOT TYPE QALS-PRUEFLOS
+                 CHANGING PS_ROW TYPE TY_ALVR.
+  DATA: LV_MSG TYPE STRING,
+        LV_OFF TYPE I.
+  PERFORM BUILD_OUT_ICON USING PV_STATUS PV_MANUAL PV_RANGE PV_MAP
+                               PV_LOT PS_ROW-MICMIN PS_ROW-MICMAX
+                         CHANGING PS_ROW-OUT_ICON.
+  " 17/12/2026: Remarks = tooltip ikon Status (sama dengan ZQM002).
+  " Format ICON_CREATE: @id\Qteks tooltip@
+  FIND '\Q' IN PS_ROW-OUT_ICON MATCH OFFSET LV_OFF.
+  IF SY-SUBRC = 0.
+    LV_OFF = LV_OFF + 2.
+    LV_MSG = PS_ROW-OUT_ICON+LV_OFF.
+    REPLACE REGEX '@\s*$' IN LV_MSG WITH ''.
+    PS_ROW-REMARKS = LV_MSG.
+    RETURN.
+  ENDIF.
+  IF PV_STATUS IS NOT INITIAL AND PV_MANUAL IS INITIAL.
+    IF PV_STATUS = 'R'.
+      PS_ROW-REMARKS = 'Hasil belum di-record'.
+    ELSE.
+      PERFORM BUILD_LOT_MSG USING PV_STATUS PS_ROW-MIC PV_MAP
+                            CHANGING LV_MSG.
+      PS_ROW-REMARKS = LV_MSG.
+    ENDIF.
+  ELSEIF PV_RANGE = 'X'.
+    PS_ROW-REMARKS = 'Di luar limit'.
+  ENDIF.
+ENDFORM.
+
 
 *&---------------------------------------------------------------------*
 *&      Form  RPT_PRT_LAST
@@ -487,9 +676,10 @@ ENDFORM.                    "RPT_PRT_ENAME
 FORM RPT_FCAT USING P_F P_T.
   CLEAR WA_FCATR.
   WA_FCATR-FIELDNAME = P_F.
-  WA_FCATR-SELTEXT_M = P_T.
-  WA_FCATR-SELTEXT_L = P_T.
-  WA_FCATR-SELTEXT_S = P_T.
+  WA_FCATR-COLTEXT   = P_T.
+  WA_FCATR-SCRTEXT_S = P_T.
+  WA_FCATR-SCRTEXT_M = P_T.
+  WA_FCATR-SCRTEXT_L = P_T.
   APPEND WA_FCATR TO IT_FCATR.
 ENDFORM.                    "RPT_FCAT
 
@@ -508,6 +698,11 @@ FORM RPT_DISPLAY.
   PERFORM RPT_FCAT USING 'NOMSR'   'No. Roll SR'.
   PERFORM RPT_FCAT USING 'ZZTYPE'  'Film Type'.
   PERFORM RPT_FCAT USING 'MATNR'   'Material'.
+  " 17/12/2026: kolom ikon berisi status lot/limit/mapping -> 'Status'
+  PERFORM RPT_FCAT USING 'OUT_ICON' 'Status'.
+  WA_FCATR-ICON = 'X'.
+  MODIFY IT_FCATR FROM WA_FCATR TRANSPORTING ICON
+    WHERE FIELDNAME = 'OUT_ICON'.
   PERFORM RPT_FCAT USING 'WERKS'   'Plant'.
   PERFORM RPT_FCAT USING 'MIC'     'MIC'.
   PERFORM RPT_FCAT USING 'MICDES'  'MIC Description'.
@@ -519,38 +714,248 @@ FORM RPT_DISPLAY.
   PERFORM RPT_FCAT USING 'CMICMIT' 'Value'.
   PERFORM RPT_FCAT USING 'NEW_VALUE' 'New Value'.
   PERFORM RPT_FCAT USING 'PRT_LAST' 'Last Printed By'.
+  PERFORM RPT_FCAT USING 'REMARKS'  'Remarks'.
   WA_FCATR-HOTSPOT = 'X'.
   MODIFY IT_FCATR FROM WA_FCATR TRANSPORTING HOTSPOT
-    WHERE FIELDNAME = 'PRT_LAST'.
+    WHERE FIELDNAME = 'PRT_LAST' OR FIELDNAME = 'INS'.
   CLEAR WA_LAYR.
-  WA_LAYR-ZEBRA = 'X'.
-  WA_LAYR-COLWIDTH_OPTIMIZE = 'X'.
-  CALL FUNCTION 'REUSE_ALV_GRID_DISPLAY'
+  WA_LAYR-ZEBRA      = 'X'.
+  WA_LAYR-CWIDTH_OPT = 'X'.
+  WA_LAYR-STYLEFNAME = 'CELLTAB'.
+  " 17/12/2026: judul layar ALV diatur via callback RPT_SET_STATUS
+  CALL FUNCTION 'REUSE_ALV_GRID_DISPLAY_LVC'
     EXPORTING
-      I_CALLBACK_PROGRAM      = SY-REPID
-      I_CALLBACK_USER_COMMAND = 'RPT_USER_COMMAND'
-      IS_LAYOUT               = WA_LAYR
-      IT_FIELDCAT             = IT_FCATR
+      I_CALLBACK_PROGRAM       = SY-REPID
+      I_CALLBACK_PF_STATUS_SET = 'RPT_SET_STATUS'
+      I_CALLBACK_USER_COMMAND  = 'RPT_USER_COMMAND'
+      IS_LAYOUT_LVC            = WA_LAYR
+      IT_FIELDCAT_LVC          = IT_FCATR
     TABLES
-      T_OUTTAB                = IT_ALVR
+      T_OUTTAB                 = IT_ALVR[]
     EXCEPTIONS
-      PROGRAM_ERROR           = 1
-      OTHERS                  = 2.
+      PROGRAM_ERROR            = 1
+      OTHERS                   = 2.
 ENDFORM.                    "RPT_DISPLAY
+
+*&---------------------------------------------------------------------*
+*&      Form  RPT_SET_STATUS
+*&---------------------------------------------------------------------*
+*       17/12/2026: status ALV standar + judul window ZQM003
+*----------------------------------------------------------------------*
+FORM RPT_SET_STATUS USING PT_EXTAB TYPE SLIS_T_EXTAB.
+  SET PF-STATUS 'STANDARD_FULLSCREEN' EXCLUDING PT_EXTAB
+                OF PROGRAM 'SAPLKKBL'.
+  SET TITLEBAR '003' OF PROGRAM 'SAPLKKBL'
+               WITH 'Report Certificate of Analysis'.
+ENDFORM.                    "RPT_SET_STATUS
 
 *&---------------------------------------------------------------------*
 *&      Form  RPT_USER_COMMAND
 *&---------------------------------------------------------------------*
 *       Klik kolom Last Printed By -> popup semua log cetak DO
+*       Klik kolom Insp. Lot -> popup lot penyusun Value MIC
 *----------------------------------------------------------------------*
 FORM RPT_USER_COMMAND USING R_UCOMM     LIKE SY-UCOMM
                             RS_SELFIELD TYPE SLIS_SELFIELD.
   CHECK R_UCOMM = '&IC1'.
-  CHECK RS_SELFIELD-FIELDNAME = 'PRT_LAST'.
   READ TABLE IT_ALVR INDEX RS_SELFIELD-TABINDEX.
   CHECK SY-SUBRC = 0.
-  PERFORM RPT_SHOW_PRT_LOG USING IT_ALVR-VBELN.
+  CASE RS_SELFIELD-FIELDNAME.
+    WHEN 'PRT_LAST'.
+      PERFORM RPT_SHOW_PRT_LOG USING IT_ALVR-VBELN.
+    WHEN 'INS'.
+      IF IT_ALVR-MIC IS NOT INITIAL.
+        PERFORM RPT_SHOW_LOT USING IT_ALVR.
+      ENDIF.
+    WHEN 'NEW_VALUE'.
+      IF IT_ALVR-LOG_CNT > 1 AND IT_ALVR-NEW_VALUE IS NOT INITIAL.
+        PERFORM RPT_SHOW_NEWVAL_LOG USING IT_ALVR.
+      ENDIF.
+  ENDCASE.
 ENDFORM.                    "RPT_USER_COMMAND
+*&---------------------------------------------------------------------*
+*&      Form  RPT_SHOW_LOT
+*&---------------------------------------------------------------------*
+*       09/12/2026: popup semua inspection lot penyusun Value MIC
+*       (DO + material COA + MIC), ikut/tidak ikut rata-rata, beserta
+*       mapping tahap ZMAP_COA (customer dulu, tanpa itu umum)
+*----------------------------------------------------------------------*
+FORM RPT_SHOW_LOT USING PS_ALVR TYPE TY_ALVR.
+  TYPES: BEGIN OF TY_LOTP,
+           INSLOT  TYPE QALS-PRUEFLOS,
+           ART     TYPE QALS-ART,
+           LMATNR  TYPE QALS-MATNR,
+           LCHARG  TYPE QALS-CHARG,
+           CHARG   TYPE LIPS-CHARG,
+           NROLL   TYPE I,
+           CMICMIT TYPE C LENGTH 20,
+           USED    TYPE C LENGTH 5,
+           REMARK  TYPE C LENGTH 50,
+           MAPPING TYPE ZMAP_COA-MAPPING,
+           MAPSRC  TYPE C LENGTH 20,
+         END OF TY_LOTP.
+  TYPES: BEGIN OF TY_QL,
+           PRUEFLOS TYPE QALS-PRUEFLOS,
+           ART      TYPE QALS-ART,
+           MATNR    TYPE QALS-MATNR,
+           CHARG    TYPE QALS-CHARG,
+         END OF TY_QL.
+  DATA: LT_OUT   TYPE TABLE OF TY_LOTP,
+        LS_OUT   TYPE TY_LOTP,
+        LS_LOT   TYPE TY_AVGLOT,
+        LS_GRP   TYPE TY_AVGLOT,
+        LT_QL    TYPE TABLE OF TY_QL,
+        LS_QL    TYPE TY_QL,
+        LT_FCAT  TYPE SLIS_T_FIELDCAT_ALV,
+        LS_FCAT  TYPE SLIS_FIELDCAT_ALV,
+        LS_LAY   TYPE SLIS_LAYOUT_ALV,
+        LV_TITLE TYPE LVC_TITLE,
+        LV_DO    TYPE C LENGTH 10,
+        LV_KEY   TYPE C LENGTH 12,
+        LV_KUNNR TYPE LIKP-KUNAG,
+        LV_CUSON TYPE C,
+        LV_MAP   TYPE ZMAP_COA-MAPPING.
+
+  LOOP AT GT_AVGLOT INTO LS_LOT WHERE VBELN   = PS_ALVR-VBELN
+                                  AND COA_MAT = PS_ALVR-COA_MAT
+                                  AND MIC     = PS_ALVR-MIC.
+    EXIT.
+  ENDLOOP.
+  IF SY-SUBRC <> 0.
+    MESSAGE 'Tidak ada data lot penyusun untuk baris ini.' TYPE 'S'.
+    RETURN.
+  ENDIF.
+
+  SELECT SINGLE KUNAG INTO LV_KUNNR FROM LIKP
+    WHERE VBELN = PS_ALVR-VBELN.
+  PERFORM CUS_MAP_ON USING LS_LOT-MATNR LV_KUNNR CHANGING LV_CUSON.
+
+  LOOP AT GT_AVGLOT INTO LS_LOT WHERE VBELN   = PS_ALVR-VBELN
+                                  AND COA_MAT = PS_ALVR-COA_MAT
+                                  AND MIC     = PS_ALVR-MIC
+                                  AND INSLOT IS NOT INITIAL.
+    LS_QL-PRUEFLOS = LS_LOT-INSLOT.
+    APPEND LS_QL TO LT_QL.
+  ENDLOOP.
+  IF LT_QL IS NOT INITIAL.
+    SELECT PRUEFLOS ART MATNR CHARG INTO TABLE LT_QL FROM QALS
+      FOR ALL ENTRIES IN LT_QL
+      WHERE PRUEFLOS = LT_QL-PRUEFLOS.
+    SORT LT_QL BY PRUEFLOS.
+  ENDIF.
+
+  LOOP AT GT_AVGLOT INTO LS_LOT WHERE VBELN   = PS_ALVR-VBELN
+                                  AND COA_MAT = PS_ALVR-COA_MAT
+                                  AND MIC     = PS_ALVR-MIC.
+    CLEAR LS_OUT.
+    LS_OUT-INSLOT  = LS_LOT-INSLOT.
+    LS_OUT-CHARG   = LS_LOT-CHARG.
+    LS_OUT-NROLL   = LS_LOT-NROLL.
+    LS_OUT-CMICMIT = LS_LOT-CMICMIT.
+    READ TABLE LT_QL INTO LS_QL WITH KEY PRUEFLOS = LS_LOT-INSLOT
+      BINARY SEARCH.
+    IF SY-SUBRC = 0.
+      LS_OUT-ART    = LS_QL-ART.
+      LS_OUT-LMATNR = LS_QL-MATNR.
+      LS_OUT-LCHARG = LS_QL-CHARG.
+    ENDIF.
+    IF LS_LOT-USED = 'X'.
+      LS_OUT-USED = 'Ya'.
+      IF LS_LOT-KEYLOT IS NOT INITIAL AND LS_LOT-KEYLOT <> LS_LOT-INSLOT.
+        LS_OUT-REMARK = 'Nilai = rata-rata SR sibling satu JR'.
+      ENDIF.
+    ELSE.
+      LS_OUT-USED = 'Tidak'.
+      IF LS_LOT-INSLOT IS INITIAL.
+        LS_OUT-REMARK = 'MIC tidak ada di lot tahap mapping'.
+      ELSEIF LS_LOT-CMICMIT = '0'.
+        LS_OUT-REMARK = 'Belum ada hasil'.
+      ELSE.
+        " lot yang benar-benar dihitung untuk grup JR yang sama
+        LV_KEY = LS_LOT-KEYLOT.
+        LOOP AT GT_AVGLOT INTO LS_GRP WHERE VBELN   = LS_LOT-VBELN
+                                        AND COA_MAT = LS_LOT-COA_MAT
+                                        AND MIC     = LS_LOT-MIC
+                                        AND KEYLOT  = LS_LOT-KEYLOT
+                                        AND USED    = 'X'.
+          LV_KEY = LS_GRP-INSLOT.
+          EXIT.
+        ENDLOOP.
+        SHIFT LV_KEY LEFT DELETING LEADING '0'.
+        CONCATENATE 'Satu grup JR, sudah dihitung lewat lot' LV_KEY
+          INTO LS_OUT-REMARK SEPARATED BY SPACE.
+      ENDIF.
+    ENDIF.
+    CLEAR LV_MAP.
+    IF LV_KUNNR IS NOT INITIAL.
+      SELECT SINGLE MAPPING INTO LV_MAP FROM ZMAP_COA
+        WHERE MATNR    = LS_LOT-MATNR
+          AND MIC      = LS_LOT-BATCH_MIC
+          AND KUNNR    = LV_KUNNR
+          AND DELETION NE 'X'.
+      IF SY-SUBRC = 0.
+        LS_OUT-MAPSRC = 'Customer'.
+      ENDIF.
+    ENDIF.
+    IF LS_OUT-MAPSRC IS INITIAL AND LV_CUSON IS INITIAL.
+      SELECT SINGLE MAPPING INTO LV_MAP FROM ZMAP_COA
+        WHERE MATNR    = LS_LOT-MATNR
+          AND MIC      = LS_LOT-BATCH_MIC
+          AND KUNNR    = ' '
+          AND DELETION NE 'X'.
+      IF SY-SUBRC = 0.
+        LS_OUT-MAPSRC = 'Umum'.
+      ENDIF.
+    ENDIF.
+    LS_OUT-MAPPING = LV_MAP.
+    APPEND LS_OUT TO LT_OUT.
+  ENDLOOP.
+  SORT LT_OUT BY USED DESCENDING INSLOT ASCENDING.
+
+  DEFINE ADD_LFCAT.
+    CLEAR LS_FCAT.
+    LS_FCAT-FIELDNAME = &1.
+    LS_FCAT-SELTEXT_S = &2.
+    LS_FCAT-SELTEXT_M = &2.
+    LS_FCAT-SELTEXT_L = &2.
+    LS_FCAT-DDICTXT   = 'L'.
+    APPEND LS_FCAT TO LT_FCAT.
+  END-OF-DEFINITION.
+  ADD_LFCAT 'INSLOT'  'Insp. Lot'.
+  ADD_LFCAT 'ART'     'Insp. Type'.
+  ADD_LFCAT 'LMATNR'  'Material Lot'.
+  ADD_LFCAT 'LCHARG'  'Batch Lot'.
+  ADD_LFCAT 'CHARG'   'Batch DO'.
+  ADD_LFCAT 'NROLL'   'Jumlah Roll DO'.
+  ADD_LFCAT 'CMICMIT' 'Value'.
+  ADD_LFCAT 'USED'    'Ikut Rata-rata'.
+  ADD_LFCAT 'REMARK'  'Keterangan'.
+  ADD_LFCAT 'MAPPING' 'Mapping for Get Insp.'.
+  ADD_LFCAT 'MAPSRC'  'Sumber Mapping'.
+
+  LV_DO = PS_ALVR-VBELN.
+  SHIFT LV_DO LEFT DELETING LEADING '0'.
+  CONCATENATE 'Lot Value DO' LV_DO '-' PS_ALVR-MIC '=' PS_ALVR-CMICMIT
+    INTO LV_TITLE SEPARATED BY SPACE.
+  CLEAR LS_LAY.
+  LS_LAY-ZEBRA             = 'X'.
+  LS_LAY-COLWIDTH_OPTIMIZE = 'X'.
+
+  CALL FUNCTION 'REUSE_ALV_GRID_DISPLAY'
+    EXPORTING
+      I_GRID_TITLE          = LV_TITLE
+      IS_LAYOUT             = LS_LAY
+      IT_FIELDCAT           = LT_FCAT
+      I_SCREEN_START_COLUMN = 5
+      I_SCREEN_START_LINE   = 5
+      I_SCREEN_END_COLUMN   = 160
+      I_SCREEN_END_LINE     = 20
+    TABLES
+      T_OUTTAB              = LT_OUT
+    EXCEPTIONS
+      PROGRAM_ERROR         = 1
+      OTHERS                = 2.
+ENDFORM.                    "RPT_SHOW_LOT
 
 *&---------------------------------------------------------------------*
 *&      Form  RPT_SHOW_PRT_LOG
@@ -633,3 +1038,187 @@ FORM RPT_SHOW_PRT_LOG USING PV_VBELN TYPE LIPS-VBELN.
       PROGRAM_ERROR         = 1
       OTHERS                = 2.
 ENDFORM.                    "RPT_SHOW_PRT_LOG
+
+*&---------------------------------------------------------------------*
+*&      Form  RPT_SHOW_NEWVAL_LOG
+*&---------------------------------------------------------------------*
+*       17/12/2026: popup riwayat override New Value dari ZLOG_COA
+*----------------------------------------------------------------------*
+FORM RPT_SHOW_NEWVAL_LOG USING PS_ALVR TYPE TY_ALVR.
+  TYPES: BEGIN OF TY_ZLOGD,
+           SEQ      TYPE ZLOG_COA-SEQ,
+           VALUE1   TYPE ZLOG_COA-VALUE1,
+           VALUE2   TYPE ZLOG_COA-VALUE2,
+           CPUDT    TYPE ZLOG_COA-CPUDT,
+           CPUTM    TYPE ZLOG_COA-CPUTM,
+           USNAM    TYPE ZLOG_COA-USNAM,
+           TERM1    TYPE ZLOG_COA-TERM1,
+           AEDAT    TYPE ZLOG_COA-AEDAT,
+           PSOTM    TYPE ZLOG_COA-PSOTM,
+           AENAM    TYPE ZLOG_COA-AENAM,
+           TERM2    TYPE ZLOG_COA-TERM2,
+           DELETION TYPE ZLOG_COA-DELETION,
+         END OF TY_ZLOGD.
+  TYPES: BEGIN OF TY_UKEY,
+           BNAME TYPE USER_ADDR-BNAME,
+         END OF TY_UKEY.
+  TYPES: BEGIN OF TY_USR,
+           BNAME      TYPE USER_ADDR-BNAME,
+           NAME_TEXTC TYPE USER_ADDR-NAME_TEXTC,
+         END OF TY_USR.
+  TYPES: BEGIN OF TY_NVLOG,
+           SEQ     TYPE ZLOG_COA-SEQ,
+           STATUS  TYPE C LENGTH 10,
+           NEW_VAL TYPE C LENGTH 25,
+           USNAM   TYPE ZLOG_COA-USNAM,
+           UNAME   TYPE USER_ADDR-NAME_TEXTC,
+           CPUDT   TYPE ZLOG_COA-CPUDT,
+           CPUTM   TYPE ZLOG_COA-CPUTM,
+           TERM1   TYPE ZLOG_COA-TERM1,
+           AENAM   TYPE ZLOG_COA-AENAM,
+           ANAME   TYPE USER_ADDR-NAME_TEXTC,
+           AEDAT   TYPE ZLOG_COA-AEDAT,
+           PSOTM   TYPE ZLOG_COA-PSOTM,
+           TERM2   TYPE ZLOG_COA-TERM2,
+         END OF TY_NVLOG.
+  DATA: LT_LOG   TYPE STANDARD TABLE OF TY_ZLOGD,
+        LS_LOG   TYPE TY_ZLOGD,
+        LT_UKEY  TYPE STANDARD TABLE OF TY_UKEY,
+        LS_UKEY  TYPE TY_UKEY,
+        LT_USR   TYPE STANDARD TABLE OF TY_USR,
+        LS_USR   TYPE TY_USR,
+        LT_OUT   TYPE STANDARD TABLE OF TY_NVLOG,
+        LS_OUT   TYPE TY_NVLOG,
+        LT_FCAT  TYPE SLIS_T_FIELDCAT_ALV,
+        LS_FCAT  TYPE SLIS_FIELDCAT_ALV,
+        LS_LAY   TYPE SLIS_LAYOUT_ALV,
+        LV_TITLE TYPE LVC_TITLE,
+        LV_DO    TYPE C LENGTH 10,
+        LV_DEC   TYPE I,
+        LV_UOM   TYPE C LENGTH 30.
+
+  SELECT SEQ VALUE1 VALUE2 CPUDT CPUTM USNAM TERM1
+         AEDAT PSOTM AENAM TERM2 DELETION
+    INTO TABLE LT_LOG
+    FROM ZLOG_COA
+    WHERE VBELN    = PS_ALVR-VBELN
+      AND PRUEFLOS = PS_ALVR-ZLOT
+      AND MIC      = PS_ALVR-MIC
+      AND KUNNR    = PS_ALVR-KUNNR.
+  IF LT_LOG IS INITIAL.
+    MESSAGE 'Belum ada log override New Value untuk baris ini.'
+      TYPE 'S'.
+    RETURN.
+  ENDIF.
+  SORT LT_LOG BY SEQ DESCENDING.
+
+  LOOP AT LT_LOG INTO LS_LOG.
+    IF LS_LOG-USNAM IS NOT INITIAL.
+      LS_UKEY-BNAME = LS_LOG-USNAM.
+      APPEND LS_UKEY TO LT_UKEY.
+    ENDIF.
+    IF LS_LOG-AENAM IS NOT INITIAL.
+      LS_UKEY-BNAME = LS_LOG-AENAM.
+      APPEND LS_UKEY TO LT_UKEY.
+    ENDIF.
+  ENDLOOP.
+  SORT LT_UKEY BY BNAME.
+  DELETE ADJACENT DUPLICATES FROM LT_UKEY COMPARING BNAME.
+  IF LT_UKEY IS NOT INITIAL.
+    SELECT BNAME NAME_TEXTC INTO TABLE LT_USR
+      FROM USER_ADDR
+      FOR ALL ENTRIES IN LT_UKEY
+      WHERE BNAME = LT_UKEY-BNAME.
+    SORT LT_USR BY BNAME.
+  ENDIF.
+
+  PERFORM MICFMT USING PS_ALVR-MIC PS_ALVR-WERKS
+          CHANGING LV_DEC LV_UOM.
+
+  LOOP AT LT_LOG INTO LS_LOG.
+    CLEAR LS_OUT.
+    LS_OUT-SEQ   = LS_LOG-SEQ.
+    IF LS_LOG-DELETION = 'X'.
+      LS_OUT-STATUS = 'Diganti'.
+    ELSE.
+      LS_OUT-STATUS = 'Aktif'.
+    ENDIF.
+    IF LS_LOG-VALUE2 IS NOT INITIAL.
+      LS_OUT-NEW_VAL = LS_LOG-VALUE2.
+    ELSEIF LS_LOG-VALUE1 IS NOT INITIAL.
+      WRITE LS_LOG-VALUE1 TO LS_OUT-NEW_VAL
+        EXPONENT 0 DECIMALS LV_DEC LEFT-JUSTIFIED.
+    ENDIF.
+    LS_OUT-USNAM = LS_LOG-USNAM.
+    IF LS_LOG-USNAM IS NOT INITIAL.
+      READ TABLE LT_USR INTO LS_USR WITH KEY BNAME = LS_LOG-USNAM
+        BINARY SEARCH.
+      IF SY-SUBRC = 0.
+        LS_OUT-UNAME = LS_USR-NAME_TEXTC.
+      ENDIF.
+    ENDIF.
+    LS_OUT-CPUDT = LS_LOG-CPUDT.
+    LS_OUT-CPUTM = LS_LOG-CPUTM.
+    LS_OUT-TERM1 = LS_LOG-TERM1.
+    LS_OUT-AENAM = LS_LOG-AENAM.
+    IF LS_LOG-AENAM IS NOT INITIAL.
+      READ TABLE LT_USR INTO LS_USR WITH KEY BNAME = LS_LOG-AENAM
+        BINARY SEARCH.
+      IF SY-SUBRC = 0.
+        LS_OUT-ANAME = LS_USR-NAME_TEXTC.
+      ENDIF.
+    ENDIF.
+    LS_OUT-AEDAT = LS_LOG-AEDAT.
+    LS_OUT-PSOTM = LS_LOG-PSOTM.
+    LS_OUT-TERM2 = LS_LOG-TERM2.
+    APPEND LS_OUT TO LT_OUT.
+  ENDLOOP.
+
+  DEFINE ADD_NVFCAT.
+    CLEAR LS_FCAT.
+    LS_FCAT-FIELDNAME     = &1.
+    LS_FCAT-REF_TABNAME   = &2.
+    LS_FCAT-REF_FIELDNAME = &3.
+    LS_FCAT-SELTEXT_S     = &4.
+    LS_FCAT-SELTEXT_M     = &4.
+    LS_FCAT-SELTEXT_L     = &4.
+    LS_FCAT-DDICTXT       = 'M'.
+    APPEND LS_FCAT TO LT_FCAT.
+  END-OF-DEFINITION.
+  ADD_NVFCAT 'SEQ'     'ZLOG_COA'  'SEQ'        'Seq'.
+  ADD_NVFCAT 'STATUS'  ' '         ' '          'Status'.
+  ADD_NVFCAT 'NEW_VAL' ' '         ' '          'New Value'.
+  ADD_NVFCAT 'USNAM'   'ZLOG_COA'  'USNAM'      'Override By'.
+  ADD_NVFCAT 'UNAME'   'USER_ADDR' 'NAME_TEXTC' 'Nama User'.
+  ADD_NVFCAT 'CPUDT'   'ZLOG_COA'  'CPUDT'      'Tanggal'.
+  ADD_NVFCAT 'CPUTM'   'ZLOG_COA'  'CPUTM'      'Jam'.
+  ADD_NVFCAT 'TERM1'   'ZLOG_COA'  'TERM1'      'Terminal'.
+  ADD_NVFCAT 'AENAM'   'ZLOG_COA'  'AENAM'      'Diganti Oleh'.
+  ADD_NVFCAT 'ANAME'   'USER_ADDR' 'NAME_TEXTC' 'Nama Pengganti'.
+  ADD_NVFCAT 'AEDAT'   'ZLOG_COA'  'AEDAT'      'Tgl Diganti'.
+  ADD_NVFCAT 'PSOTM'   'ZLOG_COA'  'PSOTM'      'Jam Diganti'.
+  ADD_NVFCAT 'TERM2'   'ZLOG_COA'  'TERM2'      'Term. Ganti'.
+
+  LV_DO = PS_ALVR-VBELN.
+  SHIFT LV_DO LEFT DELETING LEADING '0'.
+  CONCATENATE 'Log Override New Value - DO' LV_DO '/' PS_ALVR-MIC
+    INTO LV_TITLE SEPARATED BY SPACE.
+  CLEAR LS_LAY.
+  LS_LAY-ZEBRA             = 'X'.
+  LS_LAY-COLWIDTH_OPTIMIZE = 'X'.
+
+  CALL FUNCTION 'REUSE_ALV_GRID_DISPLAY'
+    EXPORTING
+      I_GRID_TITLE          = LV_TITLE
+      IS_LAYOUT             = LS_LAY
+      IT_FIELDCAT           = LT_FCAT
+      I_SCREEN_START_COLUMN = 5
+      I_SCREEN_START_LINE   = 5
+      I_SCREEN_END_COLUMN   = 155
+      I_SCREEN_END_LINE     = 20
+    TABLES
+      T_OUTTAB              = LT_OUT
+    EXCEPTIONS
+      PROGRAM_ERROR         = 1
+      OTHERS                = 2.
+ENDFORM.                    "RPT_SHOW_NEWVAL_LOG

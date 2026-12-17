@@ -40,6 +40,18 @@
 7. **Dependensi & urutan import:** catat objek yang **wajib satu transport** (mis. Smart Form dengan parameter baru + program pemanggil) dan urutan import terhadap CR sebelumnya.
 8. **Update sebelum release:** bila ada tambahan objek/perubahan setelah draft release pertama namun CR belum di-release, buat draft update (`GLPI_UPDATE_CR_<TRDK...>_<YYYYMMDD>.html`).
 
+### Pengikatan & Pengelolaan Entri CR di DEV (Khusus MCP Hermes / `sap-leader-mcp`)
+
+- **Lingkup khusus (strict):** hanya untuk urusan administratif CR / entri transport (`E071`) di **DEV (`TRD` client `130`)** atas **instruksi atau konfirmasi eksplisit Baginda** — misalnya mengikat objek ke task via `TR_APPEND_TO_COMM_OBJS_KEYS`, melengkapi entri `LIMU REPS` menjadi `R3TR PROG`, serta kompresi daftar objek task via `TR_SORT_AND_COMPRESS_COMM`.
+- **Alasan otorisasi:** koneksi `mcp-sap` default di beberapa sesi dapat login sebagai `TRST-BUDI` sehingga terkena `TR 771` (*can be changed only by holder `TRSTDEV`*) pada CR/task milik `TRSTDEV`. **MCP Hermes** (`/var/www/MCP/MCP SAP/sap-leader-mcp/`, via `src/server-manager.js` + `src/tools/query-tools.js` pada server `'Development AIX'`) login sebagai **`TRSTDEV`** sehingga memiliki otorisasi holder task.
+- **Guard wajib:**
+  1. **Bukan** pengecualian untuk write/push program, include, FM, Smart Form, atau ubah data tabel bisnis di DEV (aturan [03](03_Push_Program_dan_SmartForm.md) tetap mutlak: write program/Smart Form hanya ke `sandbox-new`).
+  2. Wajib pre-check `E070` (`TRSTATUS = 'D'` / `Modifiable`) dan `E071` sebelum eksekusi; batalkan segera jika request atau task sudah `Released` (`R`).
+  3. **Dilarang** melakukan release CR atau task tanpa perintah eksplisit Baginda.
+  4. Jika perubahan menyentuh screen (`DYNP`), text elements/`TEXTPOOL` (`REPT`), atau GUI Status (`CUAD`), wajib pastikan terikat sebagai **`R3TR PROG`** (bukan hanya `LIMU REPS`), lalu jalankan `TR_SORT_AND_COMPRESS_COMM` (`IV_DIALOG = ' '`).
+  5. Verifikasi readback `E071`, `E070` (tetap `D`), `DWINACTIV` (`0`), dan `SNAP`, serta pastikan `mcp-sap` `set_active_server` dikembalikan ke `sandbox-new`.
+  6. Referensi pola skrip: `subproject/COA/scripts/_adhoc/dev_bind_zmap_coa_mic_trdk925090.mjs`.
+
 ### Tahap 3 — Sebelum Draft Permintaan Transport Basis (QA `TRQ/320` & PRD `Production/999`)
 1. **Status Released:** pastikan CR sudah berstatus `Released` (ada balasan `CR RELEASED` di GLPI & di `E070` `TRSTATUS = 'R'`).
 2. **Urutan QA → PRD:** transport ke PRD mensyaratkan uji QA lulus. Jika Baginda meminta transport QA dan PRD sekaligus (mis. fix kecil non-tabel), wajib tulis urutan eksplisit: `1. QA (TRQ / 320)`, `2. PRD (Production / 999)`.

@@ -1,0 +1,26 @@
+{
+  "server": "Sandbox New Company",
+  "client": 130,
+  "table": "ZMAP_COA",
+  "row": {
+    "MATNR": "SRKPNI",
+    "MIC": "PCDRTSMD",
+    "KUNNR": "",
+    "MIC_DESC": "Tensile Strength MD",
+    "LOWER_LIMIT": "11",
+    "UPPER_LIMIT": "18",
+    "UOM": "kg/mm2",
+    "METHOD": "ASTM D 882",
+    "MAPPING": "JR Base Film",
+    "SEQ_NO": "001",
+    "DELETION": "",
+    "CPUDT": "20290715",
+    "CPUTM": "105506",
+    "USNAM": "TRSTDEV",
+    "TERM1": "",
+    "AEDAT": "20290724",
+    "PSOTM": "082550",
+    "AENAM": "TRSTDEV",
+    "TERM2": "192.168.88.1-ABAP"
+  }
+}

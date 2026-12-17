@@ -1,0 +1,12 @@
+Normal A| PCGATH00 | @1B
+QMIC tidak ada di plan JR Base Film - cek ZQM001A@       | MIC tidak ada di plan JR Base Film - cek ZQM001A
+A| PCGATSMD | @1B
+QMIC tidak ada di lot JR Base Film@                      | MIC tidak ada di lot JR Base Film
+A| PCGATSTD | @1B
+QLot JR Base Film tidak ditemukan@                       | Lot JR Base Film tidak ditemukan
+A| PCGASHTD | @5C
+QDi luar limit 0.00 - 0.60@                              | Di luar limit 0.00 - 0.60
+A| SEWEMVTR | @5C
+QDi luar limit 0.00 - 0.20@                              | Di luar limit 0.00 - 0.20
+A| SEWEODMZ | @5D
+QHasil belum di-record (lot 50000012833)@                | Hasil belum di-record (lot 50000012833)

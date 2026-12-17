@@ -1,0 +1,59 @@
+MARA ins rows 13 ok 10 dup 3 cnv 0  JRAH6I ; SRAH6I ; SREAII
+MAKT ins rows 13 ok 10 dup 3 cnv 0  JRAH6I/E ; SRAH6I/E ; SREAII/E
+MARC ins rows 22 ok 17 dup 5 cnv 0  JRAH6I/2000 ; SRAH6I/1000 ; SRAH6I/2000
+MARM ins rows 31 ok 24 dup 7 cnv 0  JRAH6I/KG ; JRAH6I/ROL ; SRAH6I/KG
+MVKE ins rows 5 ok 3 dup 2 cnv 0  SRAH6I/1000/00 ; SREAII/1000/00
+CAWN ins rows 2 ok 1 dup 1 cnv 0  0000000811/0838/0000
+CAWNT ins rows 2 ok 1 dup 1 cnv 0  0000000811/0838/E/0000
+MCH1 ins rows 304 ok 304 dup 0 cnv 0  
+MCHA ins rows 346 ok 346 dup 0 cnv 0  
+INOB ins rows 304 ok 304 dup 0 cnv 0  
+KSSK ins rows 304 ok 304 dup 0 cnv 0  
+ZBATCHISTORY ins rows 1 ok 1 dup 0 cnv 0  
+AFPO ins rows 241 ok 241 dup 0 cnv 0  
+QALS ins rows 203 ok 203 dup 0 cnv 0  
+QAMV ins rows 752 ok 752 dup 0 cnv 0  
+QAMR ins rows 368 ok 368 dup 0 cnv 0  
+ZMAP_COA ins rows 35 ok 35 dup 0 cnv 0  
+MAPL ins rows 45 ok 45 dup 0 cnv 0  
+PLKO ins rows 51 ok 45 dup 6 cnv 0  Q/MZOB18J/01/00000001 ; Q/MZOB18J/02/00000002 ; Q/MZOB18J/03/00000003
+PLAS ins rows 51 ok 45 dup 6 cnv 0  Q/MZOB18J/01/000000/00000001/00000001 ; Q/MZOB18J/02/000000/00000002/00000002 ; Q/MZOB18J/03/000000/00000003/00000003
+PLPO ins rows 51 ok 45 dup 6 cnv 0  Q/MZOB18J/00000001/00000001 ; Q/MZOB18J/00000002/00000002 ; Q/MZOB18J/00000003/00000003
+PLMK ins rows 418 ok 342 dup 76 cnv 0  Q/MZOB18J/00000001//0010/00000001 ; Q/MZOB18J/00000001//0020/00000002 ; Q/MZOB18J/00000001//0030/00000003
+QPMK ins rows 279 ok 204 dup 75 cnv 0  1000/DATBERAT/000001 ; 1000/DELVINSP/000001 ; 1000/HARDNESS/000001
+QPMT ins rows 279 ok 204 dup 75 cnv 0  1000/DATBERAT/000001/E ; 1000/DELVINSP/000001/E ; 1000/HARDNESS/000001/E
+MKPF ins rows 699 ok 699 dup 0 cnv 0  
+AUFM ins rows 1617 ok 1617 dup 0 cnv 0  
+MSEG ins rows 1617 ok 1617 dup 0 cnv 0  
+LIKP ins rows 1 ok 1 dup 0 cnv 0  
+LIPS ins rows 32 ok 32 dup 0 cnv 0  
+VBUK ins rows 2 ok 2 dup 0 cnv 0  
+VBUP ins rows 36 ok 36 dup 0 cnv 0  
+VBFA ins rows 222 ok 190 dup 32 cnv 0  0000121601/000010/0085461246/000010/J ; 0000121601/000020/0085461246/000020/J ; 0000121601/000030/0085461246/000030/J
+VBAK ins rows 1 ok 1 dup 0 cnv 0  
+VBAP ins rows 4 ok 4 dup 0 cnv 0  
+VBKD ins rows 1 ok 1 dup 0 cnv 0  
+VBPA ins rows 8 ok 8 dup 0 cnv 0  
+VEKP ins rows 12 ok 12 dup 0 cnv 0  
+VEPO ins rows 28 ok 28 dup 0 cnv 0  
+AUSP ins rows 7450 ok 7450 dup 0 cnv 0  
+MCH1 ins rows 768 ok 768 dup 0 cnv 0  
+MCHA ins rows 916 ok 916 dup 0 cnv 0  
+INOB ins rows 768 ok 768 dup 0 cnv 0  
+KSSK ins rows 768 ok 768 dup 0 cnv 0  
+QALS ins rows 278 ok 278 dup 0 cnv 0  
+QAMV ins rows 779 ok 779 dup 0 cnv 0  
+QAMR ins rows 779 ok 779 dup 0 cnv 0  
+QASE ins rows 6 ok 6 dup 0 cnv 0  
+AFPO ins rows 265 ok 265 dup 0 cnv 0  
+MKPF ins rows 234 ok 234 dup 0 cnv 0  
+AUFM ins rows 301 ok 301 dup 0 cnv 0  
+MSEG ins rows 301 ok 301 dup 0 cnv 0  
+AUSP ins rows 27187 ok 27187 dup 0 cnv 0  
+MKPF ins rows 123 ok 123 dup 0 cnv 0  
+AUFM ins rows 373 ok 373 dup 0 cnv 0  
+MSEG ins rows 373 ok 373 dup 0 cnv 0  
+AFPO ins rows 304 ok 304 dup 0 cnv 0  
+QAMR ins rows 4672 ok 4672 dup 0 cnv 0  
+QAMV ins rows 5498 ok 5498 dup 0 cnv 0  
+DONE

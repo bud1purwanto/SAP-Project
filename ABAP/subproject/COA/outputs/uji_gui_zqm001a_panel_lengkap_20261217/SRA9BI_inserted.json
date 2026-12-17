@@ -1,0 +1,18 @@
+[
+  {
+    "MATNR": "SRA9BI",
+    "MIC": "SA9BSTTR",
+    "KUNNR": "",
+    "MIC_DESC": "Surface Tension Treated Side",
+    "LOWER_LIMIT": "",
+    "UPPER_LIMIT": "",
+    "UOM": "DCM",
+    "METHOD": "ASTM D 2578",
+    "MAPPING": "SR Converting",
+    "SEQ_NO": "001",
+    "DELETION": "",
+    "USNAM": "TRSTDEV",
+    "AENAM": "",
+    "PSOTM": "000000"
+  }
+]

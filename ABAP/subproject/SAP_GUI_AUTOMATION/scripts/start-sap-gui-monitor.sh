@@ -80,10 +80,10 @@ start_if_missing x11vnc-writable "x11vnc -display ${DISPLAY}.*-rfbport 5998" \
 NOVNC_WEB="${HOME}/.local/opt/novnc-web"
 WEBSOCKIFY="${HOME}/.local/opt/novnc-venv/bin/websockify"
 start_if_missing websockify-6080 "[w]ebsockify.*6080" \
-  "${WEBSOCKIFY}" --web "${NOVNC_WEB}" 0.0.0.0:6080 127.0.0.1:5999
+  "${WEBSOCKIFY}" --heartbeat=25 --web "${NOVNC_WEB}" 0.0.0.0:6080 127.0.0.1:5999
 
 start_if_missing websockify-6083 "[w]ebsockify.*6083" \
-  "${WEBSOCKIFY}" --web "${NOVNC_WEB}" 127.0.0.1:6083 127.0.0.1:5998
+  "${WEBSOCKIFY}" --heartbeat=25 --web "${NOVNC_WEB}" 127.0.0.1:6083 127.0.0.1:5998
 
 # Nginx operator proxy dikelola oleh pcr-auth-proxy.service agar lifecycle dan
 # dependency-nya eksplisit; jangan menjalankan instance kedua dari script ini.

@@ -1,0 +1,3 @@
+GENERR     4         299  132
+".", "VALUE ...", "DECIMALS ...", or "VALUE IS INITIAL" expected after "132".
+DATA P_VWID TYPE C LENGTH 132 VISIBLE LENGTH 60.

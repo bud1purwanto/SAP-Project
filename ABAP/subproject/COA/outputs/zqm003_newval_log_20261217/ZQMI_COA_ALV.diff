@@ -1,0 +1,370 @@
+--- ZQMI_COA_ALV_before.abap
++++ ZQMI_COA_ALV_after.abap
+@@ -23,6 +23,9 @@
+         NUM(5),                    " Urutan SEQ_NO ZMAP_COA (hidden)
+         PRT_LAST TYPE C LENGTH 80, " Pencetak terakhir (ZLOG_PRT_COA)
+         COA_MAT LIKE MARA-MATNR,   " Kunci popup Insp. Lot (hidden)
++        ZLOT LIKE QALS-PRUEFLOS,   " Kunci lot ZLOG_COA (hidden)
++        LOG_CNT TYPE I,            " Jumlah riwayat ZLOG_COA (hidden)
++        CELLTAB TYPE LVC_T_STYL,   " Style hotspot per sel (hidden)
+       END OF TY_ALVR.
+ 
+ DATA: IT_ALVR TYPE STANDARD TABLE OF TY_ALVR WITH HEADER LINE.
+@@ -36,9 +39,9 @@
+          ENAME TYPE PA0001-ENAME,
+        END OF TY_PRT_PA.
+ TYPES: TT_PRT_PA TYPE STANDARD TABLE OF TY_PRT_PA.
+-DATA: IT_FCATR TYPE SLIS_T_FIELDCAT_ALV.
+-DATA: WA_FCATR TYPE SLIS_FIELDCAT_ALV.
+-DATA: WA_LAYR TYPE SLIS_LAYOUT_ALV.
++DATA: IT_FCATR TYPE LVC_T_FCAT.
++DATA: WA_FCATR TYPE LVC_S_FCAT.
++DATA: WA_LAYR TYPE LVC_S_LAYO.
+ 
+ *&---------------------------------------------------------------------*
+ *&      Form  RPT_PRESELECT
+@@ -156,7 +159,12 @@
+           SEQ LIKE ZLOG_COA-SEQ,
+           VALUE1 LIKE ZLOG_COA-VALUE1,
+           VALUE2 LIKE ZLOG_COA-VALUE2,
++          DELETION LIKE ZLOG_COA-DELETION,
+         END OF LT_ZLOG.
++  DATA: LS_ZACT LIKE LT_ZLOG,
++        LS_STYL TYPE LVC_S_STYL,
++        LV_ZIDX TYPE SY-TABIX,
++        LV_LCNT TYPE I.
+   " Urutan MIC sesuai ZMAP_COA-SEQ_NO (hasil GET_DATA di IT_DATA-NUM)
+   DATA: BEGIN OF LT_SEQ OCCURS 0,
+           VBELN LIKE LIPS-VBELN,
+@@ -234,15 +242,16 @@
+   IF LT_ZKEY[] IS NOT INITIAL.
+     " 03/12/2026: kunci lengkap ZLOG_COA (VBELN+PRUEFLOS+MIC+KUNNR)
+     " sama dengan ZQM002, supaya New Value tidak bocor antar DO.
+-    SELECT VBELN PRUEFLOS MIC KUNNR SEQ VALUE1 VALUE2
++    " 17/12/2026: baca semua SEQ (termasuk DELETION='X') utk hitung
++    " riwayat override (> 1 aktifkan hotspot popup log New Value).
++    SELECT VBELN PRUEFLOS MIC KUNNR SEQ VALUE1 VALUE2 DELETION
+       INTO TABLE LT_ZLOG
+       FROM ZLOG_COA
+       FOR ALL ENTRIES IN LT_ZKEY
+       WHERE VBELN = LT_ZKEY-VBELN
+         AND PRUEFLOS = LT_ZKEY-PRUEFLOS
+-        AND MIC = LT_ZKEY-MIC
+-        AND DELETION NE 'X'.
+-    SORT LT_ZLOG BY VBELN PRUEFLOS MIC KUNNR SEQ.
++        AND MIC = LT_ZKEY-MIC.
++    SORT LT_ZLOG BY VBELN PRUEFLOS MIC KUNNR SEQ DESCENDING.
+   ENDIF.
+   REFRESH LT_SEQ.
+   LOOP AT IT_DATA WHERE CHK = 'X'.
+@@ -372,7 +381,8 @@
+         ENDIF.
+       ENDIF.
+     ENDIF.
+-    CLEAR: LT_KUNNR, LT_ZLOG.
++    CLEAR: LT_KUNNR, LT_ZLOG, LS_ZACT, LV_LCNT.
++    IT_ALVR-ZLOT = LV_ZLOT.
+     READ TABLE LT_KUNNR WITH KEY VBELN = IT_MIC1-VBELN
+       BINARY SEARCH.
+     IF SY-SUBRC = 0.
+@@ -382,11 +392,34 @@
+                                  KUNNR = LT_KUNNR-KUNNR
+         BINARY SEARCH.
+       IF SY-SUBRC = 0.
+-        IF LT_ZLOG-VALUE2 IS NOT INITIAL.
+-          IT_ALVR-NEW_VALUE = LT_ZLOG-VALUE2.
+-        ELSEIF LT_ZLOG-VALUE1 IS NOT INITIAL.
+-          WRITE LT_ZLOG-VALUE1 TO IT_ALVR-NEW_VALUE
+-            EXPONENT 0 DECIMALS LV_DEC LEFT-JUSTIFIED.
++        LV_ZIDX = SY-TABIX.
++        LOOP AT LT_ZLOG FROM LV_ZIDX.
++          IF LT_ZLOG-VBELN    <> IT_MIC1-VBELN
++          OR LT_ZLOG-PRUEFLOS <> LV_ZLOT
++          OR LT_ZLOG-MIC      <> IT_MIC1-COA_MIC
++          OR LT_ZLOG-KUNNR    <> LT_KUNNR-KUNNR.
++            EXIT.
++          ENDIF.
++          LV_LCNT = LV_LCNT + 1.
++          IF LT_ZLOG-DELETION <> 'X' AND LS_ZACT IS INITIAL.
++            LS_ZACT = LT_ZLOG.
++          ENDIF.
++        ENDLOOP.
++        IT_ALVR-LOG_CNT = LV_LCNT.
++        IF LS_ZACT IS NOT INITIAL.
++          IF LS_ZACT-VALUE2 IS NOT INITIAL.
++            IT_ALVR-NEW_VALUE = LS_ZACT-VALUE2.
++          ELSEIF LS_ZACT-VALUE1 IS NOT INITIAL.
++            WRITE LS_ZACT-VALUE1 TO IT_ALVR-NEW_VALUE
++              EXPONENT 0 DECIMALS LV_DEC LEFT-JUSTIFIED.
++          ENDIF.
++        ENDIF.
++        " 17/12/2026: hotspot New Value hanya bila log override > 1
++        IF LV_LCNT > 1 AND IT_ALVR-NEW_VALUE IS NOT INITIAL.
++          CLEAR LS_STYL.
++          LS_STYL-FIELDNAME = 'NEW_VALUE'.
++          LS_STYL-STYLE     = CL_GUI_ALV_GRID=>MC_STYLE_HOTSPOT.
++          INSERT LS_STYL INTO TABLE IT_ALVR-CELLTAB.
+         ENDIF.
+       ENDIF.
+     ENDIF.
+@@ -506,9 +539,10 @@
+ FORM RPT_FCAT USING P_F P_T.
+   CLEAR WA_FCATR.
+   WA_FCATR-FIELDNAME = P_F.
+-  WA_FCATR-SELTEXT_M = P_T.
+-  WA_FCATR-SELTEXT_L = P_T.
+-  WA_FCATR-SELTEXT_S = P_T.
++  WA_FCATR-COLTEXT   = P_T.
++  WA_FCATR-SCRTEXT_S = P_T.
++  WA_FCATR-SCRTEXT_M = P_T.
++  WA_FCATR-SCRTEXT_L = P_T.
+   APPEND WA_FCATR TO IT_FCATR.
+ ENDFORM.                    "RPT_FCAT
+ 
+@@ -542,22 +576,35 @@
+   MODIFY IT_FCATR FROM WA_FCATR TRANSPORTING HOTSPOT
+     WHERE FIELDNAME = 'PRT_LAST' OR FIELDNAME = 'INS'.
+   CLEAR WA_LAYR.
+-  WA_LAYR-ZEBRA = 'X'.
+-  WA_LAYR-COLWIDTH_OPTIMIZE = 'X'.
+-  " 17/12/2026: judul layar ALV ZQM003 (bukan judul program ZQM002)
+-  SY-TITLE = 'Report Certificate of Analysis'.
+-  CALL FUNCTION 'REUSE_ALV_GRID_DISPLAY'
++  WA_LAYR-ZEBRA      = 'X'.
++  WA_LAYR-CWIDTH_OPT = 'X'.
++  WA_LAYR-STYLEFNAME = 'CELLTAB'.
++  " 17/12/2026: judul layar ALV diatur via callback RPT_SET_STATUS
++  CALL FUNCTION 'REUSE_ALV_GRID_DISPLAY_LVC'
+     EXPORTING
+-      I_CALLBACK_PROGRAM      = SY-REPID
+-      I_CALLBACK_USER_COMMAND = 'RPT_USER_COMMAND'
+-      IS_LAYOUT               = WA_LAYR
+-      IT_FIELDCAT             = IT_FCATR
++      I_CALLBACK_PROGRAM       = SY-REPID
++      I_CALLBACK_PF_STATUS_SET = 'RPT_SET_STATUS'
++      I_CALLBACK_USER_COMMAND  = 'RPT_USER_COMMAND'
++      IS_LAYOUT_LVC            = WA_LAYR
++      IT_FIELDCAT_LVC          = IT_FCATR
+     TABLES
+-      T_OUTTAB                = IT_ALVR
++      T_OUTTAB                 = IT_ALVR[]
+     EXCEPTIONS
+-      PROGRAM_ERROR           = 1
+-      OTHERS                  = 2.
++      PROGRAM_ERROR            = 1
++      OTHERS                   = 2.
+ ENDFORM.                    "RPT_DISPLAY
++
++*&---------------------------------------------------------------------*
++*&      Form  RPT_SET_STATUS
++*&---------------------------------------------------------------------*
++*       17/12/2026: status ALV standar + judul window ZQM003
++*----------------------------------------------------------------------*
++FORM RPT_SET_STATUS USING PT_EXTAB TYPE SLIS_T_EXTAB.
++  SET PF-STATUS 'STANDARD_FULLSCREEN' EXCLUDING PT_EXTAB
++                OF PROGRAM 'SAPLKKBL'.
++  SET TITLEBAR '003' OF PROGRAM 'SAPLKKBL'
++               WITH 'Report Certificate of Analysis'.
++ENDFORM.                    "RPT_SET_STATUS
+ 
+ *&---------------------------------------------------------------------*
+ *&      Form  RPT_USER_COMMAND
+@@ -575,6 +622,10 @@
+       PERFORM RPT_SHOW_PRT_LOG USING IT_ALVR-VBELN.
+     WHEN 'INS'.
+       PERFORM RPT_SHOW_LOT USING IT_ALVR.
++    WHEN 'NEW_VALUE'.
++      IF IT_ALVR-LOG_CNT > 1 AND IT_ALVR-NEW_VALUE IS NOT INITIAL.
++        PERFORM RPT_SHOW_NEWVAL_LOG USING IT_ALVR.
++      ENDIF.
+   ENDCASE.
+ ENDFORM.                    "RPT_USER_COMMAND
+ *&---------------------------------------------------------------------*
+@@ -842,3 +893,187 @@
+       PROGRAM_ERROR         = 1
+       OTHERS                = 2.
+ ENDFORM.                    "RPT_SHOW_PRT_LOG
++
++*&---------------------------------------------------------------------*
++*&      Form  RPT_SHOW_NEWVAL_LOG
++*&---------------------------------------------------------------------*
++*       17/12/2026: popup riwayat override New Value dari ZLOG_COA
++*----------------------------------------------------------------------*
++FORM RPT_SHOW_NEWVAL_LOG USING PS_ALVR TYPE TY_ALVR.
++  TYPES: BEGIN OF TY_ZLOGD,
++           SEQ      TYPE ZLOG_COA-SEQ,
++           VALUE1   TYPE ZLOG_COA-VALUE1,
++           VALUE2   TYPE ZLOG_COA-VALUE2,
++           CPUDT    TYPE ZLOG_COA-CPUDT,
++           CPUTM    TYPE ZLOG_COA-CPUTM,
++           USNAM    TYPE ZLOG_COA-USNAM,
++           TERM1    TYPE ZLOG_COA-TERM1,
++           AEDAT    TYPE ZLOG_COA-AEDAT,
++           PSOTM    TYPE ZLOG_COA-PSOTM,
++           AENAM    TYPE ZLOG_COA-AENAM,
++           TERM2    TYPE ZLOG_COA-TERM2,
++           DELETION TYPE ZLOG_COA-DELETION,
++         END OF TY_ZLOGD.
++  TYPES: BEGIN OF TY_UKEY,
++           BNAME TYPE USER_ADDR-BNAME,
++         END OF TY_UKEY.
++  TYPES: BEGIN OF TY_USR,
++           BNAME      TYPE USER_ADDR-BNAME,
++           NAME_TEXTC TYPE USER_ADDR-NAME_TEXTC,
++         END OF TY_USR.
++  TYPES: BEGIN OF TY_NVLOG,
++           SEQ     TYPE ZLOG_COA-SEQ,
++           STATUS  TYPE C LENGTH 10,
++           NEW_VAL TYPE C LENGTH 25,
++           USNAM   TYPE ZLOG_COA-USNAM,
++           UNAME   TYPE USER_ADDR-NAME_TEXTC,
++           CPUDT   TYPE ZLOG_COA-CPUDT,
++           CPUTM   TYPE ZLOG_COA-CPUTM,
++           TERM1   TYPE ZLOG_COA-TERM1,
++           AENAM   TYPE ZLOG_COA-AENAM,
++           ANAME   TYPE USER_ADDR-NAME_TEXTC,
++           AEDAT   TYPE ZLOG_COA-AEDAT,
++           PSOTM   TYPE ZLOG_COA-PSOTM,
++           TERM2   TYPE ZLOG_COA-TERM2,
++         END OF TY_NVLOG.
++  DATA: LT_LOG   TYPE STANDARD TABLE OF TY_ZLOGD,
++        LS_LOG   TYPE TY_ZLOGD,
++        LT_UKEY  TYPE STANDARD TABLE OF TY_UKEY,
++        LS_UKEY  TYPE TY_UKEY,
++        LT_USR   TYPE STANDARD TABLE OF TY_USR,
++        LS_USR   TYPE TY_USR,
++        LT_OUT   TYPE STANDARD TABLE OF TY_NVLOG,
++        LS_OUT   TYPE TY_NVLOG,
++        LT_FCAT  TYPE SLIS_T_FIELDCAT_ALV,
++        LS_FCAT  TYPE SLIS_FIELDCAT_ALV,
++        LS_LAY   TYPE SLIS_LAYOUT_ALV,
++        LV_TITLE TYPE LVC_TITLE,
++        LV_DO    TYPE C LENGTH 10,
++        LV_DEC   TYPE I,
++        LV_UOM   TYPE C LENGTH 30.
++
++  SELECT SEQ VALUE1 VALUE2 CPUDT CPUTM USNAM TERM1
++         AEDAT PSOTM AENAM TERM2 DELETION
++    INTO TABLE LT_LOG
++    FROM ZLOG_COA
++    WHERE VBELN    = PS_ALVR-VBELN
++      AND PRUEFLOS = PS_ALVR-ZLOT
++      AND MIC      = PS_ALVR-MIC
++      AND KUNNR    = PS_ALVR-KUNNR.
++  IF LT_LOG IS INITIAL.
++    MESSAGE 'Belum ada log override New Value untuk baris ini.'
++      TYPE 'S'.
++    RETURN.
++  ENDIF.
++  SORT LT_LOG BY SEQ DESCENDING.
++
++  LOOP AT LT_LOG INTO LS_LOG.
++    IF LS_LOG-USNAM IS NOT INITIAL.
++      LS_UKEY-BNAME = LS_LOG-USNAM.
++      APPEND LS_UKEY TO LT_UKEY.
++    ENDIF.
++    IF LS_LOG-AENAM IS NOT INITIAL.
++      LS_UKEY-BNAME = LS_LOG-AENAM.
++      APPEND LS_UKEY TO LT_UKEY.
++    ENDIF.
++  ENDLOOP.
++  SORT LT_UKEY BY BNAME.
++  DELETE ADJACENT DUPLICATES FROM LT_UKEY COMPARING BNAME.
++  IF LT_UKEY IS NOT INITIAL.
++    SELECT BNAME NAME_TEXTC INTO TABLE LT_USR
++      FROM USER_ADDR
++      FOR ALL ENTRIES IN LT_UKEY
++      WHERE BNAME = LT_UKEY-BNAME.
++    SORT LT_USR BY BNAME.
++  ENDIF.
++
++  PERFORM MICFMT USING PS_ALVR-MIC PS_ALVR-WERKS
++          CHANGING LV_DEC LV_UOM.
++
++  LOOP AT LT_LOG INTO LS_LOG.
++    CLEAR LS_OUT.
++    LS_OUT-SEQ   = LS_LOG-SEQ.
++    IF LS_LOG-DELETION = 'X'.
++      LS_OUT-STATUS = 'Diganti'.
++    ELSE.
++      LS_OUT-STATUS = 'Aktif'.
++    ENDIF.
++    IF LS_LOG-VALUE2 IS NOT INITIAL.
++      LS_OUT-NEW_VAL = LS_LOG-VALUE2.
++    ELSEIF LS_LOG-VALUE1 IS NOT INITIAL.
++      WRITE LS_LOG-VALUE1 TO LS_OUT-NEW_VAL
++        EXPONENT 0 DECIMALS LV_DEC LEFT-JUSTIFIED.
++    ENDIF.
++    LS_OUT-USNAM = LS_LOG-USNAM.
++    IF LS_LOG-USNAM IS NOT INITIAL.
++      READ TABLE LT_USR INTO LS_USR WITH KEY BNAME = LS_LOG-USNAM
++        BINARY SEARCH.
++      IF SY-SUBRC = 0.
++        LS_OUT-UNAME = LS_USR-NAME_TEXTC.
++      ENDIF.
++    ENDIF.
++    LS_OUT-CPUDT = LS_LOG-CPUDT.
++    LS_OUT-CPUTM = LS_LOG-CPUTM.
++    LS_OUT-TERM1 = LS_LOG-TERM1.
++    LS_OUT-AENAM = LS_LOG-AENAM.
++    IF LS_LOG-AENAM IS NOT INITIAL.
++      READ TABLE LT_USR INTO LS_USR WITH KEY BNAME = LS_LOG-AENAM
++        BINARY SEARCH.
++      IF SY-SUBRC = 0.
++        LS_OUT-ANAME = LS_USR-NAME_TEXTC.
++      ENDIF.
++    ENDIF.
++    LS_OUT-AEDAT = LS_LOG-AEDAT.
++    LS_OUT-PSOTM = LS_LOG-PSOTM.
++    LS_OUT-TERM2 = LS_LOG-TERM2.
++    APPEND LS_OUT TO LT_OUT.
++  ENDLOOP.
++
++  DEFINE ADD_NVFCAT.
++    CLEAR LS_FCAT.
++    LS_FCAT-FIELDNAME     = &1.
++    LS_FCAT-REF_TABNAME   = &2.
++    LS_FCAT-REF_FIELDNAME = &3.
++    LS_FCAT-SELTEXT_S     = &4.
++    LS_FCAT-SELTEXT_M     = &4.
++    LS_FCAT-SELTEXT_L     = &4.
++    LS_FCAT-DDICTXT       = 'M'.
++    APPEND LS_FCAT TO LT_FCAT.
++  END-OF-DEFINITION.
++  ADD_NVFCAT 'SEQ'     'ZLOG_COA'  'SEQ'        'Seq'.
++  ADD_NVFCAT 'STATUS'  ' '         ' '          'Status'.
++  ADD_NVFCAT 'NEW_VAL' ' '         ' '          'New Value'.
++  ADD_NVFCAT 'USNAM'   'ZLOG_COA'  'USNAM'      'Override By'.
++  ADD_NVFCAT 'UNAME'   'USER_ADDR' 'NAME_TEXTC' 'Nama User'.
++  ADD_NVFCAT 'CPUDT'   'ZLOG_COA'  'CPUDT'      'Tanggal'.
++  ADD_NVFCAT 'CPUTM'   'ZLOG_COA'  'CPUTM'      'Jam'.
++  ADD_NVFCAT 'TERM1'   'ZLOG_COA'  'TERM1'      'Terminal'.
++  ADD_NVFCAT 'AENAM'   'ZLOG_COA'  'AENAM'      'Diganti Oleh'.
++  ADD_NVFCAT 'ANAME'   'USER_ADDR' 'NAME_TEXTC' 'Nama Pengganti'.
++  ADD_NVFCAT 'AEDAT'   'ZLOG_COA'  'AEDAT'      'Tgl Diganti'.
++  ADD_NVFCAT 'PSOTM'   'ZLOG_COA'  'PSOTM'      'Jam Diganti'.
++  ADD_NVFCAT 'TERM2'   'ZLOG_COA'  'TERM2'      'Term. Ganti'.
++
++  LV_DO = PS_ALVR-VBELN.
++  SHIFT LV_DO LEFT DELETING LEADING '0'.
++  CONCATENATE 'Log Override New Value - DO' LV_DO '/' PS_ALVR-MIC
++    INTO LV_TITLE SEPARATED BY SPACE.
++  CLEAR LS_LAY.
++  LS_LAY-ZEBRA             = 'X'.
++  LS_LAY-COLWIDTH_OPTIMIZE = 'X'.
++
++  CALL FUNCTION 'REUSE_ALV_GRID_DISPLAY'
++    EXPORTING
++      I_GRID_TITLE          = LV_TITLE
++      IS_LAYOUT             = LS_LAY
++      IT_FIELDCAT           = LT_FCAT
++      I_SCREEN_START_COLUMN = 5
++      I_SCREEN_START_LINE   = 5
++      I_SCREEN_END_COLUMN   = 155
++      I_SCREEN_END_LINE     = 20
++    TABLES
++      T_OUTTAB              = LT_OUT
++    EXCEPTIONS
++      PROGRAM_ERROR         = 1
++      OTHERS                = 2.
++ENDFORM.                    "RPT_SHOW_NEWVAL_LOG

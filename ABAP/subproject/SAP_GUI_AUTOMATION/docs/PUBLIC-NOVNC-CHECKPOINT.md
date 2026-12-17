@@ -151,3 +151,90 @@ Uji nyata 2026-11-20 oleh operator: TRST-BUDI login 14:39:33, VNC tersambung 14:
   - Setelah gateway di-restart, nomornya tetap sama.
   - Saat state hilang, unit yang masih jalan dipakai lagi.
 - **Cadangan:** `oidc-auth-server.py.bak-20261216`.
+
+## 2026-12-17: dashboard monitor pc & pcr
+
+- **Alamat:** https://pcr.abap.web.id/oidc/monitor (login MCP). Hanya untuk admin: `PCR_ADMINS`, default sama dengan `PCR_SHARED_WRITERS` (TRST-BUDI). User lain dapat 403.
+- **Isi (diperbarui tiap 5 detik):**
+  - penonton pc tanpa login (jumlah klien x11vnc 5999 dikurangi penonton layar bersama lewat pcr);
+  - user yang login di pcr, dan koneksi VNC yang sedang terbuka;
+  - layar pribadi yang menyala n/8, RAM server;
+  - layar bersama :99: thumbnail langsung, status SAP, siapa yang menonton atau mengendalikan;
+  - kartu tiap layar pribadi: dipakai, menyala tanpa ditonton, atau mati; status SAP; RAM dari batas 2 GB; lama menyala;
+  - tabel sesi login: perangkat, IP, login, berlaku sampai, layar terbuka;
+  - feed aktivitas dari `usage.log`. Sambung ulang berulang digabung jadi satu baris.
+- **Endpoint** (semua admin-only):
+  - `/oidc/monitor` (`monitor.html`);
+  - `/oidc/monitor/data` (JSON);
+  - `/oidc/monitor/shared.jpg` (thumbnail :99, cache 4 detik).
+- **Field baru:** sesi sekarang menyimpan `ip` dan `device` (HP / Tablet / Laptop/PC) saat login. Sesi lama tampil "–" sampai user login ulang.
+- **Temuan saat uji:** koneksi VNC TRST-BUDI tersambung ulang kira-kira tiap 2 menit (16× dalam 2 jam 20 menit), belum diselidiki.
+- **Cadangan:** `oidc-auth-server.py.bak-20261217`.
+
+## 2026-12-17 (b): admin pcr = superadmin MCP, langsung ke dashboard
+
+- **Siapa admin:** ditentukan dari role MCP (`user.role` saat login dan di `/v1/auth/me`), bukan daftar nama.
+  - Default yang dihitung admin: `superadmin` (`PCR_ADMIN_ROLES`). `PCR_ADMINS` boleh menambah username tertentu, defaultnya kosong.
+  - Perubahan role di MCP ikut terbawa di pengecekan berikutnya (paling lama sekitar 15 detik).
+- **Admin:**
+  - login pcr langsung diarahkan ke `/oidc/monitor`;
+  - membuka `/` atau `vnc.html` juga diarahkan ke sana (`/auth_check` mengembalikan 403, lalu nginx `error_page 403` mengarahkan ke dashboard);
+  - tidak mendapat layar SAP pribadi: tidak ada pemanasan saat login, WebSocket ditolak, dan layar yang telanjur menyala dimatikan oleh reaper.
+- **User biasa:** tetap masuk noVNC dan SAP GUI pribadinya. Kalau membuka `/oidc/monitor`, muncul halaman "khusus admin" (bergaya, ada tombol Buka SAP Remote dan Ganti akun).
+- **Dashboard:**
+  - menampilkan chip admin yang sedang login, plus tombol Keluar;
+  - angka "User SAP login" tidak menghitung admin;
+  - di tabel sesi, admin ditandai.
+- **Uji 2026-12-17:**
+  - TRSTDEV (superadmin): `/auth_check` 403, `/login` diarahkan ke monitor, monitor 200, websockify 403.
+  - User biasa: `/auth_check` 200, diarahkan ke `vnc.html`, monitor 403.
+  - Setelah layanan di-restart, MCP `/me` memberi role TRSTDEV = superadmin dan TRST-YUNITA = viewer. Layar :124 milik TRSTDEV dimatikan otomatis.
+- **Cadangan:** `oidc-auth-server.py.bak-20261217b`, `nginx.conf.bak-20261217`, `monitor.html.bak-20261217`.
+
+## 2026-12-17 (c): catat sistem SAP yang dibuka + statistik 7 hari
+
+- **Cara deteksi** (tiap 15 detik):
+  - koneksi TCP SAP GUI ke port 3200–3399 (`ss -tnp`);
+  - PID dipetakan ke display lewat `/proc/<pid>/environ` (DISPLAY);
+  - IP:port dipetakan ke nama di `~/.SAPGUI/SAPGUILandscape.xml` (Development AIX, QA, Production AIX, S4 HANA, Sandbox New Company);
+  - SID dan client dari judul jendela "SID (n) (client)", misalnya "TRD (1) (130)".
+- **Log:** `usage.log` mendapat event `sap_connect` dan `sap_disconnect` (dengan seconds), berisi user, display, system, server, sid, client. Layar :99 dicatat sebagai user "layar bersama".
+- **Dashboard:**
+  - chip sistem SAP di tiap kartu layar dan di layar bersama; Production berwarna merah;
+  - panel 7 hari: jam pakai per user (plus jumlah sambung ulang di bawah 5 menit), jam per sistem SAP beserta usernya, dan jumlah pengguna per hari;
+  - feed: "masuk ke / keluar dari <sistem>".
+- **Belum bisa:** user SAP yang dipakai dan t-code yang dijalankan (tidak terlihat dari luar SAP GUI).
+- **Temuan:** sambung ulang VNC sangat sering untuk semua user (TRST-BUDI 410×, TRST-YUNITA 227×, TRST-WILLIAM 193× dalam 7 hari), sekitar tiap 2 menit. Belum diselidiki.
+- **Cadangan:** `oidc-auth-server.py.bak-20261217c`, `monitor.html.bak-20261217b`.
+
+## 2026-12-17 (d): VNC tersambung ulang tiap ~2 menit — penyebab & perbaikan
+
+- **Gejala:** 1.197 dari 1.453 `vnc_disconnect` terjadi tepat di detik 120–129 (umumnya 126), untuk semua user, lalu noVNC tersambung lagi sekitar 6 detik kemudian. Sesi yang aktif dipakai bisa bertahan lama (3464 dtk).
+- **Penyebab:** Cloudflare menutup WebSocket yang sekitar 100 detik tanpa lalu lintas. Saat layar SAP diam, x11vnc tidak mengirim apa pun.
+  - Dibuktikan 2026-12-17: pc.abap.web.id dibuka lewat Cloudflare dan dibiarkan diam, WebSocket putus di detik ke-128.
+- **Perbaikan:**
+  - Gateway pcr: `WebSocketResponse(heartbeat=25)` (`PCR_WS_HEARTBEAT`), yaitu ping tiap 25 detik ke browser. Uji lokal: ping di detik 26 dan 52.
+  - `start-sap-gui-monitor.sh`: websockify 6080 (pc) dan 6083 memakai `--heartbeat=25`. Ini baru berlaku saat `sap-gui-monitor.service` restart berikutnya. Sengaja tidak di-restart sekarang supaya SAP GUI :99 dan cua-driver tidak ikut terhenti.
+- **Cadangan:** `oidc-auth-server.py.bak-20261217d`, `start-sap-gui-monitor.sh.bak-20261217`.
+
+## 2026-12-17 (e): bedakan "login pcr" vs "sedang pakai SAP"
+
+- **Kasus TRST-YUNITA:** namanya muncul di KPI "User SAP login", padahal layarnya Mati. Itu karena dia masih punya sesi login pcr ("ingat 7 hari", berlaku s.d. 22 Des).
+  - Terakhir memakai pcr 15 Des 22:46. Layarnya dimatikan 16 Des 06:47 karena 8 jam tidak dipakai.
+  - Tidak ada koneksi SAP dari server atas namanya. Sistem yang dia buka 15 Des tidak tercatat, karena pencatatan sistem baru mulai 17 Des.
+- **Perubahan dashboard:**
+  - KPI diganti jadi "Akun login di pcr", dengan keterangan per user: "sedang pakai" atau "terakhir <waktu> lalu".
+  - Kartu layar yang mati menampilkan "terakhir dipakai …".
+  - Tabel sesi mendapat kolom "Terakhir dipakai", plus catatan bahwa sesi login belum tentu sedang memakai SAP.
+  - Format durasi memakai "hari/jam/mnt" (dulu "h/j" membingungkan).
+- **Data:** `monitor_data` mendapat `last_used` per user, yaitu `vnc_connect`/`vnc_disconnect` terakhir dari `usage.log` (atau "sekarang" kalau ada koneksi aktif).
+- **Cadangan:** `oidc-auth-server.py.bak-20261217e`, `monitor.html.bak-20261217c`.
+
+## 2026-12-17 (f): akun admin tidak punya slot layar
+
+- **Masalahnya:** TRSTDEV (superadmin) masih tampil sebagai kartu :124 di dashboard, karena nomornya sempat dikunci sebelum aturan admin dibuat.
+- **Perbaikan:**
+  - Reaper sekarang melepas nomor display tetap milik akun admin dari `sap-displays.json` (TRSTDEV :124 dilepas 19:34).
+  - `monitor_data` tidak menampilkan layar milik admin yang sedang login.
+- **Kalau akun admin diturunkan jadi user biasa:** saat membuka SAP, ia mendapat nomor kosong berikutnya.
+- **Cadangan:** `oidc-auth-server.py.bak-20261217f`.

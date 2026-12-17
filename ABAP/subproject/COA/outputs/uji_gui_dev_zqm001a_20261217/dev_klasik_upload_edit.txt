@@ -1,0 +1,4 @@
+SRVC2I	PVC2TSMD	Tensile Strength MD	11	18	kg/mm2		ASTM D 882	JR Base Film	002
+SRVC2I	PVC2TSTD	Tensile Strength TD			kg/mm2		ASTM D 882	JR Base Film	003
+SRVC2I	PVC2ELMD	Elongation MD	150	100	%		ASTM D 882	JR Base Film	004
+SRVC2I	SVC2STSS	Surface Tension			dyne/cm		ASTM D 2578	SR Base Film	010

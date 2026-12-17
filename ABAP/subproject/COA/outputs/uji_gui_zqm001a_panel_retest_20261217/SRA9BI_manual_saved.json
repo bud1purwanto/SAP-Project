@@ -1,0 +1,50 @@
+[
+  {
+    "MATNR": "SRA9BI",
+    "MIC": "SA9BSITR",
+    "KUNNR": "",
+    "MIC_DESC": "SIT Treated Side",
+    "LOWER_LIMIT": "",
+    "UPPER_LIMIT": "",
+    "UOM": "GC",
+    "METHOD": "",
+    "MAPPING": "SR Converting",
+    "SEQ_NO": "003",
+    "DELETION": "",
+    "USNAM": "TRSTDEV",
+    "AENAM": "",
+    "PSOTM": "000000"
+  },
+  {
+    "MATNR": "SRA9BI",
+    "MIC": "SA9BSTNT",
+    "KUNNR": "",
+    "MIC_DESC": "Surface Tension Untreated Side",
+    "LOWER_LIMIT": "36",
+    "UPPER_LIMIT": "",
+    "UOM": "DCM",
+    "METHOD": "ASTM D 2578",
+    "MAPPING": "SR Converting",
+    "SEQ_NO": "002",
+    "DELETION": "",
+    "USNAM": "TRSTDEV",
+    "AENAM": "",
+    "PSOTM": "000000"
+  },
+  {
+    "MATNR": "SRA9BI",
+    "MIC": "SA9BSTTR",
+    "KUNNR": "",
+    "MIC_DESC": "Surface Tension Treated Side",
+    "LOWER_LIMIT": "",
+    "UPPER_LIMIT": "",
+    "UOM": "DCM",
+    "METHOD": "ASTM D 2578",
+    "MAPPING": "SR Converting",
+    "SEQ_NO": "001",
+    "DELETION": "X",
+    "USNAM": "TRSTDEV",
+    "AENAM": "TRSTDEV",
+    "PSOTM": "083753"
+  }
+]

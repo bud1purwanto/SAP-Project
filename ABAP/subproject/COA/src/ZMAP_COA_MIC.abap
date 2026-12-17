@@ -1,7 +1,7 @@
 *&---------------------------------------------------------------------*
-*& Report     :  ZMAP_COA_MIC (TCode ZQM001A - Mapping COA)          *
+*& Report     :  ZMAP_COA_MIC (TCode ZQM001A - Mapping COA)            *
 *& Appl. Area :  QM / MM                                               *
-*& Created by :  J. Budi                                                *
+*& Created by :  J. Budi                                               *
 *& Created on :  23 Mei 2022 (Updated for COA Mapping)                 *
 *&---------------------------------------------------------------------*
 
@@ -127,6 +127,8 @@ TYPES: BEGIN OF TY_NV_CSUM,
          INFO     TYPE C LENGTH 16,
          ROWCOLOR TYPE C LENGTH 4,
          F_CHG    TYPE C LENGTH 1,
+         F_NEW    TYPE C LENGTH 1,
+         F_UPD    TYPE C LENGTH 1,
          F_ERR    TYPE C LENGTH 1,
          CELLCOL  TYPE LVC_T_SCOL,
        END OF TY_NV_CSUM.
@@ -187,6 +189,31 @@ TYPES: BEGIN OF TY_NV_PRV,
          NOTE        TYPE C LENGTH 60,
          ROWCOLOR    TYPE C LENGTH 4,
        END OF TY_NV_PRV.
+
+* ACT: N=baru, U=ubah, S=sama, X=dilewati, E=error
+TYPES: BEGIN OF TY_NV_UPL_PRV,
+         SEL         TYPE C LENGTH 1,
+         ACT         TYPE C LENGTH 1,
+         AKSI        TYPE C LENGTH 9,
+         MATNR       TYPE ZMAP_COA-MATNR,
+         KUNNR       TYPE ZMAP_COA-KUNNR,
+         NAME1       TYPE KNA1-NAME1,
+         SEQ_NO      TYPE ZMAP_COA-SEQ_NO,
+         MIC         TYPE ZMAP_COA-MIC,
+         MIC_DESC    TYPE ZMAP_COA-MIC_DESC,
+         LOWER_LIMIT TYPE ZMAP_COA-LOWER_LIMIT,
+         UPPER_LIMIT TYPE ZMAP_COA-UPPER_LIMIT,
+         UOM         TYPE ZMAP_COA-UOM,
+         METHOD      TYPE ZMAP_COA-METHOD,
+         MAPPING     TYPE ZMAP_COA-MAPPING,
+         REMARK      TYPE C LENGTH 100,
+         ROWID_TGT   TYPE I,
+         ROWCOLOR    TYPE C LENGTH 4,
+         CELLCOL     TYPE LVC_T_SCOL,
+         CELLSTYLE   TYPE LVC_T_STYL,
+       END OF TY_NV_UPL_PRV,
+       TY_NV_T_UPL_PRV TYPE STANDARD TABLE OF TY_NV_UPL_PRV
+                       WITH DEFAULT KEY.
 
 TYPES: BEGIN OF TY_NV_F4HDR,
          POS   TYPE I,
@@ -2582,14 +2609,16 @@ FORM NV_REFRESH_MAT.
   DATA: LS_STBL TYPE LVC_S_STBL,
         LT_ROWS TYPE TY_NV_T_ALL,
         LT_CS   TYPE TY_NV_T_CS,
-        LV_HASC TYPE C LENGTH 1.
+        LV_HASC TYPE C LENGTH 1,
+        LV_NNEW TYPE I,
+        LV_NUPD TYPE I.
   FIELD-SYMBOLS: <M>  TYPE TY_NV_MAT,
                  <A>  TYPE TY_NV_ALL,
                  <CS> TYPE TY_NV_CSUM.
 
   LOOP AT GT_NV_MAT ASSIGNING <M>.
     CLEAR: <M>-N_MIC, <M>-N_CST, <M>-N_TOT, <M>-N_DEL, <M>-N_CHG,
-           <M>-INFO, <M>-ROWCOLOR.
+           <M>-INFO, <M>-ROWCOLOR, LV_NNEW, LV_NUPD.
     REFRESH LT_ROWS.
     CLEAR LV_HASC.
     LOOP AT GT_NV_ALL ASSIGNING <A> WHERE MATNR = <M>-MATNR.
@@ -2607,6 +2636,11 @@ FORM NV_REFRESH_MAT.
       ENDIF.
       IF <A>-STAT <> SPACE.
         ADD 1 TO <M>-N_CHG.
+        IF <A>-STAT = 'N'.
+          ADD 1 TO LV_NNEW.
+        ELSEIF <A>-STAT = 'U'.
+          ADD 1 TO LV_NUPD.
+        ENDIF.
       ENDIF.
     ENDLOOP.
 *   N_CST = jumlah customer khusus aktif
@@ -2619,8 +2653,16 @@ FORM NV_REFRESH_MAT.
       ENDLOOP.
     ENDIF.
     IF <M>-N_CHG > 0.
-      <M>-INFO = 'Belum disimpan'.
-      <M>-ROWCOLOR = 'C300'.
+      IF LV_NNEW > 0 AND LV_NUPD = 0.
+        <M>-INFO     = 'Baru (blm simpan)'.
+        <M>-ROWCOLOR = 'C500'.
+      ELSEIF LV_NNEW = 0 AND LV_NUPD > 0.
+        <M>-INFO     = 'Ubah (blm simpan)'.
+        <M>-ROWCOLOR = 'C300'.
+      ELSE.
+        <M>-INFO     = 'Baru & Ubah'.
+        <M>-ROWCOLOR = 'C300'.
+      ENDIF.
     ENDIF.
     IF <M>-MATNR = GV_NV_MAT.
       <M>-ROWCOLOR = 'C510'.
@@ -2667,8 +2709,16 @@ FORM NV_BUILD_VIEWS.
       LS_V-ROWCOLOR = 'C610'.
     ELSEIF LS_A-DELETION = 'X'.
       LS_V-ROWCOLOR = 'C600'.
-    ELSEIF LS_A-STAT <> SPACE.
+    ELSEIF LS_A-STAT = 'N'.
+      LS_V-ROWCOLOR = 'C500'.
+      IF LS_V-REMARK IS INITIAL.
+        LS_V-REMARK = 'Baru (belum disimpan)'.
+      ENDIF.
+    ELSEIF LS_A-STAT = 'U'.
       LS_V-ROWCOLOR = 'C300'.
+      IF LS_V-REMARK IS INITIAL.
+        LS_V-REMARK = 'Ubah (belum disimpan)'.
+      ENDIF.
     ENDIF.
 *   Key (Customer, MIC) hanya bisa diisi di baris baru
     IF LS_A-STAT <> 'N'.
@@ -4063,7 +4113,9 @@ FORM NV_VALIDATE CHANGING PS_A TYPE TY_NV_ALL.
   DATA: LV_MATNR TYPE MARA-MATNR,
         LV_KUNNR TYPE KNA1-KUNNR,
         LV_MIC   TYPE QPMK-MKMNR,
-        LV_DEL   TYPE ZMAP_COA-DELETION.
+        LV_DEL   TYPE ZMAP_COA-DELETION,
+        LV_MAPPING TYPE ZMAP_COA-MAPPING,
+        LV_LIMIT_MSG TYPE STRING.
 
   CLEAR: PS_A-ERR, PS_A-REMARK.
   PERFORM NORMALIZE_UOM CHANGING PS_A-UOM.
@@ -4128,20 +4180,30 @@ FORM NV_VALIDATE CHANGING PS_A TYPE TY_NV_ALL.
     ENDIF.
   ENDIF.
 
+  CONDENSE PS_A-MAPPING.
   IF PS_A-MAPPING IS INITIAL.
     PS_A-ERR = 'X'.
     PS_A-REMARK = 'Please fill the mapping value...!'.
     RETURN.
   ENDIF.
-  CONDENSE PS_A-MAPPING.
-  IF PS_A-MAPPING <> 'JR Base Film'
-     AND PS_A-MAPPING <> 'JR Converting'
-     AND PS_A-MAPPING <> 'SR Base Film'
-     AND PS_A-MAPPING <> 'SR Converting'.
-    PS_A-ERR = 'X'.
-    PS_A-REMARK = 'Mapping wajib: JR Base Film / JR Converting / SR Base Film / SR Converting'.
-    RETURN.
-  ENDIF.
+
+* SAP GUI can return the selected mapping in uppercase.
+  LV_MAPPING = PS_A-MAPPING.
+  TRANSLATE LV_MAPPING TO UPPER CASE.
+  CASE LV_MAPPING.
+    WHEN 'JR BASE FILM'.
+      PS_A-MAPPING = 'JR Base Film'.
+    WHEN 'JR CONVERTING'.
+      PS_A-MAPPING = 'JR Converting'.
+    WHEN 'SR BASE FILM'.
+      PS_A-MAPPING = 'SR Base Film'.
+    WHEN 'SR CONVERTING'.
+      PS_A-MAPPING = 'SR Converting'.
+    WHEN OTHERS.
+      PS_A-ERR = 'X'.
+      PS_A-REMARK = 'Mapping wajib: JR Base Film / JR Converting / SR Base Film / SR Converting'.
+      RETURN.
+  ENDCASE.
 
   CONDENSE: PS_A-LOWER_LIMIT, PS_A-UPPER_LIMIT.
   IF PS_A-LOWER_LIMIT IS NOT INITIAL
@@ -4158,6 +4220,13 @@ FORM NV_VALIDATE CHANGING PS_A TYPE TY_NV_ALL.
     PS_A-REMARK = 'Upper Limit hanya boleh berisi angka, koma, atau titik!'.
     RETURN.
   ENDIF.
+
+  PERFORM CHECK_LIMIT_ORDER USING PS_A-LOWER_LIMIT PS_A-UPPER_LIMIT
+                            CHANGING LV_LIMIT_MSG.
+  IF LV_LIMIT_MSG IS NOT INITIAL.
+    PS_A-ERR = 'X'.
+    PS_A-REMARK = LV_LIMIT_MSG.
+  ENDIF.
 ENDFORM.                    "NV_VALIDATE
 
 *&---------------------------------------------------------------------*
@@ -4166,8 +4235,12 @@ ENDFORM.                    "NV_VALIDATE
 FORM NV_SAVE.
   DATA: LV_ERR  TYPE I,
         LV_CNT  TYPE I,
+        LV_CNEW TYPE I,
+        LV_CUPD TYPE I,
         LV_N    TYPE C LENGTH 10,
-        LV_MSG  TYPE C LENGTH 100,
+        LV_NN   TYPE C LENGTH 12,
+        LV_NU   TYPE C LENGTH 10,
+        LV_MSG  TYPE C LENGTH 120,
         LV_TERM TYPE ZMAP_COA-TERM1,
         LS_DB   TYPE ZMAP_COA.
   FIELD-SYMBOLS: <A> TYPE TY_NV_ALL,
@@ -4272,14 +4345,22 @@ FORM NV_SAVE.
         DISPLAY LIKE 'E'.
       RETURN.
     ENDIF.
+    IF <A>-STAT = 'N'.
+      ADD 1 TO LV_CNEW.
+    ELSE.
+      ADD 1 TO LV_CUPD.
+    ENDIF.
     ADD 1 TO LV_CNT.
   ENDLOOP.
 
   COMMIT WORK AND WAIT.
   PERFORM NV_LOAD.
-  WRITE LV_CNT TO LV_N LEFT-JUSTIFIED.
-  CONCATENATE LV_N 'baris tersimpan ke ZMAP_COA' INTO LV_MSG
-    SEPARATED BY SPACE.
+  WRITE LV_CNT  TO LV_N  LEFT-JUSTIFIED.
+  WRITE LV_CNEW TO LV_NN LEFT-JUSTIFIED.
+  WRITE LV_CUPD TO LV_NU LEFT-JUSTIFIED.
+  CONCATENATE '(' LV_NN INTO LV_NN.
+  CONCATENATE LV_N 'baris tersimpan ke ZMAP_COA' LV_NN 'baru,'
+              LV_NU 'diubah)' INTO LV_MSG SEPARATED BY SPACE.
   MESSAGE LV_MSG TYPE 'S'.
 ENDFORM.                    "NV_SAVE
 
@@ -4310,23 +4391,35 @@ FORM NV_RELOAD.
 ENDFORM.                    "NV_RELOAD
 
 *&---------------------------------------------------------------------*
-*&      Form  NV_UPLOAD : file template ZQM001 -> baris baru (belum simpan)
+*&      Form  NV_UPLOAD : upload file -> preview popup -> buffer
 *&---------------------------------------------------------------------*
 FORM NV_UPLOAD.
-  DATA: LT_FILE  TYPE FILETABLE,
-        LS_FILE  TYPE FILE_TABLE,
-        LV_RC    TYPE I,
-        LV_UACT  TYPE I,
-        LV_FNAME TYPE STRING,
-        LS_A     TYPE TY_NV_ALL,
-        LS_M     TYPE TY_NV_MAT,
-        LV_DEL   TYPE ZMAP_COA-DELETION,
-        LV_ADD   TYPE I,
-        LV_SKIP  TYPE I,
-        LV_N1    TYPE C LENGTH 10,
-        LV_N2    TYPE C LENGTH 10,
-        LV_MSG   TYPE C LENGTH 120,
-        LV_FIRST TYPE ZMAP_COA-MATNR.
+  DATA: LT_FILE    TYPE FILETABLE,
+        LS_FILE    TYPE FILE_TABLE,
+        LV_RC      TYPE I,
+        LV_UACT    TYPE I,
+        LV_FNAME   TYPE STRING,
+        LT_PRV     TYPE TY_NV_T_UPL_PRV,
+        LS_PRV     TYPE TY_NV_UPL_PRV,
+        LS_A       TYPE TY_NV_ALL,
+        LS_M       TYPE TY_NV_MAT,
+        LV_NNEW    TYPE I,
+        LV_NUPD    TYPE I,
+        LV_NSAME   TYPE I,
+        LV_NSKIP   TYPE I,
+        LV_NERR    TYPE I,
+        LV_OK      TYPE C LENGTH 1,
+        LV_ADD     TYPE I,
+        LV_UPD     TYPE I,
+        LV_SKIP    TYPE I,
+        LV_N1      TYPE C LENGTH 10,
+        LV_N2      TYPE C LENGTH 10,
+        LV_N3      TYPE C LENGTH 10,
+        LV_MSG     TYPE C LENGTH 120,
+        LV_FIRST   TYPE ZMAP_COA-MATNR,
+        LV_FIRST_K TYPE ZMAP_COA-KUNNR,
+        LV_HAS_F   TYPE C LENGTH 1.
+  FIELD-SYMBOLS <A> TYPE TY_NV_ALL.
 
   PERFORM NV_CHECK_GRIDS.
   CL_GUI_FRONTEND_SERVICES=>FILE_OPEN_DIALOG(
@@ -4360,90 +4453,480 @@ FORM NV_UPLOAD.
     RETURN.
   ENDIF.
 
+  PERFORM NV_UPL_BUILD_PRV CHANGING LT_PRV LV_NNEW LV_NUPD
+                                    LV_NSAME LV_NSKIP LV_NERR.
+  IF LT_PRV IS INITIAL.
+    MESSAGE '0 baris ditambah, 0 diubah, 0 dilewati.' TYPE 'S'.
+    RETURN.
+  ENDIF.
+
+  PERFORM NV_UPL_PREVIEW_POPUP USING LV_NNEW LV_NUPD
+                                     LV_NSAME LV_NSKIP LV_NERR
+                            CHANGING LT_PRV LV_OK.
+  IF LV_OK <> 'X'.
+    MESSAGE 'Upload dibatalkan.' TYPE 'S'.
+    RETURN.
+  ENDIF.
+
+  LOOP AT LT_PRV INTO LS_PRV
+    WHERE SEL = 'X' AND ( ACT = 'N' OR ACT = 'U' ).
+    IF LV_HAS_F <> 'X'.
+      LV_FIRST   = LS_PRV-MATNR.
+      LV_FIRST_K = LS_PRV-KUNNR.
+      LV_HAS_F   = 'X'.
+    ENDIF.
+
+    IF LS_PRV-ACT = 'N'.
+      CLEAR LS_A.
+      LS_A-MATNR       = LS_PRV-MATNR.
+      LS_A-MIC         = LS_PRV-MIC.
+      LS_A-KUNNR       = LS_PRV-KUNNR.
+      LS_A-NAME1       = LS_PRV-NAME1.
+      LS_A-MIC_DESC    = LS_PRV-MIC_DESC.
+      LS_A-LOWER_LIMIT = LS_PRV-LOWER_LIMIT.
+      LS_A-UPPER_LIMIT = LS_PRV-UPPER_LIMIT.
+      LS_A-UOM         = LS_PRV-UOM.
+      LS_A-METHOD      = LS_PRV-METHOD.
+      LS_A-MAPPING     = LS_PRV-MAPPING.
+      LS_A-SEQ_NO      = LS_PRV-SEQ_NO.
+      LS_A-STAT        = 'N'.
+      LS_A-REMARK      = 'Baru (upload)'.
+      IF LS_A-KUNNR IS INITIAL.
+        LS_A-PANEL = 'I'.
+      ELSE.
+        LS_A-PANEL = 'K'.
+      ENDIF.
+      ADD 1 TO GV_NV_ROWID.
+      LS_A-ROWID = GV_NV_ROWID.
+      APPEND LS_A TO GT_NV_ALL.
+      ADD 1 TO LV_ADD.
+
+      READ TABLE GT_NV_MAT TRANSPORTING NO FIELDS
+        WITH KEY MATNR = LS_A-MATNR.
+      IF SY-SUBRC <> 0.
+        CLEAR LS_M.
+        LS_M-MATNR = LS_A-MATNR.
+        APPEND LS_M TO GT_NV_MAT.
+      ENDIF.
+    ELSEIF LS_PRV-ACT = 'U'.
+      READ TABLE GT_NV_ALL ASSIGNING <A>
+        WITH KEY ROWID = LS_PRV-ROWID_TGT.
+      IF SY-SUBRC <> 0.
+        READ TABLE GT_NV_ALL ASSIGNING <A>
+          WITH KEY MATNR = LS_PRV-MATNR
+                   MIC   = LS_PRV-MIC
+                   KUNNR = LS_PRV-KUNNR.
+      ENDIF.
+      IF SY-SUBRC = 0.
+        <A>-MIC_DESC    = LS_PRV-MIC_DESC.
+        <A>-LOWER_LIMIT = LS_PRV-LOWER_LIMIT.
+        <A>-UPPER_LIMIT = LS_PRV-UPPER_LIMIT.
+        <A>-UOM         = LS_PRV-UOM.
+        <A>-METHOD      = LS_PRV-METHOD.
+        <A>-MAPPING     = LS_PRV-MAPPING.
+        <A>-SEQ_NO      = LS_PRV-SEQ_NO.
+        IF <A>-STAT <> 'N'.
+          <A>-STAT = 'U'.
+        ENDIF.
+        <A>-REMARK = LS_PRV-REMARK.
+        CLEAR <A>-ERR.
+        ADD 1 TO LV_UPD.
+      ENDIF.
+    ENDIF.
+  ENDLOOP.
+
+  IF LV_ADD = 0 AND LV_UPD = 0.
+    MESSAGE 'Tidak ada baris baru atau diubah yang dipilih.' TYPE 'S'.
+    RETURN.
+  ENDIF.
+
+  PERFORM NV_FILL_MAKTX.
+  PERFORM NV_FILL_NAME1.
+  SORT GT_NV_MAT BY MATNR.
+  GV_NV_MAT   = LV_FIRST.
+  GV_NV_CTX   = LV_FIRST_K.
+  GV_NV_DIRTY = 'X'.
+  PERFORM NV_REFRESH_MAT.
+  PERFORM NV_REFRESH_VIEWS.
+
+  LV_SKIP = LINES( LT_PRV ) - LV_ADD - LV_UPD.
+  WRITE LV_ADD  TO LV_N1 LEFT-JUSTIFIED.
+  WRITE LV_UPD  TO LV_N2 LEFT-JUSTIFIED.
+  WRITE LV_SKIP TO LV_N3 LEFT-JUSTIFIED.
+  CONCATENATE LV_N1 'baris baru,' LV_N2 'diubah masuk layar ('
+              LV_N3 'dilewati/error). Cek lalu klik Simpan.'
+    INTO LV_MSG SEPARATED BY SPACE.
+  MESSAGE LV_MSG TYPE 'S'.
+ENDFORM.                    "NV_UPLOAD
+
+*&---------------------------------------------------------------------*
+*&      Form  NV_UPL_DIFF : catat beda 1 kolom & warnai sel oranye
+*&---------------------------------------------------------------------*
+FORM NV_UPL_DIFF USING    PV_FNAME TYPE C
+                          PV_LABEL TYPE C
+                          PV_OLD   TYPE ANY
+                          PV_NEW   TYPE ANY
+                 CHANGING CT_COL   TYPE LVC_T_SCOL
+                          CV_CHG   TYPE STRING.
+  DATA: LV_O(45) TYPE C,
+        LV_N(45) TYPE C,
+        LV_T     TYPE STRING.
+
+  CHECK PV_OLD <> PV_NEW.
+
+  IF PV_OLD IS INITIAL.
+    LV_O = '(kosong)'.
+  ELSE.
+    WRITE PV_OLD TO LV_O LEFT-JUSTIFIED.
+    CONDENSE LV_O.
+  ENDIF.
+  IF PV_NEW IS INITIAL.
+    LV_N = '(kosong)'.
+  ELSE.
+    WRITE PV_NEW TO LV_N LEFT-JUSTIFIED.
+    CONDENSE LV_N.
+  ENDIF.
+  CONCATENATE PV_LABEL LV_O '->' LV_N INTO LV_T SEPARATED BY SPACE.
+  IF CV_CHG IS INITIAL.
+    CV_CHG = LV_T.
+  ELSE.
+    CONCATENATE CV_CHG ';' INTO CV_CHG.
+    CONCATENATE CV_CHG LV_T INTO CV_CHG SEPARATED BY SPACE.
+  ENDIF.
+  PERFORM NV_ADD_COL USING PV_FNAME 7 CHANGING CT_COL.
+ENDFORM.                    "NV_UPL_DIFF
+
+*&---------------------------------------------------------------------*
+*&      Form  NV_UPL_BUILD_PRV : analisa baris upload (Baru/Ubah/dll)
+*&---------------------------------------------------------------------*
+FORM NV_UPL_BUILD_PRV CHANGING PT_PRV   TYPE TY_NV_T_UPL_PRV
+                               CV_NNEW  TYPE I
+                               CV_NUPD  TYPE I
+                               CV_NSAME TYPE I
+                               CV_NSKIP TYPE I
+                               CV_NERR  TYPE I.
+  TYPES: BEGIN OF LTY_FKEY,
+           MATNR TYPE ZMAP_COA-MATNR,
+           MIC   TYPE ZMAP_COA-MIC,
+           KUNNR TYPE ZMAP_COA-KUNNR,
+           CNT   TYPE I,
+         END OF LTY_FKEY.
+  DATA: LT_CAND TYPE TY_NV_T_ALL,
+        LT_FKEY TYPE SORTED TABLE OF LTY_FKEY
+                WITH UNIQUE KEY MATNR MIC KUNNR,
+        LS_FKEY TYPE LTY_FKEY,
+        LS_CAND TYPE TY_NV_ALL,
+        LS_OLD  TYPE TY_NV_ALL,
+        LS_PRV  TYPE TY_NV_UPL_PRV,
+        LS_STY  TYPE LVC_S_STYL,
+        LV_SEQC TYPE STRING,
+        LV_SEQI TYPE I,
+        LV_CHG  TYPE STRING.
+  FIELD-SYMBOLS <FK> TYPE LTY_FKEY.
+
+  REFRESH PT_PRV.
+  CLEAR: CV_NNEW, CV_NUPD, CV_NSAME, CV_NSKIP, CV_NERR.
+
+* Pass 1: normalisasi nilai & hitung frekuensi kunci dalam file
   LOOP AT IT_UPLOAD.
     IF IT_UPLOAD-MATNR IS INITIAL AND IT_UPLOAD-MIC IS INITIAL.
       CONTINUE.
     ENDIF.
-    CLEAR LS_A.
-    CALL FUNCTION 'CONVERSION_EXIT_MATN1_INPUT'
-      EXPORTING
-        INPUT        = IT_UPLOAD-MATNR
-      IMPORTING
-        OUTPUT       = LS_A-MATNR
-      EXCEPTIONS
-        LENGTH_ERROR = 1
-        OTHERS       = 2.
-    LS_A-MIC = IT_UPLOAD-MIC.
-    IF IT_UPLOAD-KUNNR IS NOT INITIAL.
+    CLEAR LS_CAND.
+    LS_CAND-MATNR = IT_UPLOAD-MATNR.
+    CONDENSE LS_CAND-MATNR.
+    TRANSLATE LS_CAND-MATNR TO UPPER CASE.
+    IF LS_CAND-MATNR IS NOT INITIAL.
+      CALL FUNCTION 'CONVERSION_EXIT_MATN1_INPUT'
+        EXPORTING
+          INPUT        = LS_CAND-MATNR
+        IMPORTING
+          OUTPUT       = LS_CAND-MATNR
+        EXCEPTIONS
+          LENGTH_ERROR = 1
+          OTHERS       = 2.
+    ENDIF.
+
+    LS_CAND-MIC = IT_UPLOAD-MIC.
+    CONDENSE LS_CAND-MIC.
+    TRANSLATE LS_CAND-MIC TO UPPER CASE.
+
+    LS_CAND-KUNNR = IT_UPLOAD-KUNNR.
+    CONDENSE LS_CAND-KUNNR.
+    IF LS_CAND-KUNNR IS NOT INITIAL.
       CALL FUNCTION 'CONVERSION_EXIT_ALPHA_INPUT'
         EXPORTING
-          INPUT  = IT_UPLOAD-KUNNR
+          INPUT  = LS_CAND-KUNNR
         IMPORTING
-          OUTPUT = LS_A-KUNNR.
+          OUTPUT = LS_CAND-KUNNR.
     ENDIF.
 
-*   Key sudah ada (di layar / di DB) -> dilewati, sama seperti mode lama
-    READ TABLE GT_NV_ALL TRANSPORTING NO FIELDS
-      WITH KEY MATNR = LS_A-MATNR MIC = LS_A-MIC KUNNR = LS_A-KUNNR.
-    IF SY-SUBRC = 0.
-      ADD 1 TO LV_SKIP.
-      CONTINUE.
-    ENDIF.
-    SELECT SINGLE DELETION INTO LV_DEL FROM ZMAP_COA
-      WHERE MATNR = LS_A-MATNR AND MIC = LS_A-MIC AND KUNNR = LS_A-KUNNR.
-    IF SY-SUBRC = 0.
-      ADD 1 TO LV_SKIP.
-      CONTINUE.
-    ENDIF.
-
-    LS_A-MIC_DESC    = IT_UPLOAD-MIC_DESC.
-    LS_A-LOWER_LIMIT = IT_UPLOAD-LOWER_LIMIT.
-    LS_A-UPPER_LIMIT = IT_UPLOAD-UPPER_LIMIT.
-    LS_A-UOM         = IT_UPLOAD-UOM.
-    PERFORM NORMALIZE_UOM CHANGING LS_A-UOM.
-    LS_A-METHOD      = IT_UPLOAD-METHOD.
-    LS_A-MAPPING     = IT_UPLOAD-MAPPING.
-    LS_A-SEQ_NO      = IT_UPLOAD-SEQ_NO.
-    LS_A-STAT        = 'N'.
-    IF LS_A-KUNNR IS INITIAL.
-      LS_A-PANEL = 'I'.
+    LV_SEQC = IT_UPLOAD-SEQ_NO.
+    CONDENSE LV_SEQC NO-GAPS.
+    IF LV_SEQC IS NOT INITIAL AND LV_SEQC CO '0123456789'
+       AND STRLEN( LV_SEQC ) <= 3.
+      LV_SEQI = LV_SEQC.
+      LS_CAND-SEQ_NO = LV_SEQI.
     ELSE.
-      LS_A-PANEL = 'K'.
-    ENDIF.
-    ADD 1 TO GV_NV_ROWID.
-    LS_A-ROWID = GV_NV_ROWID.
-    APPEND LS_A TO GT_NV_ALL.
-    ADD 1 TO LV_ADD.
-    IF LV_FIRST IS INITIAL.
-      LV_FIRST = LS_A-MATNR.
+      CLEAR LS_CAND-SEQ_NO.
     ENDIF.
 
-    READ TABLE GT_NV_MAT TRANSPORTING NO FIELDS
-      WITH KEY MATNR = LS_A-MATNR.
-    IF SY-SUBRC <> 0.
-      CLEAR LS_M.
-      LS_M-MATNR = LS_A-MATNR.
-      APPEND LS_M TO GT_NV_MAT.
+    LS_CAND-MIC_DESC    = IT_UPLOAD-MIC_DESC.
+    LS_CAND-LOWER_LIMIT = IT_UPLOAD-LOWER_LIMIT.
+    LS_CAND-UPPER_LIMIT = IT_UPLOAD-UPPER_LIMIT.
+    LS_CAND-UOM         = IT_UPLOAD-UOM.
+    PERFORM NORMALIZE_UOM CHANGING LS_CAND-UOM.
+    LS_CAND-METHOD      = IT_UPLOAD-METHOD.
+    LS_CAND-MAPPING     = IT_UPLOAD-MAPPING.
+    CONDENSE: LS_CAND-LOWER_LIMIT, LS_CAND-UPPER_LIMIT,
+              LS_CAND-MAPPING.
+    APPEND LS_CAND TO LT_CAND.
+
+    READ TABLE LT_FKEY ASSIGNING <FK>
+      WITH TABLE KEY MATNR = LS_CAND-MATNR
+                     MIC   = LS_CAND-MIC
+                     KUNNR = LS_CAND-KUNNR.
+    IF SY-SUBRC = 0.
+      ADD 1 TO <FK>-CNT.
+    ELSE.
+      CLEAR LS_FKEY.
+      LS_FKEY-MATNR = LS_CAND-MATNR.
+      LS_FKEY-MIC   = LS_CAND-MIC.
+      LS_FKEY-KUNNR = LS_CAND-KUNNR.
+      LS_FKEY-CNT   = 1.
+      INSERT LS_FKEY INTO TABLE LT_FKEY.
     ENDIF.
   ENDLOOP.
 
-  IF LV_ADD > 0.
-    PERFORM NV_FILL_MAKTX.
-    SORT GT_NV_MAT BY MATNR.
-    GV_NV_MAT   = LV_FIRST.
-    CLEAR GV_NV_CTX.
-    GV_NV_DIRTY = 'X'.
-  ENDIF.
-  PERFORM NV_REFRESH_MAT.
-  PERFORM NV_REFRESH_VIEWS.
+* Pass 2: klasifikasikan Baru / Ubah / Sama / Dilewati / Error
+  LOOP AT LT_CAND INTO LS_CAND.
+    CLEAR: LS_PRV, LV_CHG, LS_OLD.
+    MOVE-CORRESPONDING LS_CAND TO LS_PRV.
 
-  WRITE LV_ADD  TO LV_N1 LEFT-JUSTIFIED.
-  WRITE LV_SKIP TO LV_N2 LEFT-JUSTIFIED.
-  CONCATENATE LV_N1 'baris ditambah,' LV_N2
-              'dilewati (sudah ada). Cek lalu klik Simpan.'
-    INTO LV_MSG SEPARATED BY SPACE.
-  MESSAGE LV_MSG TYPE 'S'.
-ENDFORM.                    "NV_UPLOAD
+    READ TABLE LT_FKEY INTO LS_FKEY
+      WITH TABLE KEY MATNR = LS_CAND-MATNR
+                     MIC   = LS_CAND-MIC
+                     KUNNR = LS_CAND-KUNNR.
+    IF LS_FKEY-CNT > 1.
+      LS_PRV-ACT      = 'X'.
+      LS_PRV-AKSI     = 'DILEWATI'.
+      LS_PRV-ROWCOLOR = 'C600'.
+      LS_PRV-REMARK   = 'Kunci kembar di file, perbaiki file'.
+      ADD 1 TO CV_NSKIP.
+    ELSE.
+      READ TABLE GT_NV_ALL INTO LS_OLD
+        WITH KEY MATNR = LS_CAND-MATNR
+                 MIC   = LS_CAND-MIC
+                 KUNNR = LS_CAND-KUNNR.
+      IF SY-SUBRC = 0.
+        IF LS_OLD-DELETION = 'X'.
+          LS_PRV-ACT      = 'X'.
+          LS_PRV-AKSI     = 'DILEWATI'.
+          LS_PRV-ROWCOLOR = 'C600'.
+          LS_PRV-REMARK   = 'Sudah ditandai hapus, Undelete dulu'.
+          ADD 1 TO CV_NSKIP.
+        ELSE.
+          LS_CAND-STAT = 'U'.
+          PERFORM NV_VALIDATE CHANGING LS_CAND.
+          LS_PRV-UOM         = LS_CAND-UOM.
+          LS_PRV-MAPPING     = LS_CAND-MAPPING.
+          LS_PRV-LOWER_LIMIT = LS_CAND-LOWER_LIMIT.
+          LS_PRV-UPPER_LIMIT = LS_CAND-UPPER_LIMIT.
+          LS_PRV-NAME1       = LS_OLD-NAME1.
+          IF LS_CAND-ERR = 'X'.
+            LS_PRV-ACT      = 'E'.
+            LS_PRV-AKSI     = 'ERROR'.
+            LS_PRV-ROWCOLOR = 'C610'.
+            LS_PRV-REMARK   = LS_CAND-REMARK.
+            ADD 1 TO CV_NERR.
+          ELSE.
+            PERFORM NV_UPL_DIFF USING 'MIC_DESC' 'Desc'
+                                      LS_OLD-MIC_DESC LS_CAND-MIC_DESC
+                             CHANGING LS_PRV-CELLCOL LV_CHG.
+            PERFORM NV_UPL_DIFF USING 'LOWER_LIMIT' 'Lower'
+                                      LS_OLD-LOWER_LIMIT
+                                      LS_CAND-LOWER_LIMIT
+                             CHANGING LS_PRV-CELLCOL LV_CHG.
+            PERFORM NV_UPL_DIFF USING 'UPPER_LIMIT' 'Upper'
+                                      LS_OLD-UPPER_LIMIT
+                                      LS_CAND-UPPER_LIMIT
+                             CHANGING LS_PRV-CELLCOL LV_CHG.
+            PERFORM NV_UPL_DIFF USING 'UOM' 'UoM'
+                                      LS_OLD-UOM LS_CAND-UOM
+                             CHANGING LS_PRV-CELLCOL LV_CHG.
+            PERFORM NV_UPL_DIFF USING 'METHOD' 'Method'
+                                      LS_OLD-METHOD LS_CAND-METHOD
+                             CHANGING LS_PRV-CELLCOL LV_CHG.
+            PERFORM NV_UPL_DIFF USING 'MAPPING' 'Mapping'
+                                      LS_OLD-MAPPING LS_CAND-MAPPING
+                             CHANGING LS_PRV-CELLCOL LV_CHG.
+            PERFORM NV_UPL_DIFF USING 'SEQ_NO' 'Urut'
+                                      LS_OLD-SEQ_NO LS_CAND-SEQ_NO
+                             CHANGING LS_PRV-CELLCOL LV_CHG.
+            IF LV_CHG IS INITIAL.
+              LS_PRV-ACT      = 'S'.
+              LS_PRV-AKSI     = 'SAMA'.
+              LS_PRV-REMARK   = 'Tidak berubah (dilewati)'.
+              ADD 1 TO CV_NSAME.
+            ELSE.
+              LS_PRV-SEL       = 'X'.
+              LS_PRV-ACT       = 'U'.
+              LS_PRV-AKSI      = 'UBAH'.
+              LS_PRV-ROWCOLOR  = 'C300'.
+              LS_PRV-ROWID_TGT = LS_OLD-ROWID.
+              CONCATENATE 'Ubah:' LV_CHG
+                INTO LS_PRV-REMARK SEPARATED BY SPACE.
+              ADD 1 TO CV_NUPD.
+            ENDIF.
+          ENDIF.
+        ENDIF.
+      ELSE.
+        LS_CAND-STAT = 'N'.
+        IF LS_CAND-KUNNR IS INITIAL.
+          LS_CAND-PANEL = 'I'.
+        ELSE.
+          LS_CAND-PANEL = 'K'.
+        ENDIF.
+        IF LS_CAND-MATNR IS INITIAL.
+          LS_CAND-ERR    = 'X'.
+          LS_CAND-REMARK = 'Material wajib diisi!'.
+        ELSE.
+          PERFORM NV_VALIDATE CHANGING LS_CAND.
+        ENDIF.
+        LS_PRV-UOM         = LS_CAND-UOM.
+        LS_PRV-MAPPING     = LS_CAND-MAPPING.
+        LS_PRV-LOWER_LIMIT = LS_CAND-LOWER_LIMIT.
+        LS_PRV-UPPER_LIMIT = LS_CAND-UPPER_LIMIT.
+        LS_PRV-NAME1       = LS_CAND-NAME1.
+        IF LS_CAND-ERR = 'X'.
+          LS_PRV-ACT      = 'E'.
+          LS_PRV-AKSI     = 'ERROR'.
+          LS_PRV-ROWCOLOR = 'C610'.
+          LS_PRV-REMARK   = LS_CAND-REMARK.
+          ADD 1 TO CV_NERR.
+        ELSE.
+          LS_PRV-SEL      = 'X'.
+          LS_PRV-ACT      = 'N'.
+          LS_PRV-AKSI     = 'BARU'.
+          LS_PRV-ROWCOLOR = 'C500'.
+          LS_PRV-REMARK   = 'Tambah baru'.
+          ADD 1 TO CV_NNEW.
+        ENDIF.
+      ENDIF.
+    ENDIF.
+
+    IF LS_PRV-ACT <> 'N' AND LS_PRV-ACT <> 'U'.
+      CLEAR LS_STY.
+      LS_STY-FIELDNAME = 'SEL'.
+      LS_STY-STYLE     = CL_GUI_ALV_GRID=>MC_STYLE_DISABLED.
+      INSERT LS_STY INTO TABLE LS_PRV-CELLSTYLE.
+    ENDIF.
+    APPEND LS_PRV TO PT_PRV.
+  ENDLOOP.
+ENDFORM.                    "NV_UPL_BUILD_PRV
+
+*&---------------------------------------------------------------------*
+*&      Form  NV_UPL_PREVIEW_POPUP : popup ALV preview sebelum buffer
+*&---------------------------------------------------------------------*
+FORM NV_UPL_PREVIEW_POPUP USING    PV_NNEW  TYPE I
+                                   PV_NUPD  TYPE I
+                                   PV_NSAME TYPE I
+                                   PV_NSKIP TYPE I
+                                   PV_NERR  TYPE I
+                          CHANGING PT_PRV   TYPE TY_NV_T_UPL_PRV
+                                   CV_OK    TYPE C.
+  DATA: LT_FC    TYPE LVC_T_FCAT,
+        LS_LAYO  TYPE LVC_S_LAYO,
+        LS_GLAY  TYPE LVC_S_GLAY,
+        LS_EXIT  TYPE SLIS_EXIT_BY_USER,
+        LV_TITLE TYPE LVC_TITLE,
+        LV_TOT   TYPE I,
+        LV_REJ   TYPE I,
+        LV_C1    TYPE C LENGTH 8,
+        LV_C2    TYPE C LENGTH 8,
+        LV_C3    TYPE C LENGTH 8,
+        LV_C4    TYPE C LENGTH 8,
+        LV_C5    TYPE C LENGTH 8.
+  FIELD-SYMBOLS <FC> TYPE LVC_S_FCAT.
+
+  CLEAR CV_OK.
+  PERFORM NV_FC USING 'SEL'         'Pilih'        5 CHANGING LT_FC.
+  PERFORM NV_FC USING 'AKSI'        'Aksi'         9 CHANGING LT_FC.
+  PERFORM NV_FC USING 'MATNR'       'Material'    12 CHANGING LT_FC.
+  PERFORM NV_FC USING 'KUNNR'       'Customer'    10 CHANGING LT_FC.
+  PERFORM NV_FC USING 'SEQ_NO'      'Urut'         4 CHANGING LT_FC.
+  PERFORM NV_FC USING 'MIC'         'MIC'          9 CHANGING LT_FC.
+  PERFORM NV_FC USING 'MIC_DESC'    'Deskripsi MIC' 22 CHANGING LT_FC.
+  PERFORM NV_FC USING 'LOWER_LIMIT' 'Lower'        8 CHANGING LT_FC.
+  PERFORM NV_FC USING 'UPPER_LIMIT' 'Upper'        8 CHANGING LT_FC.
+  PERFORM NV_FC USING 'UOM'         'UoM'          6 CHANGING LT_FC.
+  PERFORM NV_FC USING 'METHOD'      'Method'      12 CHANGING LT_FC.
+  PERFORM NV_FC USING 'MAPPING'     'Mapping'     13 CHANGING LT_FC.
+  PERFORM NV_FC USING 'REMARK'      'Keterangan / Perubahan' 50
+             CHANGING LT_FC.
+
+  LOOP AT LT_FC ASSIGNING <FC>.
+    CASE <FC>-FIELDNAME.
+      WHEN 'SEL'.
+        <FC>-CHECKBOX = 'X'.
+        <FC>-EDIT     = 'X'.
+      WHEN 'MATNR'.
+        <FC>-REF_TABLE = 'MARA'.
+        <FC>-REF_FIELD = 'MATNR'.
+      WHEN 'KUNNR'.
+        <FC>-REF_TABLE = 'KNA1'.
+        <FC>-REF_FIELD = 'KUNNR'.
+      WHEN 'SEQ_NO'.
+        <FC>-JUST = 'C'.
+    ENDCASE.
+  ENDLOOP.
+
+  LV_TOT = LINES( PT_PRV ).
+  LV_REJ = PV_NSKIP + PV_NERR.
+  WRITE: LV_TOT   TO LV_C1 LEFT-JUSTIFIED,
+         PV_NNEW  TO LV_C2 LEFT-JUSTIFIED,
+         PV_NUPD  TO LV_C3 LEFT-JUSTIFIED,
+         PV_NSAME TO LV_C4 LEFT-JUSTIFIED,
+         LV_REJ   TO LV_C5 LEFT-JUSTIFIED.
+  CONCATENATE '(' LV_C2 INTO LV_C2.
+  CONCATENATE 'Preview Upload:' LV_C1 'brs' LV_C2 'Baru,' LV_C3 'Ubah,'
+              LV_C4 'Sama,' LV_C5 'Tolak)'
+    INTO LV_TITLE SEPARATED BY SPACE.
+
+  LS_LAYO-ZEBRA      = 'X'.
+  LS_LAYO-GRID_TITLE = LV_TITLE.
+  LS_LAYO-INFO_FNAME = 'ROWCOLOR'.
+  LS_LAYO-CTAB_FNAME = 'CELLCOL'.
+  LS_LAYO-STYLEFNAME = 'CELLSTYLE'.
+  LS_LAYO-NO_ROWMARK = 'X'.
+  LS_LAYO-CWIDTH_OPT = 'X'.
+  LS_GLAY-EDT_CLL_CB = 'X'.
+
+  CALL FUNCTION 'REUSE_ALV_GRID_DISPLAY_LVC'
+    EXPORTING
+      I_CALLBACK_PROGRAM     = SY-REPID
+      I_GRID_TITLE           = LV_TITLE
+      I_GRID_SETTINGS        = LS_GLAY
+      IS_LAYOUT_LVC          = LS_LAYO
+      IT_FIELDCAT_LVC        = LT_FC
+      I_SCREEN_START_COLUMN  = 2
+      I_SCREEN_START_LINE    = 2
+      I_SCREEN_END_COLUMN    = 136
+      I_SCREEN_END_LINE      = 24
+    IMPORTING
+      ES_EXIT_CAUSED_BY_USER = LS_EXIT
+    TABLES
+      T_OUTTAB               = PT_PRV
+    EXCEPTIONS
+      OTHERS                 = 1.
+  IF SY-SUBRC <> 0.
+    RETURN.
+  ENDIF.
+  IF LS_EXIT-CANCEL = 'X' OR LS_EXIT-EXIT = 'X' OR LS_EXIT-BACK = 'X'.
+    RETURN.
+  ENDIF.
+  CV_OK = 'X'.
+ENDFORM.                    "NV_UPL_PREVIEW_POPUP
 
 *&---------------------------------------------------------------------*
 *&      Form  NV_PBO_9000
@@ -4678,9 +5161,17 @@ FORM NV_FCAT_MAT CHANGING PT_FCAT TYPE LVC_T_FCAT.
   _NV_FC 'N_TOT' 'Total MIC'     9.
   _NV_FC 'N_DEL' 'Hapus'         4.
   _NV_FC 'INFO'  'Keterangan'   12.
-  LOOP AT PT_FCAT INTO LS_FC WHERE FIELDNAME = 'MATNR'.
-    LS_FC-HOTSPOT  = 'X'.
-    LS_FC-CONVEXIT = 'MATN1'.
+  LOOP AT PT_FCAT INTO LS_FC.
+    CASE LS_FC-FIELDNAME.
+      WHEN 'MATNR'.
+        LS_FC-HOTSPOT    = 'X'.
+        LS_FC-CONVEXIT   = 'MATN1'.
+        LS_FC-FIX_COLUMN = 'X'.
+      WHEN 'MAKTX'.
+        LS_FC-FIX_COLUMN = 'X'.
+      WHEN OTHERS.
+        CONTINUE.
+    ENDCASE.
     MODIFY PT_FCAT FROM LS_FC.
   ENDLOOP.
 ENDFORM.                    "NV_FCAT_MAT
@@ -4743,6 +5234,12 @@ FORM NV_FCAT_ROW USING PV_PANEL TYPE C
       WHEN 'KUNNR' OR 'MIC'.
         CLEAR LS_FC-LOWERCASE.
     ENDCASE.
+    IF PV_PANEL = 'I'
+       AND ( LS_FC-FIELDNAME = 'SEQ_NO'
+          OR LS_FC-FIELDNAME = 'MIC'
+          OR LS_FC-FIELDNAME = 'MIC_DESC' ).
+      LS_FC-FIX_COLUMN = 'X'.
+    ENDIF.
     MODIFY PT_FCAT FROM LS_FC.
   ENDLOOP.
 ENDFORM.                    "NV_FCAT_ROW
@@ -5210,13 +5707,26 @@ FORM NV_CALC_CSUM USING    PT_ROWS TYPE TY_NV_T_ALL
     ENDIF.
     IF LS_A-STAT <> SPACE.
       LS_CS-F_CHG = 'X'.
+      IF LS_A-STAT = 'N'.
+        LS_CS-F_NEW = 'X'.
+      ELSEIF LS_A-STAT = 'U'.
+        LS_CS-F_UPD = 'X'.
+      ENDIF.
     ENDIF.
   ENDLOOP.
   LV_NG = LINES( LT_G ).
   LS_CS-N_PRT = LV_NG.
   IF LS_CS-F_CHG = 'X'.
-    LS_CS-INFO     = 'Belum disimpan'.
-    LS_CS-ROWCOLOR = 'C300'.
+    IF LS_CS-F_NEW = 'X' AND LS_CS-F_UPD = SPACE.
+      LS_CS-INFO     = 'Baru (blm smp)'.
+      LS_CS-ROWCOLOR = 'C500'.
+    ELSEIF LS_CS-F_NEW = SPACE AND LS_CS-F_UPD = 'X'.
+      LS_CS-INFO     = 'Ubah (blm smp)'.
+      LS_CS-ROWCOLOR = 'C300'.
+    ELSE.
+      LS_CS-INFO     = 'Baru & Ubah'.
+      LS_CS-ROWCOLOR = 'C300'.
+    ENDIF.
   ENDIF.
   APPEND LS_CS TO PT_CS.
 
@@ -5241,6 +5751,11 @@ FORM NV_CALC_CSUM USING    PT_ROWS TYPE TY_NV_T_ALL
     ENDIF.
     IF LS_A-STAT <> SPACE.
       <CS>-F_CHG = 'X'.
+      IF LS_A-STAT = 'N'.
+        <CS>-F_NEW = 'X'.
+      ELSEIF LS_A-STAT = 'U'.
+        <CS>-F_UPD = 'X'.
+      ENDIF.
     ENDIF.
     IF LS_A-ERR = 'X'.
       <CS>-F_ERR = 'X'.
@@ -5279,8 +5794,16 @@ FORM NV_CALC_CSUM USING    PT_ROWS TYPE TY_NV_T_ALL
         <CS>-INFO     = 'Error'.
         <CS>-ROWCOLOR = 'C610'.
       ELSEIF <CS>-F_CHG = 'X'.
-        <CS>-INFO     = 'Belum disimpan'.
-        <CS>-ROWCOLOR = 'C300'.
+        IF <CS>-F_NEW = 'X' AND <CS>-F_UPD = SPACE.
+          <CS>-INFO     = 'Baru (blm smp)'.
+          <CS>-ROWCOLOR = 'C500'.
+        ELSEIF <CS>-F_NEW = SPACE AND <CS>-F_UPD = 'X'.
+          <CS>-INFO     = 'Ubah (blm smp)'.
+          <CS>-ROWCOLOR = 'C300'.
+        ELSE.
+          <CS>-INFO     = 'Baru & Ubah'.
+          <CS>-ROWCOLOR = 'C300'.
+        ENDIF.
       ENDIF.
     ENDIF.
   ENDLOOP.
@@ -5678,7 +6201,11 @@ FORM NV_LEGEND.
     LS_LEG-ROWCOLOR = &3.
     APPEND LS_LEG TO LT_LEG.
   END-OF-DEFINITION.
-  _NV_LG 'Kuning'     'Berubah, belum disimpan (baris, material, atau customer)'  'C300'.
+  _NV_LG 'Hijau muda' 'Baris baru, belum disimpan (tambah / INSERT)'
+         'C500'.
+  _NV_LG 'Kuning'
+         'Baris diubah, belum disimpan (update / campuran baru & ubah)'
+         'C300'.
   _NV_LG 'Merah'      'Ditandai hapus / customer kembali memakai MIC umum'        'C600'.
   _NV_LG 'Merah tua'  'Error validasi, lihat kolom Remark'                        'C610'.
   _NV_LG 'Hijau'      'Material atau customer yang sedang dipilih'                'C510'.
@@ -5699,7 +6226,7 @@ FORM NV_LEGEND.
       I_SCREEN_START_COLUMN  = 10
       I_SCREEN_START_LINE    = 4
       I_SCREEN_END_COLUMN    = 115
-      I_SCREEN_END_LINE      = 14
+      I_SCREEN_END_LINE      = 15
     IMPORTING
       ES_EXIT_CAUSED_BY_USER = LS_EXIT
     TABLES

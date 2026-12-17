@@ -3,9 +3,9 @@
 | Atribut | Isi |
 |---|---|
 | Status | **DRAF** *(tenggat kirim ke PM: `18 Des 2026`; lengkapi dengan pengecekan `HASIL_VALIDASI.md` dari paket Lead ABAP sebelum finalisasi)* |
-| Peran Saksi | Test Lead ABAP (menjalankan verifikasi bersama Lead ABAP setelah triage `17 Des` selesai & freeze `OI-17D-60`/`DEC-S146` dicabut) |
-| Target Akhir | Bukti pemenuhan `DEC-S134`, `DEC-S133`, `OI-17D-17`, `OI-17D-52`, `OI-17D-57`, `OI-17D-60` sebelum SteerCo 2 (**`8 Jan 2027`**) |
-| Rujukan | [TINDAK_LANJUT_TEST_LEAD_1522_YUDA.md](attachments/2026-12-16_TINDAK_LANJUT_TEST_LEAD_1522_YUDA.md) · [TINDAK_LANJUT_LEAD_ABAP_1522_YUDA.md](attachments/2026-12-16_TINDAK_LANJUT_LEAD_ABAP_1522_YUDA.md) · [KEPUTUSAN_DELEGASI_1430_YUDA.md](attachments/2026-12-16_KEPUTUSAN_DELEGASI_1430_YUDA.md) |
+| Peran Saksi | Test Lead ABAP (menjalankan verifikasi uji ulang versi 7 & perubahan lanjutan bersama Lead ABAP sesudah triage `17 Des` selesai & freeze `DEC-S150` dicabut lewat tulisan `"triage selesai"`, sesuai `DEC-S149`) |
+| Target Akhir | Bukti pemenuhan `DEC-S134`, `DEC-S133`, `DEC-S149`, `OI-17D-17`, `OI-17D-52`, `OI-17D-57`, `OI-17D-60` sebelum SteerCo 2 (**`8 Jan 2027`**) |
+| Rujukan | [TINDAK_LANJUT_TEST_LEAD_1522_YUDA.md](attachments/2026-12-16_TINDAK_LANJUT_TEST_LEAD_1522_YUDA.md) · [TINDAK_LANJUT_LEAD_ABAP_1522_YUDA.md](attachments/2026-12-16_TINDAK_LANJUT_LEAD_ABAP_1522_YUDA.md) · [KEPUTUSAN_DELEGASI_1430_YUDA.md](attachments/2026-12-16_KEPUTUSAN_DELEGASI_1430_YUDA.md) · [KEPUTUSAN_DELEGASI_1540_YUDA.md](attachments/2026-12-16_KEPUTUSAN_DELEGASI_1540_YUDA.md) |
 
 ---
 
@@ -13,8 +13,8 @@
 
 | No | Syarat | Bukti yang Diperiksa | Status |
 |---|---|---|---|
-| G1 | Triage uji resmi `17 Des` selesai & status pembekuan `OI-17D-60`/`DEC-S146` sudah diputuskan delegasi Sponsor | Catatan keputusan di grup WA / Defect Log | [ ] |
-| G2 | Backup `PRE-01` sukses (atau izin tertulis sesuai tata kelola), serta source aktif (`ZPPC_UPLOAD_SLITROLL_BAPI`) & source pra-koreksi sudah diekspor bertanggal ke Drive (`Task 3` Lead ABAP) | ID backup / 2 file source di Drive cocok dengan `ADB` (`SHA256`) | [ ] |
+| G1 | Triage uji resmi `17 Des` selesai & Test Lead Functional sudah menulis `"triage selesai"` di grup (freeze `DEC-S150` dicabut); aturan komunikasi `K1` (`"AKAN AKTIF"` / `"SUDAH AKTIF"`) dipatuhi bila ada aktivasi baru | Catatan `"triage selesai"` & log `K1` di grup WA / Defect Log | [ ] |
+| G2 | Backup `PRE-01` sukses (atau izin tertulis sesuai tata kelola), serta baseline beku v7 (`ZPPC_UPLOAD_SLITROLL_BAPI` `VERN 000007`, `STIME 14:48:36` sesuai `DEC-S149`) & source pra-koreksi sudah ada di Drive proyek | ID backup / 2 file source di Drive cocok dengan `ADB` (`SHA256`) | [ ] |
 | G3 | Data uji ulang pilot **terpisah penuh** dari data uji resmi `17 Des` (tidak menyentuh `E20000900013` atau stok `POCD4S0001`/`POCD4J0001` milik skrip resmi) | Nomor order & material/batch uji pilot tercatat di skenario | [ ] |
 
 ---

@@ -1,0 +1,22 @@
+
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+{
+  name: 'ABAPError',
+  group: 2,
+  code: 4,
+  codeString: 'RFC_ABAP_MESSAGE',
+  key: 'Changes to Repository objects are not permitted in this client',
+  message: 'Changes to Repository objects are not permitted in this client',
+  abapMsgClass: 'TK',
+  abapMsgType: 'E',
+  abapMsgNumber: '729',
+  abapMsgV1: '',
+  abapMsgV2: '',
+  abapMsgV3: '',
+  abapMsgV4: ''
+}
+
+Node.js v26.7.0
+{"blocked":"RFC_ABAP_INSTALL_AND_RUN ditolak PRD: TK729 Changes to Repository objects are not permitted in this client"}

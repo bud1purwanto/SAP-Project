@@ -1,0 +1,9 @@
+PSTYV ZB
+{"day":"20261213","DO":40,"lips_rows":343,"mat_total":13,"mat_mapping":11,"rows_mapping":279,"mat_exclude":2}
+{"day":"20261216","DO":236,"lips_rows":2345,"mat_total":43,"mat_mapping":31,"rows_mapping":1759,"mat_exclude":12}
+{"day":"20261215","DO":243,"lips_rows":10859,"mat_total":45,"mat_mapping":33,"rows_mapping":8389,"mat_exclude":12}
+PSTYV ZB
+{"day":"20261210","DO":272,"lips_rows":4028,"mat_total":46,"mat_mapping":28,"rows_mapping":2768,"mat_exclude":18}
+{"day":"20261211","DO":229,"lips_rows":5510,"mat_total":42,"mat_mapping":33,"rows_mapping":3383,"mat_exclude":9}
+{"day":"20261212","DO":81,"lips_rows":832,"mat_total":26,"mat_mapping":25,"rows_mapping":830,"mat_exclude":1}
+{"day":"20261214","DO":229,"lips_rows":7040,"mat_total":54,"mat_mapping":37,"rows_mapping":4909,"mat_exclude":17}

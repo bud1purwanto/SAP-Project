@@ -1,0 +1,30 @@
+--- ZQMI_COA_F01 before
++++ ZQMI_COA_F01 candidate
+@@ -259,6 +259,7 @@
+   DATA: LV_IND_TOT TYPE I,
+         LV_IND_IDX TYPE I,
+         LV_IND_PRC TYPE I.
++  PERFORM RPT_RESET_NOMAP.
+   IF GV_IND_TOT <= 0.
+     GV_IND_OFF = 0.
+     GV_IND_TOT = 6.
+@@ -518,7 +519,7 @@
+         WHERE VBELN = IT_DATA-VBELN.
+       PERFORM ALIAS_FILL_ZMAP USING IT_DATA-VBELN IT_DATA-COA_MAT
+                                     IT_DATA-MATNR.
+-    ELSEIF L_SUBRC EQ 0.
++    ELSEIF L_SUBRC EQ 0 OR SY-TCODE = 'ZQM003'.
+       " Edited by J. Budi (Antigravity) on 28.06.2026
+       DATA: IT_ZMAP_GEN LIKE TABLE OF IT_ZMAP WITH HEADER LINE,
+             IT_ZMAP_CUS LIKE TABLE OF IT_ZMAP WITH HEADER LINE.
+@@ -567,6 +568,10 @@
+                     'belum ada di Mapping COA (ZQM001A).'
+                     'Silakan hubungi Tim QA.'
+           INTO LV_NOMAP_MSG SEPARATED BY SPACE.
++        IF SY-TCODE = 'ZQM003'.
++          PERFORM RPT_ADD_NOMAP USING LV_NOMAP_MSG.
++          CONTINUE.
++        ENDIF.
+         MESSAGE LV_NOMAP_MSG TYPE 'S' DISPLAY LIKE 'E'.
+         STOP.
+       ENDIF.

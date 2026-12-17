@@ -1,0 +1,10 @@
+DO isi, tanpa tanggal => X
+DO isi, tanggal 1 tahun => X
+Tanpa DO & tanggal =>   Isi Nomor ODO atau Delivery Date!
+1 tanggal (EQ) => X Isi Nomor ODO atau Delivery Date!
+7 hari (10-16 Des) => X Isi Nomor ODO atau Delivery Date!
+8 hari (9-16 Des) =>   Tanpa Nomor ODO, rentang Delivery Date maksimal 7
+Hanya tanggal HIGH =>   Tanpa Nomor ODO, rentang Delivery Date maksimal 7
+2 baris tanggal =>   Tanpa Nomor ODO, Delivery Date diisi 1 tanggal ata
+Exclude (E) =>   Tanpa Nomor ODO, Delivery Date diisi 1 tanggal ata
+>= tanggal (GE) =>   Tanpa Nomor ODO, Delivery Date diisi 1 tanggal ata 

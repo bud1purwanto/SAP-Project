@@ -1,0 +1,13 @@
+import { use, rt, rtIn } from './lib.mjs'; import { readFileSync } from 'node:fs';
+const S = JSON.parse(readFileSync('sets.json')); const tgt = process.argv[2];
+await use(tgt);
+const mara = await rtIn('MARA', 'MATNR,MTART', 'MATNR', S.mats); console.log('MARA exist', mara.map(m => m.MATNR).join(' '));
+const plk = await rt('PLKO', 'PLNNR,PLNAL,ZAEHL,LOEKZ,WERKS', ["PLNTY = 'Q'", 'AND', 'PLNNR IN (', "'VOB.18S','MZOB18S','MZOB18J','MZOB118J','MZOB118S',", "'00005379','MSOB718S','JMSOB418','MSOB718J')"]);
+console.log('PLKO', plk.map(p => p.PLNNR + ':' + p.PLNAL + ':' + p.ZAEHL + p.LOEKZ).join(' '));
+const cu = S.mch1.map(m => m.CUOBJ_BM).filter(x => x && !/^0*$/.test(x));
+const inob = await rtIn('INOB', 'CUOBJ,KLART,OBTAB,OBJEK', 'CUOBJ', cu); console.log('INOB collide', inob.length, JSON.stringify(inob.slice(0, 3)));
+const b = await rtIn('MCH1', 'MATNR,CHARG', 'CHARG', S.B); console.log('MCH1 collide', b.length);
+const l = await rtIn('QALS', 'PRUEFLOS,MATNR', 'PRUEFLOS', S.lots.map(x => x.PRUEFLOS)); console.log('QALS collide', l.length);
+const dl = await rt('LIKP', 'VBELN', ["VBELN = '0085461246'"]); const so = await rt('VBAK', 'VBELN,AUART', ["VBELN = '0000121601'"]); console.log('LIKP', dl.length, 'VBAK', JSON.stringify(so));
+const max = await rt('INOB', 'CUOBJ', ["CUOBJ > '000000000056000000'"]); console.log('INOB > 56M in target', max.length);
+process.exit(0);

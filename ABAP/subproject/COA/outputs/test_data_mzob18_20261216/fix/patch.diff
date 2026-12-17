@@ -1,0 +1,24 @@
+6673c6673,6676
+<         LV_LOG  TYPE STRING.
+---
+>         LV_LOG  TYPE STRING,
+>         LV_ZMIC TYPE ZMAP_COA-MIC,
+>         LV_AKUN TYPE LIKP-KUNAG.
+>   SELECT SINGLE KUNAG INTO LV_AKUN FROM LIKP WHERE VBELN = P_VBELN.
+6694a6698,6713
+>       ENDIF.
+>       " 17/12/2026 MZOB-18: MIC alias yang juga ada di mapping COA
+>       " material batch sendiri (umum/customer), mis. MIC base film
+>       " PW18*, dipakai apa adanya walau tidak ada di plan SR/JR.
+>       IF LV_NEW IS INITIAL.
+>         SELECT SINGLE MIC INTO LV_ZMIC FROM ZMAP_COA
+>           WHERE MATNR = LV_MAT
+>             AND MIC   = LV_AMIC
+>             AND ( KUNNR = LV_AKUN OR KUNNR = ' ' )
+>             AND DELETION NE 'X'.
+>         IF SY-SUBRC = 0.
+>           LV_NEW = LV_AMIC.
+>           LV_HOW = 'MAP'.
+>         ENDIF.
+>       ENDIF.
+>       IF LV_NEW IS NOT INITIAL.

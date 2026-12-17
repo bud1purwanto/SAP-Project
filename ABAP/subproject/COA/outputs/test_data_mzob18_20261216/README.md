@@ -59,3 +59,15 @@ Diperbaiki atas perintah user lewat tc_fix.abap (UPDATE TSTC CINFO 80 + TSTCC S_
 Snapshot: tc_snapshot_before.txt / tc_snapshot_after.txt. Rollback: CINFO 00, flag TSTCC kosong.
 Uji GUI :121: ZQM002 DO 85004996 tampil, pesan "Alias MZOB-50 dicetak per tipe produksi: NONE".
 Catatan: jam sistem sandbox 23.07.2029.
+
+## Pola PRD dibuat lewat mapping customer (17 Des 2026)
+
+Simulasi semua pasangan material ber-stok (pair/sim_pair*.abap, DEV + sandbox): tidak ada pasangan alami
+yang gagal HANYA karena MIC base film (yang ada di mapping roll beralias tapi tidak di plan-nya).
+Dibuat: ZMAP_COA SREASI x KUNNR 1800000005 (PRIMAPLAS) = 7 MIC base film PAH8* (salinan mapping umum),
+TERM1 'UJI CASE MZOB-18 (CLAUDE)', di DEV dan sandbox (pair/zmap_add*.txt).
+Dampak: hanya DO uji 85006290 (DEV) / 85004996 (sandbox); PRIMAPLAS tidak punya mapping customer lain.
+
+Expected program sekarang: alias MZOB-50 NONE (PAH8* tidak ada di plan SRGJBI/JRGJBI), item 10 SREASI 7 MIC,
+item 20 SRGJBI terpisah. Setelah fix (MIC ada di ZMAP SRGJBI = cocok) -> 1 COA MZOB-50, 7 MIC, 4 roll.
+Rollback: DELETE ZMAP_COA WHERE MATNR = 'SREASI' AND KUNNR = '1800000005'.

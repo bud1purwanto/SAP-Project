@@ -1,0 +1,2 @@
+SRKPNI	PCDRTSMD	Tensile Strength MD	11	18	kg/mm2		ASTM D 882	JR Base Film	1
+SRA9BI	SA9BSTTR	Surface Tension Treated Side			DCM		ASTM D 2578	SR Converting	1

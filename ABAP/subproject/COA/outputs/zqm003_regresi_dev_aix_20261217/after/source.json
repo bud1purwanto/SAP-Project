@@ -1,0 +1,23 @@
+{
+  "system": "DEV AIX / TRD 130",
+  "started": "2026-12-17T06:32:31.022Z",
+  "finished": "2026-12-17T06:33:17.693Z",
+  "includes": {
+    "ZQMI_COA_TOP": {
+      "lines": 585,
+      "sha256": "d34a102e1c4dd5cbd807bbf34acbff1eefecbecace99af765495097660197c38"
+    },
+    "ZQMI_COA_F01": {
+      "lines": 8215,
+      "sha256": "d636362160fb3f5fc37a6f75eff253b2512dee4f597069f33b0718e78de736d3"
+    },
+    "ZQMI_COA_F02": {
+      "lines": 1405,
+      "sha256": "99b1265c75e665bb1c35250bb00df1486d905f96d9744ad0d9cb346444f555a7"
+    },
+    "ZQMI_COA_ALV": {
+      "lines": 1079,
+      "sha256": "cc995a88cf54443692d40740f00ae93b2d65892e86d87287349b3799bf905438"
+    }
+  }
+}

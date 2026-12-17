@@ -1,0 +1,25 @@
+Normal A| PCGATH00 | @5C
+QDi luar limit 11.64 - 12.36@                            | Di luar limit 11.64 - 12.36
+A| PCGASHTD | @5C
+QDi luar limit 0.00 - 0.60@                              | Di luar limit 0.00 - 0.60
+A| SEWEMVTR | @5C
+QDi luar limit 0.00 - 0.20@                              | Di luar limit 0.00 - 0.20
+A| SEWEODMZ | @5D
+QHasil belum di-record (lot 50000012833)@                | Hasil belum di-record (lot 50000012833)
+A| PCGATH00 | @5C
+QDi luar limit 11.64 - 12.36@                            | Di luar limit 11.64 - 12.36
+A| PCGASHTD | @5C
+QDi luar limit 0.00 - 0.60@                              | Di luar limit 0.00 - 0.60
+A| SEWEMVTR | @5C
+QDi luar limit 0.00 - 0.20@                              | Di luar limit 0.00 - 0.20
+A| SEWEODMZ | @5D
+QHasil belum di-record (lot 50000012833)@                | Hasil belum di-record (lot 50000012833)
+A| PCGATH00 | @5C
+QDi luar limit 11.64 - 12.36@                            | Di luar limit 11.64 - 12.36
+A| PCGASHTD | @5C
+QDi luar limit 0.00 - 0.60@                              | Di luar limit 0.00 - 0.60
+A| SEWEMVTR | @5C
+QDi luar limit 0.00 - 0.20@                              | Di luar limit 0.00 - 0.20
+A| SEWEODMZ | @5D
+QHasil belum di-record (lot 50000012833)@                | Hasil belum di-record (lot 50000012833)
+RESULT 0 

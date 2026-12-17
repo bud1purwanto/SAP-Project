@@ -1,0 +1,5 @@
+SRA9BI	SA9BATED	Treatment Side			mm		Visual	SR Converting	004
+SRKPNI	PCDRTSMD	Tensile Strength MD	12	18	kg/mm2		ASTM D 882	JR Base Film	001
+SRKPNI	PCDRTSTD	Tensile Strength TD	22	40	kg/mm2		ASTM D 882	JR BASE FILM	2
+SRA9BI	SA9BSTTR	Surface Tension Treated Side			DCM		ASTM D 2578	SR Converting	001
+SRKPNI	PCDRELMD	Elongation MD	41	40	%	1141000026	ASTM D 882	JR Base Film	003

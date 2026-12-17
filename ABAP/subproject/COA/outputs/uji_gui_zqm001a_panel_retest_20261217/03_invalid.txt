@@ -1,0 +1,4 @@
+SRA9BI	SA9BSITR	SIT Treated Side	41	40	GC		ASTM D 2578	SR Converting	3
+ZZCOA_TEST	ZZTEST	Invalid material						SR Converting	1
+SRA9BI	ZZTEST	Invalid MIC						SR Converting	4
+SRA9BI	SA9BSTNT	Invalid customer				9999999999		SR Converting	2

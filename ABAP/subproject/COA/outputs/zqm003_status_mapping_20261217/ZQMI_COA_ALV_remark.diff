@@ -1,0 +1,25 @@
+--- subproject/COA/outputs/zqm003_status_mapping_20261217/ZQMI_COA_ALV_before_remark.abap	2026-12-17 14:44:57.610727100 +0700
++++ subproject/COA/outputs/zqm003_status_mapping_20261217/ZQMI_COA_ALV_after_remark.abap	2026-12-17 14:44:57.620660224 +0700
+@@ -497,10 +497,21 @@
+                           PV_RANGE TYPE C
+                           PV_LOT TYPE QALS-PRUEFLOS
+                  CHANGING PS_ROW TYPE TY_ALVR.
+-  DATA LV_MSG TYPE STRING.
++  DATA: LV_MSG TYPE STRING,
++        LV_OFF TYPE I.
+   PERFORM BUILD_OUT_ICON USING PV_STATUS PV_MANUAL PV_RANGE PV_MAP
+                                PV_LOT PS_ROW-MICMIN PS_ROW-MICMAX
+                          CHANGING PS_ROW-OUT_ICON.
++  " 17/12/2026: Remarks = tooltip ikon Status (sama dengan ZQM002).
++  " Format ICON_CREATE: @id\Qteks tooltip@
++  FIND '\Q' IN PS_ROW-OUT_ICON MATCH OFFSET LV_OFF.
++  IF SY-SUBRC = 0.
++    LV_OFF = LV_OFF + 2.
++    LV_MSG = PS_ROW-OUT_ICON+LV_OFF.
++    REPLACE REGEX '@\s*$' IN LV_MSG WITH ''.
++    PS_ROW-REMARKS = LV_MSG.
++    RETURN.
++  ENDIF.
+   IF PV_STATUS IS NOT INITIAL AND PV_MANUAL IS INITIAL.
+     IF PV_STATUS = 'R'.
+       PS_ROW-REMARKS = 'Hasil belum di-record'.

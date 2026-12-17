@@ -1,0 +1,12 @@
+--- /tmp/claude-1000/-data-Projects-SAP-ABAP/abf85e8c-81cd-4f05-a709-76e6f516abf6/scratchpad/ZQMI_COA_F01.abap	2026-12-17 11:21:47.636432299 +0700
++++ /tmp/claude-1000/-data-Projects-SAP-ABAP/abf85e8c-81cd-4f05-a709-76e6f516abf6/scratchpad/new/ZQMI_COA_F01.abap	2026-12-17 11:32:59.142434453 +0700
+@@ -177,7 +177,8 @@
+   " 01/12/2026: judul layar seleksi sesuai tcode (program dipakai 2 tcode)
+   IF SY-DYNNR = '1000'.
+     IF SY-TCODE = 'ZQM003'.
+-      SY-TITLE = 'Report COA'.
++      " 17/12/2026: SY-TITLE tidak dipakai layar seleksi -> GUI title
++      SET TITLEBAR 'T0003'.        " Report Certificate of Analysis
+     ELSE.
+       SY-TITLE = 'Print Certificate of Analysis & Batch List'.
+     ENDIF.

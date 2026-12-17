@@ -1,0 +1,8 @@
+PAH8ELMD 004 JR Base Film       0
+PAH8ELTD 005 JR Base Film       0
+PAH8SHMD 006 JR Base Film       0
+PAH8SHTD 007 JR Base Film       0
+PAH8TH00 001 JR Base Film       0
+PAH8TSMD 002 JR Base Film       0
+PAH8TSTD 003 JR Base Film       0
+INSERTED          7

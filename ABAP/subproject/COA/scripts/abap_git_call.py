@@ -20,7 +20,7 @@ def rpc(method,params=None,id=1):
     return json.loads(t)
 rpc('initialize',{'protocolVersion':'2025-03-26','capabilities':{},'clientInfo':{'name':'cli','version':'1'}})
 rpc('notifications/initialized',id=None)
-tool=sys.argv[1]; args=json.loads(sys.argv[2]) if len(sys.argv)>2 else {}
+tool=sys.argv[1]; a2=sys.argv[2] if len(sys.argv)>2 else '{}'; args=json.load(open(a2[1:])) if a2.startswith('@') else json.loads(a2)
 if tool=='LIST':
     print([t['name'] for t in rpc('tools/list')['result']['tools']])
 elif tool=='SCHEMA':

@@ -62,6 +62,7 @@ Gunakan untuk mengambil data/objek **langsung dari sistem SAP** (server sesuai [
 - **Claude berjalan lokal di desktop:** gunakan MCP SAP lokal yang dikonfigurasi untuk Claude.
 - Jangan memakai path MCP Windows dari environment Linux. Bila koneksi RFC diblokir sandbox runtime, minta izin network hanya untuk operasi SAP yang diminta user.
 - **MCP gagal connect** (mis. `Executable not found in $PATH: cmd` = config Windows terbawa ke Linux): beri tahu Baginda server mana yang gagal. Jalur alternatif read-only di Linux: script Node yang import langsung `/var/www/MCP/MCP SAP/sap-leader-mcp/src/` (contoh `subproject/BARRIER/scripts/fetch_trs.mjs`). Write tetap patuh [03](03_Push_Program_dan_SmartForm.md).
+- **Khusus urusan CR / ikat objek transport di DEV (`TRD` 130, holder `TRSTDEV`):** bila `mcp-sap` sesi aktif login sebagai `TRST-BUDI` dan terkena `TR 771`, boleh gunakan **MCP Hermes** (`/var/www/MCP/MCP SAP/sap-leader-mcp/`, user `TRSTDEV`) **hanya untuk case CR/transport atas izin Baginda** — lihat aturan & batasan lengkap di [09 §Pengikatan CR DEV](09_CR_Release_dan_Transport_GLPI.md#pengikatan--pengelolaan-entri-cr-di-dev-khusus-mcp-hermes--sap-leader-mcp). Write program/Smart Form tetap mutlak hanya ke `sandbox-new` ([03](03_Push_Program_dan_SmartForm.md)).
 
 ---
 

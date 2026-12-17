@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  body{margin:0;font-family:var(--font-sans);color:var(--foreground);font-size:13px;line-height:1.4}
+  h2{font-size:15px;margin:18px 0 8px}
+  h2 .tag{font-size:11px;padding:2px 8px;border-radius:999px;margin-right:6px;vertical-align:1px}
+  .asis{background:var(--destructive-surface);color:var(--destructive)}
+  .tobe{background:color-mix(in srgb,var(--success) 18%,transparent);color:var(--success)}
+  .row{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap}
+  .box{border:1px solid var(--border);border-radius:var(--radius);padding:8px 10px;background:var(--card);flex:1;min-width:150px}
+  .box b{display:block;font-size:12.5px}
+  .muted{color:var(--muted-foreground);font-size:11.5px}
+  .arrow{align-self:center;color:var(--muted-foreground);font-size:18px}
+  .down{text-align:center;color:var(--muted-foreground);font-size:16px;margin:2px 0}
+  .alias{border-color:var(--warning);background:var(--warning-surface)}
+  .bad{border-color:var(--destructive);background:var(--destructive-surface)}
+  .good{border-color:var(--success);background:color-mix(in srgb,var(--success) 12%,transparent)}
+  table{border-collapse:collapse;width:100%;font-size:12px}
+  th,td{border:1px solid var(--border);padding:4px 6px;text-align:left}
+  th{background:var(--secondary)}
+  .x{color:var(--destructive);font-weight:600}
+  .ok{color:var(--success);font-weight:600}
+  .mono{font-family:var(--font-mono);font-size:11.5px}
+  .coa{flex:1;min-width:150px;border-radius:var(--radius);padding:8px 10px;border:2px solid var(--border)}
+  .note{font-size:12px;margin-top:6px}
+</style></head><body>
+
+<h2>DO 0085461246 – isi delivery</h2>
+<div class="row">
+  <div class="box"><b>Item 10 + 20 · SRGA1I</b>VOB-18 · 6 roll</div>
+  <div class="box"><b>Item 30 · SREAII</b>MZOB-18 · 20 roll</div>
+  <div class="box alias"><b>Item 40 · SRE1AI</b>1MZOB-18 · 2 roll<br><span class="muted">ZZALIAS = MZOB-18 → ikut COA SREAII</span></div>
+</div>
+
+<h2>Cara program mencocokkan MIC alias</h2>
+<div class="muted" style="margin-bottom:6px">ALIAS_TRANSLATE_GROUP: setiap MIC mapping SREAII (12 MIC) dicari padanannya untuk roll SRE1AI.
+Satu MIC saja tidak cocok (NONE) → seluruh alias batal.</div>
+<table>
+  <tr><th>MIC mapping SREAII</th><th>Ada di plan SRE1AI / JRE1AI?<br><span class="muted">(MZOB118S/J)</span></th><th>Ada di ZMAP_COA SRE1AI?</th><th>AS-IS</th><th>TO-BE</th></tr>
+  <tr><td class="mono">PW18TH00, TSMD, TSTD, ELMD, ELTD, SHMD, SHTD<br><span class="muted">7 MIC base film (lot JR Base Film)</span></td>
+      <td class="x">Tidak</td><td class="ok">Ya (MIC sama)</td><td class="x">NONE ×7</td><td class="ok">MAP ✓</td></tr>
+  <tr><td class="mono">SEAISTUZ, PEAIFDUZ, SEAIMVTR, SEAIO2TR, SEAIODMZ<br><span class="muted">5 MIC converting</span></td>
+      <td class="ok">Ya, lewat aturan nama<br><span class="mono">SEAI… → SE1A…</span></td><td class="muted">–</td><td class="ok">RULE ✓</td><td class="ok">RULE ✓</td></tr>
+</table>
+
+<h2><span class="tag asis">AS-IS</span>Sekarang (PRD)</h2>
+<div class="row">
+  <div class="box">Roll alias SRE1AI<br><span class="muted">cari 12 MIC SREAII</span></div>
+  <div class="arrow">→</div>
+  <div class="box">Cek plan SRE1AI/JRE1AI<br><span class="muted">5 cocok, 7 PW18* tidak ada</span></div>
+  <div class="arrow">→</div>
+  <div class="box bad"><b>NONE</b>alias MZOB-18 batal<br><span class="muted">pesan: "dicetak per tipe produksi: NONE"</span></div>
+</div>
+<div class="down">↓</div>
+<div class="row">
+  <div class="coa" style="border-color:var(--border)"><b>COA 1 · VOB-18</b>SRGA1I · item 10+20 · 11 MIC</div>
+  <div class="coa" style="border-color:var(--border)"><b>COA 2 · MZOB-18</b>SREAII · item 30 · 12 MIC</div>
+  <div class="coa" style="border-color:var(--destructive)"><b>COA 3 · 1MZOB-18</b>SRE1AI · item 40 · 12 MIC<br><span class="x">terpisah – tidak diinginkan QA</span></div>
+</div>
+
+<h2><span class="tag tobe">TO-BE</span>Usulan perbaikan</h2>
+<div class="row">
+  <div class="box">Roll alias SRE1AI<br><span class="muted">cari 12 MIC SREAII</span></div>
+  <div class="arrow">→</div>
+  <div class="box">1. Cek plan<br><span class="muted">(EXACT, tetap)</span></div>
+  <div class="arrow">→</div>
+  <div class="box good"><b>2. BARU: cek ZMAP_COA material batch</b><span class="muted">MIC sama ada di mapping SRE1AI → pakai apa adanya (MAP)</span></div>
+  <div class="arrow">→</div>
+  <div class="box">3. Aturan nama RULE / SUFFIX / DESC<br><span class="muted">(tetap)</span></div>
+</div>
+<div class="down">↓ 12/12 MIC cocok</div>
+<div class="row">
+  <div class="coa" style="border-color:var(--border)"><b>COA 1 · VOB-18</b>SRGA1I · item 10+20 · 11 MIC<br><span class="muted">tidak berubah</span></div>
+  <div class="coa" style="border-color:var(--success)"><b>COA 2 · MZOB-18</b>SREAII + SRE1AI · item 30+40 · 22 roll · 12 MIC<br><span class="ok">nilai = rata-rata semua roll</span></div>
+</div>
+<div class="note muted">Terbukti lewat simulasi di DEV (data replika PRD, program tidak diubah): AS-IS = 3 COA seperti PRD, TO-BE = 2 COA.</div>
+</body></html>

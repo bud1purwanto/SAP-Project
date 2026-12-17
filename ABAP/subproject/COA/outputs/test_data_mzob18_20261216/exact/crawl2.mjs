@@ -1,0 +1,30 @@
+import { use, rt, rtIn } from './lib.mjs'; import { writeFileSync } from 'node:fs';
+await use('prod');
+const MF = 'MBLNR,MJAHR,ZEILE,BWART,MATNR,WERKS,CHARG,AUFNR,SMBLN,SJAHR,SMBLP,MENGE';
+const lips = await rt('LIPS', 'CHARG,MATNR', ["VBELN = '0085461246' AND PSTYV = 'ZB'"]);
+const anc = new Set(); const sib = new Set(); const orders = new Set(); const afpo = []; const mseg = []; const log = []; const mch1 = [];
+let F = lips.map(r => r.CHARG);
+for (let lvl = 0; lvl < 10 && F.length; lvl++) {
+  F = F.filter(b => !anc.has(b)); F.forEach(b => anc.add(b));
+  const gr = (await rtIn('MSEG', MF, 'CHARG', F)).filter(m => ['101','102','531','532','261','262','901','902'].includes(m.BWART));
+  mseg.push(...gr);
+  const O = [...new Set(gr.filter(m => ['101','102','531','532'].includes(m.BWART) && m.AUFNR).map(m => m.AUFNR))];
+  const a1 = await rtIn('AFPO', 'AUFNR,POSNR,MATNR,MILL_OC_AUFNR_U', 'AUFNR', O);
+  const P = a1.map(a => a.MILL_OC_AUFNR_U).filter(x => x && x.trim());
+  const a2 = await rtIn('AFPO', 'AUFNR,POSNR,MATNR,MILL_OC_AUFNR_U', 'MILL_OC_AUFNR_U', [...O, ...P]);
+  const a3 = await rtIn('AFPO', 'AUFNR,POSNR,MATNR,MILL_OC_AUFNR_U', 'AUFNR', P);
+  afpo.push(...a1, ...a2, ...a3);
+  const A = [...new Set([...O, ...P, ...a2.map(a => a.AUFNR)])].filter(o => !orders.has(o)); A.forEach(o => orders.add(o));
+  const om = (await rtIn('MSEG', MF, 'AUFNR', A)).filter(m => ['101','102','531','532','261','262','901','902'].includes(m.BWART));
+  mseg.push(...om);
+  const comp = om.filter(m => ['261','262','901','902'].includes(m.BWART) && m.CHARG && /^(SR|JR)/.test(m.MATNR));
+  om.filter(m => m.BWART === '101' && m.CHARG).forEach(m => sib.add(m.CHARG));
+  const mats = {}; om.forEach(m => { const k = m.BWART + ':' + m.MATNR.slice(0, 2); mats[k] = (mats[k] || 0) + 1; });
+  log.push({ lvl, F: F.length, O: O.length, P: P.length, A: A.length, mats, comp: [...new Set(comp.map(c => c.MATNR))] });
+  console.log(JSON.stringify(log.at(-1)));
+  const mc = await rtIn('MCH1', 'MATNR,CHARG,LICHA,CUOBJ_BM', 'CHARG', F); mch1.push(...mc);
+  const lic = mc.map(m => (m.LICHA||'').trim()).filter(x => /^\d{10}$/.test(x));
+  F = [...new Set([...comp.map(c => c.CHARG), ...lic])];
+}
+writeFileSync('chain2.json', JSON.stringify({ anc: [...anc], sib: [...sib], orders: [...orders], afpo, mseg, log, mch1 }));
+process.exit(0);

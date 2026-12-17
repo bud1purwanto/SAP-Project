@@ -1,0 +1,67 @@
+--- /tmp/claude-1000/-data-Projects-SAP-ABAP/abf85e8c-81cd-4f05-a709-76e6f516abf6/scratchpad/ZQMI_COA_ALV.abap	2026-12-17 11:21:47.647432538 +0700
++++ /tmp/claude-1000/-data-Projects-SAP-ABAP/abf85e8c-81cd-4f05-a709-76e6f516abf6/scratchpad/new/ZQMI_COA_ALV.abap	2026-12-17 11:23:04.056228483 +0700
+@@ -125,7 +125,11 @@
+           MIC LIKE QAMV-VERWMERKM,
+           CMICMIT TYPE C LENGTH 17,
+           INSLOT LIKE QALS-PRUEFLOS,  " lot wakil ZQM002 (kunci ZLOG_COA)
++          MICMIN TYPE C LENGTH 17,    " 17/12/2026: limit final ZQM002
++          MICMAX TYPE C LENGTH 17,
++          METHOD TYPE C LENGTH 43,
+         END OF LT_FINAL.
++  DATA: LV_CUSON TYPE C.
+   DATA: LV_ZLOT LIKE QALS-PRUEFLOS.
+ 
+   DATA: BEGIN OF LT_VBELN OCCURS 0,
+@@ -184,6 +188,9 @@
+     LT_FINAL-MIC     = IT_DATA-MIC.
+     LT_FINAL-CMICMIT = IT_DATA-QM_CMICMIT.
+     LT_FINAL-INSLOT  = IT_DATA-INSLOT.
++    LT_FINAL-MICMIN  = IT_DATA-MICMIN.
++    LT_FINAL-MICMAX  = IT_DATA-MICMAX.
++    LT_FINAL-METHOD  = IT_DATA-METHOD.
+     APPEND LT_FINAL.
+   ENDLOOP.
+   SORT LT_FINAL BY VBELN MATNR MIC.
+@@ -306,11 +313,16 @@
+     ENDIF.
+     IT_ALVR-METHOD = IT_MIC1-METHOD.
+     IF IT_ALVR-METHOD IS INITIAL.
+-      READ TABLE LT_METHOD WITH KEY MATNR = IT_MIC1-MATNR
+-                                   MIC = IT_MIC1-MIC
+-                                   BINARY SEARCH.
+-      IF SY-SUBRC = 0.
+-        IT_ALVR-METHOD = LT_METHOD-METHOD.
++      " 17/12/2026: mapping customer berdiri sendiri (sama ZQM002)
++      PERFORM CUS_MAP_ON USING IT_MIC1-MATNR IT_ALVR-KUNNR
++                         CHANGING LV_CUSON.
++      IF LV_CUSON IS INITIAL.
++        READ TABLE LT_METHOD WITH KEY MATNR = IT_MIC1-MATNR
++                                     MIC = IT_MIC1-MIC
++                                     BINARY SEARCH.
++        IF SY-SUBRC = 0.
++          IT_ALVR-METHOD = LT_METHOD-METHOD.
++        ENDIF.
+       ENDIF.
+     ENDIF.
+     WRITE IT_MIC1-MICMIN TO IT_ALVR-MICMIN
+@@ -343,6 +355,11 @@
+         LV_ZLOT = LT_FINAL-INSLOT.
+       ENDIF.
+       IT_ALVR-CMICMIT = LT_FINAL-CMICMIT.
++      " 17/12/2026: limit & method = hasil final ZQM002 (prioritas
++      " ZMAP_COA customer/umum, fallback master SAP), semua jalur
++      IT_ALVR-MICMIN = LT_FINAL-MICMIN.
++      IT_ALVR-MICMAX = LT_FINAL-MICMAX.
++      IT_ALVR-METHOD = LT_FINAL-METHOD.
+     ELSE.
+       IT_ALVR-CMICMIT = IT_MIC1-CMICMIT.
+       IF IT_ALVR-CMICMIT IS INITIAL.
+@@ -527,6 +544,8 @@
+   CLEAR WA_LAYR.
+   WA_LAYR-ZEBRA = 'X'.
+   WA_LAYR-COLWIDTH_OPTIMIZE = 'X'.
++  " 17/12/2026: judul layar ALV ZQM003 (bukan judul program ZQM002)
++  SY-TITLE = 'Report Certificate of Analysis'.
+   CALL FUNCTION 'REUSE_ALV_GRID_DISPLAY'
+     EXPORTING
+       I_CALLBACK_PROGRAM      = SY-REPID

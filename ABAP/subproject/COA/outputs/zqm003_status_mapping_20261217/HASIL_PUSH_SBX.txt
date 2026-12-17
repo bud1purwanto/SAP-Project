@@ -1,0 +1,13 @@
+Target sandbox-new (TRS)
+Pre-push backup and exact match: ZQMI_COA_ALV
+Pre-push backup and exact match: ZQMI_COA_F01
+Push ZQMI_COA_ALV X Program source code, Text Elements, dan GUI Titles/Statuses berhasil diperbarui.
+Readback exact: ZQMI_COA_ALV 1162 lines
+Push ZQMI_COA_F01 X Program source code, Text Elements, dan GUI Titles/Statuses berhasil diperbarui.
+Readback exact: ZQMI_COA_F01 8220 lines
+DWINACTIV=0
+RC     0                                                    0
+ 
+Normal RESULT         39           0           0           9           3 
+Mixed synthetic RESULT         26           1           0           6           2 
+All unmapped synthetic RESULT          0           3           0           0           0 

@@ -1,0 +1,59 @@
+--- ZQMI_COA_ALV before
++++ ZQMI_COA_ALV after
+@@ -95,6 +95,56 @@
+ ENDFORM.                    "RPT_PRESELECT
+ 
+ *&---------------------------------------------------------------------*
++*&      Form  RPT_CHECK_DATE_RANGE
++*&---------------------------------------------------------------------*
++*       17/12/2026: ZQM003 tanpa Nomor ODO -> Delivery Date wajib,
++*       1 tanggal atau 1 rentang, maks. LC_MAX_DAYS hari (cegah
++*       time-out PRD). Bila Nomor ODO diisi, rentang tanggal bebas.
++*----------------------------------------------------------------------*
++FORM RPT_CHECK_DATE_RANGE CHANGING P_OK TYPE C.
++  CONSTANTS LC_MAX_DAYS TYPE I VALUE 7.
++  DATA: LV_LINES TYPE I,
++        LV_DAYS  TYPE I,
++        LV_MAXC  TYPE C LENGTH 5,
++        LV_TXT   TYPE STRING,
++        LS_DT    LIKE LINE OF S_ERDAT.
++
++  CLEAR P_OK.
++  IF P_VBELN[] IS NOT INITIAL.
++    P_OK = 'X'.
++    RETURN.
++  ENDIF.
++  IF S_ERDAT[] IS INITIAL.
++    MESSAGE 'Isi Nomor ODO atau Delivery Date!' TYPE 'S'
++      DISPLAY LIKE 'E'.
++    RETURN.
++  ENDIF.
++  WRITE LC_MAX_DAYS TO LV_MAXC.
++  CONDENSE LV_MAXC.
++  DESCRIBE TABLE S_ERDAT LINES LV_LINES.
++  READ TABLE S_ERDAT INTO LS_DT INDEX 1.
++  IF LV_LINES > 1 OR LS_DT-SIGN <> 'I'
++     OR ( LS_DT-OPTION <> 'EQ' AND LS_DT-OPTION <> 'BT' ).
++    CONCATENATE 'Tanpa Nomor ODO, Delivery Date diisi 1 tanggal'
++                'atau 1 rentang (maks.' LV_MAXC 'hari).'
++      INTO LV_TXT SEPARATED BY SPACE.
++    MESSAGE LV_TXT TYPE 'S' DISPLAY LIKE 'E'.
++    RETURN.
++  ENDIF.
++  IF LS_DT-OPTION = 'BT'.
++    LV_DAYS = LS_DT-HIGH - LS_DT-LOW + 1.
++    IF LV_DAYS > LC_MAX_DAYS.
++      CONCATENATE 'Tanpa Nomor ODO, rentang Delivery Date maksimal'
++                  LV_MAXC 'hari.'
++        INTO LV_TXT SEPARATED BY SPACE.
++      MESSAGE LV_TXT TYPE 'S' DISPLAY LIKE 'E'.
++      RETURN.
++    ENDIF.
++  ENDIF.
++  P_OK = 'X'.
++ENDFORM.                    "RPT_CHECK_DATE_RANGE
++
++*&---------------------------------------------------------------------*
+ *&      Form  RPT_FILTER
+ *&---------------------------------------------------------------------*
+ *       text
