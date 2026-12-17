@@ -6,17 +6,31 @@ Baca file ini **pertama kali** di awal sesi. Aturan: [00_RULES/08_Checkpoint_Waj
 
 | Atribut | Isi |
 |---|---|
-| Waktu | 2026-12-14 16:20 |
+| Waktu | 2026-12-17 15:15 |
 | AI / device | Antigravity / Linux |
-| Sub-project | ONBOARDING |
-| Pekerjaan | Tahap 6: Baginda jawab tidak boleh TECO sebelum GI Feeding karena masih ada transaksi lain di PRO; seluruh simulasi Tahap 1-6 selesai |
-| Status | Menunggu Baginda |
-| Next step | Lanjut latihan data nyata SAP (read-only TRD): Tahap 2 (4 master data), Tahap 3 (Process Order), Tahap 5-6 (dokumen aktual & TECO) |
+| Sub-project | MASTER_DATA_BOM |
+| Pekerjaan | Demo read-only step-by-step CS03 SRCBBI Usage 6 Alt 01 di PCR 121 |
+| Status | Selesai |
+| Next step | Lanjutkan latihan membaca/cek kuantitas BOM atau lanjut CS03 Usage 1 |
 
 ## Log (terbaru di atas)
 
 | Waktu | AI / device | Sub-project | Pekerjaan | Status | Next step |
 |---|---|---|---|---|---|
+| 2026-12-17 15:15 | Antigravity / Linux | MASTER_DATA_BOM | Demo read-only step-by-step CS03 SRCBBI Plant 2000 Usage 6 Alt 01 di PCR 121 (Initial, Items, Header, Item Status/Lng Text) | Selesai | Lanjutkan latihan membaca/cek kuantitas BOM atau CS03 Usage 1 |
+| 2026-12-17 15:01 | Codex / Linux | MASTER_DATA_BOM | Bahas field CS01 dan dasar kuantitas berdasarkan User Manual Trias | Selesai | Lanjut latihan BOM |
+| 2026-12-17 15:00 | Codex / Linux | MASTER_DATA_BOM | Baca Documented Goods Movements order 100000029290 | Selesai | GR Slit Roll belum ditelusuri |
+| 2026-12-17 14:58 | Codex / Linux | MASTER_DATA_BOM | Baca CS03, C203, C223, dan COR3 di PCR 121 tanpa perubahan | Selesai | Lanjutkan pembacaan goods movement |
+| 2026-12-17 14:34 | Codex / Linux | MASTER_DATA_BOM | Tampilkan Base Quantity dan item BOM SRCBBI Alt 02 di PCR 121 | Selesai | Baca GI order saat latihan pemakaian aktual |
+| 2026-12-17 14:05 | Codex / Linux | MASTER_DATA_BOM | Jelaskan konsumsi SRCBBI sebagai input SRCBBI pada Usage 1 Alt 02 | Selesai | Lanjutkan latihan membedakan batch input dan hasil secondary slitting |
+| 2026-12-17 13:55 | Codex / Linux | MASTER_DATA_BOM | Verifikasi alasan SRCBBI Krian memiliki empat BOM Production dan satu BOM Costing | Selesai | Lanjut belajar PP dari checkpoint ONBOARDING |
+| 2026-12-17 13:50 | Codex / Linux | ONBOARDING | Bahas biaya berjenjang JR–SR dan pengurang biaya raw recycle | Selesai | Cek itemization jika perlu nilai aktual estimate |
+| 2026-12-17 13:49 | Codex / Linux | ONBOARDING | Bahas alasan pemisahan BOM costing Trias dan batas bukti untuk SRCBBI | Selesai | Lanjut ke Costing View bila dibutuhkan |
+| 2026-12-17 13:47 | Codex / Linux | ONBOARDING | Cocokkan tujuh entri BOM pada screenshot dengan TRD read-only | Selesai | Bandingkan Usage 1 alternatif 01 dan Usage 6 alternatif 01 Krian |
+| 2026-12-17 13:44 | Codex / Linux | ONBOARDING | Temukan material Slit Roll SRCBBI di plant 2000 dalam PPPE02 v2 | Menunggu Baginda | Cek BOM produksi di CS03 |
+| 2026-12-17 13:42 | Codex / Linux | ONBOARDING | Verifikasi contoh BOM Waru dan bedakan kode transaksi Resource | Menunggu Baginda | Baca satu item BOM di CS03 |
+| 2026-12-17 13:38 | Codex / Linux | ONBOARDING | Pilih BOM produksi dari contoh Blueprint Trias untuk latihan CS03 | Menunggu Baginda | Baca Base Quantity dan kuantitas komponen |
+| 2026-12-17 13:30 | Codex / Linux | ONBOARDING | Mulai latihan BOM dari header, Base Quantity, dan kuantitas komponen | Menunggu Baginda | Bahas jawaban latihan BOM |
 | 2026-12-14 16:20 | Antigravity / Linux | ONBOARDING | Tahap 6: Baginda jawab tidak boleh TECO sebelum GI Feeding karena masih ada transaksi lain di PRO; seluruh simulasi Tahap 1-6 selesai | Menunggu Baginda | Lanjut latihan data nyata SAP (read-only TRD): Tahap 2 (4 master data), Tahap 3 (Process Order), Tahap 5-6 (dokumen aktual & TECO) |
 | 2026-12-14 16:18 | Antigravity / Linux | ONBOARDING | Tahap 6: Baginda jawab stok akhir reversal GI B-120 = 50 kg dan BWART 262; klarifikasi field SMBLN/SJAHR/SMBLP | Menunggu Baginda | Lanjut tahap 6: syarat order siap TECO (cek kasus JR-120 belum GI Feeding) |
 | 2026-12-14 15:10 | Codex / Linux | ONBOARDING | Verifikasi alur costing MILL_OC JR ke SR di ECC DEV dan buat visualisasi | Selesai | Lanjutkan latihan reversal GI B-120 setelah pembahasan costing |
