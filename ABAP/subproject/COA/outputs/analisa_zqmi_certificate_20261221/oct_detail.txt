@@ -1,0 +1,5 @@
+KEYS TASKTYPE,ACCOUNT,ENTRY_ID,COUNT,DCOUNT,UCOUNT,BCOUNT,ECOUNT,SCOUNT,LUW_COUNT,TMBYTESIN,TMBYTESOUT,RESPTI,PROCTI,CPUTI,QUEUETI,ROLLWAITTI,GUITIME,GUICNT,GUINETTIME,DBP_COUNT,DBP_TIME,READDIRCNT,READDIRTI,READDIRBUF,READDIRREC,READSEQCNT,READSEQTI,READSEQBUF,READSEQREC,CHNGCNT,CHNGTI,CHNGREC,PHYREADCNT,PHYCHNGREC,PHYCALLS,DSQLCNT,QUECNT,CPICCNT,SLI_CNT,VMC_CALL_COUNT,VMC_CPU_TIME,VMC_ELAP_TIME
+{"user":"QAK_02","tasktype":{"type":"Buffer","data":[1]},"steps":"17","resp_s":42,"cpu_s":1,"db_s":41,"seqread_s":41,"dirread_s":0,"seqrec":"9356","gui_s":0}
+{"user":"QAW_02","tasktype":{"type":"Buffer","data":[1]},"steps":"5","resp_s":5193,"cpu_s":604,"db_s":3814,"seqread_s":3814,"dirread_s":5,"seqrec":"706424","gui_s":0}
+{"user":"TRST-FUNCT06","tasktype":{"type":"Buffer","data":[1]},"steps":"1","resp_s":0,"cpu_s":0,"db_s":0,"seqread_s":0,"dirread_s":0,"seqrec":"62","gui_s":0}
+harian: tidak ada data

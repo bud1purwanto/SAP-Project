@@ -1,0 +1,33 @@
+5586       000010 000000000000602395 10
+VC RC     0
+ZZCODE                         AH6
+ZZTYPE                         MSOB4
+ZZTHICKNESS                    18.0
+ZZEXPIREDLIVE                  180
+ZZCORE                         6
+ZZWIDTH                        3,275
+ZZLENGTH                       15,750
+ZZTREATMENT                    CONO
+ZZINSIDE                       CO
+ZZOUTSIDE                      NO
+ZZCONVERSIONMTRKG              0.0536445000000 Kg/M
+ZZCONVERSIONROLLKG             844.900 Kg/Rol
+ZZGRADE                        9K
+ZZWEIGTHTOTAL                  1,689.800
+ZZNUMBEROFROLL                 2 ROL
+ZZTOTALM2                      103,162.50
+ZZCRITERIA                     1
+ZZDENSITY                      0.91
+ZZGRAMMAGE                     16.38
+ZZLABEL                        A100
+ZZPACKING                      SP
+ZZPEMBILANGASAL                844,900,875
+ZZPENYEBUTASAL                 1,000,000
+ZZPEMBILANGBARU                8,449
+ZZPENYEBUTBARU                 10
+ZZCONVERSIONKGM2               0.008189991518 Kg/M2
+ZZCONVERSIONROLLM2             103,162.500000 RL/M2
+ZZORDERUOM                     KG
+ZZORDERQTYREAD                 1,689.800
+ZZORDERQTY                     1,862.687
+ZZORDERQTYSET                  1,862.687

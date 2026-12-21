@@ -1,0 +1,7 @@
+S V4                   233
+ORDER_HEADER_IN has been processed successfully
+S V4                   233
+ITEM_IN has been processed successfully
+S V1                   311
+Domestic Sales Order 5693 has been saved
+COMMIT CONFIG

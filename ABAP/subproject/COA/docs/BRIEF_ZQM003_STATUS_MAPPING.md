@@ -62,3 +62,21 @@ Remarks ZQM003 kini mengambil teks tooltip ikon Status (`BUILD_OUT_ICON`, sama d
 ### Batas rentang Delivery Date (17 Des 2026)
 
 ZQM003: bila Nomor ODO kosong, Delivery Date wajib, 1 tanggal atau 1 rentang (sign I, EQ/BT), maksimal 7 hari (konstanta `LC_MAX_DAYS` di FORM `RPT_CHECK_DATE_RANGE`, `ZQMI_COA_ALV`). Bila Nomor ODO diisi, tanggal bebas. Dasar: volume PRD 10–16 Des ±22 ribu roll/minggu, lihat `outputs/zqm003_perf_prd_20261217/README.md`. Uji FORM 10 skenario PASS (`outputs/zqm003_date_range_20261217/HASIL_UJI_RANGE_SBX.txt`). Push sandbox-new: ALV 1.224 baris, F01 8.222 baris, readback identik, syntax RC 0, `DWINACTIV = 0`. GUI belum.
+
+### Batas satu bulan kalender (21 Des 2026)
+
+Atas arahan Baginda, ZQM003 tanpa Nomor ODO menerima satu tanggal atau satu rentang inklusif maksimal satu bulan kalender. Contoh 21 Des–20 Jan diterima dan 21 Des–21 Jan ditolak. Jika tanggal padanan tidak ada di bulan berikutnya, rentang dapat berakhir pada hari terakhir bulan itu, misalnya 31 Jan–28 Feb. Nomor ODO yang diisi tetap melewati validasi ini. Pesan batas diperbarui menjadi “Tanpa Nomor ODO, Delivery Date maksimal 1 bulan.”
+
+Perubahan hanya pada `RPT_CHECK_DATE_RANGE` di `ZQMI_COA_ALV`. Push sandbox-new TRS 130 berhasil dengan readback identik 1.224 baris, syntax main RC 0 dan `DWINACTIV = 0`. Uji validasi 13/13 PASS. Uji SAP GUI dan waktu proses rentang sebulan di PRD belum dijalankan. [Bukti uji](../outputs/zqm003_date_month_20261221/HASIL_UJI.txt) dan [bukti push](../outputs/zqm003_date_month_20261221/HASIL_PUSH.txt)
+
+Pengecekan source aktif QA (TRQ 320, 21 Des 2026) mengonfirmasi versi QA hanya mewajibkan Nomor ODO atau Delivery Date. Source QA belum memiliki batas durasi tanggal atau pemanggilan `RPT_CHECK_DATE_RANGE`. Pengecekan hanya baca SAP.
+
+### Filter Nomor ODO dan Delivery Date
+
+Source aktif sandbox-new memakai `LIKP-ERDAT` (tanggal pembuatan DO) untuk `Delivery Date`. Jika Nomor ODO diisi, `RPT_PRESELECT` keluar sebelum membaca filter tanggal. Contoh DO `0085003878` plant `2000` dibuat pada 14.11.2017, sehingga dapat muncul saat Nomor ODO dan rentang Juli 2029 diisi bersamaan, tetapi tidak masuk pencarian berdasarkan rentang Juli 2029 tanpa Nomor ODO. Verifikasi hanya baca source dan tabel LIKP/LIPS.
+
+### Nomor ODO + Delivery Date dipakai bersama (21 Des 2026)
+
+`RPT_PRESELECT` (`ZQMI_COA_ALV`): bila Nomor ODO dan Delivery Date sama-sama diisi, DO disaring `LIKP WHERE VBELN IN P_VBELN AND ERDAT IN S_ERDAT` (AND). Tanpa tanggal, Nomor ODO tetap seperti sebelumnya; batas 1 bulan tetap hanya untuk pencarian tanpa DO. Uji sandbox-new DO 0085003878 (ERDAT 14.11.2017): DO + Jul 2029 → "Tidak ada delivery utk filter", DO + 14.11.2017 → 1 DO, DO saja → 1 DO, range DO + tanggal → 2 DO. Push: readback identik 1.231 baris, syntax RC 0, `DWINACTIV = 0`.
+
+Performa (baca saja): PRD LIKP tidak punya index ERDAT; query tanggal tetap 0,7 dtk (1 hari, 235 DO) dan 1,0 dtk (1 bulan, 6.025 DO). DO + tanggal lewat primary key 0,28 dtk. Daftar `VBELN IN` 6.025 DO di sandbox 0,6 dtk, 12.000 DO 1,5 dtk, tanpa dump. Beban utama tetap proses per roll di GET_DATA. Bukti: `outputs/zqm003_do_date_and_20261221/`.

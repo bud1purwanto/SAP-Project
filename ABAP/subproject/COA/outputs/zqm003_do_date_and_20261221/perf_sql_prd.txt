@@ -1,0 +1,29 @@
+{"name":"LIKP ERDAT 1 hari (tanpa index)","rows":235,"do_unik":235,"detik":0.733,"err":""}
+{"name":"LIKP ERDAT 1 hari ulang (cache)","rows":235,"do_unik":235,"detik":0.524,"err":""}
+{"name":"LIKP ERDAT 1 bulan (tanpa index)","rows":6025,"do_unik":6025,"detik":0.999,"err":""}
+{"name":"LIPS ERDAT 1 hari (index Z02)","rows":4373,"do_unik":236,"detik":0.562,"err":""}
+
+[killed]
+{"name":"LIPS ERDAT 1 bulan (index Z02)","catatan":"dihentikan: transfer ratusan ribu baris item lewat RFC_READ_TABLE"}
+{"name":"LIKP DO + tanggal (primary key)","rows":1,"do_unik":1,"detik":0.282,"err":""}
+
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+{
+  name: 'ABAPError',
+  group: 2,
+  code: 3,
+  codeString: 'RFC_ABAP_RUNTIME_FAILURE',
+  key: 'SAPSQL_BETWEEN_MISSING_AND',
+  message: 'The WHERE- or HAVING clause has an unexpected format.',
+  abapMsgClass: '',
+  abapMsgType: '',
+  abapMsgNumber: '',
+  abapMsgV1: '',
+  abapMsgV2: '',
+  abapMsgV3: '',
+  abapMsgV4: ''
+}
+
+Node.js v26.7.0

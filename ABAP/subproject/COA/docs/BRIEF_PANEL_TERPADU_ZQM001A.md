@@ -105,6 +105,12 @@ Backup sebelum pemasangan tersedia untuk [source](../outputs/ZMAP_COA_MIC_sandbo
 
 Seluruh field bisnis dalam snapshot baris uji cocok kembali dengan kondisi awal. Kolom audit perubahan menunjukkan user `TRSTDEV` dan jam SAP `08:25:50` pada penyimpanan pemulihan. INSERT dan simpan melalui Upload Edit klasik di luar skenario uji ini.
 
+### Undelete MIC dan customer
+
+- **Undelete di panel MIC** mengaktifkan kembali baris berstatus hapus yang dipilih di grid atas. Klik nama customer di panel bawah untuk menampilkan MIC khusus customer tersebut, atau pilih `(UMUM)` untuk MIC umum.
+- **Undelete di panel customer** mengaktifkan kembali semua MIC berstatus hapus untuk material dan customer khusus yang sedang dipilih, termasuk MIC yang sebelumnya ditandai hapus satu per satu. Customer dengan semua MIC bertanda hapus dapat dipilih dari baris `Kembali ke umum`.
+- Perubahan berlaku di layar dahulu. **Simpan** menjalankan validasi sebelum memperbarui `ZMAP_COA`. Setelah simpan berhasil, COA customer dengan MIC khusus aktif memakai daftar MIC khusus yang aktif. Gunakan **Pratinjau** untuk memeriksa hasil sebelum simpan.
+
 ### Regresi skenario Panel Terpadu 17 Desember 2026
 
 PCR :121 pada sandbox-new client 130. Uji simpan positif sebelumnya menggunakan `SRKPNI / PCDRTSMD / Umum`. Tambahan uji INSERT dan deletion flag memakai satu fixture baru `SRA9BI / SA9BSTTR / Umum`. [Folder bukti](../outputs/uji_gui_zqm001a_panel_lengkap_20261217/)
@@ -162,3 +168,7 @@ Atas persetujuan Baginda (`AGREED`), Panel Terpadu `ZMAP_COA_MIC` (`sandbox-new`
 - `FORM NV_FCAT_MAT`: `MATNR` (`Material`) dan `MAKTX` (`Deskripsi`) diset `FIX_COLUMN = 'X'`.
 - `FORM NV_FCAT_ROW` (khusus `PV_PANEL = 'I'`): `SEQ_NO` (`Urut`), `MIC`, dan `MIC_DESC` (`Deskripsi MIC`) diset `FIX_COLUMN = 'X'`.
 - **Verifikasi:** push `Z_RFC_PROGRAM_UPDATE` `EV_SUCCESS=X`, readback `7.187` baris `0 diff`, `DWINACTIV=0`, `SYNTAX-CHECK RC 0`, `RS_SYNTAX_CHECK RC 0`, `TEXTPOOL 22`, `CUAD SEL1000`+`MAIN101`–`104` utuh, `SNAP=0` dump, unit test runtime `NV_FCAT_MAT` (`2/7` frozen) & `NV_FCAT_ROW('I')` (`3/11` frozen) & `('K')` (`0/13` frozen) PASS. Uji GUI visual tercatat `NOT RUN`.
+
+### Ringkasan Simpan dan Undo perubahan MIC (21 Desember 2026)
+
+Ringkasan Simpan bersyarat dan Undo perubahan MIC aktif di `sandbox-new`. Undo dapat memulihkan perubahan tersimpan terakhir per MIC selama panel masih terbuka. [Alur dan hasil verifikasi](BRIEF_ZQM001A_RINGKASAN_UNDO.md)

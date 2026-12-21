@@ -1,0 +1,5 @@
+E VL       248
+No schedule lines due for delivery up to the selected date
+E BAPI     001
+No instance of object type OutboundDelivery has been created. External reference:
+ROLLBACK

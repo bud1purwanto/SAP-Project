@@ -1,0 +1,27 @@
+--- before
++++ after
+@@ -61,12 +61,19 @@
+     LEAVE LIST-PROCESSING.     " Kembali ke selection screen
+   ENDIF.
+   IF P_VBELN[] IS NOT INITIAL.
++    IF S_ERDAT[] IS INITIAL.
++      RETURN.
++    ENDIF.
++    " 21/12/2026: Nomor ODO + Delivery Date diisi -> keduanya dipakai
++    " (AND). Akses LIKP lewat primary key VBELN, tanpa batas 1 bulan.
++    SELECT VBELN INTO TABLE LT_VB
++      FROM LIKP
++      WHERE VBELN IN P_VBELN
++        AND ERDAT IN S_ERDAT.
++    REFRESH P_VBELN.
++  ELSEIF S_ERDAT[] IS INITIAL AND P_WERKS[] IS INITIAL.
+     RETURN.
+-  ENDIF.
+-  IF S_ERDAT[] IS INITIAL AND P_WERKS[] IS INITIAL.
+-    RETURN.
+-  ENDIF.
+-  IF S_ERDAT[] IS NOT INITIAL AND P_WERKS[] IS NOT INITIAL.
++  ELSEIF S_ERDAT[] IS NOT INITIAL AND P_WERKS[] IS NOT INITIAL.
+     SELECT DISTINCT A~VBELN INTO TABLE LT_VB
+       FROM LIPS AS A INNER JOIN LIKP AS B
+         ON A~VBELN = B~VBELN

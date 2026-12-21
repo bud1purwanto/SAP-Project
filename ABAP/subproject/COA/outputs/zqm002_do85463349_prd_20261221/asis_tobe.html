@@ -1,0 +1,46 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+body{margin:0}
+h3{font-size:15px;margin:18px 0 8px}
+h3 .n{display:inline-block;width:22px;height:22px;border-radius:50%;background:var(--primary);color:var(--primary-foreground);text-align:center;line-height:22px;font-size:12px;margin-right:6px}
+.row{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}
+.box{border:1px solid var(--border);border-radius:var(--radius);padding:10px 12px;background:var(--card);font-size:13px;flex:1;min-width:150px}
+.box b{display:block;margin-bottom:3px}
+.mono{font-family:var(--font-mono);font-size:12px}
+.arrow{align-self:center;font-size:18px;color:var(--muted-foreground)}
+.bad{border-color:var(--destructive);background:var(--destructive-surface)}
+.ok{border-color:var(--success)}
+.warn{border-color:var(--warning);background:var(--warning-surface)}
+.lbl{font-size:11px;color:var(--muted-foreground)}
+.step{display:flex;gap:8px;align-items:center;margin:6px 0;font-size:13px;flex-wrap:wrap}
+.pill{border:1px solid var(--border);border-radius:6px;padding:4px 8px;background:var(--card)}
+.x{color:var(--destructive);font-weight:600}.v{color:var(--success);font-weight:600}
+.note{font-size:12px;color:var(--muted-foreground);margin-top:6px}
+</style></head><body>
+
+<h3><span class="n">1</span>Data dari Pak Hadi (fisik di produksi)</h3>
+<div class="row">
+ <div class="box"><b>DO 0085463349</b>Material <span class="mono">SRAPHI</span><br><span class="lbl">Slit Roll PLE7.-20, 3 batch</span></div>
+ <div class="arrow">←</div>
+ <div class="box"><b>Slit Roll (SR)</b><span class="mono">SRAPHI 0034278083</span><br><span class="lbl">roll 7 APH 116 153 9C 01 05</span></div>
+ <div class="arrow">←</div>
+ <div class="box warn"><b>Jumbo Roll (JR) yang dipakai</b><span class="mono">JRATBI 0034280899</span><br><span class="lbl">lot 040001078434, plan PL7.20J</span><br>MIC: <span class="mono">PATB…</span> (PATBTH00, PATBTSMD, …)<br><span class="v">hasil uji lengkap</span></div>
+</div>
+<div class="note">Biasanya SRAPHI dibuat dari <span class="mono">JRAPHI</span> (plan PLE7.-20, MIC <span class="mono">PAPH…</span>). Kali ini produksi memakai JR <span class="mono">JRATBI</span>, yang kode MIC-nya <span class="mono">PATB…</span>.</div>
+
+<h3><span class="n">2</span>Program AS-IS (ZQM002 PRD)</h3>
+<div class="lbl">Mapping ZQM001 untuk SRAPHI meminta MIC JR = PAPH…</div>
+<div class="step"><span class="pill mono">PAPHTH00 (JR Base Film)</span>→<span class="pill">cari di lot JR 040001078434 dengan kode <b>persis</b> PAPHTH00</span>→<span class="pill">lot hanya punya PATBTH00</span>→<span class="x">tidak ketemu → 0.00</span></div>
+<div class="step"><span class="pill mono">SAPHSTTR (SR Base Film)</span>→<span class="pill">cari di lot SR</span>→<span class="v">ketemu → 39</span></div>
+<div class="box bad" style="margin-top:6px">Hasilnya 10 MIC JR tampil 0.00, dan hanya Surface Tension yang terisi.<br>Program sebenarnya sudah punya penerjemah MIC (<span class="mono">TTA_MAP_MIC</span>), tapi penerjemah itu <b>hanya aktif untuk outsource TTA</b>.</div>
+
+<h3><span class="n">3</span>Program TO-BE (usulan)</h3>
+<div class="step"><span class="pill mono">PAPHTH00</span>→<span class="pill">cari persis</span>→<span class="x">tidak ada</span></div>
+<div class="step" style="margin-left:24px">↳<span class="pill">terjemahkan memakai material lot JR yang sebenarnya: <span class="mono">P + <b>ATB</b> (JRATBI) + TH00</span></span>→<span class="pill mono">PATBTH00</span>→<span class="v">ada di lot → 20.03</span></div>
+<div class="box ok" style="margin-top:6px">
+<b>Aturan</b>
+• Penerjemahan hanya dijalankan kalau MIC persis <u>tidak</u> ditemukan, jadi DO normal tidak berubah.<br>
+• MIC hasil terjemahan wajib ada di lot. Kalau tidak ada, tetap 0 seperti sekarang.<br>
+• Berlaku untuk mapping JR Base Film dan SR Base Film. TTA tetap memakai jalurnya sendiri.<br>
+• Material diambil dari lot tahap (QALS-MATNR), bukan dari material DO.</div>
+<div class="note">Untuk DO 0085463349, ke-10 MIC PAPH… semuanya punya pasangan PATB… di lot 040001078434.</div>
+</body></html>

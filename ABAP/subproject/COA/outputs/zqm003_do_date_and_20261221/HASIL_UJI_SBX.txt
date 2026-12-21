@@ -1,0 +1,11 @@
+A DO 85003878 + Jul 2029
+  -> LEAVE ke layar seleksi
+  -> jumlah DO          0  EQ 85003878
+B DO 85003878 + 14.11.2017
+  -> jumlah DO          1  EQ 85003878
+C DO 85003878 saja
+  -> jumlah DO          1  EQ 85003878
+D DO 85003870-890 + 14.11.2017
+  -> jumlah DO          2  EQ 85003877
+E tanggal 14.11.2017 saja
+  -> jumlah DO          2  EQ 85003877 

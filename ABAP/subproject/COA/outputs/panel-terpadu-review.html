@@ -1,0 +1,164 @@
+<style>
+  #coa-review {
+    color-scheme: light dark;
+    --surface: light-dark(#fff, #26313b);
+    --header: light-dark(#eaf3fb, #33495d);
+    --gridhead: light-dark(#f1f5f9, #1e2933);
+    --line: light-dark(#b8c7d4, #526477);
+    --ink: light-dark(#172d40, #edf5fd);
+    --dim: light-dark(#4a6174, #bdcede);
+    --blue: light-dark(#005ba9, #9bd0ff);
+    --changed: light-dark(#ffead2, #59402b);
+    font: 14px/1.4 "Segoe UI", Arial, sans-serif;
+    color: var(--ink);
+    display: grid;
+    gap: 18px;
+  }
+  #coa-review [hidden] { display: none !important; }
+  #coa-review section { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface); }
+  #coa-review header { padding: 10px 14px; background: var(--header); border-bottom: 1px solid var(--line); }
+  #coa-review h2 { font-size: 17px; margin: 0; }
+  #coa-review p { margin: 0; }
+  #coa-review .context { color: var(--dim); font-size: 13px; }
+  #coa-review .bar { padding: 9px 12px; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+  #coa-review .actions { justify-content: flex-end; }
+  #coa-review .scroll { overflow-x: auto; }
+  #coa-review table { width: 100%; border-collapse: collapse; }
+  #coa-review caption { text-align: left; padding: 7px 12px; font-weight: 600; background: var(--header); }
+  #coa-review th, #coa-review td { border-block: 1px solid var(--line); padding: 7px 9px; text-align: left; }
+  #coa-review thead { background: var(--gridhead); }
+  #coa-review .diff { background: var(--changed); }
+  #coa-review .number { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  #coa-review s { color: var(--dim); }
+  #coa-review button { font: inherit; padding: 5px 10px; border: 1px solid var(--blue); border-radius: 4px; background: var(--surface); color: var(--ink); }
+  #coa-review button.primary { background: light-dark(#005ba9,#9bd0ff); color: light-dark(#fff,#172d40); }
+  #coa-review button:disabled { opacity: .5; }
+  #coa-review .confirm { background: var(--gridhead); border-top: 1px solid var(--line); padding: 10px 12px; }
+  #coa-review .confirm .bar { padding: 8px 0 0; }
+</style>
+
+<div id="coa-review">
+  <section aria-labelledby="coa-save-heading">
+    <header>
+      <h2 id="coa-save-heading">Ringkasan sebelum Simpan</h2>
+      <p class="context">ZQM001A · Panel Terpadu · Data ilustrasi</p>
+    </header>
+    <div class="bar" aria-live="polite"><strong id="coa-count"></strong></div>
+    <div id="coa-summary"></div>
+    <div class="bar actions">
+      <button type="button" id="coa-view-edits">Kembali ke edit</button>
+      <button type="button" id="coa-save" class="primary">Simpan perubahan</button>
+    </div>
+  </section>
+
+  <section aria-labelledby="coa-edit-heading">
+    <header>
+      <h2 id="coa-edit-heading">Batalkan perubahan terpilih</h2>
+      <p class="context">MIC umum · SRA9JI</p>
+    </header>
+    <div class="bar">
+      <button type="button" id="coa-undo">Batalkan perubahan terpilih</button>
+      <span id="coa-selection" aria-live="polite"></span>
+    </div>
+    <div class="scroll">
+      <table aria-label="MIC umum SRA9JI">
+        <thead><tr><th scope="col">Pilih</th><th scope="col">MIC</th><th scope="col">Lower</th><th scope="col">Upper</th><th scope="col">Status</th></tr></thead>
+        <tbody id="coa-grid"></tbody>
+      </table>
+    </div>
+    <div class="confirm" id="coa-confirm" role="group" aria-label="Konfirmasi pembatalan" hidden>
+      <p id="coa-question"></p>
+      <div class="bar actions">
+        <button type="button" id="coa-keep">Lanjut edit</button>
+        <button type="button" id="coa-apply" class="primary">Kembalikan nilai tersimpan</button>
+      </div>
+    </div>
+    <div class="bar context" role="status" id="coa-message">Pilih MIC yang ingin dikembalikan ke nilai tersimpan.</div>
+  </section>
+</div>
+
+<script>
+(() => {
+  const root = document.getElementById('coa-review');
+  const get = (name) => root.querySelector('#coa-' + name);
+  const rows = [
+    { id: 'SA9JSTMZ', old: [38, 52], current: [40, 52] },
+    { id: 'SA9JSTUZ', old: [36, 48], current: [36, 50] },
+    { id: 'SA9JSR00', old: [10, 18], current: [10, 18] }
+  ];
+  let selected = new Set([rows[0].id]);
+  let customerChange = true;
+  let saved = false;
+  const different = (row, i) => row.old[i] !== row.current[i];
+  const changed = (row) => row.old.some((_, i) => different(row, i));
+  const changeCells = (row, showBefore) => row.current.map((value, i) => {
+    const diff = different(row, i);
+    const text = showBefore && diff ? '<s>' + row.old[i] + '</s> → <strong>' + value + '</strong>' : value;
+    return '<td class="number' + (diff ? ' diff' : '') + '">' + text + '</td>';
+  }).join('');
+
+  function renderSelection() {
+    get('selection').textContent = selected.size + ' MIC dipilih';
+    get('undo').disabled = selected.size === 0;
+  }
+
+  function render() {
+    const changes = rows.filter(changed);
+    const total = changes.length + Number(customerChange);
+    get('count').textContent = total ? total + ' perubahan belum disimpan' :
+      saved ? 'Simulasi simpan selesai' : 'Tidak ada perubahan untuk disimpan';
+    get('save').disabled = total === 0;
+    const headers = '<thead><tr><th scope="col">MIC</th><th scope="col">Lower</th><th scope="col">Upper</th><th scope="col">Status</th></tr></thead>';
+    const table = (caption, entries) => '<div class="scroll"><table><caption>' + caption +
+      '</caption>' + headers + '<tbody>' + entries + '</tbody></table></div>';
+    const general = changes.map(row => '<tr><td>' + row.id + '</td>' + changeCells(row, true) + '<td>Ubah</td></tr>').join('');
+    get('summary').innerHTML = (general ? table('SRA9JI · Umum', general) : '') +
+      (customerChange ? table('SRAABI · Customer 1141000506',
+        '<tr><td>PAABTH00</td><td>—</td><td>—</td><td class="diff">Hapus → Aktif</td></tr>') : '');
+    get('grid').innerHTML = rows.map(row => '<tr><td><input type="checkbox" aria-label="Pilih ' + row.id +
+      '" data-mic="' + row.id + '"' + (selected.has(row.id) ? ' checked' : '') + (changed(row) ? '' : ' disabled') +
+      '></td><td>' + row.id + '</td>' + changeCells(row, false) + '<td>' +
+      (changed(row) ? 'Belum disimpan' : 'Tersimpan') + '</td></tr>').join('');
+    renderSelection();
+  }
+
+  get('grid').addEventListener('change', ({target}) => {
+    if (target.checked) selected.add(target.dataset.mic);
+    else selected.delete(target.dataset.mic);
+    get('confirm').hidden = true;
+    renderSelection();
+  });
+  get('view-edits').addEventListener('click', () => {
+    (get('grid').querySelector('input:not(:disabled)') || get('edit-heading')).focus();
+  });
+  get('edit-heading').tabIndex = -1;
+  get('undo').addEventListener('click', () => {
+    get('question').textContent = 'Kembalikan nilai tersimpan untuk ' + [...selected].join(', ') + '?';
+    get('confirm').hidden = false;
+    get('keep').focus();
+  });
+  get('keep').addEventListener('click', () => {
+    get('confirm').hidden = true;
+    get('undo').focus();
+  });
+  get('apply').addEventListener('click', () => {
+    const count = selected.size;
+    rows.filter(row => selected.has(row.id)).forEach(row => { row.current = [...row.old]; });
+    selected.clear();
+    get('confirm').hidden = true;
+    render();
+    get('message').textContent = count + ' MIC dikembalikan ke nilai tersimpan. Perubahan lain masih menunggu Simpan.';
+    get('edit-heading').focus();
+  });
+  get('save').addEventListener('click', () => {
+    rows.forEach(row => { row.old = [...row.current]; });
+    customerChange = false;
+    saved = true;
+    selected.clear();
+    get('confirm').hidden = true;
+    render();
+    get('message').textContent = 'Simulasi selesai. Data SAP tidak berubah.';
+  });
+  render();
+})();
+</script>

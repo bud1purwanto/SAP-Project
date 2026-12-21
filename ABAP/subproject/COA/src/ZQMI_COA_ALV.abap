@@ -61,12 +61,19 @@ FORM RPT_PRESELECT.
     LEAVE LIST-PROCESSING.     " Kembali ke selection screen
   ENDIF.
   IF P_VBELN[] IS NOT INITIAL.
+    IF S_ERDAT[] IS INITIAL.
+      RETURN.
+    ENDIF.
+    " 21/12/2026: Nomor ODO + Delivery Date diisi -> keduanya dipakai
+    " (AND). Akses LIKP lewat primary key VBELN, tanpa batas 1 bulan.
+    SELECT VBELN INTO TABLE LT_VB
+      FROM LIKP
+      WHERE VBELN IN P_VBELN
+        AND ERDAT IN S_ERDAT.
+    REFRESH P_VBELN.
+  ELSEIF S_ERDAT[] IS INITIAL AND P_WERKS[] IS INITIAL.
     RETURN.
-  ENDIF.
-  IF S_ERDAT[] IS INITIAL AND P_WERKS[] IS INITIAL.
-    RETURN.
-  ENDIF.
-  IF S_ERDAT[] IS NOT INITIAL AND P_WERKS[] IS NOT INITIAL.
+  ELSEIF S_ERDAT[] IS NOT INITIAL AND P_WERKS[] IS NOT INITIAL.
     SELECT DISTINCT A~VBELN INTO TABLE LT_VB
       FROM LIPS AS A INNER JOIN LIKP AS B
         ON A~VBELN = B~VBELN
@@ -98,15 +105,12 @@ ENDFORM.                    "RPT_PRESELECT
 *&      Form  RPT_CHECK_DATE_RANGE
 *&---------------------------------------------------------------------*
 *       17/12/2026: ZQM003 tanpa Nomor ODO -> Delivery Date wajib,
-*       1 tanggal atau 1 rentang, maks. LC_MAX_DAYS hari (cegah
-*       time-out PRD). Bila Nomor ODO diisi, rentang tanggal bebas.
+*       1 tanggal atau 1 rentang, maksimal 1 bulan kalender.
+*       Bila Nomor ODO diisi, rentang tanggal bebas.
 *----------------------------------------------------------------------*
 FORM RPT_CHECK_DATE_RANGE CHANGING P_OK TYPE C.
-  CONSTANTS LC_MAX_DAYS TYPE I VALUE 7.
   DATA: LV_LINES TYPE I,
-        LV_DAYS  TYPE I,
-        LV_MAXC  TYPE C LENGTH 5,
-        LV_TXT   TYPE STRING,
+        LV_MONTHS TYPE I,
         LS_DT    LIKE LINE OF S_ERDAT.
 
   CLEAR P_OK.
@@ -119,25 +123,28 @@ FORM RPT_CHECK_DATE_RANGE CHANGING P_OK TYPE C.
       DISPLAY LIKE 'E'.
     RETURN.
   ENDIF.
-  WRITE LC_MAX_DAYS TO LV_MAXC.
-  CONDENSE LV_MAXC.
   DESCRIBE TABLE S_ERDAT LINES LV_LINES.
   READ TABLE S_ERDAT INTO LS_DT INDEX 1.
   IF LV_LINES > 1 OR LS_DT-SIGN <> 'I'
      OR ( LS_DT-OPTION <> 'EQ' AND LS_DT-OPTION <> 'BT' ).
-    CONCATENATE 'Tanpa Nomor ODO, Delivery Date diisi 1 tanggal'
-                'atau 1 rentang (maks.' LV_MAXC 'hari).'
-      INTO LV_TXT SEPARATED BY SPACE.
-    MESSAGE LV_TXT TYPE 'S' DISPLAY LIKE 'E'.
+    MESSAGE 'Isi 1 tanggal atau 1 rentang, maksimal 1 bulan.'
+      TYPE 'S' DISPLAY LIKE 'E'.
+    RETURN.
+  ENDIF.
+  IF LS_DT-LOW IS INITIAL OR
+     ( LS_DT-OPTION = 'BT' AND LS_DT-HIGH < LS_DT-LOW ).
+    MESSAGE 'Isi Delivery Date dari dan sampai dengan benar.'
+      TYPE 'S' DISPLAY LIKE 'E'.
     RETURN.
   ENDIF.
   IF LS_DT-OPTION = 'BT'.
-    LV_DAYS = LS_DT-HIGH - LS_DT-LOW + 1.
-    IF LV_DAYS > LC_MAX_DAYS.
-      CONCATENATE 'Tanpa Nomor ODO, rentang Delivery Date maksimal'
-                  LV_MAXC 'hari.'
-        INTO LV_TXT SEPARATED BY SPACE.
-      MESSAGE LV_TXT TYPE 'S' DISPLAY LIKE 'E'.
+    LV_MONTHS = ( LS_DT-HIGH(4) - LS_DT-LOW(4) ) * 12
+                + LS_DT-HIGH+4(2) - LS_DT-LOW+4(2).
+    " Batas inklusif: sehari sebelum tanggal sama di bulan berikut.
+    IF LV_MONTHS > 1 OR
+       ( LV_MONTHS = 1 AND LS_DT-HIGH+6(2) >= LS_DT-LOW+6(2) ).
+      MESSAGE 'Tanpa Nomor ODO, Delivery Date maksimal 1 bulan.'
+        TYPE 'S' DISPLAY LIKE 'E'.
       RETURN.
     ENDIF.
   ENDIF.

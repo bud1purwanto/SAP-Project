@@ -1,0 +1,5 @@
+E Q5                   026
+Defects occured during confirmation
+E QI                   130
+Confirmation for characteristic 00483741 not allowed in view of inspLot status
+ROLLBACK 040000020061

@@ -253,6 +253,39 @@ TYPES: BEGIN OF TY_NV_F4HDR,
        TY_NV_T_F4PL TYPE STANDARD TABLE OF TY_NV_F4PL,
        TY_NV_T_F4QM TYPE STANDARD TABLE OF TY_NV_F4QM.
 
+TYPES: BEGIN OF TY_NV_HISTORY,
+         MATNR  TYPE ZMAP_COA-MATNR,
+         MIC    TYPE ZMAP_COA-MIC,
+         KUNNR  TYPE ZMAP_COA-KUNNR,
+         BEFORE TYPE ZMAP_COA,
+         AFTER  TYPE ZMAP_COA,
+         IS_NEW TYPE C LENGTH 1,
+       END OF TY_NV_HISTORY,
+       TY_NV_T_HISTORY TYPE HASHED TABLE OF TY_NV_HISTORY
+         WITH UNIQUE KEY MATNR MIC KUNNR,
+       BEGIN OF TY_NV_REVIEW,
+         MATNR TYPE ZMAP_COA-MATNR,
+         CTX   TYPE C LENGTH 10,
+         MIC   TYPE ZMAP_COA-MIC,
+         AKSI  TYPE C LENGTH 18,
+         FIELD TYPE C LENGTH 16,
+         OLD   TYPE C LENGTH 43,
+         NEW   TYPE C LENGTH 43,
+         COLORS TYPE LVC_T_SCOL,
+       END OF TY_NV_REVIEW,
+       TY_NV_T_REVIEW TYPE STANDARD TABLE OF TY_NV_REVIEW,
+       BEGIN OF TY_NV_RESTORE,
+         ROWID  TYPE I,
+         TARGET TYPE ZMAP_COA,
+         REMOVE TYPE C LENGTH 1,
+         DIRTY  TYPE C LENGTH 1,
+       END OF TY_NV_RESTORE.
+
+DATA: GT_NV_BASE TYPE HASHED TABLE OF ZMAP_COA
+        WITH UNIQUE KEY MATNR MIC KUNNR,
+      GT_NV_HISTORY TYPE TY_NV_T_HISTORY,
+      GV_NV_REVIEW_OK TYPE C.
+
 DATA: GT_NV_ALL   TYPE STANDARD TABLE OF TY_NV_ALL,
       GT_NV_MAT   TYPE STANDARD TABLE OF TY_NV_MAT,
       GT_NV_MIC   TYPE TY_NV_T_V,
@@ -455,6 +488,7 @@ CLASS LCL_NV_HANDLER IMPLEMENTATION.
         _NV_BTN 'I_DN'  ICON_NEXT_VALUE     'Turun'      'Geser ke bawah'.
         _NV_BTN 'I_DEL' ICON_DELETE_ROW     ''           'Tandai hapus'.
         _NV_BTN 'I_UND' ICON_SYSTEM_UNDO    'Undelete'   'Batal tandai hapus'.
+        _NV_BTN 'I_REV' ICON_SYSTEM_UNDO 'Undo perubahan' 'Pulihkan perubahan MIC terpilih'.
         IF GV_NV_CTX IS NOT INITIAL.
           _NV_BTN 'I_SAME' ICON_REFRESH 'Samakan dgn umum' 'Salin nilai MIC umum ke baris terpilih'.
         ENDIF.
@@ -2413,6 +2447,7 @@ FORM NV_MAIN.
 
   T9000 = 'Mapping COA per Material'.
   CLEAR: GV_NV_CTX, GV_NV_TBST, GV_NV_GCHG.
+  FREE GT_NV_HISTORY.
   PERFORM NV_LOCK.
   PERFORM NV_LOAD.
 
@@ -2452,6 +2487,7 @@ FORM NV_MAIN.
 
   PERFORM NV_FREE.
   PERFORM NV_UNLOCK.
+  FREE: GT_NV_BASE, GT_NV_HISTORY.
 ENDFORM.                    "NV_MAIN
 
 *&---------------------------------------------------------------------*
@@ -2463,6 +2499,7 @@ FORM NV_LOCK.
     EXPORTING
       MODE_RSTABLE   = 'E'
       TABNAME        = 'ZMAP_COA'
+      _SCOPE         = '1'
     EXCEPTIONS
       FOREIGN_LOCK   = 1
       SYSTEM_FAILURE = 2
@@ -2482,7 +2519,8 @@ FORM NV_UNLOCK.
   CALL FUNCTION 'DEQUEUE_E_TABLE'
     EXPORTING
       MODE_RSTABLE = 'E'
-      TABNAME      = 'ZMAP_COA'.
+      TABNAME      = 'ZMAP_COA'
+      _SCOPE       = '1'.
   CLEAR GV_NV_LOCKED.
 ENDFORM.                    "NV_UNLOCK
 
@@ -2498,6 +2536,7 @@ FORM NV_LOAD.
   SELECT * FROM ZMAP_COA INTO TABLE LT_DB
     .
 
+  GT_NV_BASE = LT_DB.
   REFRESH: GT_NV_ALL, GT_NV_MAT.
   CLEAR GV_NV_ROWID.
   LOOP AT LT_DB INTO LS_DB.
@@ -2954,6 +2993,7 @@ FORM NV_UCOMM USING PV_UCOMM TYPE SY-UCOMM.
     WHEN 'I_DN'.  PERFORM NV_MOVE USING 1.
     WHEN 'I_DEL'. PERFORM NV_ROW_DEL USING GO_NV_GRID_I GT_NV_MIC 'X'.
     WHEN 'I_UND'. PERFORM NV_ROW_DEL USING GO_NV_GRID_I GT_NV_MIC SPACE.
+    WHEN 'I_REV'. PERFORM NV_RESTORE_SELECTED.
     WHEN 'I_GEN'. CLEAR GV_NV_CTX.
     WHEN 'I_SAME'. PERFORM NV_SAME_GEN.
     WHEN 'K_LEG'. PERFORM NV_LEGEND.
@@ -4242,7 +4282,12 @@ FORM NV_SAVE.
         LV_NU   TYPE C LENGTH 10,
         LV_MSG  TYPE C LENGTH 120,
         LV_TERM TYPE ZMAP_COA-TERM1,
-        LS_DB   TYPE ZMAP_COA.
+        LS_DB   TYPE ZMAP_COA,
+        LS_CURRENT TYPE ZMAP_COA,
+        LS_HISTORY TYPE TY_NV_HISTORY,
+        LT_HISTORY TYPE TY_NV_T_HISTORY,
+        LV_OK      TYPE C.
+  FIELD-SYMBOLS <BASE> TYPE ZMAP_COA.
   FIELD-SYMBOLS: <A> TYPE TY_NV_ALL,
                  <B> TYPE TY_NV_ALL.
 
@@ -4276,6 +4321,20 @@ FORM NV_SAVE.
   ENDIF.
 
   LOOP AT GT_NV_ALL ASSIGNING <A> WHERE STAT <> SPACE.
+    IF <A>-STAT = 'U'.
+      READ TABLE GT_NV_BASE ASSIGNING <BASE>
+        WITH TABLE KEY MATNR = <A>-MATNR MIC = <A>-MIC
+                       KUNNR = <A>-KUNNR.
+      IF SY-SUBRC = 0.
+        CLEAR LS_DB.
+        MOVE-CORRESPONDING <A> TO LS_DB.
+        IF LS_DB = <BASE>.
+          CLEAR: <A>-STAT, <A>-ERR, <A>-REMARK.
+          CONTINUE.
+        ENDIF.
+      ENDIF.
+    ENDIF.
+    ADD 1 TO LV_CNT.
     IF <A>-STAT = 'U' AND <A>-DELETION = 'X'.
       CLEAR: <A>-ERR, <A>-REMARK.
       CONTINUE.
@@ -4285,6 +4344,14 @@ FORM NV_SAVE.
       ADD 1 TO LV_ERR.
     ENDIF.
   ENDLOOP.
+  IF LV_CNT = 0.
+    CLEAR GV_NV_DIRTY.
+    PERFORM NV_REFRESH_MAT.
+    PERFORM NV_REFRESH_VIEWS.
+    MESSAGE 'Tidak ada perubahan untuk disimpan' TYPE 'S'.
+    RETURN.
+  ENDIF.
+  CLEAR LV_CNT.
 
 * Key kembar di antara baris baru
   LOOP AT GT_NV_ALL ASSIGNING <A> WHERE STAT = 'N' AND ERR <> 'X'.
@@ -4309,6 +4376,11 @@ FORM NV_SAVE.
     RETURN.
   ENDIF.
 
+  PERFORM NV_REVIEW_SAVE CHANGING LV_OK.
+  IF LV_OK IS INITIAL.
+    RETURN.
+  ENDIF.
+
   CALL FUNCTION 'TERMINAL_ID_GET'
     EXPORTING
       USERNAME             = SY-UNAME
@@ -4322,13 +4394,39 @@ FORM NV_SAVE.
   LOOP AT GT_NV_ALL ASSIGNING <A> WHERE STAT <> SPACE.
     CLEAR LS_DB.
     MOVE-CORRESPONDING <A> TO LS_DB.
+    CLEAR LS_HISTORY.
+    MOVE-CORRESPONDING LS_DB TO LS_HISTORY.
     IF <A>-STAT = 'N'.
+      LS_HISTORY-IS_NEW = 'X'.
       LS_DB-CPUDT = SY-DATUM.
       LS_DB-CPUTM = SY-UZEIT.
       LS_DB-USNAM = SY-UNAME.
       LS_DB-TERM1 = LV_TERM.
       INSERT ZMAP_COA FROM LS_DB.
     ELSE.
+      READ TABLE GT_NV_BASE ASSIGNING <BASE>
+        WITH TABLE KEY MATNR = LS_DB-MATNR MIC = LS_DB-MIC
+                       KUNNR = LS_DB-KUNNR.
+      IF SY-SUBRC <> 0.
+        ROLLBACK WORK.
+        MESSAGE 'Baseline MIC tidak ditemukan. Muat ulang data.'
+          TYPE 'S' DISPLAY LIKE 'E'.
+        RETURN.
+      ENDIF.
+      SELECT SINGLE FOR UPDATE * FROM ZMAP_COA INTO LS_CURRENT
+        WHERE MATNR = LS_DB-MATNR AND MIC = LS_DB-MIC
+          AND KUNNR = LS_DB-KUNNR.
+      IF SY-SUBRC <> 0 OR LS_CURRENT <> <BASE>.
+        ROLLBACK WORK.
+        <A>-ERR = 'X'.
+        <A>-REMARK = 'Data sudah berubah di SAP. Muat ulang sebelum edit.'.
+        PERFORM NV_REFRESH_MAT.
+        PERFORM NV_REFRESH_VIEWS.
+        MESSAGE 'Konflik data. Tidak ada perubahan yang tersimpan.'
+          TYPE 'S' DISPLAY LIKE 'E'.
+        RETURN.
+      ENDIF.
+      LS_HISTORY-BEFORE = LS_CURRENT.
       LS_DB-AEDAT = SY-DATUM.
       LS_DB-PSOTM = SY-UZEIT.
       LS_DB-AENAM = SY-UNAME.
@@ -4345,6 +4443,8 @@ FORM NV_SAVE.
         DISPLAY LIKE 'E'.
       RETURN.
     ENDIF.
+    LS_HISTORY-AFTER = LS_DB.
+    INSERT LS_HISTORY INTO TABLE LT_HISTORY.
     IF <A>-STAT = 'N'.
       ADD 1 TO LV_CNEW.
     ELSE.
@@ -4354,6 +4454,12 @@ FORM NV_SAVE.
   ENDLOOP.
 
   COMMIT WORK AND WAIT.
+  LOOP AT LT_HISTORY INTO LS_HISTORY.
+    MODIFY TABLE GT_NV_HISTORY FROM LS_HISTORY.
+    IF SY-SUBRC <> 0.
+      INSERT LS_HISTORY INTO TABLE GT_NV_HISTORY.
+    ENDIF.
+  ENDLOOP.
   PERFORM NV_LOAD.
   WRITE LV_CNT  TO LV_N  LEFT-JUSTIFIED.
   WRITE LV_CNEW TO LV_NN LEFT-JUSTIFIED.
@@ -4363,6 +4469,318 @@ FORM NV_SAVE.
               LV_NU 'diubah)' INTO LV_MSG SEPARATED BY SPACE.
   MESSAGE LV_MSG TYPE 'S'.
 ENDFORM.                    "NV_SAVE
+
+*&---------------------------------------------------------------------*
+*&      Form  NV_REVIEW_SAVE
+*&---------------------------------------------------------------------*
+FORM NV_REVIEW_SAVE CHANGING CV_OK TYPE C.
+  DATA: LS_NOW TYPE ZMAP_COA,
+        LS_OLD TYPE ZMAP_COA,
+        LV_ACTION TYPE TY_NV_REVIEW-AKSI,
+        LV_MATNR TYPE ZMAP_COA-MATNR,
+        LV_KUNNR TYPE ZMAP_COA-KUNNR,
+        LV_MULTI TYPE C,
+        LV_BEFORE TYPE I,
+        LV_AFTER TYPE I,
+        LT_REVIEW TYPE TY_NV_T_REVIEW.
+  FIELD-SYMBOLS: <A> TYPE TY_NV_ALL,
+                 <BASE> TYPE ZMAP_COA.
+
+  CV_OK = 'X'.
+  LOOP AT GT_NV_ALL ASSIGNING <A> WHERE STAT <> SPACE.
+    IF LV_MATNR IS INITIAL.
+      LV_MATNR = <A>-MATNR.
+      LV_KUNNR = <A>-KUNNR.
+    ELSEIF LV_MATNR <> <A>-MATNR OR LV_KUNNR <> <A>-KUNNR.
+      LV_MULTI = 'X'.
+      EXIT.
+    ENDIF.
+  ENDLOOP.
+
+  IF LV_MULTI IS INITIAL.
+    CHECK LV_KUNNR IS NOT INITIAL.
+    LOOP AT GT_NV_BASE TRANSPORTING NO FIELDS
+      WHERE MATNR = LV_MATNR AND KUNNR = LV_KUNNR AND DELETION <> 'X'.
+      ADD 1 TO LV_BEFORE.
+    ENDLOOP.
+    LOOP AT GT_NV_ALL TRANSPORTING NO FIELDS
+      WHERE MATNR = LV_MATNR AND KUNNR = LV_KUNNR AND DELETION <> 'X'.
+      ADD 1 TO LV_AFTER.
+    ENDLOOP.
+    CHECK ( LV_BEFORE = 0 AND LV_AFTER > 0 )
+       OR ( LV_BEFORE > 0 AND LV_AFTER = 0 ).
+  ENDIF.
+
+  LOOP AT GT_NV_ALL ASSIGNING <A> WHERE STAT <> SPACE.
+    CLEAR: LS_OLD, LS_NOW.
+    MOVE-CORRESPONDING <A> TO LS_NOW.
+    IF <A>-STAT = 'N'.
+      LV_ACTION = 'Tambah'.
+    ELSE.
+      READ TABLE GT_NV_BASE ASSIGNING <BASE>
+        WITH TABLE KEY MATNR = <A>-MATNR MIC = <A>-MIC
+                       KUNNR = <A>-KUNNR.
+      IF SY-SUBRC <> 0.
+        CLEAR CV_OK.
+        MESSAGE 'Baseline MIC tidak ditemukan. Muat ulang data.'
+          TYPE 'S' DISPLAY LIKE 'E'.
+        RETURN.
+      ENDIF.
+      LS_OLD = <BASE>.
+      LV_ACTION = 'Ubah'.
+      IF LS_NOW-DELETION = 'X' AND LS_OLD-DELETION <> 'X'.
+        LV_ACTION = 'Tandai hapus'.
+      ELSEIF LS_NOW-DELETION <> 'X' AND LS_OLD-DELETION = 'X'.
+        LV_ACTION = 'Aktifkan'.
+      ENDIF.
+    ENDIF.
+    PERFORM NV_REVIEW_DIFF USING LS_OLD LS_NOW LV_ACTION
+                           CHANGING LT_REVIEW.
+  ENDLOOP.
+  CHECK LT_REVIEW IS NOT INITIAL.
+  PERFORM NV_REVIEW_POPUP USING
+    'Ringkasan Simpan - Centang hijau untuk simpan'
+    CHANGING LT_REVIEW CV_OK.
+ENDFORM.                    "NV_REVIEW_SAVE
+
+*&---------------------------------------------------------------------*
+*&      Form  NV_RESTORE_SELECTED
+*&---------------------------------------------------------------------*
+FORM NV_RESTORE_SELECTED.
+  DATA: LT_ID TYPE TY_NV_T_ID,
+        LV_ID TYPE I,
+        LT_RESTORE TYPE STANDARD TABLE OF TY_NV_RESTORE,
+        LS_RESTORE TYPE TY_NV_RESTORE,
+        LT_REVIEW TYPE TY_NV_T_REVIEW,
+        LS_NOW TYPE ZMAP_COA,
+        LS_DB TYPE ZMAP_COA,
+        LV_ACTION TYPE TY_NV_REVIEW-AKSI,
+        LV_OK TYPE C.
+  FIELD-SYMBOLS: <A> TYPE TY_NV_ALL,
+                 <BASE> TYPE ZMAP_COA,
+                 <HIST> TYPE TY_NV_HISTORY.
+
+  CHECK GV_NV_RO IS INITIAL.
+  PERFORM NV_GET_SEL USING GO_NV_GRID_I GT_NV_MIC CHANGING LT_ID.
+  SORT LT_ID.
+  DELETE ADJACENT DUPLICATES FROM LT_ID.
+  LOOP AT LT_ID INTO LV_ID.
+    READ TABLE GT_NV_ALL ASSIGNING <A> WITH KEY ROWID = LV_ID.
+    IF SY-SUBRC <> 0.
+      RETURN.
+    ENDIF.
+    CLEAR: LS_RESTORE, LS_NOW.
+    LS_RESTORE-ROWID = LV_ID.
+    MOVE-CORRESPONDING <A> TO LS_NOW.
+    IF <A>-STAT = 'N'.
+      LS_RESTORE-REMOVE = 'X'.
+      LS_RESTORE-TARGET = LS_NOW.
+      LV_ACTION = 'Buang baris baru'.
+    ELSE.
+      READ TABLE GT_NV_BASE ASSIGNING <BASE>
+        WITH TABLE KEY MATNR = <A>-MATNR MIC = <A>-MIC
+                       KUNNR = <A>-KUNNR.
+      IF SY-SUBRC <> 0.
+        MESSAGE 'Baseline MIC tidak ditemukan. Muat ulang data.'
+          TYPE 'S' DISPLAY LIKE 'E'.
+        RETURN.
+      ENDIF.
+      IF <A>-STAT = 'U' AND LS_NOW <> <BASE>.
+        LS_RESTORE-TARGET = <BASE>.
+        LV_ACTION = 'Batal edit'.
+      ELSE.
+        READ TABLE GT_NV_HISTORY ASSIGNING <HIST>
+          WITH TABLE KEY MATNR = <A>-MATNR MIC = <A>-MIC
+                         KUNNR = <A>-KUNNR.
+        IF SY-SUBRC <> 0.
+          CONTINUE.
+        ENDIF.
+        SELECT SINGLE * FROM ZMAP_COA INTO LS_DB
+          WHERE MATNR = <A>-MATNR AND MIC = <A>-MIC
+            AND KUNNR = <A>-KUNNR.
+        IF SY-SUBRC <> 0 OR LS_DB <> <HIST>-AFTER OR LS_DB <> <BASE>.
+          MESSAGE 'MIC sudah berubah di SAP. Undo dibatalkan.'
+            TYPE 'S' DISPLAY LIKE 'E'.
+          RETURN.
+        ENDIF.
+        LS_RESTORE-DIRTY = 'X'.
+        IF <HIST>-IS_NEW = 'X'.
+          LS_RESTORE-TARGET = <BASE>.
+          LS_RESTORE-TARGET-DELETION = 'X'.
+          LV_ACTION = 'Tandai hapus'.
+        ELSE.
+          LS_RESTORE-TARGET = <HIST>-BEFORE.
+          LS_RESTORE-TARGET-AEDAT = <BASE>-AEDAT.
+          LS_RESTORE-TARGET-PSOTM = <BASE>-PSOTM.
+          LS_RESTORE-TARGET-AENAM = <BASE>-AENAM.
+          LS_RESTORE-TARGET-TERM2 = <BASE>-TERM2.
+          LV_ACTION = 'Pulihkan'.
+        ENDIF.
+      ENDIF.
+    ENDIF.
+    PERFORM NV_REVIEW_DIFF USING LS_NOW LS_RESTORE-TARGET LV_ACTION
+                           CHANGING LT_REVIEW.
+    APPEND LS_RESTORE TO LT_RESTORE.
+  ENDLOOP.
+
+  IF LT_RESTORE IS INITIAL.
+    MESSAGE 'Tidak ada perubahan yang dapat dipulihkan pada pilihan.'
+      TYPE 'S' DISPLAY LIKE 'W'.
+    RETURN.
+  ENDIF.
+  PERFORM NV_REVIEW_POPUP USING
+    'Konfirmasi Undo - Centang hijau untuk pulihkan di layar'
+    CHANGING LT_REVIEW LV_OK.
+  CHECK LV_OK = 'X'.
+
+  LOOP AT LT_RESTORE INTO LS_RESTORE.
+    IF LS_RESTORE-REMOVE = 'X'.
+      DELETE GT_NV_ALL WHERE ROWID = LS_RESTORE-ROWID.
+    ELSE.
+      READ TABLE GT_NV_ALL ASSIGNING <A>
+        WITH KEY ROWID = LS_RESTORE-ROWID.
+      IF SY-SUBRC = 0.
+        MOVE-CORRESPONDING LS_RESTORE-TARGET TO <A>.
+        CLEAR: <A>-STAT, <A>-ERR, <A>-REMARK.
+        IF LS_RESTORE-DIRTY = 'X'.
+          <A>-STAT = 'U'.
+        ENDIF.
+      ENDIF.
+    ENDIF.
+    IF LS_RESTORE-TARGET-KUNNR IS INITIAL.
+      GV_NV_GCHG = 'X'.
+    ENDIF.
+  ENDLOOP.
+
+  CLEAR GV_NV_DIRTY.
+  LOOP AT GT_NV_ALL TRANSPORTING NO FIELDS WHERE STAT <> SPACE.
+    GV_NV_DIRTY = 'X'.
+    EXIT.
+  ENDLOOP.
+  MESSAGE 'Undo diterapkan di layar. Klik Simpan untuk menyimpan edit.'
+    TYPE 'S'.
+ENDFORM.                    "NV_RESTORE_SELECTED
+
+*&---------------------------------------------------------------------*
+*&      Form  NV_REVIEW_DIFF
+*&---------------------------------------------------------------------*
+FORM NV_REVIEW_DIFF USING PS_OLD TYPE ZMAP_COA
+                          PS_NOW TYPE ZMAP_COA
+                          PV_ACTION TYPE TY_NV_REVIEW-AKSI
+                 CHANGING CT_REVIEW TYPE TY_NV_T_REVIEW.
+  DATA: LS_REVIEW TYPE TY_NV_REVIEW,
+        LT_COMPONENTS TYPE STANDARD TABLE OF STRING,
+        LV_COMPONENT TYPE STRING,
+        LV_LABEL TYPE TY_NV_REVIEW-FIELD,
+        LV_START TYPE I.
+  FIELD-SYMBOLS: <OLD> TYPE ANY,
+                 <NEW> TYPE ANY.
+
+  MOVE-CORRESPONDING PS_NOW TO LS_REVIEW.
+  LS_REVIEW-CTX = PS_NOW-KUNNR.
+  IF LS_REVIEW-CTX IS INITIAL.
+    LS_REVIEW-CTX = 'Umum'.
+  ENDIF.
+  LS_REVIEW-AKSI = PV_ACTION.
+  LV_START = LINES( CT_REVIEW ).
+
+  SPLIT
+  'SEQ_NO MIC_DESC LOWER_LIMIT UPPER_LIMIT UOM METHOD MAPPING DELETION'
+    AT SPACE INTO TABLE LT_COMPONENTS.
+  LOOP AT LT_COMPONENTS INTO LV_COMPONENT.
+    ASSIGN COMPONENT LV_COMPONENT OF STRUCTURE PS_OLD TO <OLD>.
+    CHECK SY-SUBRC = 0.
+    ASSIGN COMPONENT LV_COMPONENT OF STRUCTURE PS_NOW TO <NEW>.
+    CHECK SY-SUBRC = 0.
+    IF <OLD> = <NEW>.
+      CONTINUE.
+    ENDIF.
+    CASE LV_COMPONENT.
+      WHEN 'SEQ_NO'.      LV_LABEL = 'Urut'.
+      WHEN 'MIC_DESC'.    LV_LABEL = 'Deskripsi MIC'.
+      WHEN 'LOWER_LIMIT'. LV_LABEL = 'Lower'.
+      WHEN 'UPPER_LIMIT'. LV_LABEL = 'Upper'.
+      WHEN 'UOM'.         LV_LABEL = 'UoM'.
+      WHEN 'METHOD'.      LV_LABEL = 'Method'.
+      WHEN 'MAPPING'.     LV_LABEL = 'Mapping'.
+      WHEN 'DELETION'.    LV_LABEL = 'Status'.
+    ENDCASE.
+    LS_REVIEW-FIELD = LV_LABEL.
+    WRITE <OLD> TO LS_REVIEW-OLD LEFT-JUSTIFIED.
+    WRITE <NEW> TO LS_REVIEW-NEW LEFT-JUSTIFIED.
+    IF LV_COMPONENT = 'DELETION'.
+      IF <OLD> = 'X'.
+        LS_REVIEW-OLD = 'Hapus'.
+        LS_REVIEW-NEW = 'Aktif'.
+      ELSE.
+        LS_REVIEW-OLD = 'Aktif'.
+        LS_REVIEW-NEW = 'Hapus'.
+      ENDIF.
+    ENDIF.
+    REFRESH LS_REVIEW-COLORS.
+    PERFORM NV_ADD_COL USING 'NEW' 7 CHANGING LS_REVIEW-COLORS.
+    APPEND LS_REVIEW TO CT_REVIEW.
+  ENDLOOP.
+  IF LINES( CT_REVIEW ) = LV_START.
+    LS_REVIEW-FIELD = 'Baris MIC'.
+    APPEND LS_REVIEW TO CT_REVIEW.
+  ENDIF.
+ENDFORM.                    "NV_REVIEW_DIFF
+
+*&---------------------------------------------------------------------*
+*&      Form  NV_REVIEW_POPUP
+*&---------------------------------------------------------------------*
+FORM NV_REVIEW_POPUP USING PV_TITLE TYPE LVC_TITLE
+                  CHANGING CT_REVIEW TYPE TY_NV_T_REVIEW
+                           CV_OK TYPE C.
+  DATA: LT_FC TYPE LVC_T_FCAT,
+        LS_LAYOUT TYPE LVC_S_LAYO,
+        LS_EXIT TYPE SLIS_EXIT_BY_USER.
+
+  CLEAR: CV_OK, GV_NV_REVIEW_OK.
+  SORT CT_REVIEW STABLE BY MATNR CTX MIC.
+  PERFORM NV_FC USING 'MATNR' 'Material' 18 CHANGING LT_FC.
+  PERFORM NV_FC USING 'CTX'   'Customer' 10 CHANGING LT_FC.
+  PERFORM NV_FC USING 'MIC'   'MIC' 9 CHANGING LT_FC.
+  PERFORM NV_FC USING 'AKSI'  'Aksi' 18 CHANGING LT_FC.
+  PERFORM NV_FC USING 'FIELD' 'Kolom' 14 CHANGING LT_FC.
+  PERFORM NV_FC USING 'OLD'   'Sebelum' 20 CHANGING LT_FC.
+  PERFORM NV_FC USING 'NEW'   'Sesudah' 20 CHANGING LT_FC.
+  LS_LAYOUT-NO_ROWMARK = 'X'.
+  LS_LAYOUT-CTAB_FNAME = 'COLORS'.
+  LS_LAYOUT-CWIDTH_OPT = 'X'.
+
+  CALL FUNCTION 'REUSE_ALV_GRID_DISPLAY_LVC'
+    EXPORTING
+      I_CALLBACK_PROGRAM     = SY-REPID
+      I_CALLBACK_USER_COMMAND = 'NV_REVIEW_COMMAND'
+      I_GRID_TITLE           = PV_TITLE
+      IS_LAYOUT_LVC          = LS_LAYOUT
+      IT_FIELDCAT_LVC        = LT_FC
+      I_SCREEN_START_COLUMN  = 2
+      I_SCREEN_START_LINE    = 2
+      I_SCREEN_END_COLUMN    = 132
+      I_SCREEN_END_LINE      = 24
+    IMPORTING
+      ES_EXIT_CAUSED_BY_USER = LS_EXIT
+    TABLES
+      T_OUTTAB               = CT_REVIEW
+    EXCEPTIONS
+      OTHERS                 = 1.
+  IF SY-SUBRC <> 0 OR LS_EXIT-CANCEL = 'X' OR LS_EXIT-EXIT = 'X'
+     OR LS_EXIT-BACK = 'X'.
+    RETURN.
+  ENDIF.
+
+  CV_OK = GV_NV_REVIEW_OK.
+ENDFORM.                    "NV_REVIEW_POPUP
+
+FORM NV_REVIEW_COMMAND USING PV_UCOMM TYPE SY-UCOMM
+                             PS_SEL TYPE SLIS_SELFIELD.
+  IF PV_UCOMM = '&ONT'.
+    GV_NV_REVIEW_OK = 'X'.
+  ENDIF.
+ENDFORM.                    "NV_REVIEW_COMMAND
 
 *&---------------------------------------------------------------------*
 *&      Form  NV_RELOAD

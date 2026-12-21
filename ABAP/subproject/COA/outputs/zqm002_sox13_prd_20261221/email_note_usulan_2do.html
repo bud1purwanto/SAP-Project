@@ -1,0 +1,26 @@
+<div style="font-family: Calibri, sans-serif; font-size: 11pt; color: #000000; line-height: 1.4;">
+<p>Dear Pak Mugi,</p>
+<p>Untuk DO <b>0085463559</b> (SRCBZX) dan DO <b>0085463572</b> (SRAOCI), Tensile Strength dan Elongation MD/TD kosong di COA. Penyebabnya sama di kedua DO.</p>
+<p><b>1. Kondisi saat ini</b></p>
+<ul>
+<li>Di JR, Tensile/Elongation diuji secara sampling, jadi tidak semua lot JR punya hasilnya.</li>
+<li>Lot JR yang dipakai roll di kedua DO tidak punya hasil Tensile/Elongation, tetapi punya Thickness.</li>
+<li>Program sebenarnya sudah mencari ke lot JR sebelumnya (maksimal 20 sequence). Masalahnya, program menganggap sebuah lot "sudah ada hasil" begitu ada satu MIC yang terisi. Karena Thickness ada, pencarian berhenti di lot sendiri dan Tensile/Elongation tetap kosong.</li>
+</ul>
+<table style="border-collapse: collapse; font-family: Calibri, sans-serif; font-size: 11pt;"><tr><th style="border: 1px solid #000; padding: 4px; background:#D9E1F2; font-family: Calibri, sans-serif; font-size: 11pt;">DO</th><th style="border: 1px solid #000; padding: 4px; background:#D9E1F2; font-family: Calibri, sans-serif; font-size: 11pt;">Roll / JR asal</th><th style="border: 1px solid #000; padding: 4px; background:#D9E1F2; font-family: Calibri, sans-serif; font-size: 11pt;">Lot JR acuan yang seharusnya</th><th style="border: 1px solid #000; padding: 4px; background:#D9E1F2; font-family: Calibri, sans-serif; font-size: 11pt;">Jarak</th></tr><tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;"><b>0085463559</b></td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">4 roll dari JR Z3 SEK 116 015/016/018/019</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;"><b>040001076554</b> (JR Z3 SEK 116 009)</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">6–10 seq</td></tr><tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;"><b>0085463559</b></td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">2 roll dari JR Z3 SEK 096 344</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">tidak ada (seq 324–343 tanpa hasil Tensile)</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">-</td></tr><tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;"><b>0085463572</b></td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">7 roll dari JR 6 AOC 126 017</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;"><b>040001082058</b> (JR 6 AOC 126 014)</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">3 seq</td></tr><tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;"><b>0085463572</b></td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">1 roll dari JR 6 AOC 116 210</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;"><b>040001081164</b> (JR 6 AOC 116 209)</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">1 seq</td></tr></table>
+<p><b>2. Usulan perbaikan</b></p>
+<ul>
+<li>Pengecekan dibuat <b>per MIC</b>. Kalau MIC yang dicari (mis. Tensile MD) kosong di lot sendiri, program mencari lot JR sebelumnya yang punya hasil untuk MIC itu.</li>
+<li>MIC yang sudah ada di lot sendiri (mis. Thickness) tetap diambil dari lot sendiri.</li>
+<li>Aturan lain tidak berubah: maksimal 20 sequence ke belakang, boleh lintas 1 bulan (sesuai kesepakatan 26 Nov).</li>
+</ul>
+<p><b>3. Mohon konfirmasi Pak Mugi</b></p>
+<ol>
+<li>Apakah aturan per MIC di atas sudah sesuai?</li>
+<li>Apakah pencarian tetap hanya ke belakang? Contoh di DO 0085463572: JR 126 020 (sesudah 017) punya hasil, tetapi tidak dipakai, yang dipakai JR 014.</li>
+<li>Untuk 2 roll dari JR Z3 SEK 096 344 (DO 0085463559) tidak ada hasil Tensile/Elongation dalam 20 sequence sebelumnya. Apakah nilainya boleh kosong di COA, atau ada acuan lain (mis. batas sequence diperpanjang)?</li>
+<li>Berapa frekuensi sampling Tensile/Elongation di JR (mis. setiap berapa JR)? Ini untuk memastikan batas 20 sequence cukup.</li>
+</ol>
+<p>Setelah ada konfirmasi, perubahan kami buat di sandbox dulu, lalu regresi, sebelum ke DEV.</p>
+<p>Best Regards,<br>J. Budi</p>
+</div>

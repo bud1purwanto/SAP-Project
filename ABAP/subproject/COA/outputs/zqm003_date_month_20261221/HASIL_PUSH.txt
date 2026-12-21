@@ -1,0 +1,5 @@
+ZQMI_COA_ALV X Program source code, Text Elements, dan GUI Titles/Statuses berhasil diperbarui.
+Readback exact 1224
+DWINACTIV=0
+RC     0                                                    0
+ 

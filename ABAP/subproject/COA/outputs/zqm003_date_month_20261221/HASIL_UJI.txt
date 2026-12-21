@@ -1,0 +1,15 @@
+EMPTY rejected PASS
+DO_LONG accepted PASS
+EQ accepted PASS
+DECEMBER accepted PASS
+CROSS_LIMIT accepted PASS
+CROSS_OVER rejected PASS
+FEB_CLAMP accepted PASS
+FEB_OVER rejected PASS
+LEAP accepted PASS
+REVERSED rejected PASS
+HIGH_ONLY rejected PASS
+GE rejected PASS
+EXCLUDE rejected PASS
+IX         19  RC     0                                                    0
+ 

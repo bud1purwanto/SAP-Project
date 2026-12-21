@@ -32,3 +32,14 @@ Pembanding nonaktif dibuat dari source QA dengan `NO15_OFF`. Setelah lima baris 
 - [Ringkasan validasi EXEC](../outputs/regresi_dev_item15_20261215/exec_verifikasi_ringkasan.txt)
 - [Nol terukur](../outputs/regresi_dev_item15_20261215/nol_terukur.txt) dan [hasil kosong](../outputs/regresi_dev_item15_20261215/hasil_kosong.txt)
 - [Ringkasan regresi ZQM003](../outputs/regresi_dev_item15_20261215/alv_ringkasan.txt)
+
+## Kandidat penonaktifan 21 Desember 2026
+
+Baginda meminta lima baris item 15 dikomentari kembali. Kandidat `ZQMI_COA_F01` dibangun dari source live sandbox-new (8.222 baris), dengan diff tepat lima komentar `NO15_OFF` dan syntax check RC 0. Komentar itu menonaktifkan indikator status lot serta blokir cetak khusus item 15. Validasi limit biasa tetap berlaku, sehingga nol pengganti hasil kosong yang masuk limit bisa lolos. Baginda mengonfirmasi push. `Z_RFC_PROGRAM_UPDATE` mengembalikan `EV_SUCCESS=X` di sandbox-new TRS 130. Source hasil baca ulang cocok untuk 8.222 baris, syntax check `ZQMI_COA` RC 0, dan `DWINACTIV` kosong. Uji GUI belum dijalankan.
+
+- [Kandidat](../outputs/ZQMI_COA_F01_NO15_OFF_candidate_20261221.abap)
+- [Backup source live](../outputs/ZQMI_COA_F01_sandbox_new_TRS_before_comment_item15_20261221.abap)
+
+### Dampak pada ZQM003
+
+Cek source live sandbox-new menunjukkan `LOT_MAP` menyimpan label tahap dari `ZMAP_COA-MAPPING`, misalnya `JR Base Film`. Nilainya dipakai pada pesan status saat MIC atau lot tidak ditemukan. `ZQM003` ikut membaca `LOT_ST` dan `LOT_MAP` di `RPT_OUT_STATUS` untuk kolom Status dan Remarks. Dengan lima baris `NO15_OFF`, keterangan dan indikator khusus item 15 berhenti tampil. Kolom Status dan Remarks tetap ada dan masih dapat menampilkan indikator lain, termasuk Out Limit. Penelusuran lot tetap menggunakan mapping aslinya. Hasil ini berasal dari cek source live, GUI belum diuji.

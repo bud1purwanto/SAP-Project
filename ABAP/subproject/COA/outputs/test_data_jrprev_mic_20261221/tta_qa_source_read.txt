@@ -1,0 +1,46 @@
+MQEVAF12                                        687
+  move p_rqeva-budat   to l_imkpf-budat. "Vorschlag SY_DATLO
+MQEVAF16                                         97
+            DYNPROBAUSTEIN2 = G_SUB_TAB_STRIP.
+MQEVAF20                                        485    CLEAR: tab_ud_data_stock.
+MQEVAF20                                        496
+    MOVE c_kreuz TO tab_ud_data_stock.
+MQEVAF20                                        508
+    MOVE c_kreuz TO tab_ud_data_stock.
+MQEVAF20                                        715    MOVE sy-datlo TO rqeva-budat.
+MQEVAF30                                        150
+      IF g_sub_tab_strip EQ sub_data_defect.
+MQEVAF40                                        388    l_mjahr = p_imkpf-budat(4).
+MQEVAF40                                        531
+              budat              = p_imkpf-budat
+MQEVAF40                                        569
+                budat              = p_imkpf-budat
+MQEVAF40                                      1,791      g_sub_tab_strip       ,
+MQEVAF41                                        906
+  MOVE p_rqeva-BUDAT   TO L_IMKPF-BUDAT. "Vorschlag SY_DATLO
+MQEVAF41                                      1,544    L_MJAHR = P_L_IMKPF-BUDAT(4).
+MQEVAF41                                      1,611
+              BUDAT               = P_L_IMKPF-BUDAT
+MQEVAI10                                        403
+        dynprobaustein2 = g_sub_tab_strip.
+MQEVAI10                                        429
+        dynprobaustein2 = g_sub_tab_strip.
+MQEVAO10                                        177
+  IF g_sub_tab_strip IS INITIAL.
+MQEVAO10                                        180
+    MOVE g_sub_tab_strip TO stschl1.
+MQEVAO10                                        181      CASE g_sub_tab_strip.
+MQEVAO10                                        482
+  SET PF-STATUS tq01a-status EXCLUDING fcode_tab.
+MQEVAO10                                        506    SET PF-STATUS tq01a-status.
+MQEVAO10                                        880
+  SET PF-STATUS tq01a-status EXCLUDING fcode_tab.
+MQEVAO10                                      1,022    SET PF-STATUS tq01a-status.
+MQEVAO10                                      1,026    IF rqeva-budat IS INITIAL.
+MQEVAO10                                      1,027
+    MOVE sy-datlo TO rqeva-budat.
+MQEVAO10                                      1,054    SET PF-STATUS tq01a-status.
+MQEVATOP                                        476
+G_SUB_TAB_STRIP     LIKE T185V-DYBS2,
+MQEVATOP                                        758
+  TAB_UD_DATA_STOCK   LIKE QM00-QKZ.

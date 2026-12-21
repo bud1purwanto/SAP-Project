@@ -1,0 +1,5 @@
+20260801 tidak ada data NO_DATA_FOUND
+{"bulan":"20260901","steps":0,"total_detik":0,"rata_per_step_detik":0,"users":{},"hitlist_lambat":[]}
+{"bulan":"20261001","steps":23,"total_detik":5235,"rata_per_step_detik":227.6,"users":{"QAK_02":42,"QAW_02":5193,"TRST-FUNCT06":0},"hitlist_lambat":[]}
+{"bulan":"20261101","steps":6,"total_detik":123,"rata_per_step_detik":20.4,"users":{"QAK_02":122,"QAK_15":0},"hitlist_lambat":[]}
+{"bulan":"20261201","steps":5189,"total_detik":6978,"rata_per_step_detik":1.3,"users":{"QAK_02":1837,"QAK_04":28,"QAK_05":310,"QAK_15":210,"QAK_CRD01":3,"QAK_CRD02":2214,"QAW_02":691,"TRST-FUNCT":0,"TRST-FUNCT03":1,"TRST-FUNCT04":0,"TRST-FUNCT05":73,"TRST-FUNCT06":442,"TRST-FUNCT10":20,"TRSTDEV":1135,"SAPSYS":13},"hitlist_lambat":[]}

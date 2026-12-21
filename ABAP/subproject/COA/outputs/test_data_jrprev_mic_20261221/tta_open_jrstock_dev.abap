@@ -1,0 +1,16 @@
+REPORT zcoa_tta_open_stock.
+DATA r TYPE mchb.
+DATA n TYPE i.
+DEFINE ck.
+  SELECT * FROM mchb INTO r WHERE matnr = &1 AND charg = &2
+    AND werks = 'TTA2' AND ( clabs > 0 OR cinsm > 0 ).
+    WRITE: / &3, r-matnr, r-charg, r-lgort, r-clabs, r-cinsm.
+  ENDSELECT.
+END-OF-DEFINITION.
+ck 'JRCZCI' '0000362440' '040000013879'.
+ck 'JRCZSI' '0000361471' '040000013589'.
+ck 'JRCZSI' '0000361465' '040000013583'.
+ck 'JRCZEI' '0000361429' '040000013565'.
+ck 'JRCZEI' '0000361427' '040000013560'.
+ck 'JRKZQI' '0000361426' '040000013559'.
+ck 'JRCZEI' '0000361422' '040000013555'.

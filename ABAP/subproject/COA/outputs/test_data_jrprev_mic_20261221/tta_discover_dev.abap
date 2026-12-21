@@ -1,0 +1,105 @@
+REPORT zcoa_tta_down.
+DATA: jr TYPE mch1-charg, gi TYPE aufm, gr TYPE aufm,
+      p TYPE afpo, b TYPE mch1, d TYPE lips,
+      s TYPE mchb-clabs, sr TYPE mseg,
+      jrs TYPE STANDARD TABLE OF mch1-charg.
+APPEND '0000402303' TO jrs.
+APPEND '0000401980' TO jrs.
+APPEND '0000401979' TO jrs.
+APPEND '0000401978' TO jrs.
+APPEND '0000366054' TO jrs.
+APPEND '0000366053' TO jrs.
+APPEND '0000366052' TO jrs.
+APPEND '0000366051' TO jrs.
+APPEND '0000366050' TO jrs.
+APPEND '0000366049' TO jrs.
+APPEND '0000366048' TO jrs.
+APPEND '0000366047' TO jrs.
+APPEND '0000366046' TO jrs.
+APPEND '0000366045' TO jrs.
+APPEND '0000366044' TO jrs.
+APPEND '0000366043' TO jrs.
+APPEND '0000366042' TO jrs.
+APPEND '0000366041' TO jrs.
+APPEND '0000366040' TO jrs.
+APPEND '0000366039' TO jrs.
+APPEND '0000366038' TO jrs.
+APPEND '0000366037' TO jrs.
+APPEND '0000366036' TO jrs.
+APPEND '0000366035' TO jrs.
+APPEND '0000362440' TO jrs.
+APPEND '0000361694' TO jrs.
+APPEND '0000361562' TO jrs.
+APPEND '0000361561' TO jrs.
+APPEND '0000361560' TO jrs.
+APPEND '0000361559' TO jrs.
+APPEND '0000361553' TO jrs.
+APPEND '0000361552' TO jrs.
+APPEND '0000361551' TO jrs.
+APPEND '0000361550' TO jrs.
+APPEND '0000361549' TO jrs.
+APPEND '0000361548' TO jrs.
+APPEND '0000361547' TO jrs.
+APPEND '0000361546' TO jrs.
+APPEND '0000361545' TO jrs.
+APPEND '0000361516' TO jrs.
+APPEND '0000361486' TO jrs.
+APPEND '0000361483' TO jrs.
+APPEND '0000361482' TO jrs.
+APPEND '0000361481' TO jrs.
+APPEND '0000361480' TO jrs.
+APPEND '0000361479' TO jrs.
+APPEND '0000361478' TO jrs.
+APPEND '0000361472' TO jrs.
+APPEND '0000361471' TO jrs.
+APPEND '0000361470' TO jrs.
+APPEND '0000361469' TO jrs.
+APPEND '0000361468' TO jrs.
+APPEND '0000361467' TO jrs.
+APPEND '0000361466' TO jrs.
+APPEND '0000361465' TO jrs.
+APPEND '0000361463' TO jrs.
+APPEND '0000361459' TO jrs.
+APPEND '0000361458' TO jrs.
+APPEND '0000361454' TO jrs.
+APPEND '0000361453' TO jrs.
+APPEND '0000361452' TO jrs.
+APPEND '0000361451' TO jrs.
+APPEND '0000361450' TO jrs.
+APPEND '0000361432' TO jrs.
+APPEND '0000361431' TO jrs.
+APPEND '0000361430' TO jrs.
+APPEND '0000361429' TO jrs.
+APPEND '0000361428' TO jrs.
+APPEND '0000361427' TO jrs.
+APPEND '0000361426' TO jrs.
+APPEND '0000361425' TO jrs.
+APPEND '0000361422' TO jrs.
+LOOP AT jrs INTO jr.
+  WRITE: / 'JR', jr.
+  SELECT * FROM aufm INTO gi WHERE charg = jr
+    AND bwart = '261' AND werks LIKE 'TTA%'.
+    SELECT * FROM afpo INTO p WHERE aufnr = gi-aufnr.
+      SELECT * FROM aufm INTO gr
+        WHERE aufnr = p-mill_oc_aufnr_u AND bwart = '101'.
+        IF gr-matnr(2) <> 'SR'. CONTINUE. ENDIF.
+        WRITE: / 'SR TTA', gr-matnr, gr-charg, gr-werks.
+        SELECT * FROM mch1 INTO b WHERE licha = gr-charg.
+          IF b-charg(1) <> '9'. CONTINUE. ENDIF.
+          CLEAR s.
+          SELECT SUM( clabs ) INTO s FROM mchb
+            WHERE matnr = b-matnr AND charg = b-charg.
+          WRITE: / 'TRIAS', b-matnr, b-charg, s.
+          SELECT * FROM lips INTO d WHERE matnr = b-matnr
+                                           AND charg = b-charg.
+            WRITE: / 'DO', d-vbeln, d-posnr.
+          ENDSELECT.
+        ENDSELECT.
+        SELECT * FROM mseg INTO sr WHERE charg = gr-charg
+          AND bwart = '601' AND smbln = space.
+          WRITE: / 'TTA 601', sr-charg, sr-mblnr, sr-mjahr.
+        ENDSELECT.
+      ENDSELECT.
+    ENDSELECT.
+  ENDSELECT.
+ENDLOOP.

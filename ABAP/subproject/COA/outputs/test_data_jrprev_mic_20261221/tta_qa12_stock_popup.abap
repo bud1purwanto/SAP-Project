@@ -1,0 +1,27 @@
+REPORT zcoa_qa12_bdc.
+DATA t TYPE TABLE OF bdcdata.
+DATA x TYPE bdcdata.
+DATA msg TYPE bdcmsgcoll.
+DATA mt TYPE TABLE OF bdcmsgcoll.
+DEFINE screen.
+  CLEAR x.
+  x-program = 'SAPMQEVA'. x-dynpro = &1. x-dynbegin = 'X'.
+  APPEND x TO t.
+END-OF-DEFINITION.
+DEFINE fld.
+  CLEAR x. x-fnam = &1. x-fval = &2. APPEND x TO t.
+END-OF-DEFINITION.
+screen '0100'.
+fld 'QALS-PRUEFLOS' '040000021169'.
+fld 'BDC_OKCODE' '/00'.
+screen '0200'.
+fld 'BDC_OKCODE' '=BB'.
+screen '0200'.
+fld 'RQEVA-VMENGE01' '1.000'.
+fld 'BDC_OKCODE' '=MKPF'.
+CALL TRANSACTION 'QA12' USING t MODE 'N' UPDATE 'S' MESSAGES INTO mt.
+WRITE: / sy-subrc.
+LOOP AT mt INTO msg.
+  WRITE: / msg-msgtyp, msg-msgid, msg-msgnr, msg-dyname, msg-dynumb.
+  WRITE: / msg-msgv1, msg-msgv2, msg-msgv3, msg-msgv4.
+ENDLOOP.

@@ -1,0 +1,4 @@
+DO di range      1,000  baris LIPS      2,395  ms        196
+DO di range      3,000  baris LIPS     92,383  ms        200
+DO di range      6,025  baris LIPS    165,828  ms        629
+DO di range     12,000  baris LIPS    247,255  ms      1,495 

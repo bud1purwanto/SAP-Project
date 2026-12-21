@@ -1,0 +1,236 @@
+<div style="font-family: Calibri, sans-serif; font-size: 11pt; color: #000000; line-height: 1.4;">
+<p>Dear Pak Mugi,</p>
+<p>Untuk DO <b>0085463559</b> (SRCBZX) dan DO <b>0085463572</b> (SRAOCI), Tensile Strength dan Elongation MD/TD kosong di COA. Penyebabnya sama di kedua DO.</p>
+<p><b>1. Kondisi saat ini</b></p>
+<ul>
+<li>Di JR, Tensile/Elongation diuji secara sampling, jadi tidak semua lot JR punya hasilnya.</li>
+<li>Lot JR yang dipakai roll di kedua DO tidak punya hasil Tensile/Elongation, tetapi punya Thickness.</li>
+<li>Program sebenarnya sudah mencari ke lot JR sebelumnya (maksimal 20 sequence). Masalahnya, program menganggap sebuah lot "sudah ada hasil" begitu ada satu MIC yang terisi. Karena Thickness ada, pencarian berhenti di lot sendiri dan Tensile/Elongation tetap kosong.</li>
+</ul>
+<table style="border-collapse: collapse; font-family: Calibri, sans-serif; font-size: 11pt;"><tr><th style="border: 1px solid #000; padding: 4px; background:#D9E1F2; font-family: Calibri, sans-serif; font-size: 11pt;">DO</th><th style="border: 1px solid #000; padding: 4px; background:#D9E1F2; font-family: Calibri, sans-serif; font-size: 11pt;">Roll / JR asal</th><th style="border: 1px solid #000; padding: 4px; background:#D9E1F2; font-family: Calibri, sans-serif; font-size: 11pt;">Lot JR acuan yang seharusnya</th><th style="border: 1px solid #000; padding: 4px; background:#D9E1F2; font-family: Calibri, sans-serif; font-size: 11pt;">Jarak</th></tr><tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;"><b>0085463559</b></td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">4 roll dari JR Z3 SEK 116 015/016/018/019</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;"><b>040001076554</b> (JR Z3 SEK 116 009)</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">6–10 seq</td></tr><tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;"><b>0085463559</b></td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">2 roll dari JR Z3 SEK 096 344</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">tidak ada (seq 324–343 tanpa hasil Tensile)</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">-</td></tr><tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;"><b>0085463572</b></td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">7 roll dari JR 6 AOC 126 017</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;"><b>040001082058</b> (JR 6 AOC 126 014)</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">3 seq</td></tr><tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;"><b>0085463572</b></td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">1 roll dari JR 6 AOC 116 210</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;"><b>040001081164</b> (JR 6 AOC 116 209)</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">1 seq</td></tr></table>
+<p><b>2. Usulan perbaikan</b></p>
+<ul>
+<li>Pengecekan dibuat <b>per MIC</b>. Kalau MIC yang dicari (mis. Tensile MD) kosong di lot sendiri, program mencari lot JR sebelumnya yang punya hasil untuk MIC itu.</li>
+<li>MIC yang sudah ada di lot sendiri (mis. Thickness) tetap diambil dari lot sendiri.</li>
+<li>Aturan lain tidak berubah: maksimal 20 sequence ke belakang, boleh lintas 1 bulan (sesuai kesepakatan 26 Nov).</li>
+</ul>
+<p><b>3. Mohon konfirmasi Pak Mugi</b></p>
+<ol>
+<li>Apakah aturan per MIC di atas sudah sesuai?</li>
+<li>Apakah pencarian tetap hanya ke belakang? Contoh di DO 0085463572: JR 126 020 (sesudah 017) punya hasil, tetapi tidak dipakai, yang dipakai JR 014.</li>
+<li>Untuk 2 roll dari JR Z3 SEK 096 344 (DO 0085463559) tidak ada hasil Tensile/Elongation dalam 20 sequence sebelumnya. Apakah nilainya boleh kosong di COA, atau ada acuan lain (mis. batas sequence diperpanjang)?</li>
+<li>Berapa frekuensi sampling Tensile/Elongation di JR (mis. setiap berapa JR)? Ini untuk memastikan batas 20 sequence cukup.</li>
+</ol>
+<p>Setelah ada konfirmasi, perubahan kami buat di sandbox dulu, lalu regresi, sebelum ke DEV.</p>
+<p>Best Regards,<br>J. Budi</p>
+
+<hr style="border:0;border-top:1px solid #E1E1E1;"><b>From:</b> Budi Purwanto (IT) &lt;budi.purwanto@trst.co.id&gt;<br><b>Sent:</b> Monday, 21 December 2026 16:20<br><b>To:</b> Siti Aisyah (IT) &lt;sitiaisyah@trst.co.id&gt;<br><b>Cc:</b> Budi Purwanto (IT) &lt;budi.purwanto@trst.co.id&gt;<br><b>Subject:</b> RE: Type film SOX-13<br><br><div style="font-family: Calibri, sans-serif; font-size: 11pt; color: #000000;">Dear Mbak Aisyah,<br>
+<br>
+Berikut hasil pengecekan kami di PRD (baca saja, 21 Des 2026) untuk balasan Pak Mugi pada thread ini.<br>
+<br>
+Ringkasan<br>
+<br>
+DO      Material        Status  Penyebab<br>
+0085461245      SRG1SI  Selesai Mapping MIC diarahkan ke JR Converting, seharusnya JR Base Film (sudah disesuaikan QA)<br>
+0085463559      SRCBZX (TTA)    Perlu perbaikan program Tensile/Elongation diuji sampling; program belum mengambil JR sebelumnya per MIC<br>
+0085463572      SRAOCI (alias MF-20)    Perlu perbaikan program Sama dengan DO 0085463559<br>
+<br>
+Pak Mugi benar untuk DO 0085463559: hasil Tensile/Elongation ada di JR Z3 SEK 116 009. Penjelasan sebelumnya (lot JR TTA kosong) hanya berlaku untuk JR milik roll DO itu sendiri.<br>
+<br>
+1. DO 0085463559 (SRCBZX, roll dari TTA)<br>
+<br>
+Roll di DO      Batch   JR TTA  Lot JR  Tensile/Elongation di lot JR sendiri    JR acuan sebelumnya     Jarak<br>
+Z3 SEK 116 015 9C 01 02 9034168339      Z3 SEK 116 015  040001076561    kosong  Z3 SEK 116 009  6 seq<br>
+Z3 SEK 116 016 9C 01 03 9034168318      Z3 SEK 116 016  040001076562    kosong  Z3 SEK 116 009  7 seq<br>
+Z3 SEK 116 018 9C 01 05 9034168386      Z3 SEK 116 018  040001076573    kosong  Z3 SEK 116 009  9 seq<br>
+Z3 SEK 116 019 9C 01 06 9034168408      Z3 SEK 116 019  040001076575    kosong  Z3 SEK 116 009  10 seq<br>
+Z3 SEK 096 344 (2 roll) 9034130884 / 9034130886 Z3 SEK 096 344  040001070888    kosong  tidak ada (seq 324–343 tanpa hasil Tensile)     -<br>
+<br>
+Di TTA, Tensile/Elongation hanya diuji sampling (JR 009, 020, 023):<br>
+<br>
+Seq JR (Z3 SEK 116 xxx) 008     009     010     011     012     013     014     015     016     017     018     019     020     021     022     023<br>
+Tensile MIC tidak ada   ada     MIC tidak ada   MIC tidak ada   kosong  kosong  kosong  kosong  kosong  kosong  kosong  kosong  ada     MIC tidak ada   MIC tidak ada   ada<br>
+Roll DO                                                         DO      DO              DO      DO<br>
+<br>
+2. DO 0085463572 (SRAOCI, alias MF-20)<br>
+<br>
+Roll di DO      Batch   JR      Lot JR  Tensile/Elongation di lot JR sendiri    JR acuan sebelumnya     Jarak<br>
+6 AOC 126 017 (7 roll)  0034437079, 0034437080, 0034437083, 0034437085, 0034437098, 0034437101, 0034437103      6 AOC 126 017   040001082109    MIC tidak ada di lot    6 AOC 126 014   3 seq<br>
+6 AOC 116 210 9C 04 05  0034437109      6 AOC 116 210   040001081177    kosong  6 AOC 116 209   1 seq<br>
+Seq JR (6 AOC 126 xxx)  013     014     015     016     017     018<br>
+Tensile MIC tidak ada   ada     MIC tidak ada   MIC tidak ada   MIC tidak ada   MIC tidak ada<br>
+Roll DO                                 DO (7 roll)<br>
+<br>
+Seq JR (6 AOC 116 xxx)  204     205     206     207     208     209     210     211<br>
+Tensile MIC tidak ada   ada     ada     ada     ada     ada     kosong  kosong<br>
+Roll DO                                                 DO (1 roll)<br>
+<br>
+Perbedaan dengan DO 0085463559: roll bukan dari TTA (line 6 Trias), MIC di COA memakai mapping alias SRAFAI (PAFA*) yang diterjemahkan ke MIC lot JRAOCI (PAOC*), dan pada JR 6 AOC 126 017 MIC Tensile/Elongation tidak ada di lot.<br>
+<br>
+3. Nilai di JR acuan<br>
+<br>
+MIC     DO 0085463559: lot 040001076554 (Z3 SEK 116 009)        DO 0085463572: lot 040001082058 (6 AOC 126 014) DO 0085463572: lot 040001081164 (6 AOC 116 209)<br>
+Tensile Strength MD     23,60   13,01   13,06<br>
+Tensile Strength TD     22,88   27,37   26,28<br>
+Elongation MD   106,22  212,54  212,98<br>
+Elongation TD   99,67   81,47   79,24<br>
+<br>
+4. Penyebab nilai tidak muncul di COA (kedua DO)<br>
+<br>
+Aturan &quot;ambil dari lot JR sebelumnya, maksimal 20 sequence&quot; (kesepakatan QA 26 Nov 2026) sudah ada di program, tetapi pengecekannya per lot, bukan per MIC. Karena Thickness diuji di setiap JR, lot dianggap sudah punya hasil dan program tidak mencari Tensile/Elongation ke JR sebelumnya.<br>
+<br>
+Langkah Lokasi (ZQMI_COA_F01 PRD)       Kondisi sekarang<br>
+1. Nilai MIC di lot JR sendiri kosong → panggil GET_JR_PREV_LOT FORM GET_JR_AVG, baris 4509     Sudah benar<br>
+2. Cek lot sendiri sudah punya hasil    FORM GET_JR_PREV_LOT, baris 3853–3855   Dicek per lot: lot punya Thickness → dianggap ada hasil → berhenti, pakai lot sendiri<br>
+3. Cek kandidat lot ke belakang FORM JR_PREV_CHECK, baris 4103  Juga per lot: berhenti di JR pertama yang punya Thickness, belum tentu punya Tensile<br>
+Dasar pengecekan        FORM JR_LOT_HAS_RESULT, baris 4127      QAMR ANZWERTG &gt; 0 untuk MIC apa pun, bukan MIC yang dicari<br>
+<br>
+5. Usulan perbaikan (satu perbaikan untuk kedua DO)<br>
+<br>
+ *   Pengecekan di langkah 2 dan 3 diubah per MIC: lot dianggap punya hasil hanya bila MIC yang sedang dicari ada di lot dan punya hasil (ANZWERTG &gt; 0). Cache pencarian dikunci per batch + MIC.<br>
+ *   Aturan lain tidak berubah: maksimal 20 sequence, arah ke belakang, lintas 1 bulan. Lot JR yang tampil dan ZLOG_COA tetap lot milik JR sendiri.<br>
+ *   Perkiraan hasil: DO 0085463559 (4 roll Nov) mengambil nilai dari JR 009; DO 0085463572 mengambil nilai dari JR 126 014 dan JR 116 209 (lihat tabel 3).<br>
+ *   Tahapan: patch di sandbox-new, uji dengan data replika, regresi DO standar, lalu review sebelum DEV.<br>
+<br>
+6. Catatan<br>
+<br>
+ *   2 roll DO 0085463559 dari JR Z3 SEK 096 344 (batch 9034130884 / 9034130886) tetap kosong walau program diperbaiki, karena seq 324–343 bulan Sep tidak ada yang punya hasil Tensile. Mohon dikonfirmasi ke QA apakah diterima kosong atau ada acuan lain.<br>
+ *   Thickness DO 0085463572 (20.32) sudah benar: mapping SAFATH00 = SR Base Film, nilai dari lot SR saudara 050001575866 (roll 6 AOC 126 017 9P 01 01, SAOCTH00 = 20,317, n = 30).<br>
+<br>
+Best Regards,<br>
+J. Budi<br>
+<br>
+________________________________<br>
+<hr style="border:0;border-top:1px solid #E1E1E1;">
+<b>From:</b> Mugi Slamet Priyanto (QA) &lt;mugi@trias-sentosa.com&gt;<br>
+<b>Sent:</b> Monday, 21 December 2026 15:34<br>
+<b>To:</b> Siti Aisyah (IT) &lt;sitiaisyah@trst.co.id&gt;<br>
+<b>Cc:</b> QA ADMIN &lt;qa.admin@trst.co.id&gt;, Hadi Pranoto (QA DELIVERY WR) &lt;hadi@trst.co.id&gt;, Alfa Nur Fitriana Islami (IT) &lt;alfa.nfi@trias-sentosa.com&gt;, SAP QM &lt;SAP-QM@trst.co.id&gt;, Abram Pranantya (QA) &lt;abram@trias-sentosa.com&gt;<br>
+<b>Subject:</b> RE: Type film SOX-13<br>
+<br>
+Dear Aisyah,<br>
+Untuk nomer JR Z3 SEK 116 009 ada hasil pengecheckannya.<br>
+<br>
+[data:image/jpeg;base64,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]<br>
+<br>
+[data:image/jpeg;base64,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]<br>
+<br>
+Terima kasih<br>
+<br>
+Mugi<br>
+<br>
+________________________________<br>
+<hr style="border:0;border-top:1px solid #E1E1E1;">
+<b>From:</b> Siti Aisyah (IT) &lt;sitiaisyah@trst.co.id&gt;<br>
+<b>Sent:</b> 21 December 2026 14:04<br>
+<b>To:</b> Mugi Slamet Priyanto (QA) &lt;mugi@trias-sentosa.com&gt;<br>
+<b>Cc:</b> QA ADMIN &lt;qa.admin@trst.co.id&gt;; Hadi Pranoto (QA DELIVERY WR) &lt;hadi@trst.co.id&gt;; Alfa Nur Fitriana Islami (IT) &lt;alfa.nfi@trias-sentosa.com&gt;; sap-qm &lt;sap-qm@trst.co.id&gt;<br>
+<b>Subject:</b> RE: Type film SOX-13<br>
+<br>
+Dear Pak Mugi,<br>
+<br>
+Setelah kami lakukan pengecekan, DO 0085463559 menggunakan material SRCBZX yang roll-nya berasal dari TTA. Berdasarkan hasil penelusuran (traceability), batch tersebut berasal dari Batch JR TTA berikut:<br>
+Trias<br>
+<br>
+TTA<br>
+<br>
+Nomor Roll (Material X)<br>
+<br>
+Batch (Material X)<br>
+<br>
+Nomor Roll<br>
+<br>
+Batch TTA<br>
+<br>
+Z3 SEK 096 344 9C 01 07 01 01<br>
+<br>
+9034130884<br>
+<br>
+Z3 SEK 096 344<br>
+<br>
+0033941930<br>
+<br>
+Z3 SEK 096 344 4C 01 01 01 01<br>
+<br>
+9034130886<br>
+<br>
+Z3 SEK 116 016 9C 01 03<br>
+<br>
+9034168318<br>
+<br>
+Z3 SEK 116 015<br>
+<br>
+0034199472<br>
+<br>
+Z3 SEK 116 015 9C 01 02<br>
+<br>
+9034168339<br>
+<br>
+Z3 SEK 116 016<br>
+<br>
+0034199507<br>
+<br>
+Z3 SEK 116 018 9C 01 05<br>
+<br>
+9034168386<br>
+<br>
+Z3 SEK 116 018<br>
+<br>
+0034199564<br>
+<br>
+Z3 SEK 116 019 9C 01 06<br>
+<br>
+9034168408<br>
+<br>
+Z3 SEK 116 019<br>
+<br>
+0034199586<br>
+<br>
+<br>
+Selanjutnya, setelah kami cek pada Properties Report for Production untuk batch JR TTA tersebut, memang tidak terdapat hasil inspeksi (kolom Mean Value pada lot inspeksi TTA2 kosong). Hal inilah yang menyebabkan nilai properties Tensile Strength MD/TD dan Elongation MD/TD pada COA DO 0085463559 tampil kosong.<br>
+<br>
+[data:image/png;base64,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]<br>
+<br>
+Untuk DO 0085461245 saat ini masih proses pengecekan, mohon ditunggu informasinya.<br>
+Demikian yang dapat kami sampaikan, Terima Kasih.<br>
+Kind Regards,<br>
+Siti Aisyah<br>
+Ext. 357<br>
+________________________________<br>
+<hr style="border:0;border-top:1px solid #E1E1E1;">
+<b>From:</b> Mugi Slamet Priyanto (QA) [mailto:mugi@trias-sentosa.com]<br>
+<b>Sent:</b> Monday, 21 December 2026 13:41<br>
+<b>To:</b> Siti Aisyah (IT); Alfa Nur Fitriana Islami (IT); SAP QM<br>
+<b>Cc:</b> QA ADMIN; Hadi Pranoto (QA DELIVERY WR)<br>
+<b>Subject:</b> RE: Type film SOX-13<br>
+<br>
+Dear Mbak Aisyah,<br>
+DO ini kenapa ada properties yang tidak muncul ?<br>
+[data:image/jpeg;base64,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]<br>
+<br>
+Terima kasih<br>
+<br>
+Mugi<br>
+<br>
+________________________________<br>
+<hr style="border:0;border-top:1px solid #E1E1E1;">
+<b>From:</b> Mugi Slamet Priyanto (QA)<br>
+<b>Sent:</b> 21 December 2026 13:23<br>
+<b>To:</b> Siti Aisyah (IT) &lt;sitiaisyah@trst.co.id&lt;mailto:sitiaisyah@trst.co.id&gt;&gt;; Alfa Nur Fitriana Islami (IT) &lt;alfa.nfi@trias-sentosa.com&lt;mailto:alfa.nfi@trias-sentosa.com&gt;&gt;; sap-qm &lt;sap-qm@trst.co.id&lt;mailto:sap-qm@trst.co.id&gt;&gt;<br>
+<b>Cc:</b> QA ADMIN &lt;qa.admin@trst.co.id&lt;mailto:qa.admin@trst.co.id&gt;&gt;; Hadi Pranoto (QA DELIVERY WR) &lt;hadi@trst.co.id&lt;mailto:hadi@trst.co.id&gt;&gt;<br>
+<b>Subject:</b> Type film SOX-13<br>
+<br>
+Dear Mbak Aisyah,<br>
+Untuk type film SPOX-13 yang pakai inputan dari TTA sudah saya tambahkan MIC nya di mapping COA dengan Type film SRG1SI sbb :<br>
+<br>
+[data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAeAB4AAD/2wBDAAoHBwkHBgoJCAkLCwoMDxkQDw4ODx4WFxIZJCAmJSMgIyIoLTkwKCo2KyIjMkQyNjs9QEBAJjBGS0U+Sjk/QD3/2wBDAQsLCw8NDx0QEB09KSMpPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT3/wAARCAEgA9oDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD13y29V/Kjy29V/KpKx49Zl/4SWbT5o0W3CgRyjOd+3cQfwzj6UAanlt6r+VHlt6r+VY+n+IfPOoTXaLFawMpiZVLMyN0JHqfari69p7Ws9wZmRIMGUSRsrID0JUjOKALnlt6r+VHlt6r+VUk1/TpI53WdgsC733Rsp2/3gCOR7imf2/ZzwXP2W4USRRGQGWNwpUfxDgFh9KANDy29V/Kjy29V/Ks+bxDp9phLmc+aqK7hImIAIzu4HA/lUt1rdjZvGksxLOu8CNGc7f7xwDge5oAt+W3qv5UeW3qv5U2G7huLNbqN8wMnmBiMfL61lWt/rGoQLe2lvZraycxxSswkdfXI4GeuKANfy29V/Kjy29V/KspNQ1PUXmfTIrRbaKQxhrgsTKw4OMdBnjPNDa68mh/aoIAt40v2dYHOQJd23BI6jv8ASgDV8tvVfyo8tvVfyqDS7w6hp0NwyhXYEOo/hYHDD8xVvBoAj8tvVfyo8tvVfyrO1rUZ7FrNLd7WMzyMpkuc7FAXPYiiDVhbWT3GpXllIu8IhswzZP8Adxkkn6UAaPlt6r+VHlt6r+VY1trrXE87LKiwC6jhj8yFgxBXJGOu7PrVrRtci1hZNkckbozAhkYDAOAckAZ9u1AF/wAtvVfyo8tvVfyqSigCPy29V/Kjy29V/KpKKAI/Lb1X8qPLb1X8qkooAj8tvVfyo8tvVfyqSigCPy29V/Kjy29V/KpKKAI/Lb1X8qPLb1X8qkooAj8tvVfyo8tvVfyqSigCPy29V/Kjy29V/KpKKAI/Lb1X8qPLb1X8qkooAj8tvVfyo8tvVfyqSigCPy29V/Kjy29V/KpKKAI/Lb1X8qPLb1X8qkooAj8tvVfyo8tvVfyqSigCPy29V/Kjy29V/KpKKAI/Lb1X8qPLb1X8qkooAj8tvVfyo8tvVfyqSigCPy29V/Kjy29V/KpKKAI/Lb1X8qPLb1X8qkooAj8tvVfyo8tvVfyqSigCPy29V/Kjy29V/KpKKAI/Lb1X8qPLb1X8qkooAj8tvVfyo8tvVfyqSigCPy29V/Kjy29V/KpKKAI/Lb1X8qPLb1X8qkooAj8tvVfyo8tvVfyqSigCPy29V/Kjy29V/KpKKAI/Lb1X8qPLb1X8qkooAj8tvVfyo8tvVfyqSigCPy29V/Kjy29V/KpKKAI/Lb1X8qPLb1X8qkooAj8tvVfyo8tvVfyqSigCPy29V/Kjy29V/KpKKAI/Lb1X8qPLb1X8qkooAj8tvVfyo8tvVfyqSigCPy29V/Kjy29V/KpKKAI/Lb1X8qPLb1X8qkooAj8tvVfyo8tvVfyqSigCPy29V/Kjy29V/KpKKAI/Lb1X8qPLb1X8qkooAj8tvVfyo8tvVfyqSigCPy29V/Kjy29V/KpKKAI/Lb1X8qPLb1X8qkooAj8tvVfyo8tvVfyqSigCPy29V/Kjy29V/KpKKAI/Lb1X8qPLb1X8qkooAj8tvVfyo8tvVfyqSigCPy29V/Kjy29V/KpKKAI/Lb1X8qPLb1X8qkooAj8tvVfyo8tvVfyqSigCPy29V/Kjy29V/KpKKAI/Lb1X8qPLb1X8qkooAj8tvVfyo8tvVfyqSigCPy29V/Kjy29V/KpKKACsOfRTqN3qiXHmRRTNC0UqHnKrg4/l+Nbe4ejfkaNw9G/I0Ac/d2F9DLqBsI5ERjAF8pgrNGowwUnoazLqxmtrLVbhrS5hikhiCC4m8x2IfnJycfSuz3D0b8jTJUjnjMcsYdD1VlyDQBzWsrdXtveX01nJaRw2bxKsrKWckg9ieBj9akvIL3V1aT7BLbiGzkjQSMu6VnAGBg9OO9dDIsc0bRypvRhhlZcginBgBgA4H+yaAMa2sbhJNRLQkCW0ijTp8zBCCPzqhbyT6H5nm2wkMtnEGxKimEqhBDZPT3Ga6ncPRvyNVriwsruVJbm0hmkT7rSRBiPoSKHqC0K2iQ7/AAxZwyArvtgp9RkVU0+bVNNsotPbS3nkgAjjnWRREyjoTk5Bx2xW5uHof++TS7h6N+RpvcS2MO0+36IJrWPTpLyFpXkgkhdRjcc7WyRjBPXmqsWiai0tqjTfZ2Ekl5LNGquBKxwFAPXAJ5xXTbh6N+Ro3D0b8jSGZWi2d1p9xewXDtNE8gmjnKhdxYfMMDpyP1q2NMtxqBvczecf+mz7OmPu5x+lWtw9G/I0bh6N+RoAyNegkln0+VbFr2OGVmkiUKeCpA4YgdarSRzF7O8tNFlhFrKxa2xGrOGXG5cHGR710G4ejfkaNw9G/I0Ac4tnfXF29xJZvFv1CGbaWBIQJgk4NX9ES5tftFpcW0iKszyJNkFJAzEjHOc89xWpuHo35GjcPRvyNAC0Um4ejfkaNw9G/I0ALRSbh6N+Ro3D0b8jQAtFJuHo35GjcPRvyNAC0Um4ejfkaNw9G/I0ALRSbh6N+Ro3D0b8jQAtFJuHo35GjcPRvyNAC0Um4ejfkaNw9G/I0ALRSbh6N+Ro3D0b8jQAtFJuHo35GjcPRvyNAC0Um4ejfkaNw9G/I0ALRSbh6N+Ro3D0b8jQAtFJuHo35GjcPRvyNAC0Um4ejfkaNw9G/I0ALRSbh6N+Ro3D0b8jQAtFJuHo35GjcPRvyNAC0Um4ejfkaNw9G/I0ALRSbh6N+Ro3D0b8jQAtFJuHo35GjcPRvyNAC0Um4ejfkaNw9G/I0ALRSbh6N+Ro3D0b8jQAtFJuHo35GjcPRvyNAC0Um4ejfkaNw9G/I0ALRSbh6N+Ro3D0b8jQAtFJuHo35GjcPRvyNAC0Um4ejfkaNw9G/I0ALRSbh6N+Ro3D0b8jQAtFJuHo35GjcPRvyNAC0Um4ejfkaNw9G/I0ALRSbh6N+Ro3D0b8jQAtFJuHo35GjcPRvyNAC0Um4ejfkaNw9G/I0ALRSbh6N+Ro3D0b8jQAtFJuHo35GjcPRvyNAC0Um4ejfkaNw9G/I0ALRSbh6N+Ro3D0b8jQAtFJuHo35GjcPRvyNAC0Um4ejfkaNw9G/I0ALRSbh6N+Ro3D0b8jQAtFJuHo35GjcPRvyNAC0Um4ejfkaNw9G/I0ALRSbh6N+Ro3D0b8jQAtFJuHo35GjcPRvyNAC0Um4ejfkaNw9G/I0ALRSbh6N+Ro3D0b8jQAtFJuHo35GjcPRvyNAC0Um4ejfkaNw9G/I0ALRSbh6N+Ro3D0b8jQAtFJuHo35GjcPRvyNAC0Um4ejfkaNw9G/I0ALRSbh6N+Ro3D0]<br>
+<br>
+Untuk properties COA tampil sesuai dengan Mapping COA.<br>
+Tetapi kenapa valuenya tidak muncul semuanya ya ? terutama untuk mic description Tensile Strength MD/TD dan Elongation MD/TD ?<br>
+<br>
+[data:image/jpeg;base64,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]<br>
+<br>
+Terima kasih<br>
+<br>
+Mugi<br></div>
+</div>
