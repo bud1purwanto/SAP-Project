@@ -1,0 +1,16 @@
+DEL DO     0
+SISA          0
+S V4                   233
+ORDER_HEADER_IN has been processed successfully
+S V4                   233
+ITEM_IN has been processed successfully
+W V1                   555
+The sales document is not yet complete: Edit data
+S V1                   311
+Domestic Sales Order 5694 has been saved
+COMMIT SO
+E VL       096
+Order is incomplete - maintain the order
+E BAPI     001
+No instance of object type OutboundDelivery has been created. External reference:
+ROLLBACK

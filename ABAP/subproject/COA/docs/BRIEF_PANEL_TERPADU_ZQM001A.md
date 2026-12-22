@@ -172,3 +172,23 @@ Atas persetujuan Baginda (`AGREED`), Panel Terpadu `ZMAP_COA_MIC` (`sandbox-new`
 ### Ringkasan Simpan dan Undo perubahan MIC (21 Desember 2026)
 
 Ringkasan Simpan bersyarat dan Undo perubahan MIC aktif di `sandbox-new`. Undo dapat memulihkan perubahan tersimpan terakhir per MIC selama panel masih terbuka. [Alur dan hasil verifikasi](BRIEF_ZQM001A_RINGKASAN_UNDO.md)
+
+### Mode tampilan saat tabel terkunci (22 Desember 2026)
+
+Source aktif TRS mengonfirmasi Panel Terpadu ZQM001A mengambil lock eksklusif untuk seluruh tabel `ZMAP_COA` saat dibuka. Jika gagal, panel beralih ke mode tampilan, biasanya dengan nama pemegang lock. Simpan, Upload, dan toolbar edit disembunyikan. Setelah pemegang lock keluar, buka ulang panel agar lock dicoba lagi. ZQM001B menjalankan mekanisme serupa pada tabel mapping Batch List atau Header miliknya. Lock kedua transaksi berbeda.
+
+**Interaksi dengan Mode Klasik.** Source aktif TRS dan DEV AIX (7.605 baris) menunjukkan Upload New klasik langsung menjalankan `F_CREATE_DATA` dan Upload Edit klasik menulis melalui `F_CHANGE_DATA` setelah preview dan Save. Keduanya tidak meminta lock SAP yang digunakan Panel Terpadu. Lock itu berlaku untuk jalur yang ikut memintanya. Saat menyimpan perubahan atas baris yang sudah ada, Panel Terpadu membandingkan baris aktual dengan snapshot dan membatalkan batch jika menemukan konflik. Upload klasik yang menyimpan setelah Panel Terpadu masih dapat menimpa nilai pada baris yang sama. Verifikasi ini hanya membaca source.
+
+### Informasi audit MIC (22 Desember 2026)
+
+**Info Audit** aktif di toolbar MIC Panel Terpadu pada sandbox-new (TRS 130), termasuk Mode Tampilan. Pilih satu MIC Umum atau customer untuk membuka popup pembuatan dan perubahan terakhir. Popup membaca nilai tersimpan langsung dari `ZMAP_COA` agar dapat melihat perubahan terbaru dari Mode Klasik. MIC baru akan memiliki audit setelah simpan. Field audit yang kosong ditampilkan sebagai belum tercatat. Baginda mengizinkan aktivasi `ZMAP_COA_MIC` di sandbox-new.
+
+Aktivasi PASS (`EV_SUCCESS=X`, 7.704 baris identik, `DWINACTIV` kosong). Syntax ABAP PASS, format audit 2/2 PASS, regresi ringkasan dan Undo 10/10 PASS. Uji popup di SAP GUI NOT RUN. Tidak ada write data bisnis. [Backup TRS](../outputs/ZMAP_COA_MIC_sandbox_new_TRS_before_info_audit_20261222.abap)
+
+**Revisi tampilan audit mapping.** Kandidat mengganti popup teks dengan ALV **Audit Mapping COA**, menampilkan identitas material, MIC, dan customer di judul. Baris **Dibuat** dan **Terakhir diubah** masing-masing menampilkan tanggal, jam, user, dan terminal dari `ZMAP_COA`. Nilai kosong ditampilkan sebagai strip. Readback TRS untuk contoh `SRACJI / SACJSHMD / Umum` mengonfirmasi field Created dan Changed memang belum terisi pada mapping tersebut. Syntax check RC 0, uji format 2/2 dan regresi 10/10 PASS. [Backup sebelum revisi](../outputs/ZMAP_COA_MIC_sandbox_new_TRS_before_audit_alv_20261222.abap)
+
+Baginda mengizinkan aktivasi revisi tampilan pada sandbox-new. Aktivasi PASS dengan `EV_SUCCESS=X`. Source aktif TRS 7.737 baris identik, syntax aktif RC 0 dan `DWINACTIV` kosong. Uji visual SAP GUI NOT RUN. Tidak ada perubahan data bisnis.
+
+**Posisi Audit Mapping.** Tombol dipindah ke item paling kanan di toolbar MIC pada mode edit dan Mode Tampilan. Perubahan satu baris aktif di sandbox-new dengan izin Baginda. Syntax RC 0, regresi 10/10 PASS, readback 7.737 baris identik. Posisi di SAP GUI belum diperiksa. Data bisnis tidak berubah.
+
+**Audit Mapping dilepas (22 Desember 2026).** Atas perintah Baginda, `ZMAP_COA_MIC` di sandbox-new dikembalikan sama dengan DEV AIX (7.605 baris, readback identik, syntax RC 0) karena fitur ini belum ada permintaan user. Fitur disimpan di [audit_mapping_pending_20261222](../src/audit_mapping_pending_20261222/README.md) dan menunggu laporan. Ringkasan Simpan, Undo, dan freeze kolom tetap ada.

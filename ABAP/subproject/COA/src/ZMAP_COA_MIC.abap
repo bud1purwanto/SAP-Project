@@ -547,6 +547,14 @@ INITIALIZATION.
   C_CHG = 'Ubah Data'.
   C_DSP = 'Lihat Data'.
 
+* Back/Exit/Cancel di panel: kembali ke NV_MAIN (tanya simpan, lepas lock)
+AT SELECTION-SCREEN ON EXIT-COMMAND.
+  IF SY-DYNNR = '9000'.
+    CLEAR: SSCRFIELDS-UCOMM, SY-UCOMM.
+    SET SCREEN 0.
+    LEAVE SCREEN.
+  ENDIF.
+
 AT SELECTION-SCREEN.
   IF SY-DYNNR = '9000'.
     IF SSCRFIELDS-UCOMM IS INITIAL.

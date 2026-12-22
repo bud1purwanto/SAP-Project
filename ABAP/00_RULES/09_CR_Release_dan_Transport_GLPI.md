@@ -54,9 +54,9 @@
 
 ### Tahap 3 — Sebelum Draft Permintaan Transport Basis (QA `TRQ/320` & PRD `Production/999`)
 1. **Status Released:** pastikan CR sudah berstatus `Released` (ada balasan `CR RELEASED` di GLPI & di `E070` `TRSTATUS = 'R'`).
-2. **Urutan QA → PRD:** transport ke PRD mensyaratkan uji QA lulus. Jika Baginda meminta transport QA dan PRD sekaligus (mis. fix kecil non-tabel), wajib tulis urutan eksplisit: `1. QA (TRQ / 320)`, `2. PRD (Production / 999)`.
-3. **Multi-CR:** bila mengirim beberapa CR sekaligus yang saling bergantung, wajib sertakan tabel urutan import bernomor urut + penegasan urutan wajib diikuti + minta Tim Basis mengecek CR mana yang sudah masuk PRD lalu meng-import sisanya sesuai urutan.
-4. **Catatan pasca-import:** bila CR menyentuh Smart Form/Smart Style, minta Basis cek tidak ada objek inaktif / error generate; bila hanya ubah layar/ALV tanpa ubah tabel/data, cantumkan catatan tersebut.
+2. **Urutan QA → PRD:** transport ke PRD mensyaratkan uji QA lulus. Jika tujuan yang diminta hanya QA, pesan ke Basis cukup meminta import ke QA. Jika diminta QA dan PRD sekaligus, tulis QA terlebih dahulu dan PRD setelah uji QA lulus serta dikonfirmasi.
+3. **Multi-CR:** cek dependensi dan riwayat import. Jika beberapa CR harus diimpor berurutan, tulis nomor CR dalam daftar bernomor sesuai urutan import. Bila ada prasyarat yang masih perlu dicek Basis, sebutkan tindakan yang diperlukan dalam satu kalimat.
+4. **Pengecekan pasca-import:** catat rincian teknis di dokumen internal. Cantumkan instruksi tambahan di pesan hanya jika Basis perlu bertindak, misalnya cek error generate Smart Form atau Smart Style.
 
 ---
 
@@ -85,13 +85,14 @@
 6. Signature `Best Regards,<br>J. Budi`.
 
 ### C. Permintaan Transport Basis (`Dear Tim Basis,`)
-1. Sapaan `Dear Tim Basis,` + konfirmasi CR sudah **released** oleh Pak William + tujuan transport (`QA`, `PRD`, atau `QA dan PRD`).
-2. Bullet identitas (untuk single CR): `Issue no`, `CR no.` (beserta task), `CR Description`.
-3. **Tabel Urutan Transport & Objek:**
-   - Single CR: tabel `Urutan | Tujuan | Sistem / Client | CR` + tabel `No | Tipe | Objek | T-Code`.
-   - Multi-CR: tabel `Urutan | CR | Task | Deskripsi | Objek`.
-4. Bullet **Catatan:** urutan import wajib, dependensi antar CR, objek tambahan di task yang belum ada di tiket awal (bila ada), cek pasca-import (Smart Form/Smart Style/objek inaktif), dan minta kabar setelah selesai agar bisa lanjut verifikasi.
-5. Signature `Best Regards,<br>J. Budi`.
+
+Gunakan format email biasa untuk GLPI dan email ke Tim Basis. Taruh **nomor CR yang akan diimpor** dan **tujuan import** di kalimat pertama setelah sapaan. Sertakan konteks singkat tentang perubahan agar permintaan mudah dikenali dan minta kabar setelah import selesai. Gunakan satu atau dua paragraf pendek untuk satu CR. Tambahkan sistem atau client bila diperlukan untuk membedakan tujuan.
+
+- **QA saja:** “Mohon bantuannya untuk transport CR **TRDK925089** ke **QA (TRQ / 320)** untuk perbaikan COA Case No. 26 di ZQM002. Mohon kabari setelah import selesai agar kami bisa lanjut uji di QA.”
+- **PRD saja setelah uji QA lulus:** “Mohon transport CR **TRDK925089** ke **PRD**.”
+- **QA dan PRD:** “Mohon transport CR **TRDK925089** ke **QA** terlebih dahulu. Mohon lanjutkan ke **PRD** setelah uji QA lulus dan kami konfirmasi.”
+
+Simpan nomor task, daftar objek, hasil uji, dan bukti pengecekan di catatan internal. Sebutkan hanya nomor request yang diminta untuk diimpor pada pesan untuk satu CR. Masukkan rincian ke pesan jika diminta Baginda atau diperlukan agar Basis bisa menjalankan import dengan benar. Pengecekan teknis pada §2 tetap dilakukan sebelum membuat draft. Untuk email atau draft HTML, gunakan sapaan `Dear Tim Basis,`, Calibri 11 pt, dan signature `Best Regards,<br>J. Budi`.
 
 ---
 

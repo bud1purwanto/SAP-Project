@@ -1,0 +1,11 @@
+import { serverManager } from '/var/www/MCP/MCP SAP/sap-leader-mcp/src/server-manager.js';
+import * as Q from '/var/www/MCP/MCP SAP/sap-leader-mcp/src/tools/query-tools.js';
+import * as A from '/var/www/MCP/MCP SAP/sap-leader-mcp/src/tools/abap-tools.js';
+import fs from 'fs';
+const [a,b,out]=process.argv.slice(2); await serverManager.loadConfig(); await serverManager.setActiveServer('prod');
+const f=A.call_function||Q.call_function; const t=Date.now();
+const p=n=>String(n).padStart(18,'0');
+const r=await f({function_name:'RFC_READ_TABLE',parameters:{QUERY_TABLE:'AUSP',DELIMITER:'|',FIELDS:[{FIELDNAME:'OBJEK'},{FIELDNAME:'ATWRT'}],OPTIONS:[{TEXT:`OBJEK BETWEEN '${p(a)}' AND '${p(b)}'`},{TEXT:"AND ATINN = '0000000833' AND KLART = '023'"}]}});
+const s=JSON.stringify(r); const d=(r.result?.DATA||r.DATA||r.data?.DATA||[]); console.log(Object.keys(r),d.length,Date.now()-t,'ms',d.length?'':s.slice(0,300));
+if(d.length)fs.writeFileSync(out,JSON.stringify(d.map(x=>x.WA.split('|').map(y=>y.trim()))));
+process.exit(0);

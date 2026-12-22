@@ -1,0 +1,8 @@
+COMBINED 100000073827
+I Material availability check cannot be carried out
+I Order E26000981401 is released
+I Start capacity availability check
+I Availability check cannot be executed for capacities
+I Material availability check cannot be carried out
+I Order 100000073827 is released
+COMMIT

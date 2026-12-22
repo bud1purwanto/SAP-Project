@@ -65,7 +65,7 @@ routing tetap otomatis.
 | 10 | **Jawaban:** Bahasa Indonesia, gaya caveman. TCODE, kode 7.31, catatan performa, dampak transport **jika relevan**; peringatan risiko data **selalu**. | [05](00_RULES/05_Cara_Menjawab_dan_Gaya.md) |
 | 11 | **Wajib pull source terbaru dari `sandbox-new` sebelum push.** `src/*.abap` bukan sumber kebenaran (Baginda bisa ubah manual di SE38). Beda dengan base lokal → STOP, lapor Baginda. | [03](00_RULES/03_Push_Program_dan_SmartForm.md#wajib-pull-source-terbaru-sebelum-push) |
 | 12 | **Draft & Kirim Email:** Wajib font Calibri 11pt, bullet/indentasi rapi, bold secukupnya, matriks dalam tabel, signature: `Best Regards,\nJ. Budi`. | [01](00_RULES/01_Landscape_dan_Server.md) / [05](00_RULES/05_Cara_Menjawab_dan_Gaya.md) |
-| 13 | **CR, Release & Transport via GLPI:** Ikuti alur 3 tahap (minta CR → release DEV → transport Basis) via ITSM GLPI; verifikasi DEV (`E071`, `DWINACTIV`, syntax, diff) sebelum release; khusus urusan entri CR/transport DEV (`TRSTDEV`) boleh pakai **MCP Hermes** atas izin Baginda; draft HTML Calibri 11pt di `outputs/`; kirim/post hanya atas izin Baginda. | [09](00_RULES/09_CR_Release_dan_Transport_GLPI.md) |
+| 13 | **CR, Release & Transport via GLPI:** Ikuti alur 3 tahap (minta CR → release DEV → transport Basis) via ITSM GLPI; verifikasi DEV (`E071`, `DWINACTIV`, syntax, diff) sebelum release; khusus urusan entri CR/transport DEV (`TRSTDEV`) boleh pakai **MCP Hermes** atas izin Baginda; pesan ke Basis utamakan **nomor CR dan tujuan import**; draft HTML Calibri 11pt di `outputs/`; kirim/post hanya atas izin Baginda. | [09](00_RULES/09_CR_Release_dan_Transport_GLPI.md) |
 
 
 ---

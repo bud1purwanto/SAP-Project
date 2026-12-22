@@ -1,0 +1,772 @@
+From: budi.purwanto@trst.co.id
+To: alfa.nfi@trias-sentosa.com, SAP-PP@trst.co.id, SAP-ABAP@trst.co.id,
+ rasyid.febriansah@trst.co.id, taufiq.hidayatullah@trias-sentosa.com
+Subject: RE: Konfirmasi Perubahan Jam Shift Produksi dan Waktu Cut Off
+X-Unsent: 1
+In-Reply-To: =?utf-8?q?=3CPSAPR04MB4342358E3FB41F122AF3250ED15C2=40PSAPR04MB?=
+ =?utf-8?q?4342=2Eapcprd04=2Eprod=2Eoutlook=2Ecom=3E?=
+References: =?utf-8?q?=3CPSAPR04MB4342281A81037D28302BD657D15D2=40PSAPR04MB4?=
+ =?utf-8?q?342=2Eapcprd04=2Eprod=2Eoutlook=2Ecom=3E_=3CSI6PR04MB85008DA6C990?=
+ =?utf-8?q?8912F505BB61BE5C2=40SI6PR04MB8500=2Eapcprd04=2Eprod=2Eoutlook=2Ec?=
+ =?utf-8?q?om=3E_=3CPSAPR04MB43427C76FF5694E5C5B1B9F7D15C2=40PSAPR04MB4342?=
+ =?utf-8?q?=2Eapcprd04=2Eprod=2Eoutlook=2Ecom=3E_=3CPSAPR04MB4342358E3FB41F1?=
+ =?utf-8?q?22AF3250ED15C2=40PSAPR04MB4342=2Eapcprd04=2Eprod=2Eoutlook=2Ecom?=
+ =?utf-8?q?=3E?=
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============8703174772249699474=="
+
+--===============8703174772249699474==
+Content-Type: multipart/alternative;
+ boundary="===============6724790842746314825=="
+
+--===============6724790842746314825==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Lihat versi HTML.
+
+--===============6724790842746314825==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<div style=3D"font-family: Calibri, sans-serif; font-size: 11pt; color: #0000=
+00; line-height: 1.4;">
+<p>Dear Mbak Alfa dan Tim,</p>
+<p>Berikut timeframe, PIC, dan progres perubahan shift produksi per 22 Desemb=
+er 2026. Tanggal target dan PIC masih usulan, jadi mohon dikoreksi jika ada y=
+ang tidak sesuai.</p>
+<table style=3D"border-collapse: collapse; font-family: Calibri, sans-serif; =
+font-size: 11pt;"><tr><th style=3D"border: 1px solid #000; padding: 4px; font=
+-family: Calibri, sans-serif; font-size: 11pt; background-color: #D9E1F2; tex=
+t-align: left;">Kegiatan</th><th style=3D"border: 1px solid #000; padding: 4p=
+x; font-family: Calibri, sans-serif; font-size: 11pt; background-color: #D9E1=
+F2; text-align: left;">Target</th><th style=3D"border: 1px solid #000; paddin=
+g: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background-color: =
+#D9E1F2; text-align: left;">PIC</th><th style=3D"border: 1px solid #000; padd=
+ing: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background-color=
+: #D9E1F2; text-align: left;">Progres</th></tr><tr><td style=3D"border: 1px s=
+olid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">=
+Analisa dampak SAP dan Non-SAP</td><td style=3D"border: 1px solid #000; paddi=
+ng: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">14=E2=80=9318 De=
+s</td><td style=3D"border: 1px solid #000; padding: 4px; font-family: Calibri=
+, sans-serif; font-size: 11pt;">Budi (SAP), Rasyid (Non-SAP)</td><td style=3D=
+"border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font=
+-size: 11pt;">Selesai</td></tr><tr><td style=3D"border: 1px solid #000; paddi=
+ng: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Development dan =
+testing di sandbox</td><td style=3D"border: 1px solid #000; padding: 4px; fon=
+t-family: Calibri, sans-serif; font-size: 11pt;">15=E2=80=9316 Des</td><td st=
+yle=3D"border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif=
+; font-size: 11pt;">Budi</td><td style=3D"border: 1px solid #000; padding: 4p=
+x; font-family: Calibri, sans-serif; font-size: 11pt;">Selesai, 11 program</t=
+d></tr><tr><td style=3D"border: 1px solid #000; padding: 4px; font-family: Ca=
+libri, sans-serif; font-size: 11pt;">Pembuatan Change Request</td><td style=
+=3D"border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; f=
+ont-size: 11pt;">22=E2=80=9323 Des</td><td style=3D"border: 1px solid #000; p=
+adding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">William</td>=
+<td style=3D"border: 1px solid #000; padding: 4px; font-family: Calibri, sans=
+-serif; font-size: 11pt;">Belum</td></tr><tr><td style=3D"border: 1px solid #=
+000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Pemind=
+ahan program ke DEV</td><td style=3D"border: 1px solid #000; padding: 4px; fo=
+nt-family: Calibri, sans-serif; font-size: 11pt;">22=E2=80=9323 Des</td><td s=
+tyle=3D"border: 1px solid #000; padding: 4px; font-family: Calibri, sans-seri=
+f; font-size: 11pt;">Budi</td><td style=3D"border: 1px solid #000; padding: 4=
+px; font-family: Calibri, sans-serif; font-size: 11pt;">Belum</td></tr><tr><t=
+d style=3D"border: 1px solid #000; padding: 4px; font-family: Calibri, sans-s=
+erif; font-size: 11pt;">Testing DEV</td><td style=3D"border: 1px solid #000; =
+padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">23=E2=80=93=
+24 Des</td><td style=3D"border: 1px solid #000; padding: 4px; font-family: Ca=
+libri, sans-serif; font-size: 11pt;">Budi, Aisyah, Rossa, Josua, Indah</td><t=
+d style=3D"border: 1px solid #000; padding: 4px; font-family: Calibri, sans-s=
+erif; font-size: 11pt;">Belum</td></tr><tr><td style=3D"border: 1px solid #00=
+0; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Penyesua=
+ian OEE dan OLAP</td><td style=3D"border: 1px solid #000; padding: 4px; font-=
+family: Calibri, sans-serif; font-size: 11pt;">22=E2=80=9329 Des</td><td styl=
+e=3D"border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; =
+font-size: 11pt;">Rasyid</td><td style=3D"border: 1px solid #000; padding: 4p=
+x; font-family: Calibri, sans-serif; font-size: 11pt;">Menunggu info</td></tr=
+><tr><td style=3D"border: 1px solid #000; padding: 4px; font-family: Calibri,=
+ sans-serif; font-size: 11pt;">Transport dan testing QA, termasuk pengiriman =
+data SAP ke OLAP</td><td style=3D"border: 1px solid #000; padding: 4px; font-=
+family: Calibri, sans-serif; font-size: 11pt;">28=E2=80=9329 Des</td><td styl=
+e=3D"border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; =
+font-size: 11pt;">Basis, Budi, Aisyah, Rossa, Josua, Indah, Rasyid</td><td st=
+yle=3D"border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif=
+; font-size: 11pt;">Belum</td></tr><tr><td style=3D"border: 1px solid #000; p=
+adding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Persetujuan =
+go live</td><td style=3D"border: 1px solid #000; padding: 4px; font-family: C=
+alibri, sans-serif; font-size: 11pt;">30 Des</td><td style=3D"border: 1px sol=
+id #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Al=
+fa</td><td style=3D"border: 1px solid #000; padding: 4px; font-family: Calibr=
+i, sans-serif; font-size: 11pt;">Belum</td></tr><tr><td style=3D"border: 1px =
+solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;"=
+>Transport ke PRD</td><td style=3D"border: 1px solid #000; padding: 4px; font=
+-family: Calibri, sans-serif; font-size: 11pt;">30 Des</td><td style=3D"borde=
+r: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size:=
+ 11pt;">Basis, Budi</td><td style=3D"border: 1px solid #000; padding: 4px; fo=
+nt-family: Calibri, sans-serif; font-size: 11pt;">Belum</td></tr><tr><td styl=
+e=3D"border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; =
+font-size: 11pt;">Testing PRD dan pengisian jadwal Group 2027</td><td style=
+=3D"border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; f=
+ont-size: 11pt;">30=E2=80=9331 Des</td><td style=3D"border: 1px solid #000; p=
+adding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Aisyah, Ross=
+a, Josua, Indah, Budi</td><td style=3D"border: 1px solid #000; padding: 4px; =
+font-family: Calibri, sans-serif; font-size: 11pt;">Belum</td></tr></table>
+<p>Di sisi SAP, 11 program sudah selesai disesuaikan dan perhitungan Shift da=
+n Group sudah diuji di sandbox. Pengiriman data dari SAP ke OLAP belum diuji =
+dan direncanakan di QA tanggal 28=E2=80=9329 Desember.</p>
+<p>Detail per T-code ada di file terlampir.</p>
+<p>Best Regards,<br>J. Budi</p>
+
+<hr style=3D"border:0;border-top:1px solid #E1E1E1;"><b>From:</b> Alfa Nur Fi=
+triana Islami (IT) &lt;alfa.nfi@trias-sentosa.com&gt;<br><b>Sent:</b> Friday,=
+ 18 December 2026 14:06<br><b>To:</b> IT HELPDESK &lt;ITHELPDESK@trst.co.id&g=
+t;, SAP ABAP &lt;SAP-ABAP@trst.co.id&gt;, William Febrian Piktono (IT) &lt;wi=
+lliam.fp@trst.co.id&gt;, Budi Purwanto (IT) &lt;budi.purwanto@trst.co.id&gt;<=
+br><b>Cc:</b> Yunita Ikasari Ratna Putri (IT) &lt;yunita.irp@trias-sentosa.co=
+m&gt;, Rasyid Febriansah (IT) &lt;rasyid.febriansah@trst.co.id&gt;, Nafianta =
+Budi Purnomo (IT) &lt;nafianta.bp@trias-sentosa.com&gt;, Ahmad Taufiq Hidayat=
+ullah (IT) &lt;taufiq.hidayatullah@trias-sentosa.com&gt;, Ari Zanupratama (IT=
+) &lt;ari.zanupratama@trst.co.id&gt;, Sugik (IT) &lt;sugik@trias-sentosa.com&=
+gt;<br><b>Subject:</b> FW: Konfirmasi Perubahan Jam Shift Produksi dan Waktu =
+Cut Off<br><br><div style=3D"font-family: Calibri, sans-serif; font-size: 11p=
+t; color: #000000;">Dear All,<br>
+<br>
+Terkait perubahan shift, sebagaimana konfirmasi dibawah pasti akan di jalanka=
+n.<br>
+Untuk Cut off masih menunggu konfirmasi lebih lanjut.<br>
+<br>
+Program dan Aplikasi yang terdampak silahkan di mulai disiapkan dan dikerjaka=
+n.<br>
+<br>
+Terimakasih,<br>
+Alfa Nur Fitriana Islami<br>
+Ext:355<br>
+<br>
+Note : My email address alfa.nfi@trst.co.id&lt;mailto:alfa.nfi@trst.co.id&gt;=
+ will be deactivated soon. Please use my new email address at alfa.nfi@trias-=
+sentosa.com&lt;mailto:alfa.nfi@trias-sentosa.com&gt;.<br>
+<br>
+<hr style=3D"border:0;border-top:1px solid #E1E1E1;">
+<b>From:</b> Alfa Nur Fitriana Islami (IT)<br>
+<b>Sent:</b> Friday, 18 December 2026 14:03<br>
+<b>To:</b> Dhamma Prabha (GS) &lt;dhamma.prabha@trias-sentosa.com&gt;<br>
+<b>Cc:</b> Jarwoko (PRODUCTION) &lt;jarwoko@trias-sentosa.com&gt;; Edwin Novi=
+anto (BOPP#7) &lt;edwin.novianto@trst.co.id&gt;; Very Ananta (PRODUCTION) &lt=
+;very.ananta@trias-sentosa.com&gt;; Sayid Akhmad (PRODUCTION) &lt;sayid@trias=
+-sentosa.com&gt;; Samsu Hidayat (PRODUCTION) &lt;samsuh@trias-sentosa.com&gt;=
+; Yusuf Hilario (CPP) &lt;yusuf.hilario@trias-sentosa.com&gt;; Clif Tjandra K=
+usuma (PRODUCTION) &lt;clif@trias-sentosa.com&gt;; Adi Yuda (IT) &lt;adiyuda@=
+trias-sentosa.com&gt;; Ahmad Taufiq Hidayatullah (IT) &lt;taufiq.hidayatullah=
+@trias-sentosa.com&gt;; Yunita Ikasari Ratna Putri (IT) &lt;yunita.irp@trias-=
+sentosa.com&gt;; Peter Yonatan (HRD &amp; GS) &lt;peter@trias-sentosa.com&gt;=
+<br>
+<b>Subject:</b> RE: Konfirmasi Perubahan Jam Shift Produksi dan Waktu Cut Off=
+<br>
+<br>
+Dear Pak Dhamma,<br>
+Terima kasih atas konfirmasinya, Pak. Berikut yang kami pahami:<br>
+<br>
+ *   Perubahan jam shift pasti dijalankan.<br>
+ *   Usulan cut off jadwal baru: 1 Januari 2027 pukul 07:00 (untuk tanggal pa=
+sti, mohon kami di update ya pak)<br>
+Selain itu, mohon bantuannya agar jadwal shift baru (Kalender Shift 2027 deng=
+an jam baru) dapat kami terima sebelum jadwal baru berlaku. Jadwal ini kami p=
+erlukan untuk update jadwal Group di beberapa program dan aplikasi.<br>
+Biasanya jadwal ini kami terima dari HRD. Sebagai referensi, kami lampirkan e=
+mail HRD tanggal 19 November 2026 (Kalender Shift 2027). File tersebut masih =
+memakai jam shift lama, sehingga kami membutuhkan revisinya dengan jam baru.<=
+br>
+Dengan begitu, update dan pengujian di sistem dapat kami siapkan dengan baik =
+sebelum jadwal baru berjalan.<br>
+Dear Tim Produksi,<br>
+<br>
+Sebagai informasi, sehubungan dengan perubahan jam shift produksi, akan ada e=
+nhancement program di SAP dan aplikasi pendukung, karena beberapa program mas=
+ih menggunakan jam shift lama untuk menentukan kode Shift dan Group, dan jam =
+tersebut tidak otomatis berubah ketika ada perubahan jadwal shift.<br>
+Program akan dinaikkan ke sistem mengikuti waktu cut off yang nantinya diteta=
+pkan perusahaan. Saat cut off, diperkirakan akan ada hold transaksi sekitar 3=
+0 menit. Detail waktunya akan kami informasikan kembali.<br>
+Berikut daftar program yang terdampak:<br>
+No<br>
+<br>
+Proses<br>
+<br>
+T-code / Aplikasi<br>
+<br>
+Yang terdampak<br>
+<br>
+1<br>
+<br>
+Label recycle<br>
+<br>
+ZPP_RE (cetak otomatis dan cetak ulang label)<br>
+<br>
+Kode Shift di label<br>
+<br>
+2<br>
+<br>
+Laporan jumbo roll harian<br>
+<br>
+ZPP011, ZEPP011 (TTE)<br>
+<br>
+Kolom Shift per roll<br>
+<br>
+3<br>
+<br>
+Rekap slitting per shift<br>
+<br>
+ZPP016N, ZPP016A (TTA), ZPP016NN, ZEPP016N (TTE)<br>
+<br>
+Qty dan Roll per Shift 1/2/3<br>
+<br>
+4<br>
+<br>
+Feeding / GI RM<br>
+<br>
+ZPP060 dan variannya per line, ZPP060N1, ZTPP060_AGS (TTE AGS)<br>
+<br>
+Kolom Group per jumbo roll<br>
+<br>
+5<br>
+<br>
+OLAP<br>
+<br>
+Laporan JR, GI RM<br>
+<br>
+Data Shift dan Group<br>
+<br>
+6<br>
+<br>
+OEE<br>
+<br>
+Aplikasi OEE<br>
+<br>
+Perhitungan dan laporan per shift<br>
+<br>
+<br>
+Terimakasih,<br>
+Alfa Nur Fitriana Islami<br>
+Ext:355<br>
+<br>
+Note : My email address alfa.nfi@trst.co.id&lt;mailto:alfa.nfi@trst.co.id&gt;=
+ will be deactivated soon. Please use my new email address at alfa.nfi@trias-=
+sentosa.com&lt;mailto:alfa.nfi@trias-sentosa.com&gt;.<br>
+<br>
+<hr style=3D"border:0;border-top:1px solid #E1E1E1;">
+<b>From:</b> Dhamma Prabha (GS) &lt;dhamma.prabha@trias-sentosa.com&lt;mailto=
+:dhamma.prabha@trias-sentosa.com&gt;&gt;<br>
+<b>Sent:</b> Friday, 18 December 2026 10:09<br>
+<b>To:</b> Alfa Nur Fitriana Islami (IT) &lt;alfa.nfi@trias-sentosa.com&lt;ma=
+ilto:alfa.nfi@trias-sentosa.com&gt;&gt;<br>
+<b>Cc:</b> Jarwoko (PRODUCTION) &lt;jarwoko@trias-sentosa.com&lt;mailto:jarwo=
+ko@trias-sentosa.com&gt;&gt;; Edwin Novianto (BOPP#7) &lt;edwin.novianto@trst=
+.co.id&lt;mailto:edwin.novianto@trst.co.id&gt;&gt;; Very Ananta (PRODUCTION) =
+&lt;very.ananta@trias-sentosa.com&lt;mailto:very.ananta@trias-sentosa.com&gt;=
+&gt;; Sayid Akhmad (PRODUCTION) &lt;sayid@trias-sentosa.com&lt;mailto:sayid@t=
+rias-sentosa.com&gt;&gt;; Samsu Hidayat (PRODUCTION) &lt;samsuh@trias-sentosa=
+.com&lt;mailto:samsuh@trias-sentosa.com&gt;&gt;; Yusuf Hilario (CPP) &lt;yusu=
+f.hilario@trias-sentosa.com&lt;mailto:yusuf.hilario@trias-sentosa.com&gt;&gt;=
+; Clif Tjandra Kusuma (PRODUCTION) &lt;clif@trias-sentosa.com&lt;mailto:clif@=
+trias-sentosa.com&gt;&gt;; Adi Yuda (IT) &lt;adiyuda@trias-sentosa.com&lt;mai=
+lto:adiyuda@trias-sentosa.com&gt;&gt;; Ahmad Taufiq Hidayatullah (IT) &lt;tau=
+fiq.hidayatullah@trias-sentosa.com&lt;mailto:taufiq.hidayatullah@trias-sentos=
+a.com&gt;&gt;; Yunita Ikasari Ratna Putri (IT) &lt;yunita.irp@trias-sentosa.c=
+om&lt;mailto:yunita.irp@trias-sentosa.com&gt;&gt;; Peter Yonatan (HRD &amp; G=
+S) &lt;peter@trias-sentosa.com&lt;mailto:peter@trias-sentosa.com&gt;&gt;<br>
+<b>Subject:</b> RE: Konfirmasi Perubahan Jam Shift Produksi dan Waktu Cut Off=
+<br>
+<br>
+Dear Mba Alfa,<br>
+<br>
+<br>
+ 1.  Apakah perubahan jam shift ini sudah pasti dijalankan? =E2=80=93 pasti d=
+ijalankan, harapan kami 1 Januari 2027 sudah mulai di jalankan<br>
+ 2.  Kapan cut off jadwal baru mulai berlaku? =E2=80=93 untuk cut off nya dar=
+i saya pribadi lebih prefer ke 1 Januari 2027 jam 07.00<br>
+Kita rencananya akan membuat IOC terkait perubahan ini<br>
+<br>
+Silahkan jika yang lainnya ada masukan<br>
+<br>
+Thankyou,<br>
+Dhamma<br>
+<br>
+<hr style=3D"border:0;border-top:1px solid #E1E1E1;">
+<b>From:</b> Alfa Nur Fitriana Islami (IT) &lt;alfa.nfi@trias-sentosa.com&lt;=
+mailto:alfa.nfi@trias-sentosa.com&gt;&gt;<br>
+<b>Sent:</b> Thursday, December 17, 2026 4:34 PM<br>
+<b>To:</b> Dhamma Prabha (GS) &lt;dhamma.prabha@trias-sentosa.com&lt;mailto:d=
+hamma.prabha@trias-sentosa.com&gt;&gt;<br>
+<b>Cc:</b> Jarwoko (PRODUCTION) &lt;jarwoko@trias-sentosa.com&lt;mailto:jarwo=
+ko@trias-sentosa.com&gt;&gt;; Edwin Novianto (BOPP#7) &lt;edwin.novianto@trst=
+.co.id&lt;mailto:edwin.novianto@trst.co.id&gt;&gt;; Very Ananta (PRODUCTION) =
+&lt;very.ananta@trias-sentosa.com&lt;mailto:very.ananta@trias-sentosa.com&gt;=
+&gt;; Sayid Akhmad (PRODUCTION) &lt;sayid@trias-sentosa.com&lt;mailto:sayid@t=
+rias-sentosa.com&gt;&gt;; Samsu Hidayat (PRODUCTION) &lt;samsuh@trias-sentosa=
+.com&lt;mailto:samsuh@trias-sentosa.com&gt;&gt;; Yusuf Hilario (CPP) &lt;yusu=
+f.hilario@trias-sentosa.com&lt;mailto:yusuf.hilario@trias-sentosa.com&gt;&gt;=
+; Clif Tjandra Kusuma (PRODUCTION) &lt;clif@trias-sentosa.com&lt;mailto:clif@=
+trias-sentosa.com&gt;&gt;; Adi Yuda (IT) &lt;adiyuda@trias-sentosa.com&lt;mai=
+lto:adiyuda@trias-sentosa.com&gt;&gt;; Ahmad Taufiq Hidayatullah (IT) &lt;tau=
+fiq.hidayatullah@trias-sentosa.com&lt;mailto:taufiq.hidayatullah@trias-sentos=
+a.com&gt;&gt;; Yunita Ikasari Ratna Putri (IT) &lt;yunita.irp@trias-sentosa.c=
+om&lt;mailto:yunita.irp@trias-sentosa.com&gt;&gt;<br>
+<b>Subject:</b> Konfirmasi Perubahan Jam Shift Produksi dan Waktu Cut Off<br>
+<br>
+Dear Pak Dhamma,<br>
+Menindaklanjuti pembicaraan kita by phone sebelumnya mengenai rencana perubah=
+an jam shift produksi berikut:<br>
+Shift<br>
+<br>
+Jam sekarang<br>
+<br>
+Jam baru<br>
+<br>
+Shift I<br>
+<br>
+00:00 =E2=80=93 07:00<br>
+<br>
+23:00 =E2=80=93 07:00 (mulai malam sebelumnya)<br>
+<br>
+Shift II<br>
+<br>
+07:00 =E2=80=93 15:30<br>
+<br>
+07:00 =E2=80=93 15:00<br>
+<br>
+Shift III<br>
+<br>
+15:30 =E2=80=93 24:00<br>
+<br>
+15:00 =E2=80=93 23:00<br>
+<br>
+Dari sisi IT, kami sudah melakukan pengecekan awal di sisi SAP dan Aplikasi s=
+elain SAP. Ada beberapa program SAP yang terdampak dan perlu dilakukan enhanc=
+ement:<br>
+No<br>
+<br>
+Proses<br>
+<br>
+T-code<br>
+<br>
+Yang terdampak<br>
+<br>
+1<br>
+<br>
+Label recycle<br>
+<br>
+ZPP_RE (cetak otomatis dan cetak ulang label)<br>
+<br>
+Kode Shift di label<br>
+<br>
+2<br>
+<br>
+Laporan jumbo roll harian<br>
+<br>
+ZPP011, ZEPP011 (TTE),<br>
+<br>
+Kolom Shift per roll<br>
+<br>
+3<br>
+<br>
+Rekap slitting per shift<br>
+<br>
+ZPP016N, ZPP016A (TTA), ZPP016NN, ZEPP016N (TTE)<br>
+<br>
+Qty dan Roll per Shift 1/2/3<br>
+<br>
+4<br>
+<br>
+Feeding / GI RM<br>
+<br>
+ZPP060 dan variannya per line, ZPP060N1, ZTPP060_AGS (TTE AGS)<br>
+<br>
+Kolom Group per jumbo roll<br>
+<br>
+5<br>
+<br>
+OLAP<br>
+<br>
+Laporan JR, GI RM<br>
+<br>
+Agar perubahan program bisa kami siapkan dan uji tepat waktu, mohon konfirmas=
+i Bapak untuk dua hal berikut:<br>
+<br>
+ 1.  Apakah perubahan jam shift ini sudah pasti dijalankan?<br>
+ 2.  Kapan cut off jadwal baru mulai berlaku?<br>
+Hanya contoh cut off program:<br>
+Pilihan<br>
+<br>
+Cut off<br>
+<br>
+Keterangan<br>
+<br>
+a<br>
+<br>
+31 Desember 2026 pukul 23:00<br>
+<br>
+Shift I malam itu sudah memakai jam baru<br>
+<br>
+b<br>
+<br>
+1 Januari 2027 pukul 07:00<br>
+<br>
+Malam 31 Desember masih memakai jadwal lama<br>
+<br>
+<br>
+Waktu cut off ini kami perlukan karena menentukan kapan program baru mulai di=
+pakai di SAP.<br>
+Terima kasih atas bantuan dan konfirmasinya, Pak.<br>
+Best Regards,<br>
+Alfa Nur Fitriana Islami<br>
+Ext:355<br>
+<br>
+Note : My email address alfa.nfi@trst.co.id&lt;mailto:alfa.nfi@trst.co.id&gt;=
+ will be deactivated soon. Please use my new email address at alfa.nfi@trias-=
+sentosa.com&lt;mailto:alfa.nfi@trias-sentosa.com&gt;.<br></div>
+</div>
+
+--===============6724790842746314825==--
+
+--===============8703174772249699474==
+Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment;
+ filename="Timeframe_PIC_Progres_Shift_Produksi_Jan2027.xlsx"
+MIME-Version: 1.0
+
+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
+y5b9LHa9xPvyKQq/iyizT3/+Lgo3L7+Hcp44kzYvhsrBUG1QlvepxbU0iTOP8miwTadKJ4kkDWTN
+yRdXznQPkbfxheVH+zvvydsK5yl4SIQVhav9cxyIgTykNJSO+NA8F10/9jd3fpQeaYtf/nOhNJt/
+CDU12ntRkBn++ukskXGmFZzd52HcHMJQsjDS+fuFdFnSY8ktSzSW9Fmis2TAkiFLRiwxWDJmickS
+iyUTltgscVjismTKkhlL5ixZsGRJkZIM1IMMFIWXgZr5UBkZ2P723tt6YusFz+JZisHuCrVR/raf
+iti/89f7jTy7e9pv5flLtP9d3OwTET48iK/e6ru3zg4KefK43z4+7qWn3T7Zx1JAD8HWW/9OCUNl
+hcGSHktuWaKxpM8SnSUDlgxZMmKJwZIxS0yWWCyZsMRmicMSlyVTlsxYMmfJgiVLipSEcV53Imnl
+CjrnFdTKKjtnFHR14+oz3V1SX3Fc0tJviELdikK2qdk9hyjYOxRsMQW7PUfImUvOZfnkpTSo+er2
+4KVNCIklfZboLBmwZHggHUJIuGuKFirNooXkjGywNY9ZYrLEYsmEJTbbQqfWGBZnH4OrsUhPT5SL
+/IhKtddl45iyZMaSOUsWLFlS7S2psH1QYZPU60GF7czHxT+937Cky5LegXxk+tnZUsqoKLMmymi4
+jH1HlOnjMsMNUUbHZQZUmcGhTHohSjeICm5YUch4JAqNjuht44jeHh/R2+YRvW1VdALZ3ZNjuts+
+prudI7rbPaK7p0d09+yI7p4f092LY7p7+ZPdXfoN61T/hnUO7pvEjxiPujzq5ej1ROjbl+b5p7Nv
+b3+2KJtW2UajbNplmz5l0ynb6JTNRdlmkNuob20+lm2GhI3SKNuMiLqUZtnGyG3O39ooZZsx5Uct
+25iUzbt+tqiY3/XzhLJ51882ZfOunx0qnnf97FI27/p5Stio7/p5Rtm86+c5NaZlkwXVrLLJkjB5
+HYiS1i6qz9ovDs64UynL7llXdk/84m12f4jewhqZ8q8PV+Orke5ckSs5JY9lifKox6NbHmk86vNI
+59GAR0MejXhk8GjMI5NHFo8mPLJ55PDI5dGURzMezXm04NGSRKUv+sd8nRN80T8enLS569Ottw5i
+T3TlF917Tlc3HyNvI5wrS14LNoX723248sU08TaeuPNjP0o8MfOiwNtuf3ikDvIKO0yF1/tVQF3X
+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
+RgAAAAA=
+
+--===============8703174772249699474==--

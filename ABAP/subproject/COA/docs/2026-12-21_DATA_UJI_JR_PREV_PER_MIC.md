@@ -1,5 +1,21 @@
 # Data uji COA untuk pencarian hasil JR per MIC
 
+
+## Kebutuhan fallback JR per MIC (22 Desember 2026)
+
+1. Pakai hasil MIC dari lot JR asal bila tersedia. Jika MIC tidak ada atau hasilnya kosong, cari mundur untuk MIC tersebut.
+2. Cari dari JR sebelumnya yang terdekat, maksimal 20 sequence. Berhenti saat menemukan hasil untuk MIC yang diminta. MIC lain dapat memakai JR acuan berbeda.
+3. Rata-rata DO mengikuti PRD dengan kunci lot JR asal. Jika JR 015 dan JR 016 sama-sama mengambil 20 dari JR 009, dan JR 030 punya hasil sendiri 26, hasil DO adalah (20 + 20 + 26) ÷ 3 = **22**.
+4. Jika sampai batas 20 sequence hasil tetap kosong, ikuti perilaku PRD untuk kontribusi ke rata-rata dan tampilan COA.
+
+Jawaban kebutuhan diterima dari Baginda. Implementasi SAP belum dilakukan.
+
+### Perilaku source PRD yang terakhir diverifikasi
+
+Pada F01 yang terverifikasi di PRD 22 Desember 2026 pukul 10:03 WIB, pencarian JR sebelumnya memeriksa keberadaan hasil di tingkat lot. Lot sendiri atau kandidat dianggap punya hasil bila setidaknya satu MIC memiliki QAMR-ANZWERTG > 0. Setelah kandidat dipilih, GET_JR_AVG membaca MIC yang diminta di lot itu. Fallback tersebut mengambil nilainya saja dan mempertahankan INSLOT sebagai kunci rata-rata. Dua INSLOT berbeda yang mengambil hasil dari lot fallback yang sama bisa dihitung dua kali. Bagian agregasi sudah menghapus duplikasi untuk INSLOT yang sama per DO, material COA, dan MIC serta menerapkan kunci khusus pada jalur lain.
+
+Pemeriksaan ini memakai file patch yang sudah dibandingkan dengan source PRD, tanpa uji ulang di PRD.
+
 ## Kasus non-TTA dari DO 0085463572
 
 | Sistem | SO | DO | Dokumen 561 untuk 0033870040 | Dokumen 561 untuk 0033870042 |
@@ -50,3 +66,33 @@ Semua GR untuk JRCZCI di TTA2, 1 KG per batch. Readback QAMR membuktikan Thickne
 Klasifikasi batch baru berhasil via BAPI. DEV memakai Z3 CZC 096 981 (acuan) dan 982 (uji). Sandbox-new memakai Z3 CZC 088 981 (acuan) dan 982 (uji). Keduanya berjarak satu sequence dan tidak menggunakan nomor roll skenario regresi.
 
 BAPI mencatat usage decision P1 pada lot uji 040000021169 dan 040000018757. Readback menunjukkan 1 KG per lot tetap di quality inspection dan belum ada 321. Jalur QA12 melalui RFC/BDC berhasil mencapai tab Inspection Lot Stock dan menerima tanggal periode terbuka. Saat simpan, kedua sistem menampilkan pesan **NIK is not assign in Work Center**. Stok tetap QI. Tidak ada perubahan assignment operator. Untuk melanjutkan, gunakan operator QA yang sah dan terdaftar pada Work Center TTA2 untuk stock posting 1 KG pada masing-masing lot uji. Sesudah itu, teruskan slitting dan pengiriman SR TTA sebelum membuat DO COA.
+
+## DO uji TTA selesai (22 Desember 2026)
+
+| Tahap | DEV AIX | sandbox-new |
+|---|---|---|
+| **DO COA (SRCBUX, 2 roll, belum PGI)** | **0085006322** (SO 7250) | **0085005002** (SO 5696) |
+| Roll Trias SRCBUX (Z3) | 9000407698 / 9000407699 | 9000411105 / 9000411106 |
+| Order ZAD2 (261 SRCBUO, 101 SRCBUX) | 100000073828 / 73829; GI 4900436881, 4900436882; GR 5000078087, 5000078088 | 100000069417 / 69418; GI 4900433875, 4900433876; GR 5000075961, 5000075962 |
+| SRCBUO, vendor batch = SR TTA (561) | 0000407700 / 701, dok 4900436880/2026 | 0000411107 / 108, dok 4900433874/2029 |
+| 601 SR TTA (DO antar-perusahaan) | DO 0085006321 (SO 7249), 413 dok 4900436878, 601 dok 4900436879 | DO 0085005001 (SO 5695), 413 dok 4900433872/2028, 601 dok 4900433873/2028 |
+| SR TTA SRCZCI | 0000407698 / 699, GR 5000078086 | 0000411105 / 106, GR 5000075960/2028 |
+| Order slitting TTA | E26000981401, gabungan 100000073827 | E29000981401, tanpa order gabungan |
+| GI 261 JR JRCZCI | 0000407696, dok 4900436877 | 0000411103, dok 4900433871/2028 |
+| Stok awal JR (561) | dok 4900436876 | dok 4900433870/2028 |
+| Lot JR uji / acuan (1 sequence) | 040000021169 / 040000021170 | 040000018757 / 040000018758 |
+
+Baseline GET_DATA ZQMI_COA aktif (tta_baseline_dev.txt, tta_baseline_sandbox-new.txt): Thickness 15,00 dan Tensile/Elongation 0 dari lot JR uji. Lot acuan punya TS 21/23 dan EL 120/110. Shrinkage, Haze, dan Gloss kosong di kedua lot. PCADSTNT 0 karena SR TTA tanpa lot. Mapping umum SRCBUX dipakai apa adanya.
+
+Beda dengan alur PRD:
+- JR uji: 1 KG di quality inspection tidak disentuh (QA12 perlu NIK). GI memakai stok 561 pada batch yang sama.
+- SRCBUO masuk lewat 561, bukan GR PO21. PO uji 4520001439 (DEV) dan 4520001058 (sandbox-new) butuh release, tidak di-release, dan itemnya sudah ditandai hapus.
+- sandbox-new: MILL_OC ditolak GP 626 (versi CO TACO 2029 tidak ada), jadi GI 261 langsung ke order slitting. TTA_COMBINE mendukung ini.
+
+Dokumen antara yang sudah dihapus: SO 7248 / 5694, DO 85006320 / 85005000, delivery HID 140000175 / 140000133.
+
+Rollback: hapus DO dan SO COA; batalkan GR 101 dan GI 261 ZAD2; batalkan 561 SRCBUO; batalkan 601 (VL09), hapus DO dan SO antar-perusahaan; batalkan 413, GR 101 SR, GI 261 JR, 561 JR; TECO semua order.
+
+## Master batch resin untuk ZQM015 di DEV (2026-12-22 16:43)
+
+Lengkapi 6 master batch resin di DEV AIX agar ZQM015 bisa trace DO uji COA (laporan Aisyah: Batch RPV 1000000029 does not exist). Selesai. RPC 2000000035; RPV 1000000029, 1000000031, 1000000035, 1000000057, 1000000061 dibuat via BAPI_BATCH_CREATE plant 2000, tanpa stok. GET_DATA ZQM015 lewat RFC: 36 baris roll di 4 DO tanpa error. Nilai ZQM002/ZQM003 4 DO identik. BAPI tetap tersimpan walau ROLLBACK. GUI ZQM015 belum diuji. Skrip: `scripts/_adhoc/dev_batch_resin_20261222.mjs`.

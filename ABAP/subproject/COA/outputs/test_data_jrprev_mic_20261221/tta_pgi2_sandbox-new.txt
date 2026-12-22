@@ -1,0 +1,9 @@
+ROUTE 103016
+000010 ZP                         0.000  2306 A
+900001 ZB   0000411105            0.500  2306 A
+900002 ZB   0000411106            0.500  2306 A
+STAT C A C
+E M7       184
+Sales order stock 5695 000010 does not exist
+E M7       184
+Sales order stock 5695 000010 does not exist

@@ -1,0 +1,239 @@
+<div style="font-family: Calibri, sans-serif; font-size: 11pt; color: #000000; line-height: 1.4;">
+<p>Dear Mbak Aisyah,</p>
+<p>Melengkapi email validasi sebelumnya, berikut penjelasan kenapa nilai Tensile dan Elongation yang <b>sebelumnya 0 sekarang ada value</b>. Data inspeksinya tidak berubah. Yang berubah adalah cara program mencari hasil di JR sebelumnya.</p>
+<p><b>Penyebab</b></p>
+<p>QA tidak menguji Tensile dan Elongation di setiap JR. Jadi ada lot JR yang punya hasil Thickness, tetapi hasil Tensile dan Elongation-nya kosong.</p>
+<table style="border-collapse: collapse; font-family: Calibri, sans-serif; font-size: 11pt;"><tr><th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;"></th><th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">Cara program</th><th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">Hasil di COA</th></tr><tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Sebelum</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Pengecekan <b>per lot</b>. Karena lot JR sudah punya hasil Thickness, lot dianggap sudah ada hasilnya. Program tidak mencari ke JR sebelumnya.</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Tensile dan Elongation = 0</td></tr><tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Sesudah</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Pengecekan <b>per MIC</b>. MIC yang kosong dicari ke JR sebelumnya, maksimal 20 sequence, dan berhenti di JR terdekat yang punya hasil MIC tersebut.</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Tensile dan Elongation terisi dari JR tersebut. Thickness tetap dari JR asal.</td></tr></table>
+<p><b>DO 0085461246, material SRGA1I (sebelumnya 0)</b></p>
+<p>Keempat JR asal tidak punya hasil Tensile dan Elongation, sehingga sebelumnya 0. Sekarang diambil dari JR berikut:</p>
+<table style="border-collapse: collapse; font-family: Calibri, sans-serif; font-size: 11pt;"><tr><th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">JR asal</th><th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">Lot JR asal</th><th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">Thickness di JR asal</th><th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">Tensile / Elongation di JR asal</th><th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">Diambil dari JR</th><th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">Lot acuan</th><th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">Tensile MD</th><th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">Tensile TD</th><th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">Elongation MD</th><th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">Elongation TD</th></tr><tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">4 AH6 086 031</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">040001059279</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Ada (18.19)</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Kosong</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">4 AH6 086 026 (mundur 5)</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">040001059168</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">11.22</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">30.74</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">149.56</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">34.33</td></tr><tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">4 AH6 086 037</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">040001059364</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Ada (18.03)</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Kosong</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">4 AH6 086 026 (mundur 11)</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">040001059168</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">11.22</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">30.74</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">149.56</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">34.33</td></tr><tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">4 AH6 096 364</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">040001070044</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Ada (17.90)</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Kosong</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">4 AH6 096 361 (mundur 3)</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">040001069986</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">11.36</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">26.83</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">157.34</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">33.55</td></tr><tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">4 AH6 096 372</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">040001070152</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Ada (17.93)</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Kosong</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">4 AH6 096 361 (mundur 11)</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">040001069986</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">11.36</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">26.83</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">157.34</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">33.55</td></tr><tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;"><b>Rata-rata di COA</b></td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;"></td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;"></td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;"><b>Sebelum: 0</b></td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;"></td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;"></td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;"><b>11.29</b></td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;"><b>28.79</b></td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;"><b>153</b></td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;"><b>34</b></td></tr></table>
+<p><b>DO uji TTA dan non-TTA (sebelumnya 0)</b></p>
+<p>Penyebabnya sama. Lot JR asal hanya punya hasil Thickness, sedangkan hasil Tensile dan Elongation ada di JR 1 sequence sebelumnya.</p>
+<table style="border-collapse: collapse; font-family: Calibri, sans-serif; font-size: 11pt;"><tr><th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">DO</th><th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">Lot JR asal</th><th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">Diambil dari lot</th><th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">Tensile MD / TD</th><th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">Elongation MD / TD</th></tr><tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">0085006322 (TTA)</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">040000021169</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">040000021170</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">0 / 0 → 21.00 / 23.00</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">0 / 0 → 120 / 110</td></tr><tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">0085006319 (non-TTA)</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">040001070007</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">040001069986</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">0 / 0 → 11.36 / 26.83</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">0 / 0 → 157 / 34</td></tr></table>
+<p><b>Yang berubah, tetapi sebelumnya bukan 0</b></p>
+<ul>
+<li>DO <b>0085461246</b>, material SREAII: sebelumnya hanya 1 dari 5 JR yang punya hasil, jadi nilainya dari 1 JR itu saja. Sekarang 4 JR lainnya terisi dari JR sebelumnya dan ikut dirata-rata. Contoh Tensile MD: 13.50 → 14.06.</li>
+<li>DO <b>0085006289</b>: salah satu JR tidak punya MIC PAAB* di lotnya, jadi sebelumnya tidak ikut dihitung. Sekarang nilainya diambil dari JR 15–19 sequence sebelumnya dan ikut dirata-rata. Contoh Gloss: (95 + 125) / 2 = 110.</li>
+</ul>
+<p><b>Mohon bantu validasi:</b></p>
+<ol>
+<li>Apakah lot acuan di atas sudah sesuai untuk dipakai di COA.</li>
+<li>Nilai yang di luar limit: Tensile MD dan Elongation TD pada DO 0085461246 (SRGA1I) dan DO 0085006319, serta Gloss, Shrinkage MD, dan Friction pada DO 0085006289. Nilai ini sesuai isi lot acuannya.</li>
+</ol>
+<p>Hasil validasi mohon diupdate di <a href="https://itsm.trst.co.id/front/ticket.form.php?id=20699">GLPI #20699</a>.</p>
+<p>Best Regards,<br>J. Budi</p>
+</div><hr style="border:0; border-top:1px solid #E1E1E1;"><p><b>From:</b> "Budi Purwanto (IT)" &lt;budi.purwanto@trst.co.id&gt;<br><b>Sent:</b> 22 December 2026<br><b>To:</b> "Siti Aisyah (IT)" &lt;sitiaisyah@trst.co.id&gt;<br><b>Subject:</b> RE: Type film SOX-13</p><div style="font-family: Calibri, sans-serif; font-size: 11pt; color:#000000; line-height:1.4;">
+<p>Dear Mbak Aisyah,</p>
+<p>Mohon bantu validasi hasil COA di <b>DEV AIX (TRD client 130)</b> setelah patch fallback JR per MIC dipasang untuk <b>TRDK925145</b>. Dari 27 DO regresi, 25 identik dan dua DO di bawah berubah sesuai aturan baru.</p>
+<p>Jika MIC tidak ada di lot JR asal atau hasilnya kosong, program mengambil hasil MIC tersebut dari JR terdekat sebelumnya dalam 20 sequence. Rata-rata DO tetap per lot JR asal.</p>
+<p><b>DO 0085461246: hasil tensile kosong di sebagian JR</b></p><p>Pada SRGA1I, hasil Tensile dan Elongation kosong di JR asal sehingga terisi dari JR acuan. Pada SREAII, 5 lot JR asal kini ikut rata-rata, sebelumnya 1. Mohon cocokkan hasil MIC dengan lot acuan dan konfirmasi penilaian Tensile MD serta Elongation TD SRGA1I yang masih di luar limit.</p><table style="border-collapse: collapse; font-family: Calibri, sans-serif; font-size: 11pt;"><tr><th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">Material</th><th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">MIC</th><th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">Limit</th><th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">Sebelum</th><th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">Sesudah</th><th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">Status limit sesudah</th></tr><tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">SRGA1I</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">PAH6TSMD</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">12.00–18.00</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">0.00</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">11.29</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Di luar</td></tr><tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">SRGA1I</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">PAH6TSTD</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">25.00–32.00</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">0.00</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">28.79</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Masuk</td></tr><tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">SRGA1I</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">PAH6ELMD</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">150–220</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">0</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">153</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Masuk</td></tr><tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">SRGA1I</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">PAH6ELTD</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">50–80</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">0</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">34</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Di luar</td></tr><tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">SREAII</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">PW18TSMD</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">12.00–18.00</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">13.50</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">14.06</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Masuk</td></tr><tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">SREAII</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">PW18TSTD</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">25.00–32.00</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">25.24</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">25.69</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Masuk</td></tr><tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">SREAII</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">PW18ELMD</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">150–220</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">202</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">199</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Masuk</td></tr><tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">SREAII</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">PW18ELTD</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">50–80</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">84</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">77</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Masuk</td></tr></table>
+<p><b>DO 0085006289 (SRAABI): MIC tidak ada di lot JR</b></p><p>DO dibuat 8 Desember 2026 memakai roll stok lama. Lot JR asal 090000000306 (4 AAB 063 016, Juni 2013) tidak memiliki MIC PAAB*. Fallback mengambil hasil dari JR 15–19 sequence sebelumnya. Lot 040000009149 (4 AAB 053 021, Mei 2013) memiliki Gloss 125 dan Shrinkage MD 1. Hasil DO setelah dirata-rata menjadi Gloss 110 dan Shrinkage MD 2,50. Mohon cek kesesuaian lot acuan lama dan hasil yang keluar limit. Friction juga masih di luar limit.</p><table style="border-collapse: collapse; font-family: Calibri, sans-serif; font-size: 11pt;"><tr><th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">MIC</th><th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">Limit</th><th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">Sebelum</th><th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">Sesudah</th><th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">Status limit sesudah</th></tr><tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">PAABTSMD</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">11–18</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">15.22</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">13.11</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Masuk</td></tr><tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">PAABTSTD</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">22–35</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">30.44</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">26.72</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Masuk</td></tr><tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">PAABELMD</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">120–240</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">181</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">146</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Masuk</td></tr><tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">PAABELTD</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">30–90</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">66</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">77</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Masuk</td></tr><tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">PAABSHMD</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">3.0–5.0</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">4.00</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">2.50</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Di luar (sebelumnya masuk)</td></tr><tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">PAABSHTD</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">0.0–2.0</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">1.00</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">0.75</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Masuk</td></tr><tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">PAABHZ00</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">1.5–3.5</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">1.20</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">1.60</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Masuk (sebelumnya di luar)</td></tr><tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">PAABG400</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">85–95</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">95</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">110</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Di luar (sebelumnya masuk)</td></tr><tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">PAABFDNT</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">0.20–0.35</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">0.450</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">0.395</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Di luar (sebelumnya juga di luar)</td></tr></table>
+<p><b>DO uji TTA dan non-TTA</b></p>
+<table style="border-collapse: collapse; font-family: Calibri, sans-serif; font-size: 11pt;"><tr><th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">DO</th><th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">JR acuan</th><th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">Tensile MD/TD</th><th style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">Elongation MD/TD</th></tr><tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">0085006322 (TTA)</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">040000021170, mundur 1 sequence</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">0 / 0 → 21,00 / 23,00</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">0 / 0 → 120 / 110</td></tr><tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">0085006319 (non-TTA)</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">040001069986, mundur 1 sequence</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">0 / 0 → 11,36 / 26,83</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">0 / 0 → 157 / 34</td></tr></table>
+<p>Pada non-TTA, Tensile MD 11,36 dan Elongation TD 34 masih di luar limit. Mohon cek hasil tersebut di ZQM002 dan ZQM003, lalu konfirmasi nilai serta lot acuannya pada <a href="https://itsm.trst.co.id/front/ticket.form.php?id=20699">GLPI #20699</a>.</p>
+<p>Best Regards,<br>J. Budi</p>
+<hr style="border:0; border-top:1px solid #E1E1E1;"><b>From:</b> "William Febrian Piktono (IT)" &lt;william.fp@trst.co.id&gt;<br><b>Sent:</b> 22 December 2026 14:35 WIB<br><b>To:</b> "Budi Purwanto (IT)" &lt;budi.purwanto@trst.co.id&gt;<br><b>Cc:</b> "Siti Aisyah (IT)" &lt;sitiaisyah@trst.co.id&gt;, "SAP ABAP" &lt;SAP-ABAP@trst.co.id&gt;<br><b>Subject:</b> RE: Type film SOX-13<br><br>Dear All,<br>
+<br>
+<br>
+Email permintaan sudah dilayani pada ticket [GLPI #0020699].<br>
+<br>
+Untuk selanjutnya silahkan berkomunikasi melalui ticket ini di aplikasi ITSM GLPI untuk update proses selanjutnya:<br>
+<br>
+<br>
+&gt;&gt; https://itsm.trst.co.id/front/ticket.form.php?id=20699<br>
+<br>
+·        Issue no: 26080-01 (Update ZQM002/3 case COA fallback JR result per MIC)<br>
+·        CR no.: TRDK925145<br>
+·        CR Description: AB - Update ZQM002/3 case COA fallback JR result per MIC<br>
+·        SAP Object List:<br>
+o   Program<br>
+§  ZQMI_COA_F01<br>
+<br>
+<br>
+Terima kasih.<br>
+<br>
+<br>
+Regards,<br>
+<br>
+<br>
+William Febrian Piktono<br>
+<br>
+(IT)<br>
+<br>
+From: Budi Purwanto (IT)<br>
+Sent: Tuesday, December 22, 2026 2:30 PM<br>
+To: William Febrian Piktono (IT)<br>
+Cc: Siti Aisyah (IT); Budi Purwanto (IT); SAP ABAP<br>
+Subject: RE: Type film SOX-13<br>
+<br>
+<br>
+Dear Pak William,<br>
+<br>
+Menindaklanjuti diskusi Type film SOX-13, mohon dibuatkan CR ABAP baru untuk pengambilan hasil inspeksi JR per MIC di COA. Perubahan sudah terpasang dan diuji di sandbox-new. CR sebelumnya, TRDK925089, sudah dirilis dan diimpor ke QA serta PRD.<br>
+No<br>
+<br>
+T-Code<br>
+<br>
+Objek<br>
+<br>
+Perubahan<br>
+<br>
+Sumber<br>
+<br>
+1<br>
+<br>
+ZQM002 / ZQM003<br>
+<br>
+R3TR PROG<br>
+ZQMI_COA_F01<br>
+<br>
+Jika MIC di lot JR asal tidak ada atau hasilnya kosong, ambil hasil MIC tersebut dari JR terdekat sebelumnya dalam 20 sequence. Rata-rata DO tetap dihitung per lot JR asal. Jika hasil tetap tidak ditemukan, perlakuannya mengikuti PRD saat ini.<br>
+<br>
+Thread Type film SOX-13 dan validasi lanjutan skenario TTA dan non-TTA.<br>
+<br>
+<br>
+Ringkasan uji<br>
+Lingkup<br>
+<br>
+Hasil<br>
+<br>
+Sandbox-new, program aktif<br>
+<br>
+Syntax check RC 0. Dari 54 DO, 49 identik, 3 berubah sesuai skenario, dan 2 tanpa baris COA pada kedua versi.<br>
+<br>
+Replika TTA dan non-TTA di sandbox-new<br>
+<br>
+DO 0085005002 (TTA) dan 0085004999 (non-TTA). Tensile dan Elongation MD/TD terisi dari JR sebelumnya. Thickness tetap sama.<br>
+<br>
+Regresi dengan kandidat patch dan data DEV<br>
+<br>
+25 dari 27 DO identik. DO 0085461246 dan 0085006289 berubah sesuai aturan baru. Validasi kedua DO dijadwalkan setelah pemasangan di DEV.<br>
+<br>
+<br>
+Detail CR<br>
+Item<br>
+<br>
+Isi<br>
+<br>
+Judul CR usulan<br>
+<br>
+AB - COA Fallback Hasil JR per MIC (ZQM002/ZQM003)<br>
+<br>
+Objek<br>
+<br>
+R3TR PROG ZQMI_COA_F01<br>
+<br>
+Package<br>
+<br>
+ZTRD<br>
+<br>
+Alur<br>
+<br>
+DEV (TRD client 130) → QA (TRQ client 320) → PRD setelah uji QA lulus.<br>
+<br>
+Urutan import<br>
+<br>
+Setelah TRDK925089 di sistem tujuan.<br>
+<br>
+Uji QA<br>
+<br>
+Cek COA TTA dan non-TTA, baik di preview/cetak ZQM002 maupun di report ZQM003. Cocokkan hasil dengan lot JR acuan dan cek limit.<br>
+<br>
+<br>
+Mohon share nomor CR dan task agar patch dapat dipasang di DEV dan include dapat diikat ke task tersebut. Terima kasih.<br>
+<br>
+Best Regards,<br>
+J. Budi<br>
+<br>
+________________________________<br>
+From: "Mugi Slamet Priyanto (QA)" &lt;mugi@trias-sentosa.com&gt;<br>
+Sent: 22 December 2026 08:00 WIB<br>
+To: "Alfa Nur Fitriana Islami (IT)" &lt;alfa.nfi@trias-sentosa.com&gt;, "Siti Aisyah (IT)" &lt;sitiaisyah@trst.co.id&gt;<br>
+Cc: "QA ADMIN" &lt;qa.admin@trst.co.id&gt;, "Hadi Pranoto (QA DELIVERY WR)" &lt;hadi@trst.co.id&gt;, "SAP QM" &lt;SAP-QM@trst.co.id&gt;<br>
+Subject: RE: Type film SOX-13<br>
+Ya,<br>
+Jadi bisa di tegaskan lagi :<br>
+<br>
+1. Film Converting / Metz dengan base film dari TTA maka --&gt; MIC pakai film converting tsb, tetapi Mapping for get Insp. pakai sesuai data MIC yg ada --&gt; misal adanya di JR Base film TTA<br>
+<br>
+2. Film Converting / Metz dengan base film dari TRIAS maka --&gt; MIC dari base film Converting ( Trias ) dan Mapping for get Insp. pakai MIC pakai sesuai data MIC yg ada --&gt; JR base film TRIAS<br>
+<br>
+Please conferm<br>
+Terima kasih<br>
+<br>
+Mugi<br>
+________________________________<br>
+From: Alfa Nur Fitriana Islami (IT) &lt;alfa.nfi@trias-sentosa.com&gt;<br>
+Sent: 21 December 2026 17:21<br>
+To: Mugi Slamet Priyanto (QA) &lt;mugi@trias-sentosa.com&gt;; Siti Aisyah (IT) &lt;sitiaisyah@trst.co.id&gt;<br>
+Cc: QA ADMIN &lt;qa.admin@trst.co.id&gt;; Hadi Pranoto (QA DELIVERY WR) &lt;hadi@trst.co.id&gt;; sap-qm &lt;sap-qm@trst.co.id&gt;<br>
+Subject: RE: Type film SOX-13<br>
+<br>
+Dear Pak Mugi,<br>
+<br>
+Nilainya sudah keluar ya pak.<br>
+Kami buatkan data validasinya terlebih dahulu untuk memastikan nilai yang keluar sudah sesuai.<br>
+<br>
+Terimakasih,<br>
+Alfa Nur Fitriana Islami<br>
+Ext:355<br>
+<br>
+Note : My email address alfa.nfi@trst.co.id&lt;mailto:alfa.nfi@trst.co.id&lt;mailto:alfa.nfi@trst.co.id%3cmailto:alfa.nfi@trst.co.id&gt;&gt; will be deactivated soon. Please use my new email address at alfa.nfi@trias-sentosa.com&lt;mailto:alfa.nfi@trias-sentosa.com&lt;mailto:alfa.nfi@trias-sentosa.com%3cmailto:alfa.nfi@trias-sentosa.com&gt;&gt;.<br>
+________________________________<br>
+From: Mugi Slamet Priyanto (QA) &lt;mugi@trias-sentosa.com&lt;mailto:mugi@trias-sentosa.com&gt;&gt;<br>
+Sent: Monday, 21 December 2026 17:16<br>
+To: Siti Aisyah (IT) &lt;sitiaisyah@trst.co.id&lt;mailto:sitiaisyah@trst.co.id&gt;&gt;<br>
+Cc: QA ADMIN &lt;qa.admin@trst.co.id&lt;mailto:qa.admin@trst.co.id&gt;&gt;; Hadi Pranoto (QA DELIVERY WR) &lt;hadi@trst.co.id&lt;mailto:hadi@trst.co.id&gt;&gt;; Alfa Nur Fitriana Islami (IT) &lt;alfa.nfi@trias-sentosa.com&lt;mailto:alfa.nfi@trias-sentosa.com&gt;&gt;; sap-qm &lt;sap-qm@trst.co.id&lt;mailto:sap-qm@trst.co.id&gt;&gt;<br>
+Subject: RE: Type film SOX-13<br>
+<br>
+Sudah saya ubah sbb :<br>
+<br>
+[Gambar inline tersedia di email asal]<br>
+<br>
+Hasilnya sbb :<br>
+[Gambar inline tersedia di email asal]<br>
+<br>
+Terima kasih<br>
+<br>
+Mugi<br>
+________________________________<br>
+From: Siti Aisyah (IT) &lt;sitiaisyah@trst.co.id&lt;mailto:sitiaisyah@trst.co.id&gt;&gt;<br>
+Sent: 21 December 2026 15:42<br>
+To: Mugi Slamet Priyanto (QA) &lt;mugi@trias-sentosa.com&lt;mailto:mugi@trias-sentosa.com&gt;&gt;<br>
+Cc: QA ADMIN &lt;qa.admin@trst.co.id&lt;mailto:qa.admin@trst.co.id&gt;&gt;; Hadi Pranoto (QA DELIVERY WR) &lt;hadi@trst.co.id&lt;mailto:hadi@trst.co.id&gt;&gt;; Alfa Nur Fitriana Islami (IT) &lt;alfa.nfi@trias-sentosa.com&lt;mailto:alfa.nfi@trias-sentosa.com&gt;&gt;; sap-qm &lt;sap-qm@trst.co.id&lt;mailto:sap-qm@trst.co.id&gt;&gt;<br>
+Subject: RE: Type film SOX-13<br>
+<br>
+Dear Pak Mugi,<br>
+<br>
+Setelah kami lakukan pengecekan pada DO 0085461245 (material SRG1SI), beberapa nilai properties tidak muncul karena pada Mapping COA saat ini, MIC terkait diarahkan ke JR Converting.<br>
+Ketika kami cek pada lot inspeksi JR Converting, memang tidak terdapat hasil pengujian untuk MIC tersebut sehingga nilainya tampil kosong.<br>
+Mohon konfirmasinya kembali, apakah kolom Mapping for Get Insp. untuk MIC yang ditandai pada gambar di bawah ini memang benar diarahkan ke JR Converting?<br>
+<br>
+[Gambar inline tersedia di email asal]<br>
+<br>
+Apabila nilai hasil uji tersebut seharusnya diambil dari JR TTA (Base Film), maka kolom Mapping for Get Insp. pada Mapping COA perlu disesuaikan menjadi JR Base Film.<br>
+<br>
+Demikian yang dapat kami sampaikan, Terima Kasih.<br>
+Kind Regards,<br>
+Siti Aisyah<br>
+Ext. 357<br>
+________________________________<br>
+From: Mugi Slamet Priyanto (QA) [mailto:mugi@trias-sentosa.com]<br>
+Sent: Monday, 21 December 2026 13:23<br>
+To: Siti Aisyah (IT); Alfa Nur Fitriana Islami (IT); SAP QM<br>
+Cc: QA ADMIN; Hadi Pranoto (QA DELIVERY WR)<br>
+Subject: Type film SOX-13<br>
+<br>
+Dear Mbak Aisyah,<br>
+Untuk type film SPOX-13 yang pakai inputan dari TTA sudah saya tambahkan MIC nya di mapping COA dengan Type film SRG1SI sbb :<br>
+<br>
+[Gambar inline tersedia di email asal]<br>
+<br>
+Untuk properties COA tampil sesuai dengan Mapping COA.<br>
+Tetapi kenapa valuenya tidak muncul semuanya ya ? terutama untuk mic description Tensile Strength MD/TD dan Elongation MD/TD ?<br>
+<br>
+[Gambar inline tersedia di email asal]<br>
+<br>
+Terima kasih<br>
+<br>
+Mugi<br></div>

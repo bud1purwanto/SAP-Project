@@ -1,0 +1,14 @@
+COMMIT GI261 4900433875 2029
+E M7                   042
+Batch SRCBUX 2000 2804 9000411105 does not exist
+E M3                   682
+Batch 9000411105 of material SRCBUX is already locked by TRSTDEV
+COMMIT GR101 5000075961 2029 9000411105
+S 506 Saving changes to assignments
+S 737 Assignment changed
+KLAS 9000411105 Z3 CZC 088 982 9K 03 01
+COMMIT GI261 4900433876 2029
+COMMIT GR101 5000075962 2029 9000411106
+S 506 Saving changes to assignments
+S 737 Assignment changed
+KLAS 9000411106 Z3 CZC 088 982 9K 03 02

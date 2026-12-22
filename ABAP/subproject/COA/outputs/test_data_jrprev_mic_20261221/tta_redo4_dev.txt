@@ -1,0 +1,16 @@
+S V1                   008
+Domestic Sales Order 0000007248 deleted
+Domestic Sales Order 7249 has been saved
+COMMIT SO 7249
+COMMIT CONFIG
+S VL       311
+85006321  has been saved
+S BAPI     000
+OutboundDelivery 85006321 has been created. External reference:
+ITEM 85006321   000010 SRCZCI                        1.000
+COMMIT DO 85006321   0001
+COMMIT SPLIT
+85006321          A A A
+000010            2306            0.000
+900001 0000407698 2306            0.500
+900002 0000407699 2306            0.500

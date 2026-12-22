@@ -1,0 +1,10 @@
+import { serverManager } from '/var/www/MCP/MCP SAP/sap-leader-mcp/src/server-manager.js';
+import * as Q from '/var/www/MCP/MCP SAP/sap-leader-mcp/src/tools/query-tools.js';
+import * as A from '/var/www/MCP/MCP SAP/sap-leader-mcp/src/tools/abap-tools.js';
+import fs from 'fs';
+const [a,b,out]=process.argv.slice(2); await serverManager.loadConfig(); await serverManager.setActiveServer('prod');
+const f=A.call_function||Q.call_function; const t=Date.now(); const p=n=>String(n).padStart(10,'0');
+const r=await f({function_name:'RFC_READ_TABLE',parameters:{QUERY_TABLE:'AUFM',DELIMITER:'|',FIELDS:['CHARG','BUDAT','BWART','MATNR'].map(x=>({FIELDNAME:x})),OPTIONS:[{TEXT:`CHARG BETWEEN '${p(a)}' AND '${p(b)}'`},{TEXT:"AND BWART IN ('101','102')"}]}});
+const d=r.result?.DATA||r.DATA||[]; console.log(d.length,Date.now()-t,'ms',d.length?'':JSON.stringify(r).slice(0,300));
+if(r.result?.DATA)fs.writeFileSync(out,JSON.stringify(d.map(x=>x.WA.split('|').map(y=>y.trim()))));
+process.exit(0);

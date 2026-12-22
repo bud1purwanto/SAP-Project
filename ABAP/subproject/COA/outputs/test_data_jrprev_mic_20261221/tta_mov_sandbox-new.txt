@@ -1,0 +1,21 @@
+I Start capacity availability check
+I Availability check cannot be executed for capacities
+I Material availability check cannot be carried out
+I Order E29000981401 is released
+COMMIT
+0000411105 W 843 Dependencies have assigned a value to characterist
+0000411105 W 843 Dependencies have assigned a value to characterist
+0000411105 W 843 Dependencies have assigned a value to characterist
+0000411105 W 843 Dependencies have assigned a value to characterist
+0000411105 S 506 Saving changes to assignments
+0000411105 S 737 Assignment changed
+0000411105 Z3 CZC 088 982 9K 03 01        COMMIT
+0000411106 W 843 Dependencies have assigned a value to characterist
+0000411106 W 843 Dependencies have assigned a value to characterist
+0000411106 W 843 Dependencies have assigned a value to characterist
+0000411106 W 843 Dependencies have assigned a value to characterist
+0000411106 S 506 Saving changes to assignments
+0000411106 S 737 Assignment changed
+0000411106 Z3 CZC 088 982 9K 03 02        COMMIT
+COMMIT GI261 4900433871 2028 E29000981401
+COMMIT GR101 5000075960 2028 E29000981401

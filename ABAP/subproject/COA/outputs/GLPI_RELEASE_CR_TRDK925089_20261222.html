@@ -1,0 +1,45 @@
+<!--
+Tujuan: Balasan tiket GLPI #20558
+Kepada: William Febrian Piktono <william.fp@trst.co.id>
+URL GLPI: https://itsm.trst.co.id/front/ticket.form.php?id=20558
+Issue: 26077-01
+Judul: Permintaan release CR TRDK925089 | COA Case No. 26
+-->
+<div style="font-family: Calibri, sans-serif; font-size: 11pt; color: #000000; line-height: 1.4;">
+<p>Dear Pak William,</p>
+
+<p>CR untuk Issue <b>26077-01</b> awalnya diajukan untuk <b>Case No. 15</b> (validasi hasil inspeksi saat cetak COA). Perubahan tersebut batal dilanjutkan. CR ini digunakan untuk <b>Case No. 26</b>, yaitu koreksi pengambilan hasil inspeksi Base Film lintas material di ZQM002. Perbaikannya sudah dipasang dan diuji di DEV. Mohon release <b>CR TRDK925089</b> beserta <b>task TRDK925090</b> agar dapat dilanjutkan ke QA.</p>
+
+<ul style="padding-left: 22pt;">
+  <li>CR no. <b>TRDK925089</b></li>
+  <li>CR Description di SAP <b>AB - Update ZQM002 case COA Inspection Validation</b></li>
+  <li>Daftar objek pada task <b>TRDK925090</b></li>
+</ul>
+<table style="border-collapse: collapse; font-family: Calibri, sans-serif; font-size: 11pt;">
+  <tr><th scope="col" style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">No</th><th scope="col" style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">Tipe</th><th scope="col" style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">Objek</th><th scope="col" style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">T-Code</th><th scope="col" style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">Perubahan / Keterangan</th></tr>
+  <tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">1</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">R3TR PROG</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZQMI_COA_F01</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZQM002, ZQM003</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Case No. 26. Ambil hasil MIC dari lot aktual saat Base Film memakai material pengganti.</td></tr>
+  <tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">2</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">R3TR PROG</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZQMI_COA</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZQM003</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Program induk dan GUI title untuk layar report.<br><i>(Tambahan, belum di daftar objek GLPI awal)</i></td></tr>
+  <tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">3</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">R3TR PROG</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZQMI_COA_ALV</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZQM003</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Penyesuaian limit dan metode, status dan remarks, riwayat New Value, serta filter DO dan Delivery Date.<br><i>(Tambahan, belum di daftar objek GLPI awal)</i></td></tr>
+  <tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">4</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">R3TR PROG</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZMAP_COA_MIC</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZQM001A</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Upload Edit.<br><i>(Tambahan, belum di daftar objek GLPI awal)</i></td></tr>
+</table>
+
+<p><b>Ringkasan hasil uji</b></p>
+<table style="border-collapse: collapse; font-family: Calibri, sans-serif; font-size: 11pt;">
+  <tr><th scope="col" style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">No</th><th scope="col" style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">Lingkup Uji</th><th scope="col" style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">Data / Skenario</th><th scope="col" style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">Hasil</th></tr>
+  <tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">1</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Case No. 26</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">DO PRD <b>0085463349</b>, replika DEV <b>0085006318</b></td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">9 MIC JR terisi dari lot aktual. FDNT tetap 0 karena MIC tersebut tidak ada pada lot uji. Surface Tension Treated tetap 39.</td></tr>
+  <tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">2</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Regresi DEV terhadap acuan 17 Desember</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">27 DO skenario</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">24 identik. DO 0085006289 dan 0085006290 terisi sesuai perbaikan, dengan limit customer dan penggabungan alias tetap berlaku. Tambahan PSEFFDTR pada DO 0085006286 berasal dari mapping DEV.</td></tr>
+  <tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">3</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Tampilan ZQM002 di DEV</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">DO 0085006318, 0085006290, 0085006289, 0085006286</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">4/4 sesuai hasil regresi. Uji cetak COA dijadwalkan di QA.</td></tr>
+  <tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">4</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Upload Edit ZQM001A</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Preview dan validasi upload di DEV, material SRVC2I</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">6 dari 7 langkah lulus. Preview menampilkan perubahan yang valid. Baris dengan limit bawah melebihi limit atas atau MIC yang sudah dihapus ditolak. Uji Simpan dijadwalkan di QA.</td></tr>
+</table>
+
+<p><b>Pengecekan teknis di DEV TRD client 130</b></p>
+<ul style="padding-left: 22pt;">
+  <li>CR dan task berstatus Modifiable. Pengecekan task menunjukkan objek terkunci (LOCKFLAG = X) dan DWINACTIV kosong.</li>
+  <li>Source program COA dan include sama dengan sandbox-new. Syntax check ZQMI_COA menghasilkan RC 0. GUI title T0003 tercatat di kedua sistem.</li>
+  <li>Regresi DEV 21 Desember selesai tanpa dump pada program COA.</li>
+  <li>Mohon release task dan CR sesuai daftar di SAP. Pastikan baseline TRDK924626, TRDK924983, dan TRDK924987 sudah terpasang di sistem tujuan. Lanjutkan ke QA TRQ client 320, lalu ke PRD setelah uji QA lulus.</li>
+  <li>Di QA, uji ulang pemilihan MIC lintas material, cetak COA, penggabungan alias, limit pada ZQM003, dan alur Upload Edit pada ZQM001A, termasuk Simpan.</li>
+</ul>
+
+<p>Best Regards,<br>J. Budi</p>
+</div>

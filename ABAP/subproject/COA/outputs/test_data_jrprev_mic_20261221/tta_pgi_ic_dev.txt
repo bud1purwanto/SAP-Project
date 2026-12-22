@@ -1,0 +1,24 @@
+PICK     0
+STAT C A A
+
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+{
+  name: 'ABAPError',
+  group: 2,
+  code: 3,
+  codeString: 'RFC_ABAP_RUNTIME_FAILURE',
+  key: '',
+  message: 'Invalid interruption of a database selection.',
+  abapMsgClass: '',
+  abapMsgType: '',
+  abapMsgNumber: '',
+  abapMsgV1: '',
+  abapMsgV2: '',
+  abapMsgV3: '',
+  abapMsgV4: ''
+}
+
+Node.js v26.7.0
+UD ADA 100000010486

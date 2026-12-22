@@ -1,0 +1,10 @@
+PICK     0
+STAT C A A
+000010 ZP                         0.000  2306 A
+900001 ZB   0000411105            0.500  2306 A
+900002 ZB   0000411106            0.500  2306 A
+STAT C A A
+I VU       014
+Incompletion: Route (LIKP-ROUTE), error group: K1
+E VU       010
+Document is incomplete: You cannot post goods movement

@@ -1,0 +1,7 @@
+S 06                   017
+PO FG Intercompany created under the number 4520001058
+W 06                   207
+Effective price is 35,000 IDR, material price is 14,437 IDR
+I 06                   219
+Net price for item 00010 adopted from last document
+COMMIT PO 4520001058 REL TT T1 0

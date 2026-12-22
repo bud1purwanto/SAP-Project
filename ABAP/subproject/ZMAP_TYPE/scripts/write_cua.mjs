@@ -1,0 +1,40 @@
+// Tulis + generate GUI status ZMAP_TYPE di sandbox-new dari XML hasil fetch. Pakai: node write_cua.mjs <file.xml>
+import fs from 'node:fs';
+import {HANDLERS as H} from '/var/www/MCP/MCP SAP/sap-leader-mcp/src/tool-registry.js';
+const t=await H.set_active_server({server_ref:'sandbox-new'});
+if(t.mode!=='LIVE'||t.sid!=='TRS'||t.host!=='192.168.6.243')throw Error('target');
+const b=Buffer.from(fs.readFileSync(process.argv[2])).toString('base64');
+const p=`REPORT ZTMPW.
+DATA: LS_ADM TYPE RSMPE_ADM, LT_STA TYPE TABLE OF RSMPE_STAT,
+ LT_FUN TYPE TABLE OF RSMPE_FUNT, LT_MEN TYPE TABLE OF RSMPE_MEN,
+ LT_MTX TYPE TABLE OF RSMPE_MNLT, LT_ACT TYPE TABLE OF RSMPE_ACT,
+ LT_BUT TYPE TABLE OF RSMPE_BUT, LT_PFK TYPE TABLE OF RSMPE_PFK,
+ LT_SET TYPE TABLE OF RSMPE_STAF, LT_DOC TYPE TABLE OF RSMPE_ATRT,
+ LT_TIT TYPE TABLE OF RSMPE_TITT, LT_BIV TYPE TABLE OF RSMPE_BUTS,
+ K TYPE TRKEY, X TYPE XSTRING, S TYPE STRING, N TYPE I.`.split('\n');
+for(let i=0;i<b.length;i+=48)p.push(`CONCATENATE S '${b.slice(i,i+48)}' INTO S.`);
+p.push(...`CALL FUNCTION 'SCMS_BASE64_DECODE_STR'
+ EXPORTING INPUT = S IMPORTING OUTPUT = X.
+CALL TRANSFORMATION ID SOURCE XML X RESULT ADM = LS_ADM
+ STA = LT_STA FUN = LT_FUN MEN = LT_MEN MTX = LT_MTX ACT = LT_ACT
+ BUT = LT_BUT PFK = LT_PFK SETS = LT_SET DOC = LT_DOC TIT = LT_TIT.
+N = LINES( LT_STA ). WRITE: / 'STA', N.
+IF N <> 5. WRITE / 'ABORT'. RETURN. ENDIF.
+K-OBJ_TYPE = 'PROG'. K-OBJ_NAME = 'ZMAP_TYPE'.
+K-SUB_TYPE = 'CUAD'. K-SUB_NAME = 'ZMAP_TYPE'. K-DEVCLASS = '$TMP'.
+CALL FUNCTION 'RS_CUA_INTERNAL_WRITE'
+ EXPORTING PROGRAM = 'ZMAP_TYPE' LANGUAGE = 'E' TR_KEY = K
+  ADM = LS_ADM STATE = 'A'
+ TABLES STA = LT_STA FUN = LT_FUN MEN = LT_MEN MTX = LT_MTX
+  ACT = LT_ACT BUT = LT_BUT PFK = LT_PFK SET = LT_SET
+  DOC = LT_DOC TIT = LT_TIT BIV = LT_BIV
+ EXCEPTIONS OTHERS = 1.
+WRITE: / 'WRITE RC', SY-SUBRC.
+CALL FUNCTION 'RS_CUA_INTERNAL_GENERATE'
+ EXPORTING PROGRAM = 'ZMAP_TYPE' EXCEPTIONS OTHERS = 1.
+WRITE: / 'GEN RC', SY-SUBRC.
+CALL FUNCTION 'RS_CUA_GENERATE_ALL'
+ EXPORTING OBJECTNAME = 'ZMAP_TYPE' EXCEPTIONS OTHERS = 1.
+WRITE: / 'GENALL RC', SY-SUBRC.`.split('\n'));
+const r=await H.call_function({function_name:'RFC_ABAP_INSTALL_AND_RUN',parameters:{PROGRAM:p.map(LINE=>({LINE})),WRITES:[]}});
+console.log(r.result?.ERRORMESSAGE,r.error,r.result?.WRITES?.map(x=>x.ZEILE).join('\n'));process.exit(0)

@@ -152,3 +152,20 @@ Keputusan Baginda: “jangan ubah ddinamis deh, cukup samakan hardcode dengan ma
 Menggantikan kandidat layar ALV dinamis yang belum dipasang. Target tetap sandbox-new client 130 sesuai persetujuan sebelumnya. Include TOP dan F01 pada ZPP016N serta ZEPP016N memakai COUNTER numerik dari ZTMAP_SHIFT untuk mencari kolom Qty dan Roll yang sudah ada. Tipe data SHIFT_NO mengikuti tipe COUNTER penuh sehingga COUNTER dua atau tiga digit tidak terpotong menjadi shift lain. Dynpro 0200, urutan kolom, total tiga shift, dan struktur DBF tetap dipertahankan. COUNTER tanpa kolom layar berada di luar cakupan rekap lama. Cutover historis dan data ZTMAP_SHIFT tetap seperti basis SAP.
 
 Hasil pemasangan: empat include aktif di sandbox-new client 130 dan readback cocok dengan kandidat. Syntax dua program dan regresi shift RFC 30/30 PASS. Perbandingan gambar Global by Shift di PCR :121 identik piksel untuk ZPP016N plant 2000 tanggal 09.05.2027 serta ZEPP016N plant TTE tanggal 30.07.2028. Kode unduhan DBF sama dengan basis aktif; proses unduhan tidak dijalankan. [Log push](../outputs/fixed_shift_mapping_push_20261216.jsonl) · [Verifikasi source](../outputs/fixed_shift_mapping_verify_20261216.jsonl) · [Perbandingan GUI](../outputs/gui_cutover_20261216/fixed_shift_mapping_gui_comparison.json).
+
+### Status koordinasi 22 Desember 2026
+
+Uji SAP di Sandbox New Company dan laporan Functional PP selesai 16 Desember. Pada 22 Desember, ABAP Git project 47 menunjukkan 12 objek belum terikat CR DEV. Pencarian CR Management belum menemukan CR dengan kata kunci Shift Produksi. Email Rasyid 18 Desember mencatat asesmen awal Non-SAP dengan 3 objek OEE dan 36 objek OLAP, termasuk 10 prioritas. Hasil uji integrasi belum terkonfirmasi. Usulan untuk koordinasi: 22–23 Desember finalisasi PIC, CR, dan jadwal Group produksi; 28–29 Desember uji QA lintas proses; 30 Desember cek kesiapan dan jadwal transport. Cutover fungsional 31 Desember pukul 23.00 WIB. Jadwal QA dan transport menunggu kesepakatan.
+
+Koreksi 22 Des: cut off 31 Desember pukul 23.00 di atas BELUM final. Email Alfa 18 Des menyatakan cut off menunggu konfirmasi; preferensi Pak Dhamma 1 Januari 2027 pukul 07.00.
+
+### Tiket GLPI dan CR Shift Produksi 2027
+
+William mengonfirmasi kedua CR pada 22 Desember 2026 pukul 16:12 WIB di thread **Konfirmasi Perubahan Jam Shift Produksi dan Waktu Cut Off**. Nomor dan daftar objek cocok dengan detail tiket GLPI.
+
+| Lingkup | Tiket GLPI | Issue | CR SAP |
+|---|---|---|---|
+| CR 1 — Struktur tabel `ZTMAP_SHIFT` untuk Shift Produksi 2027 dan SBU Recovery | [#0020704](https://itsm.trst.co.id/front/ticket.form.php?id=20704) | 26081-01 | `TRDK925149` |
+| CR 2 — Program shift (13 objek program/include dan Smart Form `ZSF_SCARP`) | [#0020705](https://itsm.trst.co.id/front/ticket.form.php?id=20705) | 26081-02 | `TRDK925151` |
+
+Kedua tiket meminta Dokumen CR User dan No. CR User. Nomor task SAP belum tercantum di email maupun tiket. Urutan import tetap CR 1 sebelum CR 2 dan sebelum program label SBU Recovery yang membaca tabel tersebut. Isi mapping belum tercantum dalam daftar objek GLPI CR 1.

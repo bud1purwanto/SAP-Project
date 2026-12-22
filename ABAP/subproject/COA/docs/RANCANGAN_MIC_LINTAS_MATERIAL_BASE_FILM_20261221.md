@@ -174,11 +174,11 @@ Kesimpulan:
 
 Urutan: patch sandbox-new → uji di atas → laporan → DEV (deploy user) → CR.
 
-## 10. Status implementasi (21 Des 2026)
+## 10. Status implementasi dan persiapan release
 
 - Patch F01: blok pemanggil `XMAT_MAP_MIC` di GET_MIC (sebelum simpan lot tahap mapping no.15) + FORM `XMAT_MAP_MIC` setelah `TTA_MAP_MIC`. Source: `src/xmat_mic_20261221/ZQMI_COA_F01_sandbox-new_patch.abap` (8.289 baris, +67).
 - **Terpasang di sandbox-new** 21 Des (INSERT REPORT, tanpa commit ABAP Git). Sebelum pasang: live = salinan orig (8.222 baris), backup `src/xmat_mic_20261221/backup/ZQMI_COA_F01_sandbox-new_before_push_20261221_1113.abap`. Readback identik, SYNTAX-CHECK ZQMI_COA RC 0, GENERATE RC 0.
-- **DEV belum** (deploy user). DEV F01 saat ini = sandbox sebelum patch, jadi file patch DEV = file patch sandbox.
+- **Terpasang di DEV** oleh Baginda pada 21 Des 2026. Hasil deploy dan regresi di bawah.
 
 ### Regresi harness
 
@@ -196,6 +196,26 @@ Penjelasan yang berubah (semua roll-nya dari JR/SR bermaterial lain, sesuai ranc
 
 - DEV ZQMI_COA_F01 dicek = file patch (8.289 baris).
 - Regresi live DEV 29 DO (program DEV apa adanya, `src/xmat_mic_20261221/out_dev_live/`): 0 error/GENERR; **29/29 identik dengan hasil harness patch**. Dibanding sebelum deploy: 25 identik, berubah 6289, 6290, 6317, 6318 (sama dengan penjelasan di atas).
-- Belum: uji GUI layar ZQM002, QA/PRD (CR).
+- Uji GUI ZQM002 DEV pada display :121 lulus 4/4 untuk DO 0085006318, 0085006290, 0085006289 dan 0085006286. Uji cetak dan QA/PRD masih terbuka.
 
 - Regresi skenario vs acuan 17 Des (runner resmi ZQM003, 27 DO): 24 DO 0 selisih; 6289/6290 berubah karena patch; 6286 +PSEFFDTR karena data mapping (bukan patch, dibuktikan dengan F01 v148). Bukti `outputs/regresi_xmat_dev_20261221/`.
+
+## 11. Persiapan release DEV (22 Des 2026)
+
+- Issue `26077-01`, GLPI #20558, CR `TRDK925089`, task `TRDK925090`. Readback E070 menunjukkan status `D/D`. E071 mengonfirmasi empat entri `R3TR PROG` terkunci (`LOCKFLAG = X`): `ZQMI_COA_F01`, `ZQMI_COA`, `ZQMI_COA_ALV`, dan `ZMAP_COA_MIC`.
+- Source empat objek (8.289, 19, 1.231, dan 7.605 baris) serta include TOP dan F02 cocok dengan sandbox-new. Title `T0003` dan status `SEL1000` tercatat di kedua sistem. DWINACTIV kosong untuk empat objek. SYNTAX-CHECK DEV RC 0 untuk `ZQMI_COA` dan `ZMAP_COA_MIC`.
+- Regresi DEV 21 Desember selesai tanpa dump pada program COA. Pemeriksaan SNAP terhadap tiga akun uji pada 21 Desember menemukan entri program lain. Percobaan awal membaca E071 untuk memeriksa CR prasyarat pada 22 Desember ditolak parser RFC karena format filter. Pembacaan ulang berhasil dengan filter CR, lalu pemilahan objek di klien.
+- CR Management mengonfirmasi relasi Issue, GLPI, CR, task, serta data sinkronisasi CR sebelumnya di QA dan PRD. GLPI langsung gagal dibaca ulang. Penandaan tiga objek tambahan memakai [catatan pembacaan tiket 17 Desember](2026-12-17_BASELINE_REGRESI_ZQM003_DEV_AIX.md#5-pengikatan-cr-di-dev-aix), yang mencatat daftar awal hanya berisi F01.
+- [Draft balasan GLPI](../outputs/GLPI_RELEASE_CR_TRDK925089_20261222.html) disimpan lokal. Status GLPI dan SAP CTS tidak berubah.
+
+- Revisi atas arahan Baginda: balasan GLPI menjelaskan CR awal untuk Case 15 yang batal dan pengalihan ke Case 26. Keterangan ZQM001A dibatasi pada Upload Edit, berdasarkan uji GUI DEV 17 Desember (6 langkah PASS, Simpan belum diuji). Daftar objek CTS internal tetap sesuai readback.
+- Readback ulang SAP DEV TRD 130: E071 pada request induk kosong. Seluruh empat entri R3TR PROG ada di task TRDK925090 dengan LOCKFLAG X. E070 menunjukkan satu task dan status D untuk request serta task. Draft kembali mencantumkan seluruh objek, termasuk ZMAP_COA_MIC dengan keterangan Upload Edit.
+- 2026-12-22 08:42 WIB: pembacaan ulang Issue ID 1056 di MCP CR Management menunjukkan satu tiket utama, #20558, dan relasi utama CR TRDK925089. GLPI Get Ticket mengembalikan not found dan pencarian GLPI timeout. [Tautan yang tercatat](https://itsm.trst.co.id/front/ticket.form.php?id=20558) belum terverifikasi langsung.
+- 2026-12-22 09:00 WIB: pembacaan SAP DEV E070 dan MCP CR Management mengonfirmasi task TRDK925090 Released pukul 08:46:40 WIB dan CR TRDK925089 Released pukul 08:46:48 WIB pada 22 Des 2026. QA dan PRD masih pending di CR Management. Balasan William di GLPI belum terverifikasi karena lookup #20558 mengembalikan not found.
+- 2026-12-22 09:04 WIB: SAP DEV kembali mengonfirmasi E070 Released untuk request dan task. Setelah release, E071 request induk memuat empat program R3TR dan satu penanda administratif CORR RELE. CR Management mencatat TRDK924626, TRDK924983, dan TRDK924987 sudah di QA dan PRD (RC 0), sedangkan TRDK925089 masih pending. [Draft transport ke Tim Basis](../outputs/GLPI_PERMINTAAN_TRANSPORT_QA_PRD_TRDK925089_20261222.html) meminta QA lebih dulu dan PRD setelah QA lulus. Draft memakai status release SAP. Balasan GLPI #20558 belum terverifikasi dan draft belum diposting.
+- 2026-12-22 09:30 WIB: [draft singkat ke Basis untuk QA](../outputs/GLPI_PERMINTAAN_TRANSPORT_QA_TRDK925089_20261222.html) memuat CR TRDK925089 sesuai arahan Baginda.
+- 2026-12-22 09:32 WIB: CR Management masih mencatat QA pending untuk TRDK925089. Pembacaan QA tidak menemukan CR ini di E070 dan lookup TPALOG kosong. Source aktif ZQMI_COA_F01 di QA berjumlah 8.197 baris tanpa FORM XMAT_MAP_MIC, berbeda dari versi DEV teruji 8.289 baris. [Draft QA](../outputs/GLPI_PERMINTAAN_TRANSPORT_QA_TRDK925089_20261222.html) menggunakan format email biasa dengan konteks singkat dan hanya nomor request yang diimpor.
+- 2026-12-22 09:52 WIB: CR Management mengonfirmasi import QA 22 Desember 2026 pukul 09:35:07 WIB (RC 0000). Readback QA TRQ menunjukkan E070 berisi TRDK925089 dan F01 aktif 8.289 baris dengan FORM XMAT_MAP_MIC. PRD masih Pending. Readback Production AIX PRT menunjukkan E070 tanpa entri TRDK925089 dan F01 aktif 8.197 baris tanpa FORM XMAT_MAP_MIC. Pemeriksaan read-only.
+- 2026-12-22 09:54 WIB: [Draft transport PRD](../outputs/GLPI_PERMINTAAN_TRANSPORT_PRD_TRDK925089_20261222.html) dibuat untuk Tim Basis. CR Management mencatat QA import RC 0, PRD pending, dan tanggal uji QA belum terisi. Draft meminta import setelah konfirmasi uji QA lulus, dan belum diposting.
+- 2026-12-22 09:59 WIB: pengecekan ulang read-only di Production AIX dan MCP CR Management. PRD tetap Pending; E070 PRD tidak menemukan TRDK925089 dan ZQMI_COA_F01 masih 8.197 baris tanpa FORM XMAT_MAP_MIC. Import QA tetap tercatat RC 0000 pada 09:35:07 WIB.
+- 2026-12-22 10:03 WIB: verifikasi langsung Production AIX. E070 memuat TRDK925089. TPALOG menunjukkan import client 999 pada 22 Desember 2026 pukul 09:52:02 WIB, TRSTEP I, RC 0000, diikuti generate pukul 09:54:03 WIB RC 0000. Source aktif ZQMI_COA_F01 8.289 baris dan identik dengan file patch teruji setelah normalisasi whitespace akhir baris. CR Management masih Pending ketika dibaca. Verifikasi read-only, tanpa eksekusi uji bisnis di PRD.

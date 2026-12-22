@@ -1,0 +1,126 @@
+<!-- Tujuan: Permintaan CR baru melalui thread kasus asal
+Kepada: william.fp@trst.co.id
+Cc: sitiaisyah@trst.co.id, budi.purwanto@trst.co.id, SAP-ABAP@trst.co.id
+Subjek: RE: Type film SOX-13
+In-Reply-To: <SEYPR04MB679840EFD43B4E519B85349A8258A@SEYPR04MB6798.apcprd04.prod.outlook.com>
+References: <SEYPR04MB6798C1710D36C240BE876CBA82592@SEYPR04MB6798.apcprd04.prod.outlook.com> <7FB5AF35FDB04A4CA5736C714A2E5843153D6ABA30@mail.triasmail.co.id> <SEYPR04MB6798AA6A033A3EDE8C65CFBB82592@SEYPR04MB6798.apcprd04.prod.outlook.com> <PSAPR04MB4342F766CCB2735B67BD0566D1592@PSAPR04MB4342.apcprd04.prod.outlook.com> <SEYPR04MB679840EFD43B4E519B85349A8258A@SEYPR04MB6798.apcprd04.prod.outlook.com>
+-->
+<div style="font-family: Calibri, sans-serif; font-size: 11pt; color: #000000; line-height: 1.4;">
+<p>Dear Pak William,</p>
+<p>Menindaklanjuti diskusi <b>Type film SOX-13</b>, mohon dibuatkan <b>CR ABAP baru</b> untuk pengambilan hasil inspeksi JR per MIC di COA. Perubahan sudah terpasang dan diuji di sandbox-new. CR sebelumnya, <b>TRDK925089</b>, sudah dirilis dan diimpor ke QA serta PRD.</p>
+<table style="border-collapse: collapse; font-family: Calibri, sans-serif; font-size: 11pt;">
+<tr><th style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">No</th><th style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">T-Code</th><th style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">Objek</th><th style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">Perubahan</th><th style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">Sumber</th></tr>
+<tr><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;">1</td><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;">ZQM002 / ZQM003</td><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;">R3TR PROG<br>ZQMI_COA_F01</td><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;">Jika MIC di lot JR asal tidak ada atau hasilnya kosong, ambil hasil MIC tersebut dari JR terdekat sebelumnya dalam 20 sequence. Rata-rata DO tetap dihitung per lot JR asal. Jika hasil tetap tidak ditemukan, perlakuannya mengikuti PRD saat ini.</td><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;">Thread Type film SOX-13 dan validasi lanjutan skenario TTA dan non-TTA.</td></tr>
+</table>
+<p><b>Ringkasan uji</b></p>
+<table style="border-collapse: collapse; font-family: Calibri, sans-serif; font-size: 11pt;">
+<tr><th style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">Lingkup</th><th style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">Hasil</th></tr>
+<tr><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;">Sandbox-new, program aktif</td><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;">Syntax check RC 0. Dari 54 DO, 49 identik, 3 berubah sesuai skenario, dan 2 tanpa baris COA pada kedua versi.</td></tr>
+<tr><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;">Replika TTA dan non-TTA di sandbox-new</td><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;">DO <b>0085005002</b> (TTA) dan <b>0085004999</b> (non-TTA). Tensile dan Elongation MD/TD terisi dari JR sebelumnya. Thickness tetap sama.</td></tr>
+<tr><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;">Regresi dengan kandidat patch dan data DEV</td><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;">25 dari 27 DO identik. DO <b>0085461246</b> dan <b>0085006289</b> berubah sesuai aturan baru. Validasi kedua DO dijadwalkan setelah pemasangan di DEV.</td></tr>
+</table>
+<p><b>Detail CR</b></p>
+<table style="border-collapse: collapse; font-family: Calibri, sans-serif; font-size: 11pt;">
+<tr><th style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">Item</th><th style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">Isi</th></tr>
+<tr><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;">Judul CR usulan</td><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;">AB - COA Fallback Hasil JR per MIC (ZQM002/ZQM003)</td></tr>
+<tr><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;">Objek</td><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;"><b>R3TR PROG ZQMI_COA_F01</b></td></tr>
+<tr><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;">Package</td><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;">ZTRD</td></tr>
+<tr><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;">Alur</td><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;">DEV (TRD client 130) → QA (TRQ client 320) → PRD setelah uji QA lulus.</td></tr>
+<tr><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;">Urutan import</td><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;">Setelah TRDK925089 di sistem tujuan.</td></tr>
+<tr><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;">Uji QA</td><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;">Cek COA TTA dan non-TTA, baik di preview/cetak ZQM002 maupun di report ZQM003. Cocokkan hasil dengan lot JR acuan dan cek limit.</td></tr>
+</table>
+<p>Mohon share nomor CR dan task agar patch dapat dipasang di DEV dan include dapat diikat ke task tersebut. Terima kasih.</p>
+<p>Best Regards,<br>J. Budi</p>
+<hr style="border:0; border-top:1px solid #E1E1E1;">
+<b>From:</b> "Mugi Slamet Priyanto (QA)" &lt;mugi@trias-sentosa.com&gt;<br>
+<b>Sent:</b> 22 December 2026 08:00 WIB<br>
+<b>To:</b> "Alfa Nur Fitriana Islami (IT)" &lt;alfa.nfi@trias-sentosa.com&gt;, "Siti Aisyah (IT)" &lt;sitiaisyah@trst.co.id&gt;<br>
+<b>Cc:</b> "QA ADMIN" &lt;qa.admin@trst.co.id&gt;, "Hadi Pranoto (QA DELIVERY WR)" &lt;hadi@trst.co.id&gt;, "SAP QM" &lt;SAP-QM@trst.co.id&gt;<br>
+<b>Subject:</b> RE: Type film SOX-13<br><br>
+<div style="font-family: Calibri, sans-serif; font-size: 11pt;">Ya,<br>
+Jadi bisa di tegaskan lagi :<br>
+<br>
+1.      Film Converting / Metz dengan base film dari TTA maka --&gt; MIC pakai film converting tsb, tetapi Mapping for get Insp. pakai sesuai data MIC yg ada --&gt; misal adanya di JR Base film TTA<br>
+<br>
+2.      Film Converting / Metz dengan base film dari TRIAS maka --&gt; MIC dari base film Converting ( Trias ) dan Mapping for get Insp. pakai MIC pakai sesuai data MIC yg ada --&gt; JR base film TRIAS<br>
+<br>
+Please conferm<br>
+Terima kasih<br>
+<br>
+Mugi<br>
+<br>
+<hr style="border:0; border-top:1px solid #E1E1E1;"><b>From:</b> Alfa Nur Fitriana Islami (IT) &lt;alfa.nfi@trias-sentosa.com&gt;<br>
+<b>Sent:</b> 21 December 2026 17:21<br>
+<b>To:</b> Mugi Slamet Priyanto (QA) &lt;mugi@trias-sentosa.com&gt;; Siti Aisyah (IT) &lt;sitiaisyah@trst.co.id&gt;<br>
+<b>Cc:</b> QA ADMIN &lt;qa.admin@trst.co.id&gt;; Hadi Pranoto (QA DELIVERY WR) &lt;hadi@trst.co.id&gt;; sap-qm &lt;sap-qm@trst.co.id&gt;<br>
+<b>Subject:</b> RE: Type film SOX-13<br>
+<br>
+Dear Pak Mugi,<br>
+<br>
+Nilainya sudah keluar ya pak.<br>
+Kami buatkan data validasinya terlebih dahulu untuk memastikan nilai yang keluar sudah sesuai.<br>
+<br>
+Terimakasih,<br>
+Alfa Nur Fitriana Islami<br>
+Ext:355<br>
+<br>
+Note : My email address alfa.nfi@trst.co.id&lt;mailto:alfa.nfi@trst.co.id&gt; will be deactivated soon. Please use my new email address at alfa.nfi@trias-sentosa.com&lt;mailto:alfa.nfi@trias-sentosa.com&gt;.<br>
+<br>
+<hr style="border:0; border-top:1px solid #E1E1E1;"><b>From:</b> Mugi Slamet Priyanto (QA) &lt;mugi@trias-sentosa.com&lt;mailto:mugi@trias-sentosa.com&gt;&gt;<br>
+<b>Sent:</b> Monday, 21 December 2026 17:16<br>
+<b>To:</b> Siti Aisyah (IT) &lt;sitiaisyah@trst.co.id&lt;mailto:sitiaisyah@trst.co.id&gt;&gt;<br>
+<b>Cc:</b> QA ADMIN &lt;qa.admin@trst.co.id&lt;mailto:qa.admin@trst.co.id&gt;&gt;; Hadi Pranoto (QA DELIVERY WR) &lt;hadi@trst.co.id&lt;mailto:hadi@trst.co.id&gt;&gt;; Alfa Nur Fitriana Islami (IT) &lt;alfa.nfi@trias-sentosa.com&lt;mailto:alfa.nfi@trias-sentosa.com&gt;&gt;; sap-qm &lt;sap-qm@trst.co.id&lt;mailto:sap-qm@trst.co.id&gt;&gt;<br>
+<b>Subject:</b> RE: Type film SOX-13<br>
+<br>
+Sudah saya ubah sbb :<br>
+<br>
+[Gambar inline tersedia di email asal]<br>
+<br>
+Hasilnya sbb :<br>
+[Gambar inline tersedia di email asal]<br>
+<br>
+Terima kasih<br>
+<br>
+Mugi<br>
+<br>
+<hr style="border:0; border-top:1px solid #E1E1E1;"><b>From:</b> Siti Aisyah (IT) &lt;sitiaisyah@trst.co.id&lt;mailto:sitiaisyah@trst.co.id&gt;&gt;<br>
+<b>Sent:</b> 21 December 2026 15:42<br>
+<b>To:</b> Mugi Slamet Priyanto (QA) &lt;mugi@trias-sentosa.com&lt;mailto:mugi@trias-sentosa.com&gt;&gt;<br>
+<b>Cc:</b> QA ADMIN &lt;qa.admin@trst.co.id&lt;mailto:qa.admin@trst.co.id&gt;&gt;; Hadi Pranoto (QA DELIVERY WR) &lt;hadi@trst.co.id&lt;mailto:hadi@trst.co.id&gt;&gt;; Alfa Nur Fitriana Islami (IT) &lt;alfa.nfi@trias-sentosa.com&lt;mailto:alfa.nfi@trias-sentosa.com&gt;&gt;; sap-qm &lt;sap-qm@trst.co.id&lt;mailto:sap-qm@trst.co.id&gt;&gt;<br>
+<b>Subject:</b> RE: Type film SOX-13<br>
+<br>
+Dear Pak Mugi,<br>
+<br>
+Setelah kami lakukan pengecekan pada DO 0085461245 (material SRG1SI), beberapa nilai properties tidak muncul karena pada Mapping COA saat ini, MIC terkait diarahkan ke JR Converting.<br>
+Ketika kami cek pada lot inspeksi JR Converting, memang tidak terdapat hasil pengujian untuk MIC tersebut sehingga nilainya tampil kosong.<br>
+Mohon konfirmasinya kembali, apakah kolom Mapping for Get Insp. untuk MIC yang ditandai pada gambar di bawah ini memang benar diarahkan ke JR Converting?<br>
+<br>
+[Gambar inline tersedia di email asal]<br>
+<br>
+Apabila nilai hasil uji tersebut seharusnya diambil dari JR TTA (Base Film), maka kolom Mapping for Get Insp. pada Mapping COA perlu disesuaikan menjadi JR Base Film.<br>
+<br>
+Demikian yang dapat kami sampaikan, Terima Kasih.<br>
+Kind Regards,<br>
+Siti Aisyah<br>
+Ext. 357<br>
+<br>
+<hr style="border:0; border-top:1px solid #E1E1E1;"><b>From:</b> Mugi Slamet Priyanto (QA) [mailto:mugi@trias-sentosa.com]<br>
+<b>Sent:</b> Monday, 21 December 2026 13:23<br>
+<b>To:</b> Siti Aisyah (IT); Alfa Nur Fitriana Islami (IT); SAP QM<br>
+<b>Cc:</b> QA ADMIN; Hadi Pranoto (QA DELIVERY WR)<br>
+<b>Subject:</b> Type film SOX-13<br>
+<br>
+Dear Mbak Aisyah,<br>
+Untuk type film SPOX-13 yang pakai inputan dari TTA sudah saya tambahkan MIC nya di mapping COA dengan Type film SRG1SI sbb :<br>
+<br>
+[Gambar inline tersedia di email asal]<br>
+<br>
+Untuk properties COA tampil sesuai dengan Mapping COA.<br>
+Tetapi kenapa valuenya tidak muncul semuanya ya ? terutama untuk mic description Tensile Strength MD/TD dan Elongation MD/TD ?<br>
+<br>
+[Gambar inline tersedia di email asal]<br>
+<br>
+Terima kasih<br>
+<br>
+Mugi<br></div>
+</div>

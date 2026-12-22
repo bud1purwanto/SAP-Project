@@ -1,0 +1,216 @@
+<style>
+  #map-panel {
+    color-scheme: light dark;
+    --ink: light-dark(#172b40, #e2edf7);
+    --dim: light-dark(#4b637b, #a9bfd3);
+    --line: light-dark(#cbd9e7, #40566d);
+    --surface: light-dark(#f3f7fb, #202e3c);
+    --paper: light-dark(#fff, #172432);
+    --select: light-dark(#dceeff, #294960);
+    --blue: light-dark(#115984, #9ed5fb);
+    color: var(--ink);
+    font: 14px/1.45 "Segoe UI", system-ui, sans-serif;
+  }
+  #map-panel * { box-sizing: border-box; }
+  #map-panel .title { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; padding: 12px 0; }
+  #map-panel h2 { font-size: 19px; margin:0; letter-spacing:-.02em; }
+  #map-panel h3 { font-size:14px; margin:0; }
+  #map-panel .meta { color:var(--dim); font-size:12px; }
+  #map-panel .bar, #map-panel .foot { display:flex; align-items:center; flex-wrap:wrap; gap:8px; padding:10px 12px; background:var(--surface); }
+  #map-panel .bar { border:1px solid var(--line); border-radius:8px 8px 0 0; }
+  #map-panel .foot { border:1px solid var(--line); border-top:0; border-radius:0 0 8px 8px; }
+  #map-panel .state { margin-inline-start:auto; color:var(--blue); }
+  #map-panel .work { display:grid; grid-template-columns:minmax(190px, 31%) minmax(0, 1fr); border-inline:1px solid var(--line); background:var(--paper); }
+  #map-panel aside { padding:12px; border-inline-end:1px solid var(--line); background:var(--surface); }
+  #map-panel label { display:grid; gap:4px; min-width:0; }
+  #map-panel aside label + label { margin-top:12px; }
+  #map-panel select, #map-panel input, #map-panel button { font:inherit; color:var(--ink); background:var(--paper); border:1px solid var(--line); border-radius:5px; min-height:32px; padding:4px 8px; }
+  #map-panel select, #map-panel input { width:100%; }
+  #map-panel button:disabled { opacity:.55; }
+  #map-panel button[aria-pressed="true"], #map-panel .primary { background:var(--select); color:var(--blue); }
+  #map-panel .section { padding:10px 12px; border-bottom:1px solid var(--line); }
+  #map-panel .section .meta { overflow-wrap:anywhere; }
+  #map-panel .grid { overflow-x:auto; }
+  #map-panel table { width:100%; border-collapse:collapse; white-space:nowrap; text-align:left; }
+  #map-panel th { background:var(--surface); font-size:12px; font-weight:600; }
+  #map-panel th, #map-panel td { padding:5px 10px; border-bottom:1px solid var(--line); }
+  #map-panel tbody tr[aria-selected="true"] { background:var(--select); }
+  #map-panel .key { font-family:ui-monospace, monospace; }
+  #map-panel .value { min-width:75px; text-align:left; }
+  #map-panel .detail { padding:10px 12px 12px; }
+  #map-panel .fields { display:grid; grid-template-columns:repeat(auto-fit,minmax(75px,1fr)); gap:6px; margin-top:7px; }
+  #map-panel .fields input { min-height:28px; }
+  #map-panel .details-line { display:flex; align-items:baseline; flex-wrap:wrap; gap:8px; }
+  #map-panel .preview { margin:0 0 0 auto; padding:5px 8px; max-width:100%; overflow-wrap:anywhere; }
+  #map-panel .audit { padding-top:6px; }
+  #map-panel .classic { padding:12px; border:1px solid var(--line); border-bottom:0; background:var(--paper); }
+  @media (max-width:540px) {
+    #map-panel .work { grid-template-columns:1fr; }
+    #map-panel aside { border-inline-end:0; border-bottom:1px solid var(--line); }
+  }
+</style>
+<section id="map-panel" aria-label="Rancangan panel ZMAP_TYPE">
+  <header class="title">
+    <h2>ZMAP_TYPE · Panel Terpadu</h2>
+    <span class="meta">Mockup · Sampel sandbox</span>
+  </header>
+  <div class="bar">
+    <button type="button" id="map-classic">Mode Klasik</button>
+    <button type="button" id="map-edit" aria-pressed="false">Ubah</button>
+    <span class="state" id="map-mode">Mode Tampilan</span>
+  </div>
+  <div class="classic" id="map-classic-view" hidden>
+    <h3>Mode Klasik</h3>
+    <p>Create · Change · Display</p>
+    <button type="button" id="map-back">Goto → Panel Terpadu</button>
+  </div>
+  <div class="work" id="map-work">
+    <aside aria-label="Konteks mapping">
+      <label><span class="meta">T-code / Program</span>
+        <select id="map-context">
+          <option value="barrier">ZQMI_BARRIER_PASS_FAIL_CP</option>
+          <option value="mm">ZMM056SL / ZMM_GRN_PO_CKI</option>
+          <option value="old">ZQMI_BARRIER_PASS_FAIL</option>
+        </select>
+      </label>
+      <label><span class="meta">Type</span><input id="map-type" value="BARRIER" readonly></label>
+      <label><span class="meta">Option</span><select id="map-option"></select></label>
+    </aside>
+    <div>
+      <div class="section">
+        <h3>Mapping</h3>
+        <div class="meta" id="map-scope"></div>
+      </div>
+      <div class="grid">
+        <table aria-label="Nilai mapping">
+          <thead><tr><th scope="col">Value</th><th scope="col">Text 1</th><th scope="col">Text 2</th><th scope="col">Text 3</th><th scope="col">Status</th></tr></thead>
+          <tbody id="map-rows"></tbody>
+        </table>
+      </div>
+      <div class="detail">
+        <div class="details-line"><h3>Detail baris</h3><span class="key" id="map-value"></span></div>
+        <div class="fields" id="map-fields">
+          <label><span class="meta">Text 1</span><input maxlength="20" readonly></label>
+          <label><span class="meta">Text 2</span><input maxlength="20" readonly></label>
+          <label><span class="meta">Text 3</span><input maxlength="30" readonly></label>
+          <label><span class="meta">Text 4</span><input maxlength="30" readonly></label>
+          <label><span class="meta">Text 5</span><input maxlength="45" readonly></label>
+        </div>
+        <div class="audit meta" id="map-audit"></div>
+      </div>
+    </div>
+  </div>
+  <footer class="foot" id="map-foot">
+    <button type="button" id="map-preview" class="primary" disabled>Pratinjau perubahan</button>
+    <p class="preview meta" id="map-result" aria-live="polite">Pilih Ubah untuk mencoba edit Text 1–5.</p>
+  </footer>
+</section>
+<script>
+(() => {
+  const panel = document.getElementById("map-panel");
+  const find = id => panel.querySelector("#map-" + id);
+  const context = find("context");
+  const option = find("option");
+  const fields = Array.from(find("fields").querySelectorAll("input"));
+  const result = find("result");
+  const groups = {
+    barrier: { tcode: "", program: "ZQMI_BARRIER_PASS_FAIL_CP", type: "BARRIER", options: {
+      "JUDGEMENT": [["FAIL", ["4", "SCRAP", "6"]], ["NCR", ["2", "", "3"]], ["NOT YET", ["3", "", ""]], ["PASS", ["1", "", "5"]]],
+      "CUT OVER": [["01.10.2027", ["", "", "", "", "Please enter date before cut over...!"]]],
+      "SHIPMENT": [["FORMULA01", ["Not Blocked", "PASS", "", "O"]], ["FORMULA02", ["Not Blocked", "NCR", "", "X"]]]
+    }},
+    mm: { tcode: "ZMM056SL", program: "ZMM_GRN_PO_CKI", type: "MATERIAL GROUP", options: {
+      "SUBCONTRACTING": [["300020", ["X", "AP", "01 01", "OSCLAMI", "PRINTING"]]]
+    }},
+    old: { tcode: "", program: "ZQMI_BARRIER_PASS_FAIL", type: "BARRIER", options: {
+      "CUT OVER": [["01.10.20287", ["", "", "", "", "Please enter date before cut over...!"], true]]
+    }}
+  };
+  let selected = 0;
+  let editing = false;
+  const drafts = new Map();
+  const currentRows = () => groups[context.value].options[option.value];
+  const draftKey = index => JSON.stringify([context.value, option.value, index]);
+  const rowValues = index => drafts.get(draftKey(index)) || currentRows()[index][1];
+  function draw() {
+    const group = groups[context.value];
+    const [value, , deleted] = currentRows()[selected];
+    find("scope").textContent = "T-code " + (group.tcode || "—") + " · " + group.program + " / " + group.type + " / " + option.value;
+    find("type").value = group.type;
+    find("value").textContent = value;
+    find("rows").replaceChildren(...currentRows().map(([key, , inactive], index) => {
+      const row = document.createElement("tr");
+      row.setAttribute("aria-selected", String(index === selected));
+      const keyCell = row.insertCell();
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "value key";
+      button.textContent = key;
+      button.setAttribute("aria-pressed", String(index === selected));
+      button.addEventListener("click", () => {
+        selected = index;
+        draw();
+        find("rows").rows[index].querySelector("button").focus();
+      });
+      keyCell.append(button);
+      for (let column = 0; column < 3; column++) row.insertCell().textContent = rowValues(index)[column] || "—";
+      row.insertCell().textContent = drafts.has(draftKey(index)) ? "Belum disimpan" : inactive ? "Ditandai hapus" : "Aktif";
+      return row;
+    }));
+    fields.forEach((field, index) => {
+      field.value = rowValues(selected)[index] || "";
+      field.readOnly = !editing || Boolean(deleted);
+    });
+    find("audit").textContent = "Created / Changed · tersedia pada detail SAP";
+    find("preview").disabled = !drafts.has(draftKey(selected));
+    result.textContent = deleted ? "Baris bertanda hapus." : editing ? "Perubahan hanya di simulasi." : "Pilih Ubah untuk mencoba edit Text 1–5.";
+  }
+  function changeContext() {
+    option.replaceChildren(...Object.keys(groups[context.value].options).map(key => new Option(key, key)));
+    selected = 0;
+    draw();
+  }
+  context.addEventListener("change", changeContext);
+  option.addEventListener("change", () => { selected = 0; draw(); });
+  find("edit").addEventListener("click", () => {
+    editing = !editing;
+    find("edit").setAttribute("aria-pressed", String(editing));
+    find("mode").textContent = editing ? "Mode Ubah · Simulasi" : "Mode Tampilan";
+    draw();
+  });
+  fields.forEach(field => field.addEventListener("input", () => {
+    const revised = fields.map(input => input.value);
+    const original = currentRows()[selected][1];
+    if (revised.some((value, index) => value !== (original[index] || ""))) drafts.set(draftKey(selected), revised);
+    else drafts.delete(draftKey(selected));
+    const row = find("rows").rows[selected];
+    revised.slice(0, 3).forEach((value, index) => {
+      row.cells[index + 1].textContent = value || "—";
+    });
+    const changed = drafts.has(draftKey(selected));
+    row.cells[4].textContent = changed ? "Belum disimpan" : "Aktif";
+    find("preview").disabled = !changed;
+    result.textContent = "Perubahan hanya di simulasi.";
+  }));
+  find("preview").addEventListener("click", () => {
+    const original = currentRows()[selected][1];
+    result.textContent = rowValues(selected).flatMap((value, index) => {
+      const previous = original[index] || "";
+      return previous === value ? [] : ["Text " + (index + 1) + "  " + (previous || "—") + " → " + (value || "—")];
+    }).join(" · ");
+  });
+  function showClassic(classic) {
+    find("work").hidden = classic;
+    find("work").style.display = classic ? "none" : "";
+    find("foot").style.display = classic ? "none" : "";
+    find("classic-view").hidden = !classic;
+    find("edit").hidden = classic;
+    find("classic").hidden = classic;
+    find("mode").hidden = classic;
+    find(classic ? "back" : "classic").focus();
+  }
+  find("classic").addEventListener("click", () => showClassic(true));
+  find("back").addEventListener("click", () => showClassic(false));
+  changeContext();
+})();
+</script>

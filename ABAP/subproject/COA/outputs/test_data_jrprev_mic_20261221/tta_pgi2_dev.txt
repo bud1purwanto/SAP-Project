@@ -1,0 +1,10 @@
+ROUTE 103016
+LOT 100000010486 Z05      P    0-UD-DEL
+000010 ZP                         0.000  2306 A
+900001 ZB   0000407698            0.500  2306 A
+900002 ZB   0000407699            0.500  2306 A
+STAT C A C
+E M7       184
+Sales order stock 7249 000010 does not exist
+E M7       184
+Sales order stock 7249 000010 does not exist

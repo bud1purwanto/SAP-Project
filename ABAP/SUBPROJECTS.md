@@ -46,6 +46,7 @@ Prinsip: **1 TCODE / program = 1 sub-project** (program + include + Smart Form +
 
 | Sub-Project (folder) | Program utama | Cakupan | Kata kunci untuk routing |
 |---|---|---|---|
+| `subproject/ZMAP_TYPE/` | `ZMAP_TYPE` | Report pemeliharaan tabel mapping lintas program, Create / Change / Display, konsultasi Panel Terpadu | program zmap_type, panel terpadu zmap_type, maintenance mapping lintas program |
 | `subproject/PO_AUTO_RELEASE/` | `ZPO_AUTO_RELEASE`, `ZMMI_PO_RELEASE_PHASE2` | Auto-release PO di bawah ambang (< USD 500), pilot org TPOL/9999, exception flagging, diagram proses As-Is/To-Be | po auto release, autorelease, zpo_auto_release, zmmi_po_release, release strategy, FRGRL/FRGKE, timeframe |
 | `subproject/PO_EMAIL/` | `ZMMI_PO_EMAIL` | Routing approver berjenjang (Lisa/Melisa/Fenny/GM), notifikasi email PO, tabel mapping `ZMAP_TYPE` (EMAIL_TEXT, EXC_RULE, GM, PRICE_AXES, DEFAULT), dynamic exception rules | po email, zmmi_po_email, zmap_email, zmap_type EMAIL_TEXT/EXC_RULE/GM/PRICE_AXES *(zmap_type umum = ambigu)*, approver, gm, price_axes, exc_rule, SMTP/SOST |
 | `subproject/AUTO_TECO/` | `ZPPI_COHVPI` | Auto TECO Production Order (beda project dengan MES Control Tower), FS Auto TECO, validasi status order, email notif TECO | cohvpi, zppi_cohvpi, zppr_zpp001, teco, auto teco, zpp001, teco production order |
