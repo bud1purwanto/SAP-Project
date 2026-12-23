@@ -1,0 +1,51 @@
+--- live_PRD
++++ candidate
+@@ -2608,6 +2608,7 @@
+ *&---------------------------------------------------------------------*
+ FORM VERIFY_UD_RESTORED USING P_LOT P_CODEGRP P_CODE
+                               P_SELECTED_SET
++                              P_MAX TYPE I
+                         CHANGING P_RESTORED.
+   DATA: L_STAT35       TYPE QALS-STAT35,
+         L_CODE         TYPE QAVE-VCODE,
+@@ -2615,7 +2616,7 @@
+         L_SELECTED_SET TYPE QAVE-VAUSWAHLMG.
+ 
+   CLEAR P_RESTORED.
+-  DO 10 TIMES.
++  DO P_MAX TIMES.
+     CLEAR: L_STAT35, L_CODE, L_CODEGRP, L_SELECTED_SET.
+     SELECT SINGLE QALS~STAT35 QAVE~VCODE QAVE~VCODEGRP
+                   QAVE~VAUSWAHLMG
+@@ -2631,7 +2632,9 @@
+       P_RESTORED = 'X'.
+       EXIT.
+     ENDIF.
+-    WAIT UP TO 1 SECONDS.
++    IF SY-INDEX < P_MAX.
++      WAIT UP TO 1 SECONDS.
++    ENDIF.
+   ENDDO.
+ ENDFORM.                    "VERIFY_UD_RESTORED
+ 
+@@ -3622,10 +3625,12 @@
+ 
+     IF IT_INSPECTION-HAS_UD EQ 'X'.
+       " Jika UD lama masih aktif, tidak perlu cancel/set ulang.
++      " Cukup 1x cek tanpa tunggu: UD sudah dibatalkan di RESULT_RECORDING.
+       PERFORM VERIFY_UD_RESTORED
+         USING IT_UD-INSPLOT IT_UD-UD_CODE_GROUP
+               IT_UD-UD_CODE
+               IT_UD-UD_SELECTED_SET
++              1
+         CHANGING LV_UD_RESTORED.
+       IF LV_UD_RESTORED EQ 'X'.
+         LV_UD_OK = 'X'.
+@@ -3664,6 +3669,7 @@
+             USING IT_UD-INSPLOT IT_UD-UD_CODE_GROUP
+                   IT_UD-UD_CODE
+                   IT_UD-UD_SELECTED_SET
++                  10
+             CHANGING LV_UD_RESTORED.
+           IF LV_UD_RESTORED EQ 'X'.
+             LV_UD_OK = 'X'.

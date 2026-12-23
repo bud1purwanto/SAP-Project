@@ -1,0 +1,14 @@
+import { use, rt, rtIn } from './lib.mjs'; import { readFileSync, writeFileSync } from 'node:fs';
+await use('prod');
+const d = JSON.parse(readFileSync('chain2.json'));
+const B = [...new Set([...d.anc, ...d.sib])];
+const mch1 = await rtIn('MCH1', 'MATNR,CHARG,LICHA,CUOBJ_BM', 'CHARG', B);
+const lots = await rtIn('QALS', 'PRUEFLOS,ART,MATNR,CHARG,WERK,PLNTY,PLNNR,PLNAL', 'CHARG', B);
+const likp = await rt('LIKP', 'VBELN,KUNNR,KUNAG,VKORG,LFART', ["VBELN = '0085461242'"]);
+const mats = [...new Set(mch1.map(m => m.MATNR))];
+console.log('B', B.length, 'mch1', mch1.length, 'lots', lots.length, 'mats', mats.join(' '));
+console.log(JSON.stringify(likp));
+const art = {}; lots.forEach(l => art[l.ART] = (art[l.ART] || 0) + 1); console.log(art);
+console.log('plans', [...new Set(lots.map(l => l.PLNTY + ':' + l.PLNNR + ':' + l.PLNAL))].join(' '));
+writeFileSync('sets.json', JSON.stringify({ B, mch1, lots, likp, mats }));
+process.exit(0);

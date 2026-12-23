@@ -214,3 +214,40 @@ Klik status **Pemakaian** membuka program rujukan di barisnya, Back (F3) kembali
 | Option | Option yang sudah dipakai untuk Type yang diisi, atau semua bila Type kosong |
 
 Form `MP_POPUP_F4`, callback `POPUP_GET_VALUES_USER_HELP`. Nama baru tetap boleh diketik manual. PCR :121 PASS. [Bukti layar](../outputs/ZMAP_TYPE_f4_option_20261222.png) · [Backup](../outputs/ZMAP_TYPE_sandbox-new_before_f4_20261222.abap)
+
+### Judul Panel Terpadu
+
+Baginda menyetujui aktivasi **Mapping Program** di sandbox-new. Form `MP_OPEN` mengisi `MP_TITLE` untuk layar 9000. Perubahan satu baris.
+
+Aktif di sandbox-new. Syntax RC 0 dan readback 4.725 baris cocok. GUI NOT RUN. Layar bersama hanya membuka TRD saat dicek. Data mapping utuh. [Backup source](../outputs/ZMAP_TYPE_sandbox-new_before_title_20261223.abap)
+
+### Penyempurnaan alur Panel Terpadu
+
+Baginda menyetujui empat revisi dan aktivasi report `ZMAP_TYPE` di sandbox-new.
+
+- **Cari** pada panel kiri membuka kolom pencarian T-code, Program, dan deskripsi. Kosongkan isian untuk reset. Penyaringan mempertahankan konteks aktif sampai pengguna memilih hasil.
+- **Simpan (n)** menghitung baris siap simpan dari seluruh sesi, termasuk konteks lain. Draft kosong dikecualikan. Setelah simpan, status menunjukkan jumlah baris tersimpan.
+- **Isi mapping** di daftar Cek mapping kosong membuka konteks yang bisa ditentukan, mengisi Type/Option, dan menyiapkan draft pada panel Value. Value tetap dari source ikut terisi jika ditemukan. Temuan dengan beberapa kemungkinan kunci, Option variabel, atau semua baris berstatus hapus tetap tersedia untuk review source. Simpan dilakukan lewat tombol yang sama.
+- Judul panel Value menampilkan T-code atau Program dan Type/Option aktif. Tampilan (SEMUA) memakai teks **Semua Type/Option**.
+
+Syntax ABAP 7.31, aktivasi, dan readback 4.889 baris PASS. Uji logika RFC PASS untuk pencarian nama/deskripsi dan reset, hitungan lintas konteks tanpa draft kosong, serta kelayakan Isi mapping pada kunci tunggal dan kunci ambigu. GUI NOT RUN karena sesi bersama membuka TRD. Data mapping utuh. [Backup source](../outputs/ZMAP_TYPE_sandbox-new_before_ux_20261223.abap)
+
+### Cek pemakaian untuk kunci bernama tabel
+
+Sandbox-new menyimpan `PROG=ZTMAP_SHIFT / TYPE=SHIFT / OPT=CUTOFF / VALUE=1` dengan Text 1 `20261231` dan Text 2 `230000`. DD02L mengonfirmasi tabel transparan, TRDIR kosong. Form `MP_USE_CHECK` memakai isi PROG sebagai nama report, sehingga klik hasil mengarah ke `READ REPORT` pada nama tabel dan memunculkan pesan source tidak bisa dibaca.
+
+Source aktif `ZMMF_LABEL_SHR` baris 134 dan `ZMMF_SCARP` baris 227 membaca langsung tabel `ZTMAP_SHIFT`. Itu membuktikan pemakaian tabel jadwal. Pemakaian baris cut off perlu bukti pembacaan `ZMAP_TYPE` dengan kunci tersebut. [Status integrasi cut off](../../SHIFT_PRODUKSI_2027/CHECKPOINT.md).
+
+Usulan panel mengenali nama tabel, mencari source pemakai dari indeks tabel `ZMAP_TYPE`, dan menandai hasil berdasarkan kunci yang benar-benar dibaca. Analisa saja. Tidak ada perubahan SAP.
+
+**Implementasi disetujui Baginda dan aktif di sandbox-new.** Jika nama pada PROG terdaftar sebagai tabel atau view dan TRDIR tidak punya report itu, pemeriksaan menelusuri maksimal 150 program terindeks yang mengakses `ZMAP_TYPE`. Bukti untuk mode ini mensyaratkan predikat PROG literal yang cocok. Klik hasil tanpa rujukan menampilkan keterangan. Alur report biasa dan Mode Klasik tetap pada jalur semula.
+
+Uji ABAP 7.31 dan readback 4.995 baris PASS. Skenario RFC lulus untuk kunci cocok, Value berbeda, PROG berbeda, dan report biasa. Data nyata `ZTMAP_SHIFT / SHIFT / CUTOFF / 1` sekarang **Dirujuk**, dengan bukti `ZMMF_SCARP` baris 233. Source aktif sudah membaca cut off dari mapping. Pengecekan mengenali `TCODE = SPACE` sebagai kunci kosong. GUI NOT RUN. [Backup](../outputs/ZMAP_TYPE_sandbox-new_before_table_usage_20261223.abap)
+
+### Daftar program pemakai
+
+Baginda menyetujui daftar pilihan source untuk lebih dari satu program dan aktivasi di sandbox-new. Satu bukti membuka source langsung. **Dirujuk (n)** membuka popup dengan program pemakai, T-code terkait, serta source dan nomor baris. F3 dari source kembali ke daftar. Popup menampilkan satu bukti per program pemakai.
+
+Pemeriksaan menelusuri hingga 150 program dari indeks `ZMAP_TYPE`. Pemakai tambahan diuji terhadap predikat literal untuk T-code dan/atau PROG sesuai kunci mapping, bersama Type, Option, dan Value. T-code terkait memakai kunci mapping bila terisi atau daftar transaksi yang menunjuk ke program bila kunci T-code kosong. Penelusuran source aktif mengikuti batas pemeriksa yang ada.
+
+Syntax ABAP 7.31 dan readback 5.134 baris PASS. Uji RFC PASS untuk kunci gabungan, penolakan T-code/PROG berbeda, hitungan program unik, dan 11 program pemakai `ZTMAP_SHIFT / SHIFT / CUTOFF / 1` dengan source masing-masing. Contoh `ZMMF_SCARP` baris 233 dan `ZPPR_SLITTING_REKAP_PC_V2_F01` baris 1173. GUI NOT RUN. Data mapping utuh. [Backup](../outputs/ZMAP_TYPE_sandbox-new_before_usage_list_20261223.abap)

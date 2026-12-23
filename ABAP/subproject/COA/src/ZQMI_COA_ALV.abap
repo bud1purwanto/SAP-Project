@@ -781,110 +781,156 @@ FORM RPT_USER_COMMAND USING R_UCOMM     LIKE SY-UCOMM
   ENDCASE.
 ENDFORM.                    "RPT_USER_COMMAND
 *&---------------------------------------------------------------------*
-*&      Form  RPT_SHOW_LOT
+*&      Form  RPT_LOT_BUILD
 *&---------------------------------------------------------------------*
-*       09/12/2026: popup semua inspection lot penyusun Value MIC
-*       (DO + material COA + MIC), ikut/tidak ikut rata-rata, beserta
-*       mapping tahap ZMAP_COA (customer dulu, tanpa itu umum)
+*       Isi popup Insp. Lot: semua lot penyusun Value MIC (DO + material
+*       COA + MIC) + mapping tahap ZMAP_COA.
+*       23/12/2026: isi mengikuti sumber nilai sebenarnya
+*       - Hasil Lot = hasil asli lot itu sendiri
+*       - Barrier (MVTR/OTR): Value per lot = cycle terakhir, Ya hanya
+*         utk lot yang punya hasil
+*       - SR Converting: sibling di luar DO ikut ditampilkan
+*       - JR tanpa hasil: sebut lot JR sebelumnya sumber nilainya
 *----------------------------------------------------------------------*
-FORM RPT_SHOW_LOT USING PS_ALVR TYPE TY_ALVR.
-  TYPES: BEGIN OF TY_LOTP,
-           INSLOT  TYPE QALS-PRUEFLOS,
-           ART     TYPE QALS-ART,
-           LMATNR  TYPE QALS-MATNR,
-           LCHARG  TYPE QALS-CHARG,
-           CHARG   TYPE LIPS-CHARG,
-           NROLL   TYPE I,
-           CMICMIT TYPE C LENGTH 20,
-           USED    TYPE C LENGTH 5,
-           REMARK  TYPE C LENGTH 50,
-           MAPPING TYPE ZMAP_COA-MAPPING,
-           MAPSRC  TYPE C LENGTH 20,
-         END OF TY_LOTP.
+TYPES: BEGIN OF TY_LOTP,
+         INSLOT  TYPE QALS-PRUEFLOS,
+         ART     TYPE QALS-ART,
+         LMATNR  TYPE QALS-MATNR,
+         LCHARG  TYPE QALS-CHARG,
+         CHARG   TYPE LIPS-CHARG,
+         NROLL   TYPE I,
+         OWNVAL  TYPE C LENGTH 20,
+         CMICMIT TYPE C LENGTH 20,
+         USED    TYPE C LENGTH 10,
+         REMARK  TYPE C LENGTH 120,
+         MAPPING TYPE ZMAP_COA-MAPPING,
+         MAPSRC  TYPE C LENGTH 20,
+       END OF TY_LOTP,
+       TT_LOTP TYPE STANDARD TABLE OF TY_LOTP WITH DEFAULT KEY.
+
+FORM RPT_LOT_BUILD USING    PS_ALVR TYPE TY_ALVR
+                   CHANGING PT_OUT  TYPE TT_LOTP.
   TYPES: BEGIN OF TY_QL,
            PRUEFLOS TYPE QALS-PRUEFLOS,
            ART      TYPE QALS-ART,
            MATNR    TYPE QALS-MATNR,
            CHARG    TYPE QALS-CHARG,
          END OF TY_QL.
-  DATA: LT_OUT   TYPE TABLE OF TY_LOTP,
-        LS_OUT   TYPE TY_LOTP,
+  TYPES: BEGIN OF TY_ALSO,
+           LOT TYPE QALS-PRUEFLOS,
+           KEY TYPE C LENGTH 12,
+         END OF TY_ALSO.
+  DATA: LS_OUT   TYPE TY_LOTP,
+        LS_SIB   TYPE TY_LOTP,
+        LT_LOT   TYPE STANDARD TABLE OF TY_AVGLOT,
         LS_LOT   TYPE TY_AVGLOT,
         LS_GRP   TYPE TY_AVGLOT,
-        LT_QL    TYPE TABLE OF TY_QL,
+        LT_BMIC  TYPE STANDARD TABLE OF QAMV-VERWMERKM,
+        LV_BMIC  TYPE QAMV-VERWMERKM,
+        LS_JR    TYPE TY_JRAVG,
+        LS_BAR   TYPE TY_BARLOT,
+        LT_ALSO  TYPE STANDARD TABLE OF TY_ALSO,
+        LS_ALSO  TYPE TY_ALSO,
+        LS_DONE  TYPE TY_SRAVG_DONE,
+        LT_SIB   LIKE STANDARD TABLE OF GS_SIBLOT WITH HEADER LINE,
+        LT_QL    TYPE HASHED TABLE OF TY_QL WITH UNIQUE KEY PRUEFLOS,
         LS_QL    TYPE TY_QL,
-        LT_FCAT  TYPE SLIS_T_FIELDCAT_ALV,
-        LS_FCAT  TYPE SLIS_FIELDCAT_ALV,
-        LS_LAY   TYPE SLIS_LAYOUT_ALV,
-        LV_TITLE TYPE LVC_TITLE,
-        LV_DO    TYPE C LENGTH 10,
+        LV_KIND  TYPE C LENGTH 1,          " J / B / S
+        LV_MK    TYPE QAMV-MERKNR,
+        LV_OWN   TYPE C LENGTH 20,
+        LV_CODE  TYPE C LENGTH 1,
         LV_KEY   TYPE C LENGTH 12,
         LV_KUNNR TYPE LIKP-KUNAG,
         LV_CUSON TYPE C,
-        LV_MAP   TYPE ZMAP_COA-MAPPING.
+        LV_IX    TYPE SY-TABIX,
+        LV_NSIB  TYPE I.
+  FIELD-SYMBOLS <LS_OUT> TYPE TY_LOTP.
 
+  REFRESH PT_OUT.
   LOOP AT GT_AVGLOT INTO LS_LOT WHERE VBELN   = PS_ALVR-VBELN
                                   AND COA_MAT = PS_ALVR-COA_MAT
                                   AND MIC     = PS_ALVR-MIC.
-    EXIT.
+    APPEND LS_LOT TO LT_LOT.
   ENDLOOP.
-  IF SY-SUBRC <> 0.
-    MESSAGE 'Tidak ada data lot penyusun untuk baris ini.' TYPE 'S'.
-    RETURN.
-  ENDIF.
+  CHECK LT_LOT IS NOT INITIAL.
 
   SELECT SINGLE KUNAG INTO LV_KUNNR FROM LIKP
     WHERE VBELN = PS_ALVR-VBELN.
+  READ TABLE LT_LOT INTO LS_LOT INDEX 1.
   PERFORM CUS_MAP_ON USING LS_LOT-MATNR LV_KUNNR CHANGING LV_CUSON.
 
-  LOOP AT GT_AVGLOT INTO LS_LOT WHERE VBELN   = PS_ALVR-VBELN
-                                  AND COA_MAT = PS_ALVR-COA_MAT
-                                  AND MIC     = PS_ALVR-MIC
-                                  AND INSLOT IS NOT INITIAL.
-    LS_QL-PRUEFLOS = LS_LOT-INSLOT.
-    APPEND LS_QL TO LT_QL.
-  ENDLOOP.
-  IF LT_QL IS NOT INITIAL.
-    SELECT PRUEFLOS ART MATNR CHARG INTO TABLE LT_QL FROM QALS
-      FOR ALL ENTRIES IN LT_QL
-      WHERE PRUEFLOS = LT_QL-PRUEFLOS.
-    SORT LT_QL BY PRUEFLOS.
-  ENDIF.
-
-  LOOP AT GT_AVGLOT INTO LS_LOT WHERE VBELN   = PS_ALVR-VBELN
-                                  AND COA_MAT = PS_ALVR-COA_MAT
-                                  AND MIC     = PS_ALVR-MIC.
+  LOOP AT LT_LOT INTO LS_LOT.
     CLEAR LS_OUT.
     LS_OUT-INSLOT  = LS_LOT-INSLOT.
     LS_OUT-CHARG   = LS_LOT-CHARG.
     LS_OUT-NROLL   = LS_LOT-NROLL.
     LS_OUT-CMICMIT = LS_LOT-CMICMIT.
-    READ TABLE LT_QL INTO LS_QL WITH KEY PRUEFLOS = LS_LOT-INSLOT
-      BINARY SEARCH.
-    IF SY-SUBRC = 0.
-      LS_OUT-ART    = LS_QL-ART.
-      LS_OUT-LMATNR = LS_QL-MATNR.
-      LS_OUT-LCHARG = LS_QL-CHARG.
+
+    " Sumber nilai: J = lot JR, B = barrier per DO, S = lot SR/lain
+    LV_KIND = 'S'.
+    CLEAR LS_JR.
+    READ TABLE GT_JRAVG INTO LS_JR WITH KEY INSLOT = LS_LOT-INSLOT
+                                            MIC    = LS_LOT-BATCH_MIC.
+    IF SY-SUBRC = 0 AND LS_JR-ISJR = 'X'.
+      LV_KIND = 'J'.
+    ELSE.
+      READ TABLE GT_BARLOT TRANSPORTING NO FIELDS
+        WITH KEY VBELN = LS_LOT-VBELN MIC = LS_LOT-BATCH_MIC.
+      IF SY-SUBRC = 0.
+        LV_KIND = 'B'.
+      ENDIF.
     ENDIF.
-    IF LS_LOT-USED = 'X'.
+
+    CLEAR: LV_MK, LV_OWN, LV_CODE.
+    IF LS_LOT-INSLOT IS NOT INITIAL AND LV_KIND <> 'B'.
+      SELECT SINGLE MERKNR INTO LV_MK FROM QAMV
+        WHERE PRUEFLOS  = LS_LOT-INSLOT
+          AND VERWMERKM = LS_LOT-BATCH_MIC.
+      PERFORM RPT_LOT_OWN USING LS_LOT-INSLOT LV_MK
+                          CHANGING LV_OWN LV_CODE.
+      LS_OUT-OWNVAL = LV_OWN.
+    ENDIF.
+
+    IF LS_LOT-INSLOT IS INITIAL.
+      CLEAR LS_OUT-CMICMIT.
+      LS_OUT-USED = 'Tidak'.
+      PERFORM RPT_LOT_NOMIC USING LS_LOT CHANGING LS_OUT-REMARK.
+    ELSEIF LV_KIND = 'B'.
+      READ TABLE GT_BARLOT INTO LS_BAR
+        WITH KEY VBELN = LS_LOT-VBELN MIC = LS_LOT-BATCH_MIC
+                 LOT   = LS_LOT-INSLOT.
+      IF SY-SUBRC = 0.
+        PERFORM RPT_FMT_OWN USING LS_BAR-VAL SPACE
+                            CHANGING LS_OUT-OWNVAL.
+        LS_OUT-CMICMIT = LS_OUT-OWNVAL.
+        LS_OUT-USED    = 'Ya'.
+        LS_OUT-REMARK  = 'Hasil cycle terakhir'.
+      ELSE.
+        CLEAR LS_OUT-CMICMIT.
+        LS_OUT-USED   = 'Tidak'.
+        LS_OUT-REMARK = 'Belum ada hasil barrier'.
+      ENDIF.
+    ELSEIF LS_LOT-USED = 'X'.
       LS_OUT-USED = 'Ya'.
-      IF LS_LOT-KEYLOT IS NOT INITIAL AND LS_LOT-KEYLOT <> LS_LOT-INSLOT.
+      IF LS_JR-REFLOT IS NOT INITIAL.
+        LV_KEY = LS_JR-REFLOT.
+        SHIFT LV_KEY LEFT DELETING LEADING '0'.
+        CONCATENATE 'Nilai dari lot JR sebelumnya' LV_KEY
+          INTO LS_OUT-REMARK SEPARATED BY SPACE.
+      ELSEIF LS_LOT-KEYLOT IS NOT INITIAL AND
+             LS_LOT-KEYLOT <> LS_LOT-INSLOT.
         LS_OUT-REMARK = 'Nilai = rata-rata SR sibling satu JR'.
       ENDIF.
     ELSE.
       LS_OUT-USED = 'Tidak'.
-      IF LS_LOT-INSLOT IS INITIAL.
-        LS_OUT-REMARK = 'MIC tidak ada di lot tahap mapping'.
-      ELSEIF LS_LOT-CMICMIT = '0'.
+      IF LS_LOT-CMICMIT = '0'.
+        CLEAR LS_OUT-CMICMIT.
         LS_OUT-REMARK = 'Belum ada hasil'.
       ELSE.
         " lot yang benar-benar dihitung untuk grup JR yang sama
         LV_KEY = LS_LOT-KEYLOT.
-        LOOP AT GT_AVGLOT INTO LS_GRP WHERE VBELN   = LS_LOT-VBELN
-                                        AND COA_MAT = LS_LOT-COA_MAT
-                                        AND MIC     = LS_LOT-MIC
-                                        AND KEYLOT  = LS_LOT-KEYLOT
-                                        AND USED    = 'X'.
+        LOOP AT LT_LOT INTO LS_GRP WHERE KEYLOT = LS_LOT-KEYLOT
+                                     AND USED   = 'X'.
           LV_KEY = LS_GRP-INSLOT.
           EXIT.
         ENDLOOP.
@@ -893,31 +939,287 @@ FORM RPT_SHOW_LOT USING PS_ALVR TYPE TY_ALVR.
           INTO LS_OUT-REMARK SEPARATED BY SPACE.
       ENDIF.
     ENDIF.
-    CLEAR LV_MAP.
-    IF LV_KUNNR IS NOT INITIAL.
-      SELECT SINGLE MAPPING INTO LV_MAP FROM ZMAP_COA
-        WHERE MATNR    = LS_LOT-MATNR
-          AND MIC      = LS_LOT-BATCH_MIC
-          AND KUNNR    = LV_KUNNR
-          AND DELETION NE 'X'.
+
+    " Roll alias: mapping yang dipakai = material COA + MIC COA
+    IF LS_LOT-MATNR <> LS_LOT-COA_MAT.
+      PERFORM RPT_LOT_MAP USING LS_LOT-COA_MAT LS_LOT-MIC LV_KUNNR
+                                LV_CUSON
+                          CHANGING LS_OUT-MAPPING LS_OUT-MAPSRC.
+    ENDIF.
+    IF LS_OUT-MAPPING IS INITIAL.
+      PERFORM RPT_LOT_MAP USING LS_LOT-MATNR LS_LOT-BATCH_MIC LV_KUNNR
+                                LV_CUSON
+                          CHANGING LS_OUT-MAPPING LS_OUT-MAPSRC.
+    ENDIF.
+    " MIC lot tidak ada di mapping (TTA/lintas material) -> MIC COA
+    IF LS_OUT-MAPPING IS INITIAL AND LS_LOT-MIC <> LS_LOT-BATCH_MIC.
+      PERFORM RPT_LOT_MAP USING LS_LOT-MATNR LS_LOT-MIC LV_KUNNR
+                                LV_CUSON
+                          CHANGING LS_OUT-MAPPING LS_OUT-MAPSRC.
+    ENDIF.
+    APPEND LS_OUT TO PT_OUT.
+    LV_IX = LINES( PT_OUT ).
+
+    " Sibling satu JR di luar DO yang ikut membentuk rata-rata grup
+    IF LV_KIND = 'S' AND LS_LOT-USED = 'X' AND LV_CODE IS INITIAL
+       AND LV_MK IS NOT INITIAL.
+      READ TABLE GT_LOT_AVG TRANSPORTING NO FIELDS
+        WITH KEY INSLOT = LS_LOT-INSLOT MERKNR = LV_MK.
       IF SY-SUBRC = 0.
-        LS_OUT-MAPSRC = 'Customer'.
+        CLEAR LS_DONE.
+        LOOP AT GT_SRAVG_DONE INTO LS_DONE
+          WHERE LOT1 = LS_LOT-INSLOT.
+          EXIT.
+        ENDLOOP.
+        PERFORM SR_SIBLING_LOTS TABLES LT_SIB
+                                USING LS_LOT-INSLOT LS_DONE-LOT2.
+        LV_KEY = LS_LOT-INSLOT.
+        SHIFT LV_KEY LEFT DELETING LEADING '0'.
+        CLEAR LV_NSIB.
+        LOOP AT LT_SIB.
+          PERFORM RPT_LOT_OWN USING LT_SIB-LOT LV_MK
+                              CHANGING LV_OWN LV_CODE.
+          CHECK LV_OWN IS NOT INITIAL.
+          LV_NSIB = LV_NSIB + 1.
+          READ TABLE LT_LOT INTO LS_GRP
+            WITH KEY INSLOT = LT_SIB-LOT.
+          IF SY-SUBRC = 0.
+            " Roll DO ini, dihitung juga di grup JR lain
+            IF LS_GRP-KEYLOT <> LS_LOT-KEYLOT.
+              LS_ALSO-LOT = LT_SIB-LOT.
+              LS_ALSO-KEY = LV_KEY.
+              APPEND LS_ALSO TO LT_ALSO.
+            ENDIF.
+            CONTINUE.
+          ENDIF.
+          " Sudah tampil sebagai sibling grup lain: tambah keterangan
+          READ TABLE PT_OUT TRANSPORTING NO FIELDS
+            WITH KEY INSLOT = LT_SIB-LOT.
+          IF SY-SUBRC = 0.
+            LS_ALSO-LOT = LT_SIB-LOT.
+            LS_ALSO-KEY = LV_KEY.
+            APPEND LS_ALSO TO LT_ALSO.
+            CONTINUE.
+          ENDIF.
+          CLEAR LS_SIB.
+          LS_SIB-INSLOT  = LT_SIB-LOT.
+          LS_SIB-OWNVAL  = LV_OWN.
+          LS_SIB-CMICMIT = LS_OUT-CMICMIT.
+          LS_SIB-USED    = 'Sibling'.
+          CONCATENATE 'Di luar DO, masuk rata-rata grup JR lot' LV_KEY
+            INTO LS_SIB-REMARK SEPARATED BY SPACE.
+          LS_SIB-MAPPING = LS_OUT-MAPPING.
+          LS_SIB-MAPSRC  = LS_OUT-MAPSRC.
+          APPEND LS_SIB TO PT_OUT.
+        ENDLOOP.
+        " Lot wakil = lot terkecil grup: tetap jelaskan nilai grup
+        READ TABLE PT_OUT ASSIGNING <LS_OUT> INDEX LV_IX.
+        IF LV_NSIB > 1 OR
+           ( LV_NSIB = 1 AND <LS_OUT>-OWNVAL IS INITIAL ).
+          <LS_OUT>-REMARK = 'Nilai = rata-rata SR sibling satu JR'.
+        ENDIF.
       ENDIF.
     ENDIF.
-    IF LS_OUT-MAPSRC IS INITIAL AND LV_CUSON IS INITIAL.
-      SELECT SINGLE MAPPING INTO LV_MAP FROM ZMAP_COA
-        WHERE MATNR    = LS_LOT-MATNR
-          AND MIC      = LS_LOT-BATCH_MIC
-          AND KUNNR    = ' '
-          AND DELETION NE 'X'.
-      IF SY-SUBRC = 0.
-        LS_OUT-MAPSRC = 'Umum'.
-      ENDIF.
+    " MIC barrier yang dipakai baris ini
+    IF LV_KIND = 'B'.
+      LV_BMIC = LS_LOT-BATCH_MIC.
+      COLLECT LV_BMIC INTO LT_BMIC.
     ENDIF.
-    LS_OUT-MAPPING = LV_MAP.
-    APPEND LS_OUT TO LT_OUT.
   ENDLOOP.
-  SORT LT_OUT BY USED DESCENDING INSLOT ASCENDING.
+
+  SORT LT_ALSO BY LOT KEY.
+  DELETE ADJACENT DUPLICATES FROM LT_ALSO.
+  LOOP AT LT_ALSO INTO LS_ALSO.
+    READ TABLE PT_OUT ASSIGNING <LS_OUT>
+      WITH KEY INSLOT = LS_ALSO-LOT.
+    CHECK SY-SUBRC = 0.
+    IF <LS_OUT>-REMARK IS NOT INITIAL.
+      CONCATENATE <LS_OUT>-REMARK ',' INTO <LS_OUT>-REMARK.
+    ENDIF.
+    CONCATENATE <LS_OUT>-REMARK 'juga grup lot' LS_ALSO-KEY
+      INTO <LS_OUT>-REMARK SEPARATED BY SPACE.
+    SHIFT <LS_OUT>-REMARK LEFT DELETING LEADING SPACE.
+  ENDLOOP.
+
+  " Barrier dirata-rata per DO: lot sumber di luar baris material ini
+  LOOP AT LT_BMIC INTO LV_BMIC.
+    LOOP AT GT_BARLOT INTO LS_BAR WHERE VBELN = PS_ALVR-VBELN
+                                    AND MIC   = LV_BMIC.
+      READ TABLE PT_OUT TRANSPORTING NO FIELDS
+        WITH KEY INSLOT = LS_BAR-LOT.
+      CHECK SY-SUBRC <> 0.
+      CLEAR LS_OUT.
+      LS_OUT-INSLOT = LS_BAR-LOT.
+      PERFORM RPT_FMT_OWN USING LS_BAR-VAL SPACE
+                          CHANGING LS_OUT-OWNVAL.
+      LS_OUT-CMICMIT = LS_OUT-OWNVAL.
+      LS_OUT-USED    = 'Ya'.
+      LS_OUT-REMARK  = 'Hasil cycle terakhir, roll lain di DO ini'.
+      APPEND LS_OUT TO PT_OUT.
+    ENDLOOP.
+  ENDLOOP.
+
+  " Data lot (tipe, material, batch)
+  LOOP AT PT_OUT ASSIGNING <LS_OUT> WHERE INSLOT IS NOT INITIAL.
+    READ TABLE LT_QL INTO LS_QL
+      WITH TABLE KEY PRUEFLOS = <LS_OUT>-INSLOT.
+    IF SY-SUBRC <> 0.
+      CLEAR LS_QL.
+      SELECT SINGLE PRUEFLOS ART MATNR CHARG INTO LS_QL FROM QALS
+        WHERE PRUEFLOS = <LS_OUT>-INSLOT.
+      LS_QL-PRUEFLOS = <LS_OUT>-INSLOT.
+      INSERT LS_QL INTO TABLE LT_QL.
+    ENDIF.
+    <LS_OUT>-ART    = LS_QL-ART.
+    <LS_OUT>-LMATNR = LS_QL-MATNR.
+    <LS_OUT>-LCHARG = LS_QL-CHARG.
+  ENDLOOP.
+  SORT PT_OUT BY USED DESCENDING INSLOT ASCENDING.
+ENDFORM.                    "RPT_LOT_BUILD
+
+*&---------------------------------------------------------------------*
+*&      Form  RPT_LOT_NOMIC
+*&---------------------------------------------------------------------*
+*       Baris tanpa Insp. Lot: lot tahap mapping tidak ditemukan, atau
+*       lotnya ada tetapi MIC-nya tidak ada (sebut lotnya)
+*----------------------------------------------------------------------*
+FORM RPT_LOT_NOMIC USING    PS_LOT   TYPE TY_AVGLOT
+                   CHANGING P_REMARK TYPE C.
+  DATA: LS_NM    TYPE TY_NOMIC,
+        LV_N     TYPE I,
+        LV_BLANK TYPE C LENGTH 1,
+        LV_LOT   TYPE C LENGTH 12,
+        LV_CNT   TYPE C LENGTH 5.
+  LOOP AT GT_NOMIC INTO LS_NM WHERE VBELN = PS_LOT-VBELN
+                                AND MATNR = PS_LOT-MATNR
+                                AND MIC   = PS_LOT-BATCH_MIC.
+    IF LS_NM-LOT IS INITIAL.
+      LV_BLANK = 'X'.
+    ELSE.
+      LV_N = LV_N + 1.
+      IF LV_N = 1.
+        LV_LOT = LS_NM-LOT.
+        SHIFT LV_LOT LEFT DELETING LEADING '0'.
+      ENDIF.
+    ENDIF.
+  ENDLOOP.
+  IF LV_N = 0.
+    IF LV_BLANK = 'X'.
+      P_REMARK = 'Lot tahap mapping tidak ditemukan'.
+    ELSE.
+      P_REMARK = 'MIC tidak ada di lot tahap mapping'.
+    ENDIF.
+    RETURN.
+  ENDIF.
+  CONCATENATE 'MIC tidak ada di lot' LV_LOT INTO P_REMARK
+    SEPARATED BY SPACE.
+  IF LV_N > 1.
+    LV_N = LV_N - 1.
+    WRITE LV_N TO LV_CNT LEFT-JUSTIFIED NO-GROUPING.
+    CONCATENATE P_REMARK 'dan' LV_CNT 'lot lain' INTO P_REMARK
+      SEPARATED BY SPACE.
+  ENDIF.
+  IF LV_BLANK = 'X'.
+    CONCATENATE P_REMARK ', sebagian roll tanpa lot' INTO P_REMARK.
+  ENDIF.
+ENDFORM.                    "RPT_LOT_NOMIC
+
+*&---------------------------------------------------------------------*
+*&      Form  RPT_LOT_MAP
+*&---------------------------------------------------------------------*
+*       Mapping tahap 1 MIC: customer dulu, tanpa itu umum
+*----------------------------------------------------------------------*
+FORM RPT_LOT_MAP USING    P_MATNR TYPE LIPS-MATNR
+                          P_MIC   TYPE QAMV-VERWMERKM
+                          P_KUNNR TYPE LIKP-KUNAG
+                          P_CUSON TYPE C
+                 CHANGING P_MAP   TYPE ZMAP_COA-MAPPING
+                          P_SRC   TYPE C.
+  CLEAR: P_MAP, P_SRC.
+  IF P_KUNNR IS NOT INITIAL.
+    SELECT SINGLE MAPPING INTO P_MAP FROM ZMAP_COA
+      WHERE MATNR    = P_MATNR
+        AND MIC      = P_MIC
+        AND KUNNR    = P_KUNNR
+        AND DELETION NE 'X'.
+    IF SY-SUBRC = 0.
+      P_SRC = 'Customer'.
+      RETURN.
+    ENDIF.
+  ENDIF.
+  IF P_CUSON IS INITIAL.
+    SELECT SINGLE MAPPING INTO P_MAP FROM ZMAP_COA
+      WHERE MATNR    = P_MATNR
+        AND MIC      = P_MIC
+        AND KUNNR    = ' '
+        AND DELETION NE 'X'.
+    IF SY-SUBRC = 0.
+      P_SRC = 'Umum'.
+    ENDIF.
+  ENDIF.
+ENDFORM.                    "RPT_LOT_MAP
+
+*&---------------------------------------------------------------------*
+*&      Form  RPT_LOT_OWN
+*&---------------------------------------------------------------------*
+*       Hasil asli 1 lot + MIC dari QAMR; kosong bila belum ada hasil
+*----------------------------------------------------------------------*
+FORM RPT_LOT_OWN USING    P_LOT  TYPE QALS-PRUEFLOS
+                          P_MK   TYPE QAMV-MERKNR
+                 CHANGING P_OWN  TYPE C
+                          P_CODE TYPE C.
+  DATA: LV_CODE1 TYPE QAMR-CODE1,
+        LV_MW    TYPE QAMR-MITTELWERT,
+        LV_AZ    TYPE QAMR-ANZWERTG.
+  CLEAR: P_OWN, P_CODE.
+  CHECK P_LOT IS NOT INITIAL AND P_MK IS NOT INITIAL.
+  SELECT SINGLE CODE1 MITTELWERT ANZWERTG
+    INTO (LV_CODE1, LV_MW, LV_AZ) FROM QAMR
+    WHERE PRUEFLOS = P_LOT AND MERKNR = P_MK.
+  CHECK SY-SUBRC = 0.
+  IF LV_CODE1 IS NOT INITIAL.
+    P_OWN  = LV_CODE1.
+    P_CODE = 'X'.
+  ELSEIF LV_AZ > 0.
+    PERFORM RPT_FMT_OWN USING LV_MW 'X' CHANGING P_OWN.
+  ENDIF.
+ENDFORM.                    "RPT_LOT_OWN
+
+*&---------------------------------------------------------------------*
+*&      Form  RPT_FMT_OWN
+*&---------------------------------------------------------------------*
+*       Tulis hasil 3 desimal; P_TRIM = 'X': nol di belakang dibuang
+*----------------------------------------------------------------------*
+FORM RPT_FMT_OWN USING    P_VAL  TYPE QAMR-MITTELWERT
+                          P_TRIM TYPE C
+                 CHANGING P_OUT  TYPE C.
+  WRITE P_VAL TO P_OUT EXPONENT 0 DECIMALS 3 LEFT-JUSTIFIED.
+  IF P_TRIM = 'X'.
+    SHIFT P_OUT RIGHT DELETING TRAILING ' 0'.
+    SHIFT P_OUT RIGHT DELETING TRAILING ' .,'.
+    SHIFT P_OUT LEFT DELETING LEADING ' '.
+  ENDIF.
+ENDFORM.                    "RPT_FMT_OWN
+
+*&---------------------------------------------------------------------*
+*&      Form  RPT_SHOW_LOT
+*&---------------------------------------------------------------------*
+*       09/12/2026: popup semua inspection lot penyusun Value MIC
+*       (isi dari RPT_LOT_BUILD)
+*----------------------------------------------------------------------*
+FORM RPT_SHOW_LOT USING PS_ALVR TYPE TY_ALVR.
+  DATA: LT_OUT   TYPE TT_LOTP,
+        LT_FCAT  TYPE SLIS_T_FIELDCAT_ALV,
+        LS_FCAT  TYPE SLIS_FIELDCAT_ALV,
+        LS_LAY   TYPE SLIS_LAYOUT_ALV,
+        LV_TITLE TYPE LVC_TITLE,
+        LV_DO    TYPE C LENGTH 10.
+
+  PERFORM RPT_LOT_BUILD USING PS_ALVR CHANGING LT_OUT.
+  IF LT_OUT IS INITIAL.
+    MESSAGE 'Tidak ada data lot penyusun untuk baris ini.' TYPE 'S'.
+    RETURN.
+  ENDIF.
 
   DEFINE ADD_LFCAT.
     CLEAR LS_FCAT.
@@ -934,6 +1236,7 @@ FORM RPT_SHOW_LOT USING PS_ALVR TYPE TY_ALVR.
   ADD_LFCAT 'LCHARG'  'Batch Lot'.
   ADD_LFCAT 'CHARG'   'Batch DO'.
   ADD_LFCAT 'NROLL'   'Jumlah Roll DO'.
+  ADD_LFCAT 'OWNVAL'  'Hasil Lot'.
   ADD_LFCAT 'CMICMIT' 'Value'.
   ADD_LFCAT 'USED'    'Ikut Rata-rata'.
   ADD_LFCAT 'REMARK'  'Keterangan'.

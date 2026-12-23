@@ -1,0 +1,19 @@
+{"test":"Destination","object":"sandbox-new","status":"PASS","endpoint":"192.168.6.243","aliasSid":"TRS","rfcSid":"TRD","client":"130"}
+{"test":"Source preflight","object":"ZPPR_JR_DAILY_F01","status":"PASS","lines":1007,"sha256":"a4b8fdf7c22e1c4b581a56a151a0b312647a8d90214a8227ef32cfb3ff3cc601"}
+{"test":"Source preflight","object":"ZPPR_JR_DAILY_TTE_F01","status":"PASS","lines":901,"sha256":"fb58fddba4dcc6c068c675c0ccae045fb07a59e04b4333a13816c91ae03aa8b2"}
+{"test":"Source preflight","object":"ZTPPR_JR_DAILY_PROCESS_CV_TH","status":"PASS","lines":806,"sha256":"d13e565184864ad524e96bafa3775dd4a06230ba6e70905daed0b3d25c2d6165"}
+{"test":"Source preflight","object":"ZPPR_SLITTING_REKAP_PC_V2_F01","status":"PASS","lines":2953,"sha256":"97333022f8a5dbbc123298566b161cf6413fd65107dbf9a8bb63ea89380c7bae"}
+{"test":"Source preflight","object":"ZPPR_SLITTING_REKAP_PC_TTE_F01","status":"PASS","lines":2175,"sha256":"a6219f276c29868be5139e206ec97da8ad4729b7406f37ce3953ff9c43f7ddb0"}
+{"test":"Source preflight","object":"ZMMF_SCARP","status":"PASS","lines":277,"sha256":"29ab0d47f3f24565f4d016e04ed3f5d930a263c412c45bce44a2b3cf372d73ba"}
+{"test":"Syntax","object":"ZPPR_JR_DAILY_PROCESS_CV_TH_LM","status":"PASS","lines":1097,"messages":["SYNTAXOK"]}
+{"test":"Syntax","object":"ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE","status":"PASS","lines":956,"messages":["SYNTAXOK"]}
+{"test":"Syntax","object":"ZTPPR_JR_DAILY_PROCESS_CV_TH","status":"PASS","lines":815,"messages":["SYNTAXOK"]}
+{"test":"Syntax","object":"ZPPR_SLITTING_REKAP_PC_V2","status":"PASS","lines":3109,"messages":["SYNTAXOK"]}
+{"test":"Syntax","object":"ZPPR_SLITTING_REKAP_PC_TTE_V2","status":"PASS","lines":2316,"messages":["SYNTAXOK"]}
+{"test":"Syntax","object":"ZMMF_SCARP","status":"PASS","lines":286,"messages":["SYNTAXOK"]}
+{"test":"Push","object":"ZPPR_JR_DAILY_F01","status":"PASS","evSuccess":"X","lines":1016,"sha256":"cd9a546d48b23d3e8a1b200add91ac47324df910bef6d8b39ebea8f79dca9725","message":"Program source code, Text Elements, dan GUI Titles/Statuses berhasil diperbarui."}
+{"test":"Push","object":"ZPPR_JR_DAILY_TTE_F01","status":"PASS","evSuccess":"X","lines":910,"sha256":"c5382e9df325cc6b6fff829561d089e7b75a3463a4cf422f4fe3d38406f8e5ac","message":"Program source code, Text Elements, dan GUI Titles/Statuses berhasil diperbarui."}
+{"test":"Push","object":"ZTPPR_JR_DAILY_PROCESS_CV_TH","status":"PASS","evSuccess":"X","lines":815,"sha256":"70288ce60ad19f8e4ad6d570b52b7aa39cd5f22ef70fb95e5d163906835fdb51","message":"Program source code, Text Elements, dan GUI Titles/Statuses berhasil diperbarui."}
+{"test":"Push","object":"ZPPR_SLITTING_REKAP_PC_V2_F01","status":"PASS","evSuccess":"X","lines":2967,"sha256":"49dfff98d8643e052dc8c80d6c980735550b8d72aeabb8ee6b7029ad4203371a","message":"Program source code, Text Elements, dan GUI Titles/Statuses berhasil diperbarui."}
+{"test":"Push","object":"ZPPR_SLITTING_REKAP_PC_TTE_F01","status":"PASS","evSuccess":"X","lines":2189,"sha256":"3d251f754fd50063994ecfced52f208557fec91b3c4f67f31af67f91c5a3cbe4","message":"Program source code, Text Elements, dan GUI Titles/Statuses berhasil diperbarui."}
+{"test":"Push","object":"ZMMF_SCARP","status":"PASS","evSuccess":"X","lines":286,"sha256":"0317c265fa913fcde4106e0ea2dbc8436b20e68b211bfc007317224942079b0e","message":"Program source code, Text Elements, dan GUI Titles/Statuses berhasil diperbarui."}

@@ -1,8 +1,10 @@
-# Audit Mapping COA (ditunda)
+# Arsip Audit Mapping COA
 
 Tombol **Audit Mapping** di toolbar MIC Panel Terpadu ZQM001A. Popup ALV menampilkan siapa dan kapan baris `ZMAP_COA` dibuat dan terakhir diubah.
 
-Status 22 Des 2026: inisiatif Budi, belum ada permintaan user. Dilepas dari sandbox-new, belum pernah dipasang di DEV. Pasang lagi hanya jika ada laporan atau permintaan.
+Status 23 Des 2026: aktif kembali di sandbox-new atas permintaan Baginda, bersama perbaikan Back/Exit/Cancel. Arsip tetap disimpan.
+
+Status historis 22 Des 2026: inisiatif Budi, belum ada permintaan user. Dilepas dari sandbox-new, belum pernah dipasang di DEV. Pasang lagi hanya jika ada laporan atau permintaan.
 
 | File | Isi |
 |---|---|

@@ -1,0 +1,7702 @@
+[
+ {
+  "prog": "ZMMF_SCARP",
+  "skenario": "Baris asli tersimpan",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZMMF_SCARP",
+  "skenario": "Baris asli tersimpan",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZMMF_SCARP",
+  "skenario": "Baris asli tersimpan",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZMMF_SCARP",
+  "skenario": "Baris asli tersimpan",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZMMF_SCARP",
+  "skenario": "Baris asli tersimpan",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZMMF_SCARP",
+  "skenario": "23.12.2026 13:00",
+  "cutoff": "20261223 130000",
+  "tanggal": "20261223",
+  "jam": "010000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZMMF_SCARP",
+  "skenario": "23.12.2026 13:00",
+  "cutoff": "20261223 130000",
+  "tanggal": "20261223",
+  "jam": "125959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZMMF_SCARP",
+  "skenario": "23.12.2026 13:00",
+  "cutoff": "20261223 130000",
+  "tanggal": "20261223",
+  "jam": "130000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZMMF_SCARP",
+  "skenario": "23.12.2026 13:00",
+  "cutoff": "20261223 130000",
+  "tanggal": "20261223",
+  "jam": "130001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZMMF_SCARP",
+  "skenario": "23.12.2026 13:00",
+  "cutoff": "20261223 130000",
+  "tanggal": "20261224",
+  "jam": "010000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZMMF_SCARP",
+  "skenario": "01.01.2027 07:00",
+  "cutoff": "20270101 070000",
+  "tanggal": "20261231",
+  "jam": "190000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZMMF_SCARP",
+  "skenario": "01.01.2027 07:00",
+  "cutoff": "20270101 070000",
+  "tanggal": "20270101",
+  "jam": "065959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZMMF_SCARP",
+  "skenario": "01.01.2027 07:00",
+  "cutoff": "20270101 070000",
+  "tanggal": "20270101",
+  "jam": "070000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZMMF_SCARP",
+  "skenario": "01.01.2027 07:00",
+  "cutoff": "20270101 070000",
+  "tanggal": "20270101",
+  "jam": "070001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZMMF_SCARP",
+  "skenario": "01.01.2027 07:00",
+  "cutoff": "20270101 070000",
+  "tanggal": "20270101",
+  "jam": "190000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZMMF_SCARP",
+  "skenario": "01.01.2026 00:00",
+  "cutoff": "20260101 000000",
+  "tanggal": "20251231",
+  "jam": "120000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZMMF_SCARP",
+  "skenario": "01.01.2026 00:00",
+  "cutoff": "20260101 000000",
+  "tanggal": "20251231",
+  "jam": "235959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZMMF_SCARP",
+  "skenario": "01.01.2026 00:00",
+  "cutoff": "20260101 000000",
+  "tanggal": "20260101",
+  "jam": "000000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZMMF_SCARP",
+  "skenario": "01.01.2026 00:00",
+  "cutoff": "20260101 000000",
+  "tanggal": "20260101",
+  "jam": "000001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZMMF_SCARP",
+  "skenario": "01.01.2026 00:00",
+  "cutoff": "20260101 000000",
+  "tanggal": "20260101",
+  "jam": "120000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZMMF_SCARP",
+  "skenario": "15.07.2027 23:00",
+  "cutoff": "20270715 230000",
+  "tanggal": "20270715",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZMMF_SCARP",
+  "skenario": "15.07.2027 23:00",
+  "cutoff": "20270715 230000",
+  "tanggal": "20270715",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZMMF_SCARP",
+  "skenario": "15.07.2027 23:00",
+  "cutoff": "20270715 230000",
+  "tanggal": "20270715",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZMMF_SCARP",
+  "skenario": "15.07.2027 23:00",
+  "cutoff": "20270715 230000",
+  "tanggal": "20270715",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZMMF_SCARP",
+  "skenario": "15.07.2027 23:00",
+  "cutoff": "20270715 230000",
+  "tanggal": "20270716",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZMMF_SCARP",
+  "skenario": "Baris tidak ada",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZMMF_SCARP",
+  "skenario": "Baris tidak ada",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZMMF_SCARP",
+  "skenario": "Baris tidak ada",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZMMF_SCARP",
+  "skenario": "Baris tidak ada",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZMMF_SCARP",
+  "skenario": "Baris tidak ada",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZMMF_SCARP",
+  "skenario": "Baris ditandai hapus",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZMMF_SCARP",
+  "skenario": "Baris ditandai hapus",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZMMF_SCARP",
+  "skenario": "Baris ditandai hapus",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZMMF_SCARP",
+  "skenario": "Baris ditandai hapus",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZMMF_SCARP",
+  "skenario": "Baris ditandai hapus",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZMMF_SCARP",
+  "skenario": "Format 01.12.2026",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZMMF_SCARP",
+  "skenario": "Format 01.12.2026",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZMMF_SCARP",
+  "skenario": "Format 01.12.2026",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZMMF_SCARP",
+  "skenario": "Format 01.12.2026",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZMMF_SCARP",
+  "skenario": "Format 01.12.2026",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZMMF_SCARP",
+  "skenario": "Tanggal 20261341",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZMMF_SCARP",
+  "skenario": "Tanggal 20261341",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZMMF_SCARP",
+  "skenario": "Tanggal 20261341",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZMMF_SCARP",
+  "skenario": "Tanggal 20261341",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZMMF_SCARP",
+  "skenario": "Tanggal 20261341",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZMMF_SCARP",
+  "skenario": "Tanggal 00000000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZMMF_SCARP",
+  "skenario": "Tanggal 00000000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZMMF_SCARP",
+  "skenario": "Tanggal 00000000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZMMF_SCARP",
+  "skenario": "Tanggal 00000000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZMMF_SCARP",
+  "skenario": "Tanggal 00000000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZMMF_SCARP",
+  "skenario": "Tanggal kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZMMF_SCARP",
+  "skenario": "Tanggal kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZMMF_SCARP",
+  "skenario": "Tanggal kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZMMF_SCARP",
+  "skenario": "Tanggal kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZMMF_SCARP",
+  "skenario": "Tanggal kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZMMF_SCARP",
+  "skenario": "Jam 250000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZMMF_SCARP",
+  "skenario": "Jam 250000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZMMF_SCARP",
+  "skenario": "Jam 250000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZMMF_SCARP",
+  "skenario": "Jam 250000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZMMF_SCARP",
+  "skenario": "Jam 250000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZMMF_SCARP",
+  "skenario": "Jam 07:00:00",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZMMF_SCARP",
+  "skenario": "Jam 07:00:00",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZMMF_SCARP",
+  "skenario": "Jam 07:00:00",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZMMF_SCARP",
+  "skenario": "Jam 07:00:00",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZMMF_SCARP",
+  "skenario": "Jam 07:00:00",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZMMF_SCARP",
+  "skenario": "Jam kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZMMF_SCARP",
+  "skenario": "Jam kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZMMF_SCARP",
+  "skenario": "Jam kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZMMF_SCARP",
+  "skenario": "Jam kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZMMF_SCARP",
+  "skenario": "Jam kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_REC_EXEC_REPORT",
+  "skenario": "Baris asli tersimpan",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_REC_EXEC_REPORT",
+  "skenario": "Baris asli tersimpan",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_REC_EXEC_REPORT",
+  "skenario": "Baris asli tersimpan",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_REC_EXEC_REPORT",
+  "skenario": "Baris asli tersimpan",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_REC_EXEC_REPORT",
+  "skenario": "Baris asli tersimpan",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_REC_EXEC_REPORT",
+  "skenario": "23.12.2026 13:00",
+  "cutoff": "20261223 130000",
+  "tanggal": "20261223",
+  "jam": "010000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_REC_EXEC_REPORT",
+  "skenario": "23.12.2026 13:00",
+  "cutoff": "20261223 130000",
+  "tanggal": "20261223",
+  "jam": "125959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_REC_EXEC_REPORT",
+  "skenario": "23.12.2026 13:00",
+  "cutoff": "20261223 130000",
+  "tanggal": "20261223",
+  "jam": "130000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_REC_EXEC_REPORT",
+  "skenario": "23.12.2026 13:00",
+  "cutoff": "20261223 130000",
+  "tanggal": "20261223",
+  "jam": "130001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_REC_EXEC_REPORT",
+  "skenario": "23.12.2026 13:00",
+  "cutoff": "20261223 130000",
+  "tanggal": "20261224",
+  "jam": "010000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_REC_EXEC_REPORT",
+  "skenario": "01.01.2027 07:00",
+  "cutoff": "20270101 070000",
+  "tanggal": "20261231",
+  "jam": "190000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_REC_EXEC_REPORT",
+  "skenario": "01.01.2027 07:00",
+  "cutoff": "20270101 070000",
+  "tanggal": "20270101",
+  "jam": "065959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_REC_EXEC_REPORT",
+  "skenario": "01.01.2027 07:00",
+  "cutoff": "20270101 070000",
+  "tanggal": "20270101",
+  "jam": "070000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_REC_EXEC_REPORT",
+  "skenario": "01.01.2027 07:00",
+  "cutoff": "20270101 070000",
+  "tanggal": "20270101",
+  "jam": "070001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_REC_EXEC_REPORT",
+  "skenario": "01.01.2027 07:00",
+  "cutoff": "20270101 070000",
+  "tanggal": "20270101",
+  "jam": "190000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_REC_EXEC_REPORT",
+  "skenario": "01.01.2026 00:00",
+  "cutoff": "20260101 000000",
+  "tanggal": "20251231",
+  "jam": "120000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_REC_EXEC_REPORT",
+  "skenario": "01.01.2026 00:00",
+  "cutoff": "20260101 000000",
+  "tanggal": "20251231",
+  "jam": "235959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_REC_EXEC_REPORT",
+  "skenario": "01.01.2026 00:00",
+  "cutoff": "20260101 000000",
+  "tanggal": "20260101",
+  "jam": "000000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_REC_EXEC_REPORT",
+  "skenario": "01.01.2026 00:00",
+  "cutoff": "20260101 000000",
+  "tanggal": "20260101",
+  "jam": "000001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_REC_EXEC_REPORT",
+  "skenario": "01.01.2026 00:00",
+  "cutoff": "20260101 000000",
+  "tanggal": "20260101",
+  "jam": "120000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_REC_EXEC_REPORT",
+  "skenario": "15.07.2027 23:00",
+  "cutoff": "20270715 230000",
+  "tanggal": "20270715",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_REC_EXEC_REPORT",
+  "skenario": "15.07.2027 23:00",
+  "cutoff": "20270715 230000",
+  "tanggal": "20270715",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_REC_EXEC_REPORT",
+  "skenario": "15.07.2027 23:00",
+  "cutoff": "20270715 230000",
+  "tanggal": "20270715",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_REC_EXEC_REPORT",
+  "skenario": "15.07.2027 23:00",
+  "cutoff": "20270715 230000",
+  "tanggal": "20270715",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_REC_EXEC_REPORT",
+  "skenario": "15.07.2027 23:00",
+  "cutoff": "20270715 230000",
+  "tanggal": "20270716",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_REC_EXEC_REPORT",
+  "skenario": "Baris tidak ada",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_REC_EXEC_REPORT",
+  "skenario": "Baris tidak ada",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_REC_EXEC_REPORT",
+  "skenario": "Baris tidak ada",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_REC_EXEC_REPORT",
+  "skenario": "Baris tidak ada",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_REC_EXEC_REPORT",
+  "skenario": "Baris tidak ada",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_REC_EXEC_REPORT",
+  "skenario": "Baris ditandai hapus",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_REC_EXEC_REPORT",
+  "skenario": "Baris ditandai hapus",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_REC_EXEC_REPORT",
+  "skenario": "Baris ditandai hapus",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_REC_EXEC_REPORT",
+  "skenario": "Baris ditandai hapus",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_REC_EXEC_REPORT",
+  "skenario": "Baris ditandai hapus",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_REC_EXEC_REPORT",
+  "skenario": "Format 01.12.2026",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_REC_EXEC_REPORT",
+  "skenario": "Format 01.12.2026",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_REC_EXEC_REPORT",
+  "skenario": "Format 01.12.2026",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_REC_EXEC_REPORT",
+  "skenario": "Format 01.12.2026",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_REC_EXEC_REPORT",
+  "skenario": "Format 01.12.2026",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_REC_EXEC_REPORT",
+  "skenario": "Tanggal 20261341",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_REC_EXEC_REPORT",
+  "skenario": "Tanggal 20261341",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_REC_EXEC_REPORT",
+  "skenario": "Tanggal 20261341",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_REC_EXEC_REPORT",
+  "skenario": "Tanggal 20261341",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_REC_EXEC_REPORT",
+  "skenario": "Tanggal 20261341",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_REC_EXEC_REPORT",
+  "skenario": "Tanggal 00000000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_REC_EXEC_REPORT",
+  "skenario": "Tanggal 00000000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_REC_EXEC_REPORT",
+  "skenario": "Tanggal 00000000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_REC_EXEC_REPORT",
+  "skenario": "Tanggal 00000000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_REC_EXEC_REPORT",
+  "skenario": "Tanggal 00000000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_REC_EXEC_REPORT",
+  "skenario": "Tanggal kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_REC_EXEC_REPORT",
+  "skenario": "Tanggal kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_REC_EXEC_REPORT",
+  "skenario": "Tanggal kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_REC_EXEC_REPORT",
+  "skenario": "Tanggal kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_REC_EXEC_REPORT",
+  "skenario": "Tanggal kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_REC_EXEC_REPORT",
+  "skenario": "Jam 250000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_REC_EXEC_REPORT",
+  "skenario": "Jam 250000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_REC_EXEC_REPORT",
+  "skenario": "Jam 250000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_REC_EXEC_REPORT",
+  "skenario": "Jam 250000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_REC_EXEC_REPORT",
+  "skenario": "Jam 250000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_REC_EXEC_REPORT",
+  "skenario": "Jam 07:00:00",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_REC_EXEC_REPORT",
+  "skenario": "Jam 07:00:00",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_REC_EXEC_REPORT",
+  "skenario": "Jam 07:00:00",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_REC_EXEC_REPORT",
+  "skenario": "Jam 07:00:00",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_REC_EXEC_REPORT",
+  "skenario": "Jam 07:00:00",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_REC_EXEC_REPORT",
+  "skenario": "Jam kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_REC_EXEC_REPORT",
+  "skenario": "Jam kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_REC_EXEC_REPORT",
+  "skenario": "Jam kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_REC_EXEC_REPORT",
+  "skenario": "Jam kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_REC_EXEC_REPORT",
+  "skenario": "Jam kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO",
+  "skenario": "Baris asli tersimpan",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO",
+  "skenario": "Baris asli tersimpan",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO",
+  "skenario": "Baris asli tersimpan",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO",
+  "skenario": "Baris asli tersimpan",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO",
+  "skenario": "Baris asli tersimpan",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO",
+  "skenario": "23.12.2026 13:00",
+  "cutoff": "20261223 130000",
+  "tanggal": "20261223",
+  "jam": "010000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO",
+  "skenario": "23.12.2026 13:00",
+  "cutoff": "20261223 130000",
+  "tanggal": "20261223",
+  "jam": "125959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO",
+  "skenario": "23.12.2026 13:00",
+  "cutoff": "20261223 130000",
+  "tanggal": "20261223",
+  "jam": "130000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO",
+  "skenario": "23.12.2026 13:00",
+  "cutoff": "20261223 130000",
+  "tanggal": "20261223",
+  "jam": "130001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO",
+  "skenario": "23.12.2026 13:00",
+  "cutoff": "20261223 130000",
+  "tanggal": "20261224",
+  "jam": "010000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO",
+  "skenario": "01.01.2027 07:00",
+  "cutoff": "20270101 070000",
+  "tanggal": "20261231",
+  "jam": "190000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO",
+  "skenario": "01.01.2027 07:00",
+  "cutoff": "20270101 070000",
+  "tanggal": "20270101",
+  "jam": "065959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO",
+  "skenario": "01.01.2027 07:00",
+  "cutoff": "20270101 070000",
+  "tanggal": "20270101",
+  "jam": "070000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO",
+  "skenario": "01.01.2027 07:00",
+  "cutoff": "20270101 070000",
+  "tanggal": "20270101",
+  "jam": "070001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO",
+  "skenario": "01.01.2027 07:00",
+  "cutoff": "20270101 070000",
+  "tanggal": "20270101",
+  "jam": "190000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO",
+  "skenario": "01.01.2026 00:00",
+  "cutoff": "20260101 000000",
+  "tanggal": "20251231",
+  "jam": "120000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO",
+  "skenario": "01.01.2026 00:00",
+  "cutoff": "20260101 000000",
+  "tanggal": "20251231",
+  "jam": "235959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO",
+  "skenario": "01.01.2026 00:00",
+  "cutoff": "20260101 000000",
+  "tanggal": "20260101",
+  "jam": "000000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO",
+  "skenario": "01.01.2026 00:00",
+  "cutoff": "20260101 000000",
+  "tanggal": "20260101",
+  "jam": "000001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO",
+  "skenario": "01.01.2026 00:00",
+  "cutoff": "20260101 000000",
+  "tanggal": "20260101",
+  "jam": "120000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO",
+  "skenario": "15.07.2027 23:00",
+  "cutoff": "20270715 230000",
+  "tanggal": "20270715",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO",
+  "skenario": "15.07.2027 23:00",
+  "cutoff": "20270715 230000",
+  "tanggal": "20270715",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO",
+  "skenario": "15.07.2027 23:00",
+  "cutoff": "20270715 230000",
+  "tanggal": "20270715",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO",
+  "skenario": "15.07.2027 23:00",
+  "cutoff": "20270715 230000",
+  "tanggal": "20270715",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO",
+  "skenario": "15.07.2027 23:00",
+  "cutoff": "20270715 230000",
+  "tanggal": "20270716",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO",
+  "skenario": "Baris tidak ada",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO",
+  "skenario": "Baris tidak ada",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO",
+  "skenario": "Baris tidak ada",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO",
+  "skenario": "Baris tidak ada",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO",
+  "skenario": "Baris tidak ada",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO",
+  "skenario": "Baris ditandai hapus",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO",
+  "skenario": "Baris ditandai hapus",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO",
+  "skenario": "Baris ditandai hapus",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO",
+  "skenario": "Baris ditandai hapus",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO",
+  "skenario": "Baris ditandai hapus",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO",
+  "skenario": "Format 01.12.2026",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO",
+  "skenario": "Format 01.12.2026",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO",
+  "skenario": "Format 01.12.2026",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO",
+  "skenario": "Format 01.12.2026",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO",
+  "skenario": "Format 01.12.2026",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO",
+  "skenario": "Tanggal 20261341",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO",
+  "skenario": "Tanggal 20261341",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO",
+  "skenario": "Tanggal 20261341",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO",
+  "skenario": "Tanggal 20261341",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO",
+  "skenario": "Tanggal 20261341",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO",
+  "skenario": "Tanggal 00000000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO",
+  "skenario": "Tanggal 00000000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO",
+  "skenario": "Tanggal 00000000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO",
+  "skenario": "Tanggal 00000000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO",
+  "skenario": "Tanggal 00000000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO",
+  "skenario": "Tanggal kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO",
+  "skenario": "Tanggal kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO",
+  "skenario": "Tanggal kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO",
+  "skenario": "Tanggal kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO",
+  "skenario": "Tanggal kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO",
+  "skenario": "Jam 250000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO",
+  "skenario": "Jam 250000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO",
+  "skenario": "Jam 250000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO",
+  "skenario": "Jam 250000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO",
+  "skenario": "Jam 250000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO",
+  "skenario": "Jam 07:00:00",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO",
+  "skenario": "Jam 07:00:00",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO",
+  "skenario": "Jam 07:00:00",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO",
+  "skenario": "Jam 07:00:00",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO",
+  "skenario": "Jam 07:00:00",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO",
+  "skenario": "Jam kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO",
+  "skenario": "Jam kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO",
+  "skenario": "Jam kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO",
+  "skenario": "Jam kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO",
+  "skenario": "Jam kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO_BC",
+  "skenario": "Baris asli tersimpan",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO_BC",
+  "skenario": "Baris asli tersimpan",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO_BC",
+  "skenario": "Baris asli tersimpan",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO_BC",
+  "skenario": "Baris asli tersimpan",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO_BC",
+  "skenario": "Baris asli tersimpan",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO_BC",
+  "skenario": "23.12.2026 13:00",
+  "cutoff": "20261223 130000",
+  "tanggal": "20261223",
+  "jam": "010000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO_BC",
+  "skenario": "23.12.2026 13:00",
+  "cutoff": "20261223 130000",
+  "tanggal": "20261223",
+  "jam": "125959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO_BC",
+  "skenario": "23.12.2026 13:00",
+  "cutoff": "20261223 130000",
+  "tanggal": "20261223",
+  "jam": "130000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO_BC",
+  "skenario": "23.12.2026 13:00",
+  "cutoff": "20261223 130000",
+  "tanggal": "20261223",
+  "jam": "130001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO_BC",
+  "skenario": "23.12.2026 13:00",
+  "cutoff": "20261223 130000",
+  "tanggal": "20261224",
+  "jam": "010000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO_BC",
+  "skenario": "01.01.2027 07:00",
+  "cutoff": "20270101 070000",
+  "tanggal": "20261231",
+  "jam": "190000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO_BC",
+  "skenario": "01.01.2027 07:00",
+  "cutoff": "20270101 070000",
+  "tanggal": "20270101",
+  "jam": "065959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO_BC",
+  "skenario": "01.01.2027 07:00",
+  "cutoff": "20270101 070000",
+  "tanggal": "20270101",
+  "jam": "070000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO_BC",
+  "skenario": "01.01.2027 07:00",
+  "cutoff": "20270101 070000",
+  "tanggal": "20270101",
+  "jam": "070001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO_BC",
+  "skenario": "01.01.2027 07:00",
+  "cutoff": "20270101 070000",
+  "tanggal": "20270101",
+  "jam": "190000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO_BC",
+  "skenario": "01.01.2026 00:00",
+  "cutoff": "20260101 000000",
+  "tanggal": "20251231",
+  "jam": "120000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO_BC",
+  "skenario": "01.01.2026 00:00",
+  "cutoff": "20260101 000000",
+  "tanggal": "20251231",
+  "jam": "235959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO_BC",
+  "skenario": "01.01.2026 00:00",
+  "cutoff": "20260101 000000",
+  "tanggal": "20260101",
+  "jam": "000000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO_BC",
+  "skenario": "01.01.2026 00:00",
+  "cutoff": "20260101 000000",
+  "tanggal": "20260101",
+  "jam": "000001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO_BC",
+  "skenario": "01.01.2026 00:00",
+  "cutoff": "20260101 000000",
+  "tanggal": "20260101",
+  "jam": "120000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO_BC",
+  "skenario": "15.07.2027 23:00",
+  "cutoff": "20270715 230000",
+  "tanggal": "20270715",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO_BC",
+  "skenario": "15.07.2027 23:00",
+  "cutoff": "20270715 230000",
+  "tanggal": "20270715",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO_BC",
+  "skenario": "15.07.2027 23:00",
+  "cutoff": "20270715 230000",
+  "tanggal": "20270715",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO_BC",
+  "skenario": "15.07.2027 23:00",
+  "cutoff": "20270715 230000",
+  "tanggal": "20270715",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO_BC",
+  "skenario": "15.07.2027 23:00",
+  "cutoff": "20270715 230000",
+  "tanggal": "20270716",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO_BC",
+  "skenario": "Baris tidak ada",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO_BC",
+  "skenario": "Baris tidak ada",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO_BC",
+  "skenario": "Baris tidak ada",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO_BC",
+  "skenario": "Baris tidak ada",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO_BC",
+  "skenario": "Baris tidak ada",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO_BC",
+  "skenario": "Baris ditandai hapus",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO_BC",
+  "skenario": "Baris ditandai hapus",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO_BC",
+  "skenario": "Baris ditandai hapus",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO_BC",
+  "skenario": "Baris ditandai hapus",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO_BC",
+  "skenario": "Baris ditandai hapus",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO_BC",
+  "skenario": "Format 01.12.2026",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO_BC",
+  "skenario": "Format 01.12.2026",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO_BC",
+  "skenario": "Format 01.12.2026",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO_BC",
+  "skenario": "Format 01.12.2026",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO_BC",
+  "skenario": "Format 01.12.2026",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO_BC",
+  "skenario": "Tanggal 20261341",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO_BC",
+  "skenario": "Tanggal 20261341",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO_BC",
+  "skenario": "Tanggal 20261341",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO_BC",
+  "skenario": "Tanggal 20261341",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO_BC",
+  "skenario": "Tanggal 20261341",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO_BC",
+  "skenario": "Tanggal 00000000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO_BC",
+  "skenario": "Tanggal 00000000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO_BC",
+  "skenario": "Tanggal 00000000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO_BC",
+  "skenario": "Tanggal 00000000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO_BC",
+  "skenario": "Tanggal 00000000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO_BC",
+  "skenario": "Tanggal kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO_BC",
+  "skenario": "Tanggal kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO_BC",
+  "skenario": "Tanggal kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO_BC",
+  "skenario": "Tanggal kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO_BC",
+  "skenario": "Tanggal kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO_BC",
+  "skenario": "Jam 250000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO_BC",
+  "skenario": "Jam 250000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO_BC",
+  "skenario": "Jam 250000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO_BC",
+  "skenario": "Jam 250000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO_BC",
+  "skenario": "Jam 250000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO_BC",
+  "skenario": "Jam 07:00:00",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO_BC",
+  "skenario": "Jam 07:00:00",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO_BC",
+  "skenario": "Jam 07:00:00",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO_BC",
+  "skenario": "Jam 07:00:00",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO_BC",
+  "skenario": "Jam 07:00:00",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO_BC",
+  "skenario": "Jam kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO_BC",
+  "skenario": "Jam kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO_BC",
+  "skenario": "Jam kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO_BC",
+  "skenario": "Jam kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPI_CHANGE_BOM_PO_BC",
+  "skenario": "Jam kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_CHANGE_BOM_PO",
+  "skenario": "Baris asli tersimpan",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_CHANGE_BOM_PO",
+  "skenario": "Baris asli tersimpan",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_CHANGE_BOM_PO",
+  "skenario": "Baris asli tersimpan",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_CHANGE_BOM_PO",
+  "skenario": "Baris asli tersimpan",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_CHANGE_BOM_PO",
+  "skenario": "Baris asli tersimpan",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_CHANGE_BOM_PO",
+  "skenario": "23.12.2026 13:00",
+  "cutoff": "20261223 130000",
+  "tanggal": "20261223",
+  "jam": "010000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_CHANGE_BOM_PO",
+  "skenario": "23.12.2026 13:00",
+  "cutoff": "20261223 130000",
+  "tanggal": "20261223",
+  "jam": "125959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_CHANGE_BOM_PO",
+  "skenario": "23.12.2026 13:00",
+  "cutoff": "20261223 130000",
+  "tanggal": "20261223",
+  "jam": "130000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_CHANGE_BOM_PO",
+  "skenario": "23.12.2026 13:00",
+  "cutoff": "20261223 130000",
+  "tanggal": "20261223",
+  "jam": "130001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_CHANGE_BOM_PO",
+  "skenario": "23.12.2026 13:00",
+  "cutoff": "20261223 130000",
+  "tanggal": "20261224",
+  "jam": "010000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_CHANGE_BOM_PO",
+  "skenario": "01.01.2027 07:00",
+  "cutoff": "20270101 070000",
+  "tanggal": "20261231",
+  "jam": "190000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_CHANGE_BOM_PO",
+  "skenario": "01.01.2027 07:00",
+  "cutoff": "20270101 070000",
+  "tanggal": "20270101",
+  "jam": "065959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_CHANGE_BOM_PO",
+  "skenario": "01.01.2027 07:00",
+  "cutoff": "20270101 070000",
+  "tanggal": "20270101",
+  "jam": "070000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_CHANGE_BOM_PO",
+  "skenario": "01.01.2027 07:00",
+  "cutoff": "20270101 070000",
+  "tanggal": "20270101",
+  "jam": "070001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_CHANGE_BOM_PO",
+  "skenario": "01.01.2027 07:00",
+  "cutoff": "20270101 070000",
+  "tanggal": "20270101",
+  "jam": "190000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_CHANGE_BOM_PO",
+  "skenario": "01.01.2026 00:00",
+  "cutoff": "20260101 000000",
+  "tanggal": "20251231",
+  "jam": "120000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_CHANGE_BOM_PO",
+  "skenario": "01.01.2026 00:00",
+  "cutoff": "20260101 000000",
+  "tanggal": "20251231",
+  "jam": "235959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_CHANGE_BOM_PO",
+  "skenario": "01.01.2026 00:00",
+  "cutoff": "20260101 000000",
+  "tanggal": "20260101",
+  "jam": "000000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_CHANGE_BOM_PO",
+  "skenario": "01.01.2026 00:00",
+  "cutoff": "20260101 000000",
+  "tanggal": "20260101",
+  "jam": "000001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_CHANGE_BOM_PO",
+  "skenario": "01.01.2026 00:00",
+  "cutoff": "20260101 000000",
+  "tanggal": "20260101",
+  "jam": "120000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_CHANGE_BOM_PO",
+  "skenario": "15.07.2027 23:00",
+  "cutoff": "20270715 230000",
+  "tanggal": "20270715",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_CHANGE_BOM_PO",
+  "skenario": "15.07.2027 23:00",
+  "cutoff": "20270715 230000",
+  "tanggal": "20270715",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_CHANGE_BOM_PO",
+  "skenario": "15.07.2027 23:00",
+  "cutoff": "20270715 230000",
+  "tanggal": "20270715",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_CHANGE_BOM_PO",
+  "skenario": "15.07.2027 23:00",
+  "cutoff": "20270715 230000",
+  "tanggal": "20270715",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_CHANGE_BOM_PO",
+  "skenario": "15.07.2027 23:00",
+  "cutoff": "20270715 230000",
+  "tanggal": "20270716",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_CHANGE_BOM_PO",
+  "skenario": "Baris tidak ada",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_CHANGE_BOM_PO",
+  "skenario": "Baris tidak ada",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_CHANGE_BOM_PO",
+  "skenario": "Baris tidak ada",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_CHANGE_BOM_PO",
+  "skenario": "Baris tidak ada",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_CHANGE_BOM_PO",
+  "skenario": "Baris tidak ada",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_CHANGE_BOM_PO",
+  "skenario": "Baris ditandai hapus",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_CHANGE_BOM_PO",
+  "skenario": "Baris ditandai hapus",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_CHANGE_BOM_PO",
+  "skenario": "Baris ditandai hapus",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_CHANGE_BOM_PO",
+  "skenario": "Baris ditandai hapus",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_CHANGE_BOM_PO",
+  "skenario": "Baris ditandai hapus",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_CHANGE_BOM_PO",
+  "skenario": "Format 01.12.2026",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_CHANGE_BOM_PO",
+  "skenario": "Format 01.12.2026",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_CHANGE_BOM_PO",
+  "skenario": "Format 01.12.2026",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_CHANGE_BOM_PO",
+  "skenario": "Format 01.12.2026",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_CHANGE_BOM_PO",
+  "skenario": "Format 01.12.2026",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_CHANGE_BOM_PO",
+  "skenario": "Tanggal 20261341",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_CHANGE_BOM_PO",
+  "skenario": "Tanggal 20261341",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_CHANGE_BOM_PO",
+  "skenario": "Tanggal 20261341",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_CHANGE_BOM_PO",
+  "skenario": "Tanggal 20261341",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_CHANGE_BOM_PO",
+  "skenario": "Tanggal 20261341",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_CHANGE_BOM_PO",
+  "skenario": "Tanggal 00000000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_CHANGE_BOM_PO",
+  "skenario": "Tanggal 00000000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_CHANGE_BOM_PO",
+  "skenario": "Tanggal 00000000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_CHANGE_BOM_PO",
+  "skenario": "Tanggal 00000000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_CHANGE_BOM_PO",
+  "skenario": "Tanggal 00000000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_CHANGE_BOM_PO",
+  "skenario": "Tanggal kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_CHANGE_BOM_PO",
+  "skenario": "Tanggal kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_CHANGE_BOM_PO",
+  "skenario": "Tanggal kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_CHANGE_BOM_PO",
+  "skenario": "Tanggal kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_CHANGE_BOM_PO",
+  "skenario": "Tanggal kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_CHANGE_BOM_PO",
+  "skenario": "Jam 250000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_CHANGE_BOM_PO",
+  "skenario": "Jam 250000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_CHANGE_BOM_PO",
+  "skenario": "Jam 250000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_CHANGE_BOM_PO",
+  "skenario": "Jam 250000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_CHANGE_BOM_PO",
+  "skenario": "Jam 250000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_CHANGE_BOM_PO",
+  "skenario": "Jam 07:00:00",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_CHANGE_BOM_PO",
+  "skenario": "Jam 07:00:00",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_CHANGE_BOM_PO",
+  "skenario": "Jam 07:00:00",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_CHANGE_BOM_PO",
+  "skenario": "Jam 07:00:00",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_CHANGE_BOM_PO",
+  "skenario": "Jam 07:00:00",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_CHANGE_BOM_PO",
+  "skenario": "Jam kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_CHANGE_BOM_PO",
+  "skenario": "Jam kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_CHANGE_BOM_PO",
+  "skenario": "Jam kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_CHANGE_BOM_PO",
+  "skenario": "Jam kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_CHANGE_BOM_PO",
+  "skenario": "Jam kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_RM_CONS_AGS",
+  "skenario": "Baris asli tersimpan",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_RM_CONS_AGS",
+  "skenario": "Baris asli tersimpan",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_RM_CONS_AGS",
+  "skenario": "Baris asli tersimpan",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_RM_CONS_AGS",
+  "skenario": "Baris asli tersimpan",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_RM_CONS_AGS",
+  "skenario": "Baris asli tersimpan",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_RM_CONS_AGS",
+  "skenario": "23.12.2026 13:00",
+  "cutoff": "20261223 130000",
+  "tanggal": "20261223",
+  "jam": "010000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_RM_CONS_AGS",
+  "skenario": "23.12.2026 13:00",
+  "cutoff": "20261223 130000",
+  "tanggal": "20261223",
+  "jam": "125959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_RM_CONS_AGS",
+  "skenario": "23.12.2026 13:00",
+  "cutoff": "20261223 130000",
+  "tanggal": "20261223",
+  "jam": "130000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_RM_CONS_AGS",
+  "skenario": "23.12.2026 13:00",
+  "cutoff": "20261223 130000",
+  "tanggal": "20261223",
+  "jam": "130001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_RM_CONS_AGS",
+  "skenario": "23.12.2026 13:00",
+  "cutoff": "20261223 130000",
+  "tanggal": "20261224",
+  "jam": "010000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_RM_CONS_AGS",
+  "skenario": "01.01.2027 07:00",
+  "cutoff": "20270101 070000",
+  "tanggal": "20261231",
+  "jam": "190000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_RM_CONS_AGS",
+  "skenario": "01.01.2027 07:00",
+  "cutoff": "20270101 070000",
+  "tanggal": "20270101",
+  "jam": "065959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_RM_CONS_AGS",
+  "skenario": "01.01.2027 07:00",
+  "cutoff": "20270101 070000",
+  "tanggal": "20270101",
+  "jam": "070000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_RM_CONS_AGS",
+  "skenario": "01.01.2027 07:00",
+  "cutoff": "20270101 070000",
+  "tanggal": "20270101",
+  "jam": "070001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_RM_CONS_AGS",
+  "skenario": "01.01.2027 07:00",
+  "cutoff": "20270101 070000",
+  "tanggal": "20270101",
+  "jam": "190000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_RM_CONS_AGS",
+  "skenario": "01.01.2026 00:00",
+  "cutoff": "20260101 000000",
+  "tanggal": "20251231",
+  "jam": "120000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_RM_CONS_AGS",
+  "skenario": "01.01.2026 00:00",
+  "cutoff": "20260101 000000",
+  "tanggal": "20251231",
+  "jam": "235959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_RM_CONS_AGS",
+  "skenario": "01.01.2026 00:00",
+  "cutoff": "20260101 000000",
+  "tanggal": "20260101",
+  "jam": "000000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_RM_CONS_AGS",
+  "skenario": "01.01.2026 00:00",
+  "cutoff": "20260101 000000",
+  "tanggal": "20260101",
+  "jam": "000001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_RM_CONS_AGS",
+  "skenario": "01.01.2026 00:00",
+  "cutoff": "20260101 000000",
+  "tanggal": "20260101",
+  "jam": "120000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_RM_CONS_AGS",
+  "skenario": "15.07.2027 23:00",
+  "cutoff": "20270715 230000",
+  "tanggal": "20270715",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_RM_CONS_AGS",
+  "skenario": "15.07.2027 23:00",
+  "cutoff": "20270715 230000",
+  "tanggal": "20270715",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_RM_CONS_AGS",
+  "skenario": "15.07.2027 23:00",
+  "cutoff": "20270715 230000",
+  "tanggal": "20270715",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_RM_CONS_AGS",
+  "skenario": "15.07.2027 23:00",
+  "cutoff": "20270715 230000",
+  "tanggal": "20270715",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_RM_CONS_AGS",
+  "skenario": "15.07.2027 23:00",
+  "cutoff": "20270715 230000",
+  "tanggal": "20270716",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_RM_CONS_AGS",
+  "skenario": "Baris tidak ada",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_RM_CONS_AGS",
+  "skenario": "Baris tidak ada",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_RM_CONS_AGS",
+  "skenario": "Baris tidak ada",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_RM_CONS_AGS",
+  "skenario": "Baris tidak ada",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_RM_CONS_AGS",
+  "skenario": "Baris tidak ada",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_RM_CONS_AGS",
+  "skenario": "Baris ditandai hapus",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_RM_CONS_AGS",
+  "skenario": "Baris ditandai hapus",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_RM_CONS_AGS",
+  "skenario": "Baris ditandai hapus",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_RM_CONS_AGS",
+  "skenario": "Baris ditandai hapus",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_RM_CONS_AGS",
+  "skenario": "Baris ditandai hapus",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_RM_CONS_AGS",
+  "skenario": "Format 01.12.2026",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_RM_CONS_AGS",
+  "skenario": "Format 01.12.2026",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_RM_CONS_AGS",
+  "skenario": "Format 01.12.2026",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_RM_CONS_AGS",
+  "skenario": "Format 01.12.2026",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_RM_CONS_AGS",
+  "skenario": "Format 01.12.2026",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_RM_CONS_AGS",
+  "skenario": "Tanggal 20261341",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_RM_CONS_AGS",
+  "skenario": "Tanggal 20261341",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_RM_CONS_AGS",
+  "skenario": "Tanggal 20261341",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_RM_CONS_AGS",
+  "skenario": "Tanggal 20261341",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_RM_CONS_AGS",
+  "skenario": "Tanggal 20261341",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_RM_CONS_AGS",
+  "skenario": "Tanggal 00000000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_RM_CONS_AGS",
+  "skenario": "Tanggal 00000000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_RM_CONS_AGS",
+  "skenario": "Tanggal 00000000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_RM_CONS_AGS",
+  "skenario": "Tanggal 00000000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_RM_CONS_AGS",
+  "skenario": "Tanggal 00000000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_RM_CONS_AGS",
+  "skenario": "Tanggal kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_RM_CONS_AGS",
+  "skenario": "Tanggal kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_RM_CONS_AGS",
+  "skenario": "Tanggal kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_RM_CONS_AGS",
+  "skenario": "Tanggal kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_RM_CONS_AGS",
+  "skenario": "Tanggal kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_RM_CONS_AGS",
+  "skenario": "Jam 250000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_RM_CONS_AGS",
+  "skenario": "Jam 250000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_RM_CONS_AGS",
+  "skenario": "Jam 250000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_RM_CONS_AGS",
+  "skenario": "Jam 250000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_RM_CONS_AGS",
+  "skenario": "Jam 250000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_RM_CONS_AGS",
+  "skenario": "Jam 07:00:00",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_RM_CONS_AGS",
+  "skenario": "Jam 07:00:00",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_RM_CONS_AGS",
+  "skenario": "Jam 07:00:00",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_RM_CONS_AGS",
+  "skenario": "Jam 07:00:00",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_RM_CONS_AGS",
+  "skenario": "Jam 07:00:00",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_RM_CONS_AGS",
+  "skenario": "Jam kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_RM_CONS_AGS",
+  "skenario": "Jam kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_RM_CONS_AGS",
+  "skenario": "Jam kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_RM_CONS_AGS",
+  "skenario": "Jam kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPI_RM_CONS_AGS",
+  "skenario": "Jam kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_V2",
+  "skenario": "Baris asli tersimpan",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_V2",
+  "skenario": "Baris asli tersimpan",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_V2",
+  "skenario": "Baris asli tersimpan",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_V2",
+  "skenario": "Baris asli tersimpan",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_V2",
+  "skenario": "Baris asli tersimpan",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_V2",
+  "skenario": "23.12.2026 13:00",
+  "cutoff": "20261223 130000",
+  "tanggal": "20261223",
+  "jam": "010000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_V2",
+  "skenario": "23.12.2026 13:00",
+  "cutoff": "20261223 130000",
+  "tanggal": "20261223",
+  "jam": "125959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_V2",
+  "skenario": "23.12.2026 13:00",
+  "cutoff": "20261223 130000",
+  "tanggal": "20261223",
+  "jam": "130000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_V2",
+  "skenario": "23.12.2026 13:00",
+  "cutoff": "20261223 130000",
+  "tanggal": "20261223",
+  "jam": "130001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_V2",
+  "skenario": "23.12.2026 13:00",
+  "cutoff": "20261223 130000",
+  "tanggal": "20261224",
+  "jam": "010000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_V2",
+  "skenario": "01.01.2027 07:00",
+  "cutoff": "20270101 070000",
+  "tanggal": "20261231",
+  "jam": "190000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_V2",
+  "skenario": "01.01.2027 07:00",
+  "cutoff": "20270101 070000",
+  "tanggal": "20270101",
+  "jam": "065959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_V2",
+  "skenario": "01.01.2027 07:00",
+  "cutoff": "20270101 070000",
+  "tanggal": "20270101",
+  "jam": "070000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_V2",
+  "skenario": "01.01.2027 07:00",
+  "cutoff": "20270101 070000",
+  "tanggal": "20270101",
+  "jam": "070001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_V2",
+  "skenario": "01.01.2027 07:00",
+  "cutoff": "20270101 070000",
+  "tanggal": "20270101",
+  "jam": "190000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_V2",
+  "skenario": "01.01.2026 00:00",
+  "cutoff": "20260101 000000",
+  "tanggal": "20251231",
+  "jam": "120000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_V2",
+  "skenario": "01.01.2026 00:00",
+  "cutoff": "20260101 000000",
+  "tanggal": "20251231",
+  "jam": "235959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_V2",
+  "skenario": "01.01.2026 00:00",
+  "cutoff": "20260101 000000",
+  "tanggal": "20260101",
+  "jam": "000000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_V2",
+  "skenario": "01.01.2026 00:00",
+  "cutoff": "20260101 000000",
+  "tanggal": "20260101",
+  "jam": "000001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_V2",
+  "skenario": "01.01.2026 00:00",
+  "cutoff": "20260101 000000",
+  "tanggal": "20260101",
+  "jam": "120000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_V2",
+  "skenario": "15.07.2027 23:00",
+  "cutoff": "20270715 230000",
+  "tanggal": "20270715",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_V2",
+  "skenario": "15.07.2027 23:00",
+  "cutoff": "20270715 230000",
+  "tanggal": "20270715",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_V2",
+  "skenario": "15.07.2027 23:00",
+  "cutoff": "20270715 230000",
+  "tanggal": "20270715",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_V2",
+  "skenario": "15.07.2027 23:00",
+  "cutoff": "20270715 230000",
+  "tanggal": "20270715",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_V2",
+  "skenario": "15.07.2027 23:00",
+  "cutoff": "20270715 230000",
+  "tanggal": "20270716",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_V2",
+  "skenario": "Baris tidak ada",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_V2",
+  "skenario": "Baris tidak ada",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_V2",
+  "skenario": "Baris tidak ada",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_V2",
+  "skenario": "Baris tidak ada",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_V2",
+  "skenario": "Baris tidak ada",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_V2",
+  "skenario": "Baris ditandai hapus",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_V2",
+  "skenario": "Baris ditandai hapus",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_V2",
+  "skenario": "Baris ditandai hapus",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_V2",
+  "skenario": "Baris ditandai hapus",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_V2",
+  "skenario": "Baris ditandai hapus",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_V2",
+  "skenario": "Format 01.12.2026",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_V2",
+  "skenario": "Format 01.12.2026",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_V2",
+  "skenario": "Format 01.12.2026",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_V2",
+  "skenario": "Format 01.12.2026",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_V2",
+  "skenario": "Format 01.12.2026",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_V2",
+  "skenario": "Tanggal 20261341",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_V2",
+  "skenario": "Tanggal 20261341",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_V2",
+  "skenario": "Tanggal 20261341",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_V2",
+  "skenario": "Tanggal 20261341",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_V2",
+  "skenario": "Tanggal 20261341",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_V2",
+  "skenario": "Tanggal 00000000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_V2",
+  "skenario": "Tanggal 00000000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_V2",
+  "skenario": "Tanggal 00000000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_V2",
+  "skenario": "Tanggal 00000000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_V2",
+  "skenario": "Tanggal 00000000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_V2",
+  "skenario": "Tanggal kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_V2",
+  "skenario": "Tanggal kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_V2",
+  "skenario": "Tanggal kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_V2",
+  "skenario": "Tanggal kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_V2",
+  "skenario": "Tanggal kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_V2",
+  "skenario": "Jam 250000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_V2",
+  "skenario": "Jam 250000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_V2",
+  "skenario": "Jam 250000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_V2",
+  "skenario": "Jam 250000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_V2",
+  "skenario": "Jam 250000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_V2",
+  "skenario": "Jam 07:00:00",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_V2",
+  "skenario": "Jam 07:00:00",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_V2",
+  "skenario": "Jam 07:00:00",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_V2",
+  "skenario": "Jam 07:00:00",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_V2",
+  "skenario": "Jam 07:00:00",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_V2",
+  "skenario": "Jam kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_V2",
+  "skenario": "Jam kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_V2",
+  "skenario": "Jam kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_V2",
+  "skenario": "Jam kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_V2",
+  "skenario": "Jam kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "skenario": "Baris asli tersimpan",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "skenario": "Baris asli tersimpan",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "skenario": "Baris asli tersimpan",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "skenario": "Baris asli tersimpan",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "skenario": "Baris asli tersimpan",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "skenario": "23.12.2026 13:00",
+  "cutoff": "20261223 130000",
+  "tanggal": "20261223",
+  "jam": "010000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "skenario": "23.12.2026 13:00",
+  "cutoff": "20261223 130000",
+  "tanggal": "20261223",
+  "jam": "125959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "skenario": "23.12.2026 13:00",
+  "cutoff": "20261223 130000",
+  "tanggal": "20261223",
+  "jam": "130000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "skenario": "23.12.2026 13:00",
+  "cutoff": "20261223 130000",
+  "tanggal": "20261223",
+  "jam": "130001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "skenario": "23.12.2026 13:00",
+  "cutoff": "20261223 130000",
+  "tanggal": "20261224",
+  "jam": "010000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "skenario": "01.01.2027 07:00",
+  "cutoff": "20270101 070000",
+  "tanggal": "20261231",
+  "jam": "190000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "skenario": "01.01.2027 07:00",
+  "cutoff": "20270101 070000",
+  "tanggal": "20270101",
+  "jam": "065959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "skenario": "01.01.2027 07:00",
+  "cutoff": "20270101 070000",
+  "tanggal": "20270101",
+  "jam": "070000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "skenario": "01.01.2027 07:00",
+  "cutoff": "20270101 070000",
+  "tanggal": "20270101",
+  "jam": "070001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "skenario": "01.01.2027 07:00",
+  "cutoff": "20270101 070000",
+  "tanggal": "20270101",
+  "jam": "190000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "skenario": "01.01.2026 00:00",
+  "cutoff": "20260101 000000",
+  "tanggal": "20251231",
+  "jam": "120000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "skenario": "01.01.2026 00:00",
+  "cutoff": "20260101 000000",
+  "tanggal": "20251231",
+  "jam": "235959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "skenario": "01.01.2026 00:00",
+  "cutoff": "20260101 000000",
+  "tanggal": "20260101",
+  "jam": "000000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "skenario": "01.01.2026 00:00",
+  "cutoff": "20260101 000000",
+  "tanggal": "20260101",
+  "jam": "000001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "skenario": "01.01.2026 00:00",
+  "cutoff": "20260101 000000",
+  "tanggal": "20260101",
+  "jam": "120000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "skenario": "15.07.2027 23:00",
+  "cutoff": "20270715 230000",
+  "tanggal": "20270715",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "skenario": "15.07.2027 23:00",
+  "cutoff": "20270715 230000",
+  "tanggal": "20270715",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "skenario": "15.07.2027 23:00",
+  "cutoff": "20270715 230000",
+  "tanggal": "20270715",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "skenario": "15.07.2027 23:00",
+  "cutoff": "20270715 230000",
+  "tanggal": "20270715",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "skenario": "15.07.2027 23:00",
+  "cutoff": "20270715 230000",
+  "tanggal": "20270716",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "skenario": "Baris tidak ada",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "skenario": "Baris tidak ada",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "skenario": "Baris tidak ada",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "skenario": "Baris tidak ada",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "skenario": "Baris tidak ada",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "skenario": "Baris ditandai hapus",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "skenario": "Baris ditandai hapus",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "skenario": "Baris ditandai hapus",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "skenario": "Baris ditandai hapus",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "skenario": "Baris ditandai hapus",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "skenario": "Format 01.12.2026",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "skenario": "Format 01.12.2026",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "skenario": "Format 01.12.2026",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "skenario": "Format 01.12.2026",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "skenario": "Format 01.12.2026",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "skenario": "Tanggal 20261341",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "skenario": "Tanggal 20261341",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "skenario": "Tanggal 20261341",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "skenario": "Tanggal 20261341",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "skenario": "Tanggal 20261341",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "skenario": "Tanggal 00000000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "skenario": "Tanggal 00000000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "skenario": "Tanggal 00000000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "skenario": "Tanggal 00000000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "skenario": "Tanggal 00000000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "skenario": "Tanggal kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "skenario": "Tanggal kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "skenario": "Tanggal kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "skenario": "Tanggal kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "skenario": "Tanggal kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "skenario": "Jam 250000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "skenario": "Jam 250000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "skenario": "Jam 250000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "skenario": "Jam 250000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "skenario": "Jam 250000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "skenario": "Jam 07:00:00",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "skenario": "Jam 07:00:00",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "skenario": "Jam 07:00:00",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "skenario": "Jam 07:00:00",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "skenario": "Jam 07:00:00",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "skenario": "Jam kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "skenario": "Jam kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "skenario": "Jam kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "skenario": "Jam kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_SLITTING_REKAP_PC_TTE_V2",
+  "skenario": "Jam kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PROCESS_CV_TH_LM",
+  "skenario": "Baris asli tersimpan",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PROCESS_CV_TH_LM",
+  "skenario": "Baris asli tersimpan",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PROCESS_CV_TH_LM",
+  "skenario": "Baris asli tersimpan",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PROCESS_CV_TH_LM",
+  "skenario": "Baris asli tersimpan",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PROCESS_CV_TH_LM",
+  "skenario": "Baris asli tersimpan",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PROCESS_CV_TH_LM",
+  "skenario": "23.12.2026 13:00",
+  "cutoff": "20261223 130000",
+  "tanggal": "20261223",
+  "jam": "010000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PROCESS_CV_TH_LM",
+  "skenario": "23.12.2026 13:00",
+  "cutoff": "20261223 130000",
+  "tanggal": "20261223",
+  "jam": "125959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PROCESS_CV_TH_LM",
+  "skenario": "23.12.2026 13:00",
+  "cutoff": "20261223 130000",
+  "tanggal": "20261223",
+  "jam": "130000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PROCESS_CV_TH_LM",
+  "skenario": "23.12.2026 13:00",
+  "cutoff": "20261223 130000",
+  "tanggal": "20261223",
+  "jam": "130001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PROCESS_CV_TH_LM",
+  "skenario": "23.12.2026 13:00",
+  "cutoff": "20261223 130000",
+  "tanggal": "20261224",
+  "jam": "010000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PROCESS_CV_TH_LM",
+  "skenario": "01.01.2027 07:00",
+  "cutoff": "20270101 070000",
+  "tanggal": "20261231",
+  "jam": "190000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PROCESS_CV_TH_LM",
+  "skenario": "01.01.2027 07:00",
+  "cutoff": "20270101 070000",
+  "tanggal": "20270101",
+  "jam": "065959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PROCESS_CV_TH_LM",
+  "skenario": "01.01.2027 07:00",
+  "cutoff": "20270101 070000",
+  "tanggal": "20270101",
+  "jam": "070000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PROCESS_CV_TH_LM",
+  "skenario": "01.01.2027 07:00",
+  "cutoff": "20270101 070000",
+  "tanggal": "20270101",
+  "jam": "070001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PROCESS_CV_TH_LM",
+  "skenario": "01.01.2027 07:00",
+  "cutoff": "20270101 070000",
+  "tanggal": "20270101",
+  "jam": "190000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PROCESS_CV_TH_LM",
+  "skenario": "01.01.2026 00:00",
+  "cutoff": "20260101 000000",
+  "tanggal": "20251231",
+  "jam": "120000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PROCESS_CV_TH_LM",
+  "skenario": "01.01.2026 00:00",
+  "cutoff": "20260101 000000",
+  "tanggal": "20251231",
+  "jam": "235959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PROCESS_CV_TH_LM",
+  "skenario": "01.01.2026 00:00",
+  "cutoff": "20260101 000000",
+  "tanggal": "20260101",
+  "jam": "000000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PROCESS_CV_TH_LM",
+  "skenario": "01.01.2026 00:00",
+  "cutoff": "20260101 000000",
+  "tanggal": "20260101",
+  "jam": "000001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PROCESS_CV_TH_LM",
+  "skenario": "01.01.2026 00:00",
+  "cutoff": "20260101 000000",
+  "tanggal": "20260101",
+  "jam": "120000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PROCESS_CV_TH_LM",
+  "skenario": "15.07.2027 23:00",
+  "cutoff": "20270715 230000",
+  "tanggal": "20270715",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PROCESS_CV_TH_LM",
+  "skenario": "15.07.2027 23:00",
+  "cutoff": "20270715 230000",
+  "tanggal": "20270715",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PROCESS_CV_TH_LM",
+  "skenario": "15.07.2027 23:00",
+  "cutoff": "20270715 230000",
+  "tanggal": "20270715",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PROCESS_CV_TH_LM",
+  "skenario": "15.07.2027 23:00",
+  "cutoff": "20270715 230000",
+  "tanggal": "20270715",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PROCESS_CV_TH_LM",
+  "skenario": "15.07.2027 23:00",
+  "cutoff": "20270715 230000",
+  "tanggal": "20270716",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PROCESS_CV_TH_LM",
+  "skenario": "Baris tidak ada",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PROCESS_CV_TH_LM",
+  "skenario": "Baris tidak ada",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PROCESS_CV_TH_LM",
+  "skenario": "Baris tidak ada",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PROCESS_CV_TH_LM",
+  "skenario": "Baris tidak ada",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PROCESS_CV_TH_LM",
+  "skenario": "Baris tidak ada",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PROCESS_CV_TH_LM",
+  "skenario": "Baris ditandai hapus",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PROCESS_CV_TH_LM",
+  "skenario": "Baris ditandai hapus",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PROCESS_CV_TH_LM",
+  "skenario": "Baris ditandai hapus",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PROCESS_CV_TH_LM",
+  "skenario": "Baris ditandai hapus",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PROCESS_CV_TH_LM",
+  "skenario": "Baris ditandai hapus",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PROCESS_CV_TH_LM",
+  "skenario": "Format 01.12.2026",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PROCESS_CV_TH_LM",
+  "skenario": "Format 01.12.2026",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PROCESS_CV_TH_LM",
+  "skenario": "Format 01.12.2026",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PROCESS_CV_TH_LM",
+  "skenario": "Format 01.12.2026",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PROCESS_CV_TH_LM",
+  "skenario": "Format 01.12.2026",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PROCESS_CV_TH_LM",
+  "skenario": "Tanggal 20261341",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PROCESS_CV_TH_LM",
+  "skenario": "Tanggal 20261341",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PROCESS_CV_TH_LM",
+  "skenario": "Tanggal 20261341",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PROCESS_CV_TH_LM",
+  "skenario": "Tanggal 20261341",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PROCESS_CV_TH_LM",
+  "skenario": "Tanggal 20261341",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PROCESS_CV_TH_LM",
+  "skenario": "Tanggal 00000000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PROCESS_CV_TH_LM",
+  "skenario": "Tanggal 00000000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PROCESS_CV_TH_LM",
+  "skenario": "Tanggal 00000000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PROCESS_CV_TH_LM",
+  "skenario": "Tanggal 00000000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PROCESS_CV_TH_LM",
+  "skenario": "Tanggal 00000000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PROCESS_CV_TH_LM",
+  "skenario": "Tanggal kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PROCESS_CV_TH_LM",
+  "skenario": "Tanggal kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PROCESS_CV_TH_LM",
+  "skenario": "Tanggal kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PROCESS_CV_TH_LM",
+  "skenario": "Tanggal kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PROCESS_CV_TH_LM",
+  "skenario": "Tanggal kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PROCESS_CV_TH_LM",
+  "skenario": "Jam 250000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PROCESS_CV_TH_LM",
+  "skenario": "Jam 250000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PROCESS_CV_TH_LM",
+  "skenario": "Jam 250000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PROCESS_CV_TH_LM",
+  "skenario": "Jam 250000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PROCESS_CV_TH_LM",
+  "skenario": "Jam 250000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PROCESS_CV_TH_LM",
+  "skenario": "Jam 07:00:00",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PROCESS_CV_TH_LM",
+  "skenario": "Jam 07:00:00",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PROCESS_CV_TH_LM",
+  "skenario": "Jam 07:00:00",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PROCESS_CV_TH_LM",
+  "skenario": "Jam 07:00:00",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PROCESS_CV_TH_LM",
+  "skenario": "Jam 07:00:00",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PROCESS_CV_TH_LM",
+  "skenario": "Jam kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PROCESS_CV_TH_LM",
+  "skenario": "Jam kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PROCESS_CV_TH_LM",
+  "skenario": "Jam kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PROCESS_CV_TH_LM",
+  "skenario": "Jam kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PROCESS_CV_TH_LM",
+  "skenario": "Jam kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE",
+  "skenario": "Baris asli tersimpan",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE",
+  "skenario": "Baris asli tersimpan",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE",
+  "skenario": "Baris asli tersimpan",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE",
+  "skenario": "Baris asli tersimpan",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE",
+  "skenario": "Baris asli tersimpan",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE",
+  "skenario": "23.12.2026 13:00",
+  "cutoff": "20261223 130000",
+  "tanggal": "20261223",
+  "jam": "010000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE",
+  "skenario": "23.12.2026 13:00",
+  "cutoff": "20261223 130000",
+  "tanggal": "20261223",
+  "jam": "125959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE",
+  "skenario": "23.12.2026 13:00",
+  "cutoff": "20261223 130000",
+  "tanggal": "20261223",
+  "jam": "130000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE",
+  "skenario": "23.12.2026 13:00",
+  "cutoff": "20261223 130000",
+  "tanggal": "20261223",
+  "jam": "130001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE",
+  "skenario": "23.12.2026 13:00",
+  "cutoff": "20261223 130000",
+  "tanggal": "20261224",
+  "jam": "010000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE",
+  "skenario": "01.01.2027 07:00",
+  "cutoff": "20270101 070000",
+  "tanggal": "20261231",
+  "jam": "190000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE",
+  "skenario": "01.01.2027 07:00",
+  "cutoff": "20270101 070000",
+  "tanggal": "20270101",
+  "jam": "065959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE",
+  "skenario": "01.01.2027 07:00",
+  "cutoff": "20270101 070000",
+  "tanggal": "20270101",
+  "jam": "070000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE",
+  "skenario": "01.01.2027 07:00",
+  "cutoff": "20270101 070000",
+  "tanggal": "20270101",
+  "jam": "070001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE",
+  "skenario": "01.01.2027 07:00",
+  "cutoff": "20270101 070000",
+  "tanggal": "20270101",
+  "jam": "190000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE",
+  "skenario": "01.01.2026 00:00",
+  "cutoff": "20260101 000000",
+  "tanggal": "20251231",
+  "jam": "120000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE",
+  "skenario": "01.01.2026 00:00",
+  "cutoff": "20260101 000000",
+  "tanggal": "20251231",
+  "jam": "235959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE",
+  "skenario": "01.01.2026 00:00",
+  "cutoff": "20260101 000000",
+  "tanggal": "20260101",
+  "jam": "000000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE",
+  "skenario": "01.01.2026 00:00",
+  "cutoff": "20260101 000000",
+  "tanggal": "20260101",
+  "jam": "000001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE",
+  "skenario": "01.01.2026 00:00",
+  "cutoff": "20260101 000000",
+  "tanggal": "20260101",
+  "jam": "120000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE",
+  "skenario": "15.07.2027 23:00",
+  "cutoff": "20270715 230000",
+  "tanggal": "20270715",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE",
+  "skenario": "15.07.2027 23:00",
+  "cutoff": "20270715 230000",
+  "tanggal": "20270715",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE",
+  "skenario": "15.07.2027 23:00",
+  "cutoff": "20270715 230000",
+  "tanggal": "20270715",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE",
+  "skenario": "15.07.2027 23:00",
+  "cutoff": "20270715 230000",
+  "tanggal": "20270715",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE",
+  "skenario": "15.07.2027 23:00",
+  "cutoff": "20270715 230000",
+  "tanggal": "20270716",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE",
+  "skenario": "Baris tidak ada",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE",
+  "skenario": "Baris tidak ada",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE",
+  "skenario": "Baris tidak ada",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE",
+  "skenario": "Baris tidak ada",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE",
+  "skenario": "Baris tidak ada",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE",
+  "skenario": "Baris ditandai hapus",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE",
+  "skenario": "Baris ditandai hapus",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE",
+  "skenario": "Baris ditandai hapus",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE",
+  "skenario": "Baris ditandai hapus",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE",
+  "skenario": "Baris ditandai hapus",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE",
+  "skenario": "Format 01.12.2026",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE",
+  "skenario": "Format 01.12.2026",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE",
+  "skenario": "Format 01.12.2026",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE",
+  "skenario": "Format 01.12.2026",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE",
+  "skenario": "Format 01.12.2026",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE",
+  "skenario": "Tanggal 20261341",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE",
+  "skenario": "Tanggal 20261341",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE",
+  "skenario": "Tanggal 20261341",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE",
+  "skenario": "Tanggal 20261341",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE",
+  "skenario": "Tanggal 20261341",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE",
+  "skenario": "Tanggal 00000000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE",
+  "skenario": "Tanggal 00000000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE",
+  "skenario": "Tanggal 00000000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE",
+  "skenario": "Tanggal 00000000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE",
+  "skenario": "Tanggal 00000000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE",
+  "skenario": "Tanggal kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE",
+  "skenario": "Tanggal kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE",
+  "skenario": "Tanggal kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE",
+  "skenario": "Tanggal kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE",
+  "skenario": "Tanggal kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE",
+  "skenario": "Jam 250000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE",
+  "skenario": "Jam 250000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE",
+  "skenario": "Jam 250000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE",
+  "skenario": "Jam 250000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE",
+  "skenario": "Jam 250000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE",
+  "skenario": "Jam 07:00:00",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE",
+  "skenario": "Jam 07:00:00",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE",
+  "skenario": "Jam 07:00:00",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE",
+  "skenario": "Jam 07:00:00",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE",
+  "skenario": "Jam 07:00:00",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE",
+  "skenario": "Jam kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE",
+  "skenario": "Jam kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE",
+  "skenario": "Jam kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE",
+  "skenario": "Jam kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE",
+  "skenario": "Jam kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_JR_DAILY_PROCESS_CV_TH",
+  "skenario": "Baris asli tersimpan",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_JR_DAILY_PROCESS_CV_TH",
+  "skenario": "Baris asli tersimpan",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_JR_DAILY_PROCESS_CV_TH",
+  "skenario": "Baris asli tersimpan",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_JR_DAILY_PROCESS_CV_TH",
+  "skenario": "Baris asli tersimpan",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_JR_DAILY_PROCESS_CV_TH",
+  "skenario": "Baris asli tersimpan",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_JR_DAILY_PROCESS_CV_TH",
+  "skenario": "23.12.2026 13:00",
+  "cutoff": "20261223 130000",
+  "tanggal": "20261223",
+  "jam": "010000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_JR_DAILY_PROCESS_CV_TH",
+  "skenario": "23.12.2026 13:00",
+  "cutoff": "20261223 130000",
+  "tanggal": "20261223",
+  "jam": "125959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_JR_DAILY_PROCESS_CV_TH",
+  "skenario": "23.12.2026 13:00",
+  "cutoff": "20261223 130000",
+  "tanggal": "20261223",
+  "jam": "130000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_JR_DAILY_PROCESS_CV_TH",
+  "skenario": "23.12.2026 13:00",
+  "cutoff": "20261223 130000",
+  "tanggal": "20261223",
+  "jam": "130001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_JR_DAILY_PROCESS_CV_TH",
+  "skenario": "23.12.2026 13:00",
+  "cutoff": "20261223 130000",
+  "tanggal": "20261224",
+  "jam": "010000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_JR_DAILY_PROCESS_CV_TH",
+  "skenario": "01.01.2027 07:00",
+  "cutoff": "20270101 070000",
+  "tanggal": "20261231",
+  "jam": "190000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_JR_DAILY_PROCESS_CV_TH",
+  "skenario": "01.01.2027 07:00",
+  "cutoff": "20270101 070000",
+  "tanggal": "20270101",
+  "jam": "065959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_JR_DAILY_PROCESS_CV_TH",
+  "skenario": "01.01.2027 07:00",
+  "cutoff": "20270101 070000",
+  "tanggal": "20270101",
+  "jam": "070000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_JR_DAILY_PROCESS_CV_TH",
+  "skenario": "01.01.2027 07:00",
+  "cutoff": "20270101 070000",
+  "tanggal": "20270101",
+  "jam": "070001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_JR_DAILY_PROCESS_CV_TH",
+  "skenario": "01.01.2027 07:00",
+  "cutoff": "20270101 070000",
+  "tanggal": "20270101",
+  "jam": "190000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_JR_DAILY_PROCESS_CV_TH",
+  "skenario": "01.01.2026 00:00",
+  "cutoff": "20260101 000000",
+  "tanggal": "20251231",
+  "jam": "120000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_JR_DAILY_PROCESS_CV_TH",
+  "skenario": "01.01.2026 00:00",
+  "cutoff": "20260101 000000",
+  "tanggal": "20251231",
+  "jam": "235959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_JR_DAILY_PROCESS_CV_TH",
+  "skenario": "01.01.2026 00:00",
+  "cutoff": "20260101 000000",
+  "tanggal": "20260101",
+  "jam": "000000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_JR_DAILY_PROCESS_CV_TH",
+  "skenario": "01.01.2026 00:00",
+  "cutoff": "20260101 000000",
+  "tanggal": "20260101",
+  "jam": "000001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_JR_DAILY_PROCESS_CV_TH",
+  "skenario": "01.01.2026 00:00",
+  "cutoff": "20260101 000000",
+  "tanggal": "20260101",
+  "jam": "120000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_JR_DAILY_PROCESS_CV_TH",
+  "skenario": "15.07.2027 23:00",
+  "cutoff": "20270715 230000",
+  "tanggal": "20270715",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_JR_DAILY_PROCESS_CV_TH",
+  "skenario": "15.07.2027 23:00",
+  "cutoff": "20270715 230000",
+  "tanggal": "20270715",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_JR_DAILY_PROCESS_CV_TH",
+  "skenario": "15.07.2027 23:00",
+  "cutoff": "20270715 230000",
+  "tanggal": "20270715",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_JR_DAILY_PROCESS_CV_TH",
+  "skenario": "15.07.2027 23:00",
+  "cutoff": "20270715 230000",
+  "tanggal": "20270715",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_JR_DAILY_PROCESS_CV_TH",
+  "skenario": "15.07.2027 23:00",
+  "cutoff": "20270715 230000",
+  "tanggal": "20270716",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_JR_DAILY_PROCESS_CV_TH",
+  "skenario": "Baris tidak ada",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_JR_DAILY_PROCESS_CV_TH",
+  "skenario": "Baris tidak ada",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_JR_DAILY_PROCESS_CV_TH",
+  "skenario": "Baris tidak ada",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_JR_DAILY_PROCESS_CV_TH",
+  "skenario": "Baris tidak ada",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_JR_DAILY_PROCESS_CV_TH",
+  "skenario": "Baris tidak ada",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_JR_DAILY_PROCESS_CV_TH",
+  "skenario": "Baris ditandai hapus",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_JR_DAILY_PROCESS_CV_TH",
+  "skenario": "Baris ditandai hapus",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_JR_DAILY_PROCESS_CV_TH",
+  "skenario": "Baris ditandai hapus",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_JR_DAILY_PROCESS_CV_TH",
+  "skenario": "Baris ditandai hapus",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_JR_DAILY_PROCESS_CV_TH",
+  "skenario": "Baris ditandai hapus",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_JR_DAILY_PROCESS_CV_TH",
+  "skenario": "Format 01.12.2026",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_JR_DAILY_PROCESS_CV_TH",
+  "skenario": "Format 01.12.2026",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_JR_DAILY_PROCESS_CV_TH",
+  "skenario": "Format 01.12.2026",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_JR_DAILY_PROCESS_CV_TH",
+  "skenario": "Format 01.12.2026",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_JR_DAILY_PROCESS_CV_TH",
+  "skenario": "Format 01.12.2026",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_JR_DAILY_PROCESS_CV_TH",
+  "skenario": "Tanggal 20261341",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_JR_DAILY_PROCESS_CV_TH",
+  "skenario": "Tanggal 20261341",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_JR_DAILY_PROCESS_CV_TH",
+  "skenario": "Tanggal 20261341",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_JR_DAILY_PROCESS_CV_TH",
+  "skenario": "Tanggal 20261341",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_JR_DAILY_PROCESS_CV_TH",
+  "skenario": "Tanggal 20261341",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_JR_DAILY_PROCESS_CV_TH",
+  "skenario": "Tanggal 00000000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_JR_DAILY_PROCESS_CV_TH",
+  "skenario": "Tanggal 00000000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_JR_DAILY_PROCESS_CV_TH",
+  "skenario": "Tanggal 00000000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_JR_DAILY_PROCESS_CV_TH",
+  "skenario": "Tanggal 00000000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_JR_DAILY_PROCESS_CV_TH",
+  "skenario": "Tanggal 00000000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_JR_DAILY_PROCESS_CV_TH",
+  "skenario": "Tanggal kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_JR_DAILY_PROCESS_CV_TH",
+  "skenario": "Tanggal kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_JR_DAILY_PROCESS_CV_TH",
+  "skenario": "Tanggal kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_JR_DAILY_PROCESS_CV_TH",
+  "skenario": "Tanggal kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_JR_DAILY_PROCESS_CV_TH",
+  "skenario": "Tanggal kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_JR_DAILY_PROCESS_CV_TH",
+  "skenario": "Jam 250000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_JR_DAILY_PROCESS_CV_TH",
+  "skenario": "Jam 250000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_JR_DAILY_PROCESS_CV_TH",
+  "skenario": "Jam 250000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_JR_DAILY_PROCESS_CV_TH",
+  "skenario": "Jam 250000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_JR_DAILY_PROCESS_CV_TH",
+  "skenario": "Jam 250000",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_JR_DAILY_PROCESS_CV_TH",
+  "skenario": "Jam 07:00:00",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_JR_DAILY_PROCESS_CV_TH",
+  "skenario": "Jam 07:00:00",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_JR_DAILY_PROCESS_CV_TH",
+  "skenario": "Jam 07:00:00",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_JR_DAILY_PROCESS_CV_TH",
+  "skenario": "Jam 07:00:00",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_JR_DAILY_PROCESS_CV_TH",
+  "skenario": "Jam 07:00:00",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_JR_DAILY_PROCESS_CV_TH",
+  "skenario": "Jam kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "110000",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_JR_DAILY_PROCESS_CV_TH",
+  "skenario": "Jam kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "225959",
+  "harap": "lama",
+  "hasil": "lama",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_JR_DAILY_PROCESS_CV_TH",
+  "skenario": "Jam kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_JR_DAILY_PROCESS_CV_TH",
+  "skenario": "Jam kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20261231",
+  "jam": "230001",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ },
+ {
+  "prog": "ZTPPR_JR_DAILY_PROCESS_CV_TH",
+  "skenario": "Jam kosong",
+  "cutoff": "20261231 230000",
+  "tanggal": "20270101",
+  "jam": "110000",
+  "harap": "baru",
+  "hasil": "baru",
+  "status": "PASS"
+ }
+]

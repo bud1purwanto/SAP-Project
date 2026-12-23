@@ -767,24 +767,29 @@ ENDFORM.                    " GET_DATA_TYB
 *  Semua penentuan Shift dan Group produksi program ini ada di sini.
 *  Jangan menulis aturan jam shift di tempat lain.
 *
-*  CUTOVER jadwal shift : 31.12.2026 jam 23:00:00
-*  (konstanta LC_CUTOVER_DATE / LC_CUTOVER_TIME di bawah)
+*  CUT OFF jadwal shift : dari mapping ZMAP_TYPE, 1 baris untuk semua
+*  program shift: TCODE kosong, PROG ZTMAP_SHIFT, TYPE SHIFT,
+*  OPT CUTOFF, VALUE 1, TEXT1 = tanggal YYYYMMDD, TEXT2 = jam HHMMSS.
+*  Baris tidak ada / dihapus / format salah -> 31.12.2026 23:00:00.
 *  Waktu acuan program  : tanggal/jam selesai konfirmasi (AFRU-IEDD / IEDZ);
 *                         tanpa konfirmasi: tanggal/jam GR (BUDAT/CPUTM)
 *
-*  A. Waktu >= 31.12.2026 23:00:00 -> JADWAL BARU
+*  A. Waktu >= cut off -> JADWAL BARU
 *     Shift I   23:00 - 07:00 (melewati tengah malam)
 *     Shift II  07:00 - 15:00
 *     Shift III 15:00 - 23:00
 *     - Nomor shift dibaca dari tabel ZTMAP_SHIFT, tidak ada jam
 *       yang ditulis di program:
-*       START_TIME <= jam <= END_TIME, nomor shift = COUNTER.
+*       START_TIME <= jam < END_TIME, nomor shift = COUNTER.
+*       Jam bulat: 07:00-15:00, 15:00-23:00, 23:00-07:00.
 *       Jadwal berubah cukup ubah isi ZTMAP_SHIFT.
+*     - Shift lewat tengah malam disimpan 1 baris, START_TIME lebih
+*       besar dari END_TIME (mis. 23:00:00 - 07:00:00).
 *     - Group dibaca dari ZGROUP format upload Aisyah:
 *       ZZJAM_MASUK <= jam < ZZJAM_KELUAR, ZZJAM_KELUAR 00:00:00
 *       berarti tengah malam (akhir hari), tanggal = AFRU-IEDD.
 *
-*  B. Waktu <  31.12.2026 23:00:00 -> JADWAL LAMA (blok ELSE)
+*  B. Waktu <  cut off -> JADWAL LAMA (blok ELSE)
 *     Shift I 00:00-07:00, Shift II 07:00-15:30, Shift III 15:30-24:00.
 *     Logika lama dibiarkan apa adanya (termasuk cara baca ZGROUP
 *     lama) supaya hasil laporan/label historis tidak berubah.
@@ -793,8 +798,12 @@ FORM F_SHIFT_PRODUKSI_2027 CHANGING PS_ITAB LIKE LINE OF ITAB
                                     PV_NIK LIKE V_NIK
                                     PV_CONF_WARNING TYPE C
                                     PV_GROUP_WARNING TYPE C.
-  CONSTANTS: LC_CUTOVER_DATE TYPE D VALUE '20261231',
-             LC_CUTOVER_TIME TYPE T VALUE '230000'.
+  STATICS: SV_CUTOFF_READ TYPE C,
+           SV_CUTOFF_DATE TYPE D,
+           SV_CUTOFF_TIME TYPE T.
+  DATA: LS_CUTOFF      TYPE ZMAP_TYPE,
+        LV_CUTOFF_DATE TYPE D,
+        LV_CUTOFF_TIME TYPE T.
   TYPES: BEGIN OF TY_SHIFT_CONFIRMATION,
            IEDD TYPE AFRU-IEDD,
            IEDZ TYPE AFRU-IEDZ,
@@ -808,6 +817,44 @@ FORM F_SHIFT_PRODUKSI_2027 CHANGING PS_ITAB LIKE LINE OF ITAB
         LV_SHIFT_NO(3)  TYPE C,
         LT_GROUP TYPE STANDARD TABLE OF ZGROUP-ZZGROUP,
         LV_GROUP TYPE ZGROUP-ZZGROUP.
+
+*  Cut off dari ZMAP_TYPE, dibaca sekali per proses
+  IF SV_CUTOFF_READ IS INITIAL.
+    SV_CUTOFF_READ = 'X'.
+*   Cadangan bila baris tidak ada / dihapus / formatnya salah
+    SV_CUTOFF_DATE = '20261231'.
+    SV_CUTOFF_TIME = '230000'.
+    SELECT SINGLE * FROM ZMAP_TYPE INTO LS_CUTOFF
+      WHERE TCODE = SPACE
+      AND   PROG  = 'ZTMAP_SHIFT'
+      AND   TYPE  = 'SHIFT'
+      AND   OPT   = 'CUTOFF'
+      AND   VALUE = '1'.
+    IF SY-SUBRC = 0 AND LS_CUTOFF-DELETION IS INITIAL AND
+       STRLEN( LS_CUTOFF-TEXT1 ) = 8 AND
+       LS_CUTOFF-TEXT1(8) CO '0123456789' AND
+       STRLEN( LS_CUTOFF-TEXT2 ) = 6 AND
+       LS_CUTOFF-TEXT2(6) CO '0123456789'.
+      LV_CUTOFF_DATE = LS_CUTOFF-TEXT1(8).
+      LV_CUTOFF_TIME = LS_CUTOFF-TEXT2(6).
+      CALL FUNCTION 'DATE_CHECK_PLAUSIBILITY'
+        EXPORTING
+          DATE   = LV_CUTOFF_DATE
+        EXCEPTIONS
+          OTHERS = 1.
+      IF SY-SUBRC = 0.
+        CALL FUNCTION 'TIME_CHECK_PLAUSIBILITY'
+          EXPORTING
+            TIME   = LV_CUTOFF_TIME
+          EXCEPTIONS
+            OTHERS = 1.
+      ENDIF.
+      IF SY-SUBRC = 0.
+        SV_CUTOFF_DATE = LV_CUTOFF_DATE.
+        SV_CUTOFF_TIME = LV_CUTOFF_TIME.
+      ENDIF.
+    ENDIF.
+  ENDIF.
 
 *  Konfirmasi valid terakhir (dipakai untuk tahu jadwal baru/lama)
   CLEAR LS_CONFIRMATION.
@@ -829,9 +876,9 @@ FORM F_SHIFT_PRODUKSI_2027 CHANGING PS_ITAB LIKE LINE OF ITAB
   ENDIF.
   READ TABLE LT_CONFIRMATION INTO LS_CONFIRMATION INDEX 1.
 
-  IF LS_CONFIRMATION-IEDD > LC_CUTOVER_DATE OR
-     ( LS_CONFIRMATION-IEDD = LC_CUTOVER_DATE AND
-       LS_CONFIRMATION-IEDZ >= LC_CUTOVER_TIME ).
+  IF LS_CONFIRMATION-IEDD > SV_CUTOFF_DATE OR
+     ( LS_CONFIRMATION-IEDD = SV_CUTOFF_DATE AND
+       LS_CONFIRMATION-IEDZ >= SV_CUTOFF_TIME ).
 *   ---- A. JADWAL BARU ------------------------------------------------
 *     Konfirmasi valid terakhir, atau fallback seperti logika lama
     PS_ITAB-ISDZ = LS_CONFIRMATION-ISDZ.
@@ -841,7 +888,14 @@ FORM F_SHIFT_PRODUKSI_2027 CHANGING PS_ITAB LIKE LINE OF ITAB
 *   Shift: COUNTER ZTMAP_SHIFT -> 'Shift1' / 'Shift2' / 'Shift3'
     SELECT SINGLE * FROM ZTMAP_SHIFT INTO LS_MAP_SHIFT
       WHERE START_TIME <= PS_ITAB-IEDZ
-      AND   END_TIME   >= PS_ITAB-IEDZ.
+      AND   END_TIME   >  PS_ITAB-IEDZ.
+    IF SY-SUBRC <> 0.
+*     Shift lewat tengah malam (START_TIME > END_TIME)
+      SELECT SINGLE * FROM ZTMAP_SHIFT INTO LS_MAP_SHIFT
+        WHERE START_TIME > ZTMAP_SHIFT~END_TIME
+        AND ( START_TIME <= PS_ITAB-IEDZ OR
+              END_TIME   >  PS_ITAB-IEDZ ).
+    ENDIF.
     IF SY-SUBRC = 0.
       LV_SHIFT_NO = LS_MAP_SHIFT-COUNTER.
       CONDENSE LV_SHIFT_NO.
@@ -866,9 +920,9 @@ FORM F_SHIFT_PRODUKSI_2027 CHANGING PS_ITAB LIKE LINE OF ITAB
 
 *   GR sesudah cutover tapi konfirmasi tidak ada: kosongkan, beri peringatan
   ELSEIF LT_CONFIRMATION IS INITIAL AND
-     ( PS_ITAB-BUDAT > LC_CUTOVER_DATE OR
-       ( PS_ITAB-BUDAT = LC_CUTOVER_DATE AND
-         PS_ITAB-CPUTM >= LC_CUTOVER_TIME ) ).
+     ( PS_ITAB-BUDAT > SV_CUTOFF_DATE OR
+       ( PS_ITAB-BUDAT = SV_CUTOFF_DATE AND
+         PS_ITAB-CPUTM >= SV_CUTOFF_TIME ) ).
     PV_CONF_WARNING = 'X'.
     CLEAR PV_NIK.
   ELSE.

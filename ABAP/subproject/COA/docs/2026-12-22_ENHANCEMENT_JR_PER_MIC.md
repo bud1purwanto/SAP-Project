@@ -108,3 +108,20 @@ Harness in-memory memanggil GET_DATA dan RPT_BUILD menggunakan include aktif. Se
 F01 aktif = patch; TOP, F02, ALV tidak berubah. 31 DO (339 baris ZQM002, 33.695 baris ZQM003). Regresi 27 DO: 25 identik di kedua tcode, 0085006289 (9 MIC / 36 baris ZQM003) dan 0085461246 (8 MIC / 112 baris) berubah sesuai aturan. Seluruh output 31 DO sama dengan regresi pascadeploy sebelumnya. Nilai akhir ZQM003 = ZQM002 di semua baris. [CSV](../outputs/regresi_ulang_dev_20261222/compare.csv).
 
 SAP GUI PCR :121: ZQM002 dan ZQM003 untuk 0085006319, 0085006322, 0085006289, 0085461246 cocok dengan harness pada baris yang tampil di [screenshot](../outputs/regresi_ulang_dev_20261222/gui/). ZQM003 0085461246 hanya bagian SRGA1I yang tampil. Save, Print, dan Export tidak dijalankan.
+
+## Status import PRD TRDK925145
+
+2026-12-23 15:02 WIB. Pemeriksaan SAP PRD AIX (PRT client 999) untuk [GLPI #20699](https://itsm.trst.co.id/front/ticket.form.php?id=20699). Belum terimpor. TPALOG dan E070 kosong untuk CR ini. ZQMI_COA_F01 dan ZMAP_COA_MIC masih berbeda dari QA. DWINACTIV kosong untuk kedua objek. 0 write SAP.
+
+| Objek | Baris PRD | Baris QA |
+|---|---:|---:|
+| ZQMI_COA_F01 | 8289 | 8476 |
+| ZMAP_COA_MIC | 7605 | 7745 |
+
+2026-12-23 15:27 WIB, cek ulang. Belum masuk PRD. TPALOG kosong. Source ZQMI_COA_F01 dan ZMAP_COA_MIC masih berbeda dari QA. DWINACTIV kosong. 0 write SAP. Jumlah baris kedua objek masih sama dengan pengecekan sebelumnya.
+
+2026-12-23 16:25 WIB, cek ulang. Belum masuk PRD. TPALOG kosong untuk TRDK925145. Source aktif masih versi lama: ZQMI_COA_F01 8.289 vs QA 8.476, ZMAP_COA_MIC 7.605 vs QA 7.745. 0 write SAP.
+
+2026-12-23 16:34 WIB, cek ulang. Belum masuk PRD. TPALOG kosong untuk CR ini. ZQMI_COA_F01 dan ZMAP_COA_MIC di PRD masih versi lama. 0 write SAP.
+
+2026-12-23 16:37 WIB, verifikasi pascaimport. Import berhasil. TPALOG mencatat 2026-12-23 16:28:07, TARSYSTEM TRP, client 999, step I, RC 0000. Source ZQMI_COA_F01 dan ZMAP_COA_MIC di Production AIX identik dengan QA. DWINACTIV kosong untuk kedua objek. 0 write SAP. ZQMI_COA_F01 8.476 baris dan ZMAP_COA_MIC 7.745 baris di kedua sistem.

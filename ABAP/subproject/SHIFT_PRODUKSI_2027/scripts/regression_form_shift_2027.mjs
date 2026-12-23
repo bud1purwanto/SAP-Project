@@ -3,6 +3,7 @@ import { writeFileSync } from 'node:fs';
 import { HANDLERS } from '/var/www/MCP/MCP SAP/sap-leader-mcp/src/tool-registry.js';
 
 const out = process.argv[2];
+const M3 = process.env.MAP === '3'; // isi ZTMAP_SHIFT: 3 baris (23 Des 2026) atau 4 baris
 await HANDLERS.set_active_server({ server_ref: 'sandbox-new' });
 const sys = await HANDLERS.get_system_info({});
 if ((sys.sid !== 'TRS' && sys.sid !== 'TRD') || sys.active_server !== 'Sandbox New Company') throw new Error('Wrong target');
@@ -26,9 +27,9 @@ const slitCases = [
   ['20261231', '235959', '1/20270101', '31.12 23:59:59'],
   ['20270101', '000000', '1/20270101', '01.01 00:00:00'],
   ['20270101', '065959', '1/20270101', '06:59:59'],
-  ['20270101', '070000', '2/20270101', '07:00:00'],
+  ['20270101', '070000', M3 ? '1/20270101' : '2/20270101', '07:00:00'],
   ['20270101', '145959', '2/20270101', '14:59:59'],
-  ['20270101', '150000', '3/20270101', '15:00:00'],
+  ['20270101', '150000', M3 ? '2/20270101' : '3/20270101', '15:00:00'],
   ['20270101', '152959', '3/20270101', '15:29:59 (lama = Shift II)'],
   ['20270101', '225959', '3/20270101', '22:59:59'],
   ['20270101', '230000', '1/20270102', '23:00:00 -> hari produksi 02.01'],
@@ -76,8 +77,8 @@ for (const prog of ['ZPPR_SLITTING_REKAP_PC_V2', 'ZPPR_SLITTING_REKAP_PC_TTE_V2'
     "  CLEAR <M>. <D> = '20270105'. <Z> = T. <B> = <D>.",
     "  PERFORM ('F_SHIFT_PRODUKSI_2027') IN PROGRAM",
     `    ('${prog}') CHANGING <M>.`,
-    "  IF T <= '065959' OR T >= '230000'. E = '1'.",
-    "  ELSEIF T <= '145959'. E = '2'. ELSE. E = '3'. ENDIF.",
+    `  IF T <= '${M3 ? '070000' : '065959'}' OR T >= '230000'. E = '1'.`,
+    `  ELSEIF T <= '${M3 ? '150000' : '145959'}'. E = '2'. ELSE. E = '3'. ENDIF.`,
     '  IF <S> <> E. N = N + 1. ENDIF.',
     "  IF T >= '230000'.",
     "    IF <P> <> '20270106'. K = K + 1. ENDIF.",

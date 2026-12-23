@@ -1,0 +1,547 @@
+<div style="font-family: Calibri, sans-serif; font-size: 11pt; color: #000000; line-height: 1.4;">
+<p>Dear Aisyah, Rossa, Indah, dan Josua,</p>
+<p>Melanjutkan email di bawah, berikut update perubahan jam shift produksi di <b>DEV client 130</b> supaya semua tim PP mendapat informasi yang sama.</p>
+<p><b>1. Simulasi cut over di DEV</b></p>
+<p>Kami sudah berkoordinasi dengan Aisyah untuk membuat simulasi pergantian jadwal di DEV, supaya testing bisa memakai transaksi baru. Tanggal 23 Desember 2026 dianggap 31 Desember 2026, dan 24 Desember 2026 dianggap 1 Januari 2027. Cut over di DEV berlaku <b>24 Desember 2026 pukul 07:00</b>, mengikuti jam yang diusulkan Pak Dhamma.</p>
+<p>Shift dan Group yang diharapkan di DEV:</p>
+<table style="border-collapse: collapse; font-family: Calibri, sans-serif; font-size: 11pt;"><tr><th style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2; text-align: left;">Jam transaksi</th><th style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2; text-align: left;">23 Desember 2026 (jadwal lama)</th><th style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2; text-align: left;">24 Desember 2026</th></tr><tr><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;">00:00–07:00</td><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;">Shift I, Group D</td><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;">Shift I, Group D (masih jadwal lama)</td></tr><tr><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;">07:00–15:00</td><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;">Shift II, Group A</td><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;">Shift II, Group B (jadwal baru)</td></tr><tr><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;">15:00–15:30</td><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;">Shift II, Group A</td><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;"><b>Shift III</b>, Group C (jadwal baru)</td></tr><tr><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;">15:30–23:00</td><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;">Shift III, Group C</td><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;">Shift III, Group C (jadwal baru)</td></tr><tr><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;">23:00–24:00</td><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;">Shift III, Group C</td><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;"><b>Shift I</b>, Group D (jadwal baru)</td></tr></table>
+<p>Mapping yang dibutuhkan sudah kami bantu maintain, yaitu waktu cut over (ZMAP_TYPE), jadwal Group (ZGROUP), dan jam shift baru (ZTMAP_SHIFT). Mohon ZGROUP di DEV tidak diubah dulu selama simulasi, termasuk batas 31 Desember yang kami minta di email sebelumnya.</p>
+<p><b>2. Hasil testing awal dari ABAP</b></p>
+<p>Kami sudah testing lewat SAP GUI di DEV memakai data lama. Data yang sama ditampilkan dengan beberapa tanggal cut over, dan hasilnya sesuai:</p>
+<table style="border-collapse: collapse; font-family: Calibri, sans-serif; font-size: 11pt;"><tr><th style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2; text-align: left;">T-Code</th><th style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2; text-align: left;">Data yang diuji</th><th style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2; text-align: left;">Jadwal lama</th><th style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2; text-align: left;">Jadwal baru</th></tr><tr><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;">ZPP_RE</td><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;">18.12.2026 jam 22:32, GR 5000078029</td><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;">Label -B</td><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;">Label IIIB</td></tr><tr><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;">ZPP011</td><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;">09.12.2026 jam 15:00:50, PO 100000073688</td><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;">Shift 2</td><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;">Shift 3</td></tr><tr><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;">ZEPP011</td><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;">01.12.2026 jam 15:03, PO 100000073665</td><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;">Shift 2</td><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;">Shift 3</td></tr><tr><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;">ZPP016N</td><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;">12.11.2026 jam 23:29 (4 roll)</td><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;">Shift 3</td><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;">Shift 1</td></tr><tr><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;">ZEPP016N</td><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;">07.12.2026 jam 15:07–15:24 (15 roll)</td><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;">Shift 2</td><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;">Shift 3</td></tr><tr><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;">ZPP060</td><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;">09.12.2026, PO 100000073688</td><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;">4 (kode line)</td><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;">Group D</td></tr><tr><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;">ZPP060N1</td><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;">09.12.2026, PO 100000073688</td><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;">Tampil normal</td><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;">Tampil normal</td></tr></table>
+<p>Detail dan screenshot ada di file terlampir. Hasil tersebut diambil sebelum mapping simulasi dipasang, jadi data yang sama bisa tampil berbeda jika dibuka lagi sekarang.</p>
+<p><b>3. Testing manual dari Functional</b></p>
+<p>Mohon bantuannya untuk testing dengan transaksi baru mulai <b>24 Desember 2026 pukul 07:00</b>, terutama transaksi pukul 15:00–15:30 karena di jam itu perbedaannya paling jelas:</p>
+<table style="border-collapse: collapse; font-family: Calibri, sans-serif; font-size: 11pt;"><tr><th style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2; text-align: left;">Proses</th><th style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2; text-align: left;">T-Code</th><th style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2; text-align: left;">Yang dicek</th></tr><tr><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;">Label recycle</td><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;">ZPP_RE</td><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;">Shift dan Group di label</td></tr><tr><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;">Laporan Jumbo Roll</td><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;">ZPP011, ZEPP011</td><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;">Shift dan Group per roll</td></tr><tr><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;">Rekap slitting</td><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;">ZPP016N, ZEPP016N</td><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;">Qty dan Roll per shift</td></tr><tr><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;">Pemakaian bahan baku (GI)</td><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;">ZPP060, ZPP060N1</td><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;">Group di ZPP060, data tampil normal di ZPP060N1</td></tr><tr><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;">Kirim ke OLAP dan AGS</td><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;">ZTPP_RE, ZTPP011, ZTPP060, ZTPP060_AGS</td><td style="border: 1px solid #000; padding: 4px; vertical-align: top; font-family: Calibri, sans-serif; font-size: 11pt;">Shift dan Group yang terkirim. Bagian ini belum kami uji</td></tr></table>
+<p>Catatan untuk ZPP_RE: pada jadwal lama, label setelah pukul 15:30 tercetak "-" diikuti Group, contohnya -C. Ini perilaku program lama dan bukan akibat perubahan shift. Setelah cut over, label tercetak III diikuti Group.</p>
+<p>Jika ada hasil yang tidak sesuai, mohon kirimkan T-Code, nomor dokumen, jam transaksi, dan screenshot-nya. Tanggal pasti cut over untuk PRD masih menunggu konfirmasi.</p>
+<p>Terima kasih.</p>
+<p>Best Regards,<br>J. Budi</p>
+
+<hr style="border:0;border-top:1px solid #E1E1E1;"><b>From:</b> Budi Purwanto (IT) &lt;budi.purwanto@trst.co.id&gt;<br><b>Sent:</b> Tuesday, 22 December 2026 16:58<br><b>To:</b> Siti Aisyah (IT) &lt;sitiaisyah@trst.co.id&gt;, Rossa Intan (IT) &lt;rossa.intan@trst.co.id&gt;, Indah Rahayuningtias (IT) &lt;indah.r@trst.co.id&gt;, Josua Jonathan Manurung (IT) &lt;josua.jm@trst.co.id&gt;<br><b>Cc:</b> William Febrian Piktono (IT) &lt;william.fp@trst.co.id&gt;, SAP ABAP &lt;SAP-ABAP@trst.co.id&gt;<br><b>Subject:</b> RE: Konfirmasi Perubahan Jam Shift Produksi dan Waktu Cut Off<br><br><div style="font-family: Calibri, sans-serif; font-size: 11pt; color: #000000;">Dear Aisyah, Rossa, Indah, dan Josua,<br>
+<br>
+Program shift produksi Januari 2027 sudah terpasang di DEV client 130. Sebelum mulai testing, mohon bantuannya untuk maintain tabel ZGROUP di DEV, karena jadwal Group tahun 2027 belum ada.<br>
+<br>
+Mulai 1 Januari 2027, setiap tanggal diisi 4 baris, minimal untuk tanggal yang akan diuji:<br>
+<br>
+Jam Masuk       Jam Keluar      Shift   Group<br>
+00:00:00        07:00:00        I       Sesuai jadwal<br>
+07:00:00        15:00:00        II      Sesuai jadwal<br>
+15:00:00        23:00:00        III     Sesuai jadwal<br>
+23:00:00        00:00:00        I (berlanjut ke hari berikutnya)        Sesuai jadwal<br>
+<br>
+Untuk tanggal 31 Desember 2026, mohon batas Shift II dan III di ZGROUP diubah dari 15:00 menjadi 15:30, karena siang itu masih memakai jadwal lama.<br>
+<br>
+Shift I dibagi menjadi dua baris karena melewati tengah malam. Tabel mapping jam shift (ZTMAP_SHIFT) akan kami isi dari sisi ABAP.<br>
+<br>
+T-Code yang berubah:<br>
+<br>
+T-Code  Yang dicek<br>
+ZPP_RE  Shift dan Group di label<br>
+ZPP011, ZEPP011, ZTPP011        Shift dan Group di laporan Jumbo Roll<br>
+ZPP016N, ZEPP016N       Qty dan Roll per shift di rekap slitting<br>
+ZPP060, ZPP060N1, ZTPP060, ZTPP060_AGS, ZTPP_RE Group<br>
+<br>
+Waktu cut off masih menunggu konfirmasi. Untuk sementara program memakai 31 Desember 2026 pukul 23:00, dan data sebelum waktu itu tetap mengikuti jadwal lama.<br>
+<br>
+Mohon kabari jika ZGROUP sudah diisi. Terima kasih.<br>
+<br>
+Best Regards,<br>
+J. Budi<br>
+<br>
+________________________________<br>
+<hr style="border:0;border-top:1px solid #E1E1E1;">
+<b>From:</b> William Febrian Piktono (IT) &lt;william.fp@trst.co.id&gt;<br>
+<b>Sent:</b> Tuesday, 22 December 2026 16:12<br>
+<b>To:</b> Budi Purwanto (IT) &lt;budi.purwanto@trst.co.id&gt;<br>
+<b>Cc:</b> SAP ABAP &lt;SAP-ABAP@trst.co.id&gt;, Siti Aisyah (IT) &lt;sitiaisyah@trst.co.id&gt;, Rossa Intan (IT) &lt;rossa.intan@trst.co.id&gt;, Indah Rahayuningtias (IT) &lt;indah.r@trst.co.id&gt;, Josua Jonathan Manurung (IT) &lt;josua.jm@trst.co.id&gt;<br>
+<b>Subject:</b> RE: Konfirmasi Perubahan Jam Shift Produksi dan Waktu Cut Off<br>
+<br>
+Dear All,<br>
+<br>
+<br>
+Email permintaan sudah dilayani pada ticket [GLPI #0020705].<br>
+<br>
+Untuk selanjutnya silahkan berkomunikasi melalui ticket ini di aplikasi ITSM GLPI untuk update proses selanjutnya:<br>
+<br>
+<br>
+&gt;&gt; <a href="https://itsm.trst.co.id/front/ticket.form.php?id=20705">https://itsm.trst.co.id/front/ticket.form.php?id=20705</a><br>
+<br>
+· Issue no: 26081-02 (Update Production Program Case New Shift in 2027)<br>
+· CR no.: TRDK925151<br>
+· CR Description: AB - Update Production Program Case New Shift in 2027<br>
+· SAP Object List:<br>
+o Program<br>
+§ ZMMF_SCARP<br>
+§ ZPPR_JR_DAILY_F01<br>
+§ ZPPR_JR_DAILY_TTE_F01<br>
+§ ZTPPR_JR_DAILY_PROCESS_CV_TH<br>
+§ ZPPR_SLITTING_REKAP_PC_V2_TOP<br>
+§ ZPPR_SLITTING_REKAP_PC_V2_F01<br>
+§ ZPPR_SLITTING_REKAP_PC_TTE_TOP<br>
+§ ZPPR_SLITTING_REKAP_PC_TTE_F01<br>
+§ ZPPI_CHANGE_BOM_PO_F01<br>
+§ ZPPI_CHANGE_BOM_PO_BC_F01<br>
+§ ZTPPI_CHANGE_BOM_PO<br>
+§ ZTPPI_RM_CONS_AGS<br>
+§ ZTPPR_REC_EXEC_REPORT<br>
+o SAP Smart Form<br>
+§ ZSF_SCARP<br>
+<br>
+<br>
+Terima kasih.<br>
+<br>
+<br>
+Regards,<br>
+<br>
+<br>
+William Febrian Piktono<br>
+<br>
+(IT)<br>
+<br>
+________________________________<br>
+<hr style="border:0;border-top:1px solid #E1E1E1;">
+<b>From:</b> Budi Purwanto (IT)<br>
+<b>Sent:</b> Tuesday, December 22, 2026 3:45 PM<br>
+<b>To:</b> William Febrian Piktono (IT)<br>
+<b>Cc:</b> SAP ABAP; Siti Aisyah (IT); Rossa Intan (IT); Indah Rahayuningtias (IT); Josua Jonathan Manurung (IT)<br>
+<b>Subject:</b> RE: Konfirmasi Perubahan Jam Shift Produksi dan Waktu Cut Off<br>
+<br>
+<br>
+Dear Pak William,<br>
+<br>
+Sehubungan dengan perubahan jam shift produksi Januari 2027, mohon dibuatkan 2 CR ABAP baru. ZTMAP_SHIFT dipisah karena juga dipakai di project SBU Recovery (ZMMF_LABEL_SHR), sehingga bisa naik ke PRD lebih dulu tanpa menunggu program shift.<br>
+<br>
+CR 1: tabel mapping shift<br>
+Item<br>
+<br>
+Isi<br>
+<br>
+Judul CR (usulan)<br>
+<br>
+AB - New Table ZTMAP_SHIFT Mapping Shift Produksi<br>
+<br>
+Objek<br>
+<br>
+R3TR TABL ZTMAP_SHIFT<br>
+<br>
+Package<br>
+<br>
+ZTRD (saat ini di DEV masih $TMP)<br>
+<br>
+Dipakai oleh<br>
+<br>
+SBU Recovery dan Shift Produksi 2027<br>
+<br>
+Urutan import<br>
+<br>
+Pertama, sebelum CR 2 dan CR program label SBU Recovery<br>
+<br>
+<br>
+CR 2: program shift produksi 2027<br>
+Item<br>
+<br>
+Isi<br>
+<br>
+Judul CR (usulan)<br>
+<br>
+AB - Penyesuaian Shift Produksi Januari 2027<br>
+<br>
+Objek<br>
+<br>
+14 objek: 13 R3TR PROG dan 1 R3TR SSFO, daftar di bawah<br>
+<br>
+Package<br>
+<br>
+ZTRD<br>
+<br>
+Urutan import<br>
+<br>
+Setelah CR 1. ZMMF_SCARP dan ZSF_SCARP harus dalam satu transport<br>
+<br>
+Status<br>
+<br>
+Shift dan Group sudah diuji di sandbox. Pengiriman data ke OLAP belum diuji, direncanakan di QA<br>
+<br>
+Catatan<br>
+<br>
+CR 2 di-release setelah waktu cut off final, karena tanggal dan jam cut off ada di dalam program<br>
+<br>
+<br>
+Daftar objek CR 2:<br>
+No<br>
+<br>
+T-Code<br>
+<br>
+Objek<br>
+<br>
+Tipe<br>
+<br>
+Perubahan<br>
+<br>
+1<br>
+<br>
+ZPP_RE<br>
+<br>
+ZMMF_SCARP<br>
+<br>
+PROG<br>
+<br>
+Penentuan Shift dan Group jadwal baru<br>
+<br>
+2<br>
+<br>
+ZPP_RE<br>
+<br>
+ZSF_SCARP<br>
+<br>
+SSFO<br>
+<br>
+Label menerima hasil Shift dan Group dari ZMMF_SCARP<br>
+<br>
+3<br>
+<br>
+ZPP011<br>
+<br>
+ZPPR_JR_DAILY_F01<br>
+<br>
+PROG<br>
+<br>
+Penentuan Shift dan Group jadwal baru<br>
+<br>
+4<br>
+<br>
+ZEPP011<br>
+<br>
+ZPPR_JR_DAILY_TTE_F01<br>
+<br>
+PROG<br>
+<br>
+Penentuan Shift dan Group jadwal baru<br>
+<br>
+5<br>
+<br>
+ZTPP011<br>
+<br>
+ZTPPR_JR_DAILY_PROCESS_CV_TH<br>
+<br>
+PROG<br>
+<br>
+Penentuan Shift dan Group jadwal baru<br>
+<br>
+6<br>
+<br>
+ZPP016N<br>
+<br>
+ZPPR_SLITTING_REKAP_PC_V2_TOP<br>
+ZPPR_SLITTING_REKAP_PC_V2_F01<br>
+<br>
+PROG<br>
+<br>
+Penentuan Shift jadwal baru dan rekap per shift<br>
+<br>
+7<br>
+<br>
+ZEPP016N<br>
+<br>
+ZPPR_SLITTING_REKAP_PC_TTE_TOP<br>
+ZPPR_SLITTING_REKAP_PC_TTE_F01<br>
+<br>
+PROG<br>
+<br>
+Penentuan Shift jadwal baru dan rekap per shift<br>
+<br>
+8<br>
+<br>
+ZPP060<br>
+<br>
+ZPPI_CHANGE_BOM_PO_F01<br>
+<br>
+PROG<br>
+<br>
+Penentuan Group jadwal baru<br>
+<br>
+9<br>
+<br>
+ZPP060N1<br>
+<br>
+ZPPI_CHANGE_BOM_PO_BC_F01<br>
+<br>
+PROG<br>
+<br>
+Penentuan Group jadwal baru<br>
+<br>
+10<br>
+<br>
+ZTPP060<br>
+<br>
+ZTPPI_CHANGE_BOM_PO<br>
+<br>
+PROG<br>
+<br>
+Penentuan Group jadwal baru<br>
+<br>
+11<br>
+<br>
+ZTPP060_AGS<br>
+<br>
+ZTPPI_RM_CONS_AGS<br>
+<br>
+PROG<br>
+<br>
+Penentuan Group jadwal baru<br>
+<br>
+12<br>
+<br>
+ZTPP_RE<br>
+<br>
+ZTPPR_REC_EXEC_REPORT<br>
+<br>
+PROG<br>
+<br>
+Penentuan Group jadwal baru<br>
+<br>
+<br>
+Mohon share nomor CR dan task keduanya agar objek dapat diikat di DEV. Terima kasih.<br>
+<br>
+Best Regards,<br>
+J. Budi<br>
+<br>
+________________________________<br>
+________________________________<br>
+<hr style="border:0;border-top:1px solid #E1E1E1;">
+<b>From:</b> Alfa Nur Fitriana Islami (IT) &lt;alfa.nfi@trias-sentosa.com&gt;<br>
+<b>Sent:</b> Friday, 18 December 2026 14:06<br>
+<b>To:</b> IT HELPDESK &lt;ITHELPDESK@trst.co.id&gt;, SAP ABAP &lt;SAP-ABAP@trst.co.id&gt;, William Febrian Piktono (IT) &lt;william.fp@trst.co.id&gt;, Budi Purwanto (IT) &lt;budi.purwanto@trst.co.id&gt;<br>
+<b>Cc:</b> Yunita Ikasari Ratna Putri (IT) &lt;yunita.irp@trias-sentosa.com&gt;, Rasyid Febriansah (IT) &lt;rasyid.febriansah@trst.co.id&gt;, Nafianta Budi Purnomo (IT) &lt;nafianta.bp@trias-sentosa.com&gt;, Ahmad Taufiq Hidayatullah (IT) &lt;taufiq.hidayatullah@trias-sentosa.com&gt;, Ari Zanupratama (IT) &lt;ari.zanupratama@trst.co.id&gt;, Sugik (IT) &lt;sugik@trias-sentosa.com&gt;<br>
+<b>Subject:</b> FW: Konfirmasi Perubahan Jam Shift Produksi dan Waktu Cut Off<br>
+Dear All,<br>
+<br>
+Terkait perubahan shift, sebagaimana konfirmasi dibawah pasti akan di jalankan.<br>
+Untuk Cut off masih menunggu konfirmasi lebih lanjut.<br>
+<br>
+Program dan Aplikasi yang terdampak silahkan di mulai disiapkan dan dikerjakan.<br>
+<br>
+Terimakasih,<br>
+Alfa Nur Fitriana Islami<br>
+Ext:355<br>
+<br>
+Note : My email address alfa.nfi@trst.co.id&lt;mailto:alfa.nfi@trst.co.id&lt;mailto:alfa.nfi@trst.co.id%3cmailto:alfa.nfi@trst.co.id&gt;&gt; will be deactivated soon. Please use my new email address at alfa.nfi@trias-sentosa.com&lt;mailto:alfa.nfi@trias-sentosa.com&lt;mailto:alfa.nfi@trias-sentosa.com%3cmailto:alfa.nfi@trias-sentosa.com&gt;&gt;.<br>
+________________________________<br>
+________________________________<br>
+<hr style="border:0;border-top:1px solid #E1E1E1;">
+<b>From:</b> Alfa Nur Fitriana Islami (IT)<br>
+<b>Sent:</b> Friday, 18 December 2026 14:03<br>
+<b>To:</b> Dhamma Prabha (GS) &lt;dhamma.prabha@trias-sentosa.com&gt;<br>
+<b>Cc:</b> Jarwoko (PRODUCTION) &lt;jarwoko@trias-sentosa.com&gt;; Edwin Novianto (BOPP#7) &lt;edwin.novianto@trst.co.id&gt;; Very Ananta (PRODUCTION) &lt;very.ananta@trias-sentosa.com&gt;; Sayid Akhmad (PRODUCTION) &lt;sayid@trias-sentosa.com&gt;; Samsu Hidayat (PRODUCTION) &lt;samsuh@trias-sentosa.com&gt;; Yusuf Hilario (CPP) &lt;yusuf.hilario@trias-sentosa.com&gt;; Clif Tjandra Kusuma (PRODUCTION) &lt;clif@trias-sentosa.com&gt;; Adi Yuda (IT) &lt;adiyuda@trias-sentosa.com&gt;; Ahmad Taufiq Hidayatullah (IT) &lt;taufiq.hidayatullah@trias-sentosa.com&gt;; Yunita Ikasari Ratna Putri (IT) &lt;yunita.irp@trias-sentosa.com&gt;; Peter Yonatan (HRD &amp; GS) &lt;peter@trias-sentosa.com&gt;<br>
+<b>Subject:</b> RE: Konfirmasi Perubahan Jam Shift Produksi dan Waktu Cut Off<br>
+<br>
+Dear Pak Dhamma,<br>
+Terima kasih atas konfirmasinya, Pak. Berikut yang kami pahami:<br>
+<br>
+* Perubahan jam shift pasti dijalankan.<br>
+* Usulan cut off jadwal baru: 1 Januari 2027 pukul 07:00 (untuk tanggal pasti, mohon kami di update ya pak)<br>
+Selain itu, mohon bantuannya agar jadwal shift baru (Kalender Shift 2027 dengan jam baru) dapat kami terima sebelum jadwal baru berlaku. Jadwal ini kami perlukan untuk update jadwal Group di beberapa program dan aplikasi.<br>
+Biasanya jadwal ini kami terima dari HRD. Sebagai referensi, kami lampirkan email HRD tanggal 19 November 2026 (Kalender Shift 2027). File tersebut masih memakai jam shift lama, sehingga kami membutuhkan revisinya dengan jam baru.<br>
+Dengan begitu, update dan pengujian di sistem dapat kami siapkan dengan baik sebelum jadwal baru berjalan.<br>
+Dear Tim Produksi,<br>
+<br>
+Sebagai informasi, sehubungan dengan perubahan jam shift produksi, akan ada enhancement program di SAP dan aplikasi pendukung, karena beberapa program masih menggunakan jam shift lama untuk menentukan kode Shift dan Group, dan jam tersebut tidak otomatis berubah ketika ada perubahan jadwal shift.<br>
+Program akan dinaikkan ke sistem mengikuti waktu cut off yang nantinya ditetapkan perusahaan. Saat cut off, diperkirakan akan ada hold transaksi sekitar 30 menit. Detail waktunya akan kami informasikan kembali.<br>
+Berikut daftar program yang terdampak:<br>
+No<br>
+<br>
+Proses<br>
+<br>
+T-code / Aplikasi<br>
+<br>
+Yang terdampak<br>
+<br>
+1<br>
+<br>
+Label recycle<br>
+<br>
+ZPP_RE (cetak otomatis dan cetak ulang label)<br>
+<br>
+Kode Shift di label<br>
+<br>
+2<br>
+<br>
+Laporan jumbo roll harian<br>
+<br>
+ZPP011, ZEPP011 (TTE)<br>
+<br>
+Kolom Shift per roll<br>
+<br>
+3<br>
+<br>
+Rekap slitting per shift<br>
+<br>
+ZPP016N, ZPP016A (TTA), ZPP016NN, ZEPP016N (TTE)<br>
+<br>
+Qty dan Roll per Shift 1/2/3<br>
+<br>
+4<br>
+<br>
+Feeding / GI RM<br>
+<br>
+ZPP060 dan variannya per line, ZPP060N1, ZTPP060_AGS (TTE AGS)<br>
+<br>
+Kolom Group per jumbo roll<br>
+<br>
+5<br>
+<br>
+OLAP<br>
+<br>
+Laporan JR, GI RM<br>
+<br>
+Data Shift dan Group<br>
+<br>
+6<br>
+<br>
+OEE<br>
+<br>
+Aplikasi OEE<br>
+<br>
+Perhitungan dan laporan per shift<br>
+<br>
+<br>
+Terimakasih,<br>
+Alfa Nur Fitriana Islami<br>
+Ext:355<br>
+<br>
+Note : My email address alfa.nfi@trst.co.id&lt;mailto:alfa.nfi@trst.co.id&lt;mailto:alfa.nfi@trst.co.id%3cmailto:alfa.nfi@trst.co.id&gt;&gt; will be deactivated soon. Please use my new email address at alfa.nfi@trias-sentosa.com&lt;mailto:alfa.nfi@trias-sentosa.com&lt;mailto:alfa.nfi@trias-sentosa.com%3cmailto:alfa.nfi@trias-sentosa.com&gt;&gt;.<br>
+________________________________<br>
+________________________________<br>
+<hr style="border:0;border-top:1px solid #E1E1E1;">
+<b>From:</b> Dhamma Prabha (GS) &lt;dhamma.prabha@trias-sentosa.com&lt;mailto:dhamma.prabha@trias-sentosa.com&gt;&gt;<br>
+<b>Sent:</b> Friday, 18 December 2026 10:09<br>
+<b>To:</b> Alfa Nur Fitriana Islami (IT) &lt;alfa.nfi@trias-sentosa.com&lt;mailto:alfa.nfi@trias-sentosa.com&gt;&gt;<br>
+<b>Cc:</b> Jarwoko (PRODUCTION) &lt;jarwoko@trias-sentosa.com&lt;mailto:jarwoko@trias-sentosa.com&gt;&gt;; Edwin Novianto (BOPP#7) &lt;edwin.novianto@trst.co.id&lt;mailto:edwin.novianto@trst.co.id&gt;&gt;; Very Ananta (PRODUCTION) &lt;very.ananta@trias-sentosa.com&lt;mailto:very.ananta@trias-sentosa.com&gt;&gt;; Sayid Akhmad (PRODUCTION) &lt;sayid@trias-sentosa.com&lt;mailto:sayid@trias-sentosa.com&gt;&gt;; Samsu Hidayat (PRODUCTION) &lt;samsuh@trias-sentosa.com&lt;mailto:samsuh@trias-sentosa.com&gt;&gt;; Yusuf Hilario (CPP) &lt;yusuf.hilario@trias-sentosa.com&lt;mailto:yusuf.hilario@trias-sentosa.com&gt;&gt;; Clif Tjandra Kusuma (PRODUCTION) &lt;clif@trias-sentosa.com&lt;mailto:clif@trias-sentosa.com&gt;&gt;; Adi Yuda (IT) &lt;adiyuda@trias-sentosa.com&lt;mailto:adiyuda@trias-sentosa.com&gt;&gt;; Ahmad Taufiq Hidayatullah (IT) &lt;taufiq.hidayatullah@trias-sentosa.com&lt;mailto:taufiq.hidayatullah@trias-sentosa.com&gt;&gt;; Yunita Ikasari Ratna Putri (IT) &lt;yunita.irp@trias-sentosa.com&lt;mailto:yunita.irp@trias-sentosa.com&gt;&gt;; Peter Yonatan (HRD &amp; GS) &lt;peter@trias-sentosa.com&lt;mailto:peter@trias-sentosa.com&gt;&gt;<br>
+<b>Subject:</b> RE: Konfirmasi Perubahan Jam Shift Produksi dan Waktu Cut Off<br>
+<br>
+Dear Mba Alfa,<br>
+<br>
+<br>
+1. Apakah perubahan jam shift ini sudah pasti dijalankan? – pasti dijalankan, harapan kami 1 Januari 2027 sudah mulai di jalankan<br>
+2. Kapan cut off jadwal baru mulai berlaku? – untuk cut off nya dari saya pribadi lebih prefer ke 1 Januari 2027 jam 07.00<br>
+Kita rencananya akan membuat IOC terkait perubahan ini<br>
+<br>
+Silahkan jika yang lainnya ada masukan<br>
+<br>
+Thankyou,<br>
+Dhamma<br>
+________________________________<br>
+________________________________<br>
+<hr style="border:0;border-top:1px solid #E1E1E1;">
+<b>From:</b> Alfa Nur Fitriana Islami (IT) &lt;alfa.nfi@trias-sentosa.com&lt;mailto:alfa.nfi@trias-sentosa.com&gt;&gt;<br>
+<b>Sent:</b> Thursday, December 17, 2026 4:34 PM<br>
+<b>To:</b> Dhamma Prabha (GS) &lt;dhamma.prabha@trias-sentosa.com&lt;mailto:dhamma.prabha@trias-sentosa.com&gt;&gt;<br>
+<b>Cc:</b> Jarwoko (PRODUCTION) &lt;jarwoko@trias-sentosa.com&lt;mailto:jarwoko@trias-sentosa.com&gt;&gt;; Edwin Novianto (BOPP#7) &lt;edwin.novianto@trst.co.id&lt;mailto:edwin.novianto@trst.co.id&gt;&gt;; Very Ananta (PRODUCTION) &lt;very.ananta@trias-sentosa.com&lt;mailto:very.ananta@trias-sentosa.com&gt;&gt;; Sayid Akhmad (PRODUCTION) &lt;sayid@trias-sentosa.com&lt;mailto:sayid@trias-sentosa.com&gt;&gt;; Samsu Hidayat (PRODUCTION) &lt;samsuh@trias-sentosa.com&lt;mailto:samsuh@trias-sentosa.com&gt;&gt;; Yusuf Hilario (CPP) &lt;yusuf.hilario@trias-sentosa.com&lt;mailto:yusuf.hilario@trias-sentosa.com&gt;&gt;; Clif Tjandra Kusuma (PRODUCTION) &lt;clif@trias-sentosa.com&lt;mailto:clif@trias-sentosa.com&gt;&gt;; Adi Yuda (IT) &lt;adiyuda@trias-sentosa.com&lt;mailto:adiyuda@trias-sentosa.com&gt;&gt;; Ahmad Taufiq Hidayatullah (IT) &lt;taufiq.hidayatullah@trias-sentosa.com&lt;mailto:taufiq.hidayatullah@trias-sentosa.com&gt;&gt;; Yunita Ikasari Ratna Putri (IT) &lt;yunita.irp@trias-sentosa.com&lt;mailto:yunita.irp@trias-sentosa.com&gt;&gt;<br>
+<b>Subject:</b> Konfirmasi Perubahan Jam Shift Produksi dan Waktu Cut Off<br>
+<br>
+Dear Pak Dhamma,<br>
+Menindaklanjuti pembicaraan kita by phone sebelumnya mengenai rencana perubahan jam shift produksi berikut:<br>
+Shift<br>
+<br>
+Jam sekarang<br>
+<br>
+Jam baru<br>
+<br>
+Shift I<br>
+<br>
+00:00 – 07:00<br>
+<br>
+23:00 – 07:00 (mulai malam sebelumnya)<br>
+<br>
+Shift II<br>
+<br>
+07:00 – 15:30<br>
+<br>
+07:00 – 15:00<br>
+<br>
+Shift III<br>
+<br>
+15:30 – 24:00<br>
+<br>
+15:00 – 23:00<br>
+<br>
+Dari sisi IT, kami sudah melakukan pengecekan awal di sisi SAP dan Aplikasi selain SAP. Ada beberapa program SAP yang terdampak dan perlu dilakukan enhancement:<br>
+No<br>
+<br>
+Proses<br>
+<br>
+T-code<br>
+<br>
+Yang terdampak<br>
+<br>
+1<br>
+<br>
+Label recycle<br>
+<br>
+ZPP_RE (cetak otomatis dan cetak ulang label)<br>
+<br>
+Kode Shift di label<br>
+<br>
+2<br>
+<br>
+Laporan jumbo roll harian<br>
+<br>
+ZPP011, ZEPP011 (TTE),<br>
+<br>
+Kolom Shift per roll<br>
+<br>
+3<br>
+<br>
+Rekap slitting per shift<br>
+<br>
+ZPP016N, ZPP016A (TTA), ZPP016NN, ZEPP016N (TTE)<br>
+<br>
+Qty dan Roll per Shift 1/2/3<br>
+<br>
+4<br>
+<br>
+Feeding / GI RM<br>
+<br>
+ZPP060 dan variannya per line, ZPP060N1, ZTPP060_AGS (TTE AGS)<br>
+<br>
+Kolom Group per jumbo roll<br>
+<br>
+5<br>
+<br>
+OLAP<br>
+<br>
+Laporan JR, GI RM<br>
+<br>
+Agar perubahan program bisa kami siapkan dan uji tepat waktu, mohon konfirmasi Bapak untuk dua hal berikut:<br>
+<br>
+1. Apakah perubahan jam shift ini sudah pasti dijalankan?<br>
+2. Kapan cut off jadwal baru mulai berlaku?<br>
+Hanya contoh cut off program:<br>
+Pilihan<br>
+<br>
+Cut off<br>
+<br>
+Keterangan<br>
+<br>
+a<br>
+<br>
+31 Desember 2026 pukul 23:00<br>
+<br>
+Shift I malam itu sudah memakai jam baru<br>
+<br>
+b<br>
+<br>
+1 Januari 2027 pukul 07:00<br>
+<br>
+Malam 31 Desember masih memakai jadwal lama<br>
+<br>
+<br>
+Waktu cut off ini kami perlukan karena menentukan kapan program baru mulai dipakai di SAP.<br>
+Terima kasih atas bantuan dan konfirmasinya, Pak.<br>
+Best Regards,<br>
+Alfa Nur Fitriana Islami<br>
+Ext:355<br>
+<br>
+Note : My email address alfa.nfi@trst.co.id&lt;mailto:alfa.nfi@trst.co.id&lt;mailto:alfa.nfi@trst.co.id%3cmailto:alfa.nfi@trst.co.id&gt;&gt; will be deactivated soon. Please use my new email address at alfa.nfi@trias-sentosa.com&lt;mailto:alfa.nfi@trias-sentosa.com&lt;mailto:alfa.nfi@trias-sentosa.com%3cmailto:alfa.nfi@trias-sentosa.com&gt;&gt;.<br></div>
+</div>

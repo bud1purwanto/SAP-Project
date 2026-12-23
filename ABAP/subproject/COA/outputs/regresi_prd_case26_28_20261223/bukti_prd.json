@@ -1,0 +1,4858 @@
+{
+  "040001078434": [
+    [
+      {
+        "PRUEFLOS": "040001078434",
+        "MATNR": "JRATBI",
+        "CHARG": "0034280899",
+        "ART": "Z02"
+      }
+    ],
+    [
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0010",
+        "VERWMERKM": "PATBTH00",
+        "TOLERANZUN": "1.940000000E+01",
+        "TOLERANZOB": "2.060000000E+01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0020",
+        "VERWMERKM": "PATBTSMD",
+        "TOLERANZUN": "1.200000000E+01",
+        "TOLERANZOB": "1.800000000E+01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0030",
+        "VERWMERKM": "PATBTSTD",
+        "TOLERANZUN": "2.800000000E+01",
+        "TOLERANZOB": "3.500000000E+01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0040",
+        "VERWMERKM": "PATBELMD",
+        "TOLERANZUN": "1.500000000E+02",
+        "TOLERANZOB": "2.200000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0050",
+        "VERWMERKM": "PATBELTD",
+        "TOLERANZUN": "5.000000000E+01",
+        "TOLERANZOB": "8.000000000E+01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0060",
+        "VERWMERKM": "PATBSFMD",
+        "TOLERANZUN": "1.200000000E+02",
+        "TOLERANZOB": "1.800000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0070",
+        "VERWMERKM": "PATBSFTD",
+        "TOLERANZUN": "2.100000000E+02",
+        "TOLERANZOB": "3.000000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0080",
+        "VERWMERKM": "PATBSHMD",
+        "TOLERANZUN": "3.000000000E+00",
+        "TOLERANZOB": "5.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0090",
+        "VERWMERKM": "PATBSHTD",
+        "TOLERANZUN": "5.000000000E-01",
+        "TOLERANZOB": "1.500000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0100",
+        "VERWMERKM": "PATBHZ00",
+        "TOLERANZUN": "1.000000000E+00",
+        "TOLERANZOB": "1.500000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0110",
+        "VERWMERKM": "PATBG400",
+        "TOLERANZUN": "9.000000000E+01",
+        "TOLERANZOB": "9.900000000E+01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0120",
+        "VERWMERKM": "PATBSTNT",
+        "TOLERANZUN": "0.000000000E+00",
+        "TOLERANZOB": "0.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0130",
+        "VERWMERKM": "PATBSTTR",
+        "TOLERANZUN": "4.400000000E+01",
+        "TOLERANZOB": "4.800000000E+01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0140",
+        "VERWMERKM": "PATBDTNT",
+        "TOLERANZUN": "0.000000000E+00",
+        "TOLERANZOB": "3.000000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0150",
+        "VERWMERKM": "PATBDTTR",
+        "TOLERANZUN": "0.000000000E+00",
+        "TOLERANZOB": "3.000000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0160",
+        "VERWMERKM": "PATBFDNT",
+        "TOLERANZUN": "2.000000000E-01",
+        "TOLERANZOB": "7.000000000E-01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0170",
+        "VERWMERKM": "PATBFSNT",
+        "TOLERANZUN": "2.000000000E-01",
+        "TOLERANZOB": "7.000000000E-01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0180",
+        "VERWMERKM": "PATBFDTR",
+        "TOLERANZUN": "2.000000000E-01",
+        "TOLERANZOB": "7.000000000E-01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0190",
+        "VERWMERKM": "PATBFSTR",
+        "TOLERANZUN": "2.000000000E-01",
+        "TOLERANZOB": "7.000000000E-01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0200",
+        "VERWMERKM": "PATBFDTN",
+        "TOLERANZUN": "2.000000000E-01",
+        "TOLERANZOB": "7.000000000E-01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0210",
+        "VERWMERKM": "PATBFSTN",
+        "TOLERANZUN": "2.000000000E-01",
+        "TOLERANZOB": "7.000000000E-01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0220",
+        "VERWMERKM": "PATBDS00",
+        "TOLERANZUN": "0.000000000E+00",
+        "TOLERANZOB": "0.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0230",
+        "VERWMERKM": "TREATED",
+        "TOLERANZUN": "0.000000000E+00",
+        "TOLERANZOB": "0.000000000E+00"
+      }
+    ],
+    [
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0010",
+        "MITTELWERT": "2.003430233E+01",
+        "ANZWERTG": "172"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0020",
+        "MITTELWERT": "1.532777778E+01",
+        "ANZWERTG": "9"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0030",
+        "MITTELWERT": "3.082777778E+01",
+        "ANZWERTG": "9"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0040",
+        "MITTELWERT": "1.954777778E+02",
+        "ANZWERTG": "9"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0050",
+        "MITTELWERT": "6.733333333E+01",
+        "ANZWERTG": "9"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0060",
+        "MITTELWERT": "1.453888889E+02",
+        "ANZWERTG": "9"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0070",
+        "MITTELWERT": "2.415111111E+02",
+        "ANZWERTG": "9"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0080",
+        "MITTELWERT": "4.426666667E+00",
+        "ANZWERTG": "3"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0090",
+        "MITTELWERT": "2.400000000E-01",
+        "ANZWERTG": "3"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0100",
+        "MITTELWERT": "1.306666667E+00",
+        "ANZWERTG": "15"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0110",
+        "MITTELWERT": "9.338888889E+01",
+        "ANZWERTG": "9"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0120",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0130",
+        "MITTELWERT": "4.166666667E+01",
+        "ANZWERTG": "3"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0140",
+        "MITTELWERT": "3.000000000E+02",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0150",
+        "MITTELWERT": "3.000000000E+02",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0160",
+        "MITTELWERT": "3.480000000E-01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0170",
+        "MITTELWERT": "3.910000000E-01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0180",
+        "MITTELWERT": "3.510000000E-01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0190",
+        "MITTELWERT": "3.950000000E-01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0200",
+        "MITTELWERT": "3.040000000E-01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0210",
+        "MITTELWERT": "3.860000000E-01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0220",
+        "MITTELWERT": "9.250000000E-01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0230",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "1"
+      }
+    ]
+  ],
+  "040001082109": [
+    [
+      {
+        "PRUEFLOS": "040001082109",
+        "MATNR": "JRAOCI",
+        "CHARG": "0034436413",
+        "ART": "Z02"
+      }
+    ],
+    [
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0010",
+        "VERWMERKM": "PAOCTH00",
+        "TOLERANZUN": "1.940000000E+01",
+        "TOLERANZOB": "2.060000000E+01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0020",
+        "VERWMERKM": "PAOCTSMD",
+        "TOLERANZUN": "1.000000000E+01",
+        "TOLERANZOB": "1.500000000E+01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0030",
+        "VERWMERKM": "PAOCTSTD",
+        "TOLERANZUN": "2.000000000E+01",
+        "TOLERANZOB": "2.800000000E+01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0040",
+        "VERWMERKM": "PAOCELMD",
+        "TOLERANZUN": "1.500000000E+02",
+        "TOLERANZOB": "1.900000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0050",
+        "VERWMERKM": "PAOCELTD",
+        "TOLERANZUN": "4.000000000E+01",
+        "TOLERANZOB": "8.000000000E+01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0060",
+        "VERWMERKM": "PAOCSFMD",
+        "TOLERANZUN": "1.100000000E+02",
+        "TOLERANZOB": "1.500000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0070",
+        "VERWMERKM": "PAOCSFTD",
+        "TOLERANZUN": "1.800000000E+02",
+        "TOLERANZOB": "2.600000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0080",
+        "VERWMERKM": "PAOCSHMD",
+        "TOLERANZUN": "3.000000000E+00",
+        "TOLERANZOB": "5.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0090",
+        "VERWMERKM": "PAOCSHTD",
+        "TOLERANZUN": "1.000000000E+00",
+        "TOLERANZOB": "3.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0100",
+        "VERWMERKM": "PAOCHZ00",
+        "TOLERANZUN": "7.500000000E+01",
+        "TOLERANZOB": "9.000000000E+01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0110",
+        "VERWMERKM": "PAOCG4MT",
+        "TOLERANZUN": "5.000000000E+00",
+        "TOLERANZOB": "9.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0120",
+        "VERWMERKM": "PAOCSTMT",
+        "TOLERANZUN": "0.000000000E+00",
+        "TOLERANZOB": "0.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0130",
+        "VERWMERKM": "PAOCSTNM",
+        "TOLERANZUN": "4.400000000E+01",
+        "TOLERANZOB": "5.200000000E+01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0140",
+        "VERWMERKM": "PAOCDTNM",
+        "TOLERANZUN": "0.000000000E+00",
+        "TOLERANZOB": "3.000000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0150",
+        "VERWMERKM": "PAOCDTMT",
+        "TOLERANZUN": "0.000000000E+00",
+        "TOLERANZOB": "3.000000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0160",
+        "VERWMERKM": "PAOCSINM",
+        "TOLERANZUN": "1.140000000E+02",
+        "TOLERANZOB": "1.220000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0170",
+        "VERWMERKM": "PAOCSIMT",
+        "TOLERANZUN": "1.200000000E+02",
+        "TOLERANZOB": "1.330000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0180",
+        "VERWMERKM": "PAOCSSMT",
+        "TOLERANZUN": "2.000000000E+02",
+        "TOLERANZOB": "4.000000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0190",
+        "VERWMERKM": "PAOCSSNM",
+        "TOLERANZUN": "2.000000000E+02",
+        "TOLERANZOB": "4.000000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0200",
+        "VERWMERKM": "PAOCFDNM",
+        "TOLERANZUN": "4.000000000E-01",
+        "TOLERANZOB": "8.000000000E-01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0210",
+        "VERWMERKM": "PAOCFSNM",
+        "TOLERANZUN": "4.000000000E-01",
+        "TOLERANZOB": "1.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0220",
+        "VERWMERKM": "PAOCFDMT",
+        "TOLERANZUN": "4.000000000E-01",
+        "TOLERANZOB": "8.000000000E-01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0230",
+        "VERWMERKM": "PAOCFSMT",
+        "TOLERANZUN": "4.000000000E-01",
+        "TOLERANZOB": "1.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0240",
+        "VERWMERKM": "PAOCFDMN",
+        "TOLERANZUN": "5.000000000E-01",
+        "TOLERANZOB": "1.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0250",
+        "VERWMERKM": "PAOCFSMN",
+        "TOLERANZUN": "5.000000000E-01",
+        "TOLERANZOB": "1.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0260",
+        "VERWMERKM": "PAOCDS00",
+        "TOLERANZUN": "8.000000000E-01",
+        "TOLERANZOB": "8.400000000E-01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0270",
+        "VERWMERKM": "TREATED",
+        "TOLERANZUN": "0.000000000E+00",
+        "TOLERANZOB": "0.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0280",
+        "VERWMERKM": "MATESIDE",
+        "TOLERANZUN": "0.000000000E+00",
+        "TOLERANZOB": "0.000000000E+00"
+      }
+    ],
+    [
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0010",
+        "MITTELWERT": "2.022209302E+01",
+        "ANZWERTG": "172"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0080",
+        "MITTELWERT": "3.350000000E+00",
+        "ANZWERTG": "3"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0090",
+        "MITTELWERT": "1.733333333E-01",
+        "ANZWERTG": "3"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0100",
+        "MITTELWERT": "7.912000000E+01",
+        "ANZWERTG": "15"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0110",
+        "MITTELWERT": "7.222222222E+00",
+        "ANZWERTG": "9"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0120",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0130",
+        "MITTELWERT": "4.400000000E+01",
+        "ANZWERTG": "3"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0140",
+        "MITTELWERT": "3.000000000E+02",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0150",
+        "MITTELWERT": "3.000000000E+02",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0160",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "0"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0170",
+        "MITTELWERT": "1.210000000E+02",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0180",
+        "MITTELWERT": "4.422222222E+02",
+        "ANZWERTG": "9"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0190",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "0"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0200",
+        "MITTELWERT": "3.450000000E-01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0210",
+        "MITTELWERT": "3.970000000E-01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0220",
+        "MITTELWERT": "4.710000000E-01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0230",
+        "MITTELWERT": "5.550000000E-01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0240",
+        "MITTELWERT": "4.560000000E-01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0250",
+        "MITTELWERT": "5.300000000E-01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0260",
+        "MITTELWERT": "8.250000000E-01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0270",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0280",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "1"
+      }
+    ]
+  ],
+  "040001081177": [
+    [
+      {
+        "PRUEFLOS": "040001081177",
+        "MATNR": "JRAOCI",
+        "CHARG": "0034398788",
+        "ART": "Z02"
+      }
+    ],
+    [
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0010",
+        "VERWMERKM": "PAOCTH00",
+        "TOLERANZUN": "1.940000000E+01",
+        "TOLERANZOB": "2.060000000E+01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0020",
+        "VERWMERKM": "PAOCTSMD",
+        "TOLERANZUN": "1.000000000E+01",
+        "TOLERANZOB": "1.500000000E+01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0030",
+        "VERWMERKM": "PAOCTSTD",
+        "TOLERANZUN": "2.000000000E+01",
+        "TOLERANZOB": "2.800000000E+01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0040",
+        "VERWMERKM": "PAOCELMD",
+        "TOLERANZUN": "1.500000000E+02",
+        "TOLERANZOB": "1.900000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0050",
+        "VERWMERKM": "PAOCELTD",
+        "TOLERANZUN": "4.000000000E+01",
+        "TOLERANZOB": "8.000000000E+01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0060",
+        "VERWMERKM": "PAOCSFMD",
+        "TOLERANZUN": "1.100000000E+02",
+        "TOLERANZOB": "1.500000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0070",
+        "VERWMERKM": "PAOCSFTD",
+        "TOLERANZUN": "1.800000000E+02",
+        "TOLERANZOB": "2.600000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0080",
+        "VERWMERKM": "PAOCSHMD",
+        "TOLERANZUN": "3.000000000E+00",
+        "TOLERANZOB": "5.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0090",
+        "VERWMERKM": "PAOCSHTD",
+        "TOLERANZUN": "1.000000000E+00",
+        "TOLERANZOB": "3.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0100",
+        "VERWMERKM": "PAOCHZ00",
+        "TOLERANZUN": "7.500000000E+01",
+        "TOLERANZOB": "9.000000000E+01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0110",
+        "VERWMERKM": "PAOCG4MT",
+        "TOLERANZUN": "5.000000000E+00",
+        "TOLERANZOB": "9.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0120",
+        "VERWMERKM": "PAOCSTMT",
+        "TOLERANZUN": "0.000000000E+00",
+        "TOLERANZOB": "0.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0130",
+        "VERWMERKM": "PAOCSTNM",
+        "TOLERANZUN": "4.400000000E+01",
+        "TOLERANZOB": "5.200000000E+01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0140",
+        "VERWMERKM": "PAOCDTNM",
+        "TOLERANZUN": "0.000000000E+00",
+        "TOLERANZOB": "3.000000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0150",
+        "VERWMERKM": "PAOCDTMT",
+        "TOLERANZUN": "0.000000000E+00",
+        "TOLERANZOB": "3.000000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0160",
+        "VERWMERKM": "PAOCSINM",
+        "TOLERANZUN": "1.140000000E+02",
+        "TOLERANZOB": "1.220000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0170",
+        "VERWMERKM": "PAOCSIMT",
+        "TOLERANZUN": "1.200000000E+02",
+        "TOLERANZOB": "1.330000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0180",
+        "VERWMERKM": "PAOCSSMT",
+        "TOLERANZUN": "2.000000000E+02",
+        "TOLERANZOB": "4.000000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0190",
+        "VERWMERKM": "PAOCSSNM",
+        "TOLERANZUN": "2.000000000E+02",
+        "TOLERANZOB": "4.000000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0200",
+        "VERWMERKM": "PAOCFDNM",
+        "TOLERANZUN": "4.000000000E-01",
+        "TOLERANZOB": "8.000000000E-01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0210",
+        "VERWMERKM": "PAOCFSNM",
+        "TOLERANZUN": "4.000000000E-01",
+        "TOLERANZOB": "1.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0220",
+        "VERWMERKM": "PAOCFDMT",
+        "TOLERANZUN": "4.000000000E-01",
+        "TOLERANZOB": "8.000000000E-01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0230",
+        "VERWMERKM": "PAOCFSMT",
+        "TOLERANZUN": "4.000000000E-01",
+        "TOLERANZOB": "1.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0240",
+        "VERWMERKM": "PAOCFDMN",
+        "TOLERANZUN": "5.000000000E-01",
+        "TOLERANZOB": "1.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0250",
+        "VERWMERKM": "PAOCFSMN",
+        "TOLERANZUN": "5.000000000E-01",
+        "TOLERANZOB": "1.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0260",
+        "VERWMERKM": "PAOCDS00",
+        "TOLERANZUN": "8.000000000E-01",
+        "TOLERANZOB": "8.400000000E-01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0270",
+        "VERWMERKM": "TREATED",
+        "TOLERANZUN": "0.000000000E+00",
+        "TOLERANZOB": "0.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0280",
+        "VERWMERKM": "MATESIDE",
+        "TOLERANZUN": "0.000000000E+00",
+        "TOLERANZOB": "0.000000000E+00"
+      }
+    ],
+    [
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0010",
+        "MITTELWERT": "2.004736842E+01",
+        "ANZWERTG": "171"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0020",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "0"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0030",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "0"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0040",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "0"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0050",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "0"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0060",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "0"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0070",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "0"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0080",
+        "MITTELWERT": "3.216666667E+00",
+        "ANZWERTG": "3"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0090",
+        "MITTELWERT": "1.200000000E-01",
+        "ANZWERTG": "3"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0100",
+        "MITTELWERT": "7.832000000E+01",
+        "ANZWERTG": "15"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0110",
+        "MITTELWERT": "7.066666667E+00",
+        "ANZWERTG": "9"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0120",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0130",
+        "MITTELWERT": "4.500000000E+01",
+        "ANZWERTG": "3"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0140",
+        "MITTELWERT": "3.000000000E+02",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0150",
+        "MITTELWERT": "3.000000000E+02",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0160",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "0"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0170",
+        "MITTELWERT": "1.220000000E+02",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0180",
+        "MITTELWERT": "4.248888889E+02",
+        "ANZWERTG": "9"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0190",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "0"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0200",
+        "MITTELWERT": "3.970000000E-01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0210",
+        "MITTELWERT": "4.040000000E-01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0220",
+        "MITTELWERT": "4.630000000E-01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0230",
+        "MITTELWERT": "5.550000000E-01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0240",
+        "MITTELWERT": "4.760000000E-01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0250",
+        "MITTELWERT": "5.260000000E-01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0260",
+        "MITTELWERT": "8.350000000E-01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0270",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0280",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "1"
+      }
+    ]
+  ],
+  "040001082058": [
+    [
+      {
+        "PRUEFLOS": "040001082058",
+        "MATNR": "JRAOCI",
+        "CHARG": "0034436276",
+        "ART": "Z02"
+      }
+    ],
+    [
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0010",
+        "VERWMERKM": "PAOCTH00",
+        "TOLERANZUN": "1.940000000E+01",
+        "TOLERANZOB": "2.060000000E+01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0020",
+        "VERWMERKM": "PAOCTSMD",
+        "TOLERANZUN": "1.000000000E+01",
+        "TOLERANZOB": "1.500000000E+01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0030",
+        "VERWMERKM": "PAOCTSTD",
+        "TOLERANZUN": "2.000000000E+01",
+        "TOLERANZOB": "2.800000000E+01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0040",
+        "VERWMERKM": "PAOCELMD",
+        "TOLERANZUN": "1.500000000E+02",
+        "TOLERANZOB": "1.900000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0050",
+        "VERWMERKM": "PAOCELTD",
+        "TOLERANZUN": "4.000000000E+01",
+        "TOLERANZOB": "8.000000000E+01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0060",
+        "VERWMERKM": "PAOCSFMD",
+        "TOLERANZUN": "1.100000000E+02",
+        "TOLERANZOB": "1.500000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0070",
+        "VERWMERKM": "PAOCSFTD",
+        "TOLERANZUN": "1.800000000E+02",
+        "TOLERANZOB": "2.600000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0080",
+        "VERWMERKM": "PAOCSHMD",
+        "TOLERANZUN": "3.000000000E+00",
+        "TOLERANZOB": "5.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0090",
+        "VERWMERKM": "PAOCSHTD",
+        "TOLERANZUN": "1.000000000E+00",
+        "TOLERANZOB": "3.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0100",
+        "VERWMERKM": "PAOCHZ00",
+        "TOLERANZUN": "7.500000000E+01",
+        "TOLERANZOB": "9.000000000E+01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0110",
+        "VERWMERKM": "PAOCG4MT",
+        "TOLERANZUN": "5.000000000E+00",
+        "TOLERANZOB": "9.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0120",
+        "VERWMERKM": "PAOCSTMT",
+        "TOLERANZUN": "0.000000000E+00",
+        "TOLERANZOB": "0.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0130",
+        "VERWMERKM": "PAOCSTNM",
+        "TOLERANZUN": "4.400000000E+01",
+        "TOLERANZOB": "5.200000000E+01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0140",
+        "VERWMERKM": "PAOCDTNM",
+        "TOLERANZUN": "0.000000000E+00",
+        "TOLERANZOB": "3.000000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0150",
+        "VERWMERKM": "PAOCDTMT",
+        "TOLERANZUN": "0.000000000E+00",
+        "TOLERANZOB": "3.000000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0160",
+        "VERWMERKM": "PAOCSINM",
+        "TOLERANZUN": "1.140000000E+02",
+        "TOLERANZOB": "1.220000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0170",
+        "VERWMERKM": "PAOCSIMT",
+        "TOLERANZUN": "1.200000000E+02",
+        "TOLERANZOB": "1.330000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0180",
+        "VERWMERKM": "PAOCSSMT",
+        "TOLERANZUN": "2.000000000E+02",
+        "TOLERANZOB": "4.000000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0190",
+        "VERWMERKM": "PAOCSSNM",
+        "TOLERANZUN": "2.000000000E+02",
+        "TOLERANZOB": "4.000000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0200",
+        "VERWMERKM": "PAOCFDNM",
+        "TOLERANZUN": "4.000000000E-01",
+        "TOLERANZOB": "8.000000000E-01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0210",
+        "VERWMERKM": "PAOCFSNM",
+        "TOLERANZUN": "4.000000000E-01",
+        "TOLERANZOB": "1.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0220",
+        "VERWMERKM": "PAOCFDMT",
+        "TOLERANZUN": "4.000000000E-01",
+        "TOLERANZOB": "8.000000000E-01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0230",
+        "VERWMERKM": "PAOCFSMT",
+        "TOLERANZUN": "4.000000000E-01",
+        "TOLERANZOB": "1.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0240",
+        "VERWMERKM": "PAOCFDMN",
+        "TOLERANZUN": "5.000000000E-01",
+        "TOLERANZOB": "1.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0250",
+        "VERWMERKM": "PAOCFSMN",
+        "TOLERANZUN": "5.000000000E-01",
+        "TOLERANZOB": "1.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0260",
+        "VERWMERKM": "PAOCDS00",
+        "TOLERANZUN": "8.000000000E-01",
+        "TOLERANZOB": "8.400000000E-01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0270",
+        "VERWMERKM": "TREATED",
+        "TOLERANZUN": "0.000000000E+00",
+        "TOLERANZOB": "0.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0280",
+        "VERWMERKM": "MATESIDE",
+        "TOLERANZUN": "0.000000000E+00",
+        "TOLERANZOB": "0.000000000E+00"
+      }
+    ],
+    [
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0010",
+        "MITTELWERT": "1.997034884E+01",
+        "ANZWERTG": "172"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0020",
+        "MITTELWERT": "1.301222222E+01",
+        "ANZWERTG": "9"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0030",
+        "MITTELWERT": "2.736555556E+01",
+        "ANZWERTG": "9"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0040",
+        "MITTELWERT": "2.125366667E+02",
+        "ANZWERTG": "9"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0050",
+        "MITTELWERT": "8.146888889E+01",
+        "ANZWERTG": "9"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0060",
+        "MITTELWERT": "1.182033333E+02",
+        "ANZWERTG": "9"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0070",
+        "MITTELWERT": "1.715655556E+02",
+        "ANZWERTG": "9"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0080",
+        "MITTELWERT": "3.466666667E+00",
+        "ANZWERTG": "3"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0090",
+        "MITTELWERT": "2.666666667E-01",
+        "ANZWERTG": "3"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0100",
+        "MITTELWERT": "7.859333333E+01",
+        "ANZWERTG": "15"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0110",
+        "MITTELWERT": "6.366666667E+00",
+        "ANZWERTG": "9"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0120",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0130",
+        "MITTELWERT": "4.500000000E+01",
+        "ANZWERTG": "3"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0140",
+        "MITTELWERT": "3.000000000E+02",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0150",
+        "MITTELWERT": "3.000000000E+02",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0160",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "0"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0170",
+        "MITTELWERT": "1.230000000E+02",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0180",
+        "MITTELWERT": "5.222222222E+02",
+        "ANZWERTG": "9"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0190",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "0"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0200",
+        "MITTELWERT": "4.630000000E-01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0210",
+        "MITTELWERT": "4.760000000E-01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0220",
+        "MITTELWERT": "4.070000000E-01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0230",
+        "MITTELWERT": "4.150000000E-01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0240",
+        "MITTELWERT": "3.910000000E-01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0250",
+        "MITTELWERT": "4.720000000E-01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0260",
+        "MITTELWERT": "8.500000000E-01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0270",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0280",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "1"
+      }
+    ]
+  ],
+  "040001081164": [
+    [
+      {
+        "PRUEFLOS": "040001081164",
+        "MATNR": "JRAOCI",
+        "CHARG": "0034398769",
+        "ART": "Z02"
+      }
+    ],
+    [
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0010",
+        "VERWMERKM": "PAOCTH00",
+        "TOLERANZUN": "1.940000000E+01",
+        "TOLERANZOB": "2.060000000E+01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0020",
+        "VERWMERKM": "PAOCTSMD",
+        "TOLERANZUN": "1.000000000E+01",
+        "TOLERANZOB": "1.500000000E+01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0030",
+        "VERWMERKM": "PAOCTSTD",
+        "TOLERANZUN": "2.000000000E+01",
+        "TOLERANZOB": "2.800000000E+01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0040",
+        "VERWMERKM": "PAOCELMD",
+        "TOLERANZUN": "1.500000000E+02",
+        "TOLERANZOB": "1.900000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0050",
+        "VERWMERKM": "PAOCELTD",
+        "TOLERANZUN": "4.000000000E+01",
+        "TOLERANZOB": "8.000000000E+01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0060",
+        "VERWMERKM": "PAOCSFMD",
+        "TOLERANZUN": "1.100000000E+02",
+        "TOLERANZOB": "1.500000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0070",
+        "VERWMERKM": "PAOCSFTD",
+        "TOLERANZUN": "1.800000000E+02",
+        "TOLERANZOB": "2.600000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0080",
+        "VERWMERKM": "PAOCSHMD",
+        "TOLERANZUN": "3.000000000E+00",
+        "TOLERANZOB": "5.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0090",
+        "VERWMERKM": "PAOCSHTD",
+        "TOLERANZUN": "1.000000000E+00",
+        "TOLERANZOB": "3.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0100",
+        "VERWMERKM": "PAOCHZ00",
+        "TOLERANZUN": "7.500000000E+01",
+        "TOLERANZOB": "9.000000000E+01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0110",
+        "VERWMERKM": "PAOCG4MT",
+        "TOLERANZUN": "5.000000000E+00",
+        "TOLERANZOB": "9.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0120",
+        "VERWMERKM": "PAOCSTMT",
+        "TOLERANZUN": "0.000000000E+00",
+        "TOLERANZOB": "0.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0130",
+        "VERWMERKM": "PAOCSTNM",
+        "TOLERANZUN": "4.400000000E+01",
+        "TOLERANZOB": "5.200000000E+01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0140",
+        "VERWMERKM": "PAOCDTNM",
+        "TOLERANZUN": "0.000000000E+00",
+        "TOLERANZOB": "3.000000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0150",
+        "VERWMERKM": "PAOCDTMT",
+        "TOLERANZUN": "0.000000000E+00",
+        "TOLERANZOB": "3.000000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0160",
+        "VERWMERKM": "PAOCSINM",
+        "TOLERANZUN": "1.140000000E+02",
+        "TOLERANZOB": "1.220000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0170",
+        "VERWMERKM": "PAOCSIMT",
+        "TOLERANZUN": "1.200000000E+02",
+        "TOLERANZOB": "1.330000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0180",
+        "VERWMERKM": "PAOCSSMT",
+        "TOLERANZUN": "2.000000000E+02",
+        "TOLERANZOB": "4.000000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0190",
+        "VERWMERKM": "PAOCSSNM",
+        "TOLERANZUN": "2.000000000E+02",
+        "TOLERANZOB": "4.000000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0200",
+        "VERWMERKM": "PAOCFDNM",
+        "TOLERANZUN": "4.000000000E-01",
+        "TOLERANZOB": "8.000000000E-01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0210",
+        "VERWMERKM": "PAOCFSNM",
+        "TOLERANZUN": "4.000000000E-01",
+        "TOLERANZOB": "1.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0220",
+        "VERWMERKM": "PAOCFDMT",
+        "TOLERANZUN": "4.000000000E-01",
+        "TOLERANZOB": "8.000000000E-01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0230",
+        "VERWMERKM": "PAOCFSMT",
+        "TOLERANZUN": "4.000000000E-01",
+        "TOLERANZOB": "1.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0240",
+        "VERWMERKM": "PAOCFDMN",
+        "TOLERANZUN": "5.000000000E-01",
+        "TOLERANZOB": "1.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0250",
+        "VERWMERKM": "PAOCFSMN",
+        "TOLERANZUN": "5.000000000E-01",
+        "TOLERANZOB": "1.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0260",
+        "VERWMERKM": "PAOCDS00",
+        "TOLERANZUN": "8.000000000E-01",
+        "TOLERANZOB": "8.400000000E-01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0270",
+        "VERWMERKM": "TREATED",
+        "TOLERANZUN": "0.000000000E+00",
+        "TOLERANZOB": "0.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0280",
+        "VERWMERKM": "MATESIDE",
+        "TOLERANZUN": "0.000000000E+00",
+        "TOLERANZOB": "0.000000000E+00"
+      }
+    ],
+    [
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0010",
+        "MITTELWERT": "1.996104651E+01",
+        "ANZWERTG": "172"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0020",
+        "MITTELWERT": "1.306111111E+01",
+        "ANZWERTG": "9"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0030",
+        "MITTELWERT": "2.627666667E+01",
+        "ANZWERTG": "9"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0040",
+        "MITTELWERT": "2.129777778E+02",
+        "ANZWERTG": "9"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0050",
+        "MITTELWERT": "7.924444444E+01",
+        "ANZWERTG": "9"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0060",
+        "MITTELWERT": "1.359888889E+02",
+        "ANZWERTG": "9"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0070",
+        "MITTELWERT": "2.045000000E+02",
+        "ANZWERTG": "9"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0080",
+        "MITTELWERT": "3.250000000E+00",
+        "ANZWERTG": "3"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0090",
+        "MITTELWERT": "1.066666667E-01",
+        "ANZWERTG": "3"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0100",
+        "MITTELWERT": "7.904666667E+01",
+        "ANZWERTG": "15"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0110",
+        "MITTELWERT": "7.200000000E+00",
+        "ANZWERTG": "9"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0120",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0130",
+        "MITTELWERT": "4.500000000E+01",
+        "ANZWERTG": "3"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0140",
+        "MITTELWERT": "3.000000000E+02",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0150",
+        "MITTELWERT": "3.000000000E+02",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0160",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "0"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0170",
+        "MITTELWERT": "1.220000000E+02",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0180",
+        "MITTELWERT": "4.248888889E+02",
+        "ANZWERTG": "9"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0190",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "0"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0200",
+        "MITTELWERT": "3.300000000E-01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0210",
+        "MITTELWERT": "3.900000000E-01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0220",
+        "MITTELWERT": "4.690000000E-01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0230",
+        "MITTELWERT": "5.600000000E-01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0240",
+        "MITTELWERT": "3.200000000E-01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0250",
+        "MITTELWERT": "4.590000000E-01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0260",
+        "MITTELWERT": "8.520000000E-01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0270",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0280",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "1"
+      }
+    ]
+  ],
+  "040001076562": [
+    [
+      {
+        "PRUEFLOS": "040001076562",
+        "MATNR": "JRSEKI",
+        "CHARG": "0034199507",
+        "ART": "Z02"
+      }
+    ],
+    [
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0010",
+        "VERWMERKM": "PSEKTH00",
+        "TOLERANZUN": "8.730000000E+00",
+        "TOLERANZOB": "9.270000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0020",
+        "VERWMERKM": "PSEKTSMD",
+        "TOLERANZUN": "1.600000000E+01",
+        "TOLERANZOB": "2.600000000E+01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0030",
+        "VERWMERKM": "PSEKTSTD",
+        "TOLERANZUN": "1.800000000E+01",
+        "TOLERANZOB": "3.000000000E+01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0040",
+        "VERWMERKM": "PSEKELMD",
+        "TOLERANZUN": "7.000000000E+01",
+        "TOLERANZOB": "1.500000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0050",
+        "VERWMERKM": "PSEKELTD",
+        "TOLERANZUN": "6.000000000E+01",
+        "TOLERANZOB": "1.200000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0060",
+        "VERWMERKM": "PSEKF5MD",
+        "TOLERANZUN": "9.000000000E+00",
+        "TOLERANZOB": "1.200000000E+01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0070",
+        "VERWMERKM": "PSEKF5TD",
+        "TOLERANZUN": "8.000000000E+00",
+        "TOLERANZOB": "1.100000000E+01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0080",
+        "VERWMERKM": "PSEKSHMD",
+        "TOLERANZUN": "1.000000000E+00",
+        "TOLERANZOB": "3.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0090",
+        "VERWMERKM": "PSEKSHTD",
+        "TOLERANZUN": "0.000000000E+00",
+        "TOLERANZOB": "5.000000000E-01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0100",
+        "VERWMERKM": "PSEKHZ00",
+        "TOLERANZUN": "1.500000000E+00",
+        "TOLERANZOB": "3.300000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0110",
+        "VERWMERKM": "PSEKG400",
+        "TOLERANZUN": "1.200000000E+02",
+        "TOLERANZOB": "1.400000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0120",
+        "VERWMERKM": "PSEKSTNT",
+        "TOLERANZUN": "4.400000000E+01",
+        "TOLERANZOB": "5.000000000E+01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0130",
+        "VERWMERKM": "PSEKSTTR",
+        "TOLERANZUN": "5.500000000E+01",
+        "TOLERANZOB": "5.800000000E+01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0140",
+        "VERWMERKM": "PSEKFDNT",
+        "TOLERANZUN": "2.000000000E-01",
+        "TOLERANZOB": "6.000000000E-01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0150",
+        "VERWMERKM": "PSEKFSNT",
+        "TOLERANZUN": "4.000000000E-01",
+        "TOLERANZOB": "8.000000000E-01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0160",
+        "VERWMERKM": "PSEKFDTR",
+        "TOLERANZUN": "4.000000000E-01",
+        "TOLERANZOB": "8.000000000E-01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0170",
+        "VERWMERKM": "PSEKFSTR",
+        "TOLERANZUN": "4.000000000E-01",
+        "TOLERANZOB": "8.000000000E-01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0180",
+        "VERWMERKM": "PSEKIS00",
+        "TOLERANZUN": "3.000000000E+00",
+        "TOLERANZOB": "5.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0190",
+        "VERWMERKM": "TREATED",
+        "TOLERANZUN": "0.000000000E+00",
+        "TOLERANZOB": "0.000000000E+00"
+      }
+    ],
+    [
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0010",
+        "MITTELWERT": "9.170285714E+00",
+        "ANZWERTG": "175"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0020",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "0"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0030",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "0"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0040",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "0"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0050",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "0"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0060",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "0"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0070",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "0"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0080",
+        "MITTELWERT": "1.483333333E+00",
+        "ANZWERTG": "3"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0090",
+        "MITTELWERT": "3.333333333E-01",
+        "ANZWERTG": "3"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0100",
+        "MITTELWERT": "2.841111111E+00",
+        "ANZWERTG": "9"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0110",
+        "MITTELWERT": "1.265555556E+02",
+        "ANZWERTG": "9"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0120",
+        "MITTELWERT": "4.500000000E+01",
+        "ANZWERTG": "3"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0130",
+        "MITTELWERT": "5.800000000E+01",
+        "ANZWERTG": "3"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0140",
+        "MITTELWERT": "5.360000000E-01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0150",
+        "MITTELWERT": "5.630000000E-01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0160",
+        "MITTELWERT": "4.990000000E-01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0170",
+        "MITTELWERT": "5.420000000E-01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0180",
+        "MITTELWERT": "3.300000000E+00",
+        "ANZWERTG": "9"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0190",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "1"
+      }
+    ]
+  ],
+  "050001575036": [
+    [
+      {
+        "PRUEFLOS": "050001575036",
+        "MATNR": "SRAO4I",
+        "CHARG": "0034416636",
+        "ART": "Z04"
+      }
+    ],
+    [
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0010",
+        "VERWMERKM": "SAO4TH00",
+        "TOLERANZUN": "1.940000000E+01",
+        "TOLERANZOB": "2.060000000E+01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0020",
+        "VERWMERKM": "SAO4DTNM",
+        "TOLERANZUN": "0.000000000E+00",
+        "TOLERANZOB": "1.000000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0030",
+        "VERWMERKM": "SAO4DTMT",
+        "TOLERANZUN": "0.000000000E+00",
+        "TOLERANZOB": "1.000000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0040",
+        "VERWMERKM": "SAO4STNM",
+        "TOLERANZUN": "3.800000000E+01",
+        "TOLERANZOB": "4.400000000E+01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0050",
+        "VERWMERKM": "SAO4STMT",
+        "TOLERANZUN": "3.800000000E+01",
+        "TOLERANZOB": "4.400000000E+01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0060",
+        "VERWMERKM": "SAO4FDNM",
+        "TOLERANZUN": "4.000000000E-01",
+        "TOLERANZOB": "8.000000000E-01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0070",
+        "VERWMERKM": "SAO4FSNM",
+        "TOLERANZUN": "4.000000000E-01",
+        "TOLERANZOB": "8.000000000E-01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0080",
+        "VERWMERKM": "SAO4FDMT",
+        "TOLERANZUN": "2.500000000E-01",
+        "TOLERANZOB": "4.500000000E-01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0090",
+        "VERWMERKM": "SAO4FSMT",
+        "TOLERANZUN": "2.500000000E-01",
+        "TOLERANZOB": "4.500000000E-01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0100",
+        "VERWMERKM": "SAO4SINM",
+        "TOLERANZUN": "1.140000000E+02",
+        "TOLERANZOB": "1.220000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0110",
+        "VERWMERKM": "SAO4SIMT",
+        "TOLERANZUN": "1.200000000E+02",
+        "TOLERANZOB": "1.330000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0120",
+        "VERWMERKM": "MATESIDE",
+        "TOLERANZUN": "0.000000000E+00",
+        "TOLERANZOB": "0.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0130",
+        "VERWMERKM": "DATBERAT",
+        "TOLERANZUN": "0.000000000E+00",
+        "TOLERANZOB": "0.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0140",
+        "VERWMERKM": "HARDNESS",
+        "TOLERANZUN": "0.000000000E+00",
+        "TOLERANZOB": "0.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0150",
+        "VERWMERKM": "STATICUW",
+        "TOLERANZUN": "0.000000000E+00",
+        "TOLERANZOB": "0.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0160",
+        "VERWMERKM": "STATICRW",
+        "TOLERANZUN": "0.000000000E+00",
+        "TOLERANZOB": "0.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0170",
+        "VERWMERKM": "STATICSP",
+        "TOLERANZUN": "0.000000000E+00",
+        "TOLERANZOB": "0.000000000E+00"
+      }
+    ],
+    [
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0010",
+        "MITTELWERT": "1.998888889E+01",
+        "ANZWERTG": "18"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0020",
+        "MITTELWERT": "3.000000000E+02",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0030",
+        "MITTELWERT": "2.000000000E+00",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0040",
+        "MITTELWERT": "4.100000000E+01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0050",
+        "MITTELWERT": "4.800000000E+01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0060",
+        "MITTELWERT": "3.260000000E-01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0070",
+        "MITTELWERT": "4.190000000E-01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0080",
+        "MITTELWERT": "2.610000000E-01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0090",
+        "MITTELWERT": "2.740000000E-01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0100",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "0"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0110",
+        "MITTELWERT": "1.260000000E+02",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0120",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0130",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "0"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0140",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "0"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0150",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "0"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0160",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "0"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0170",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "0"
+      }
+    ]
+  ],
+  "050001575037": [
+    [
+      {
+        "PRUEFLOS": "050001575037",
+        "MATNR": "SRAO4I",
+        "CHARG": "0034416584",
+        "ART": "Z04"
+      }
+    ],
+    [
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0010",
+        "VERWMERKM": "SAO4TH00",
+        "TOLERANZUN": "1.940000000E+01",
+        "TOLERANZOB": "2.060000000E+01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0020",
+        "VERWMERKM": "SAO4DTNM",
+        "TOLERANZUN": "0.000000000E+00",
+        "TOLERANZOB": "1.000000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0030",
+        "VERWMERKM": "SAO4DTMT",
+        "TOLERANZUN": "0.000000000E+00",
+        "TOLERANZOB": "1.000000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0040",
+        "VERWMERKM": "SAO4STNM",
+        "TOLERANZUN": "3.800000000E+01",
+        "TOLERANZOB": "4.400000000E+01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0050",
+        "VERWMERKM": "SAO4STMT",
+        "TOLERANZUN": "3.800000000E+01",
+        "TOLERANZOB": "4.400000000E+01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0060",
+        "VERWMERKM": "SAO4FDNM",
+        "TOLERANZUN": "4.000000000E-01",
+        "TOLERANZOB": "8.000000000E-01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0070",
+        "VERWMERKM": "SAO4FSNM",
+        "TOLERANZUN": "4.000000000E-01",
+        "TOLERANZOB": "8.000000000E-01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0080",
+        "VERWMERKM": "SAO4FDMT",
+        "TOLERANZUN": "2.500000000E-01",
+        "TOLERANZOB": "4.500000000E-01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0090",
+        "VERWMERKM": "SAO4FSMT",
+        "TOLERANZUN": "2.500000000E-01",
+        "TOLERANZOB": "4.500000000E-01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0100",
+        "VERWMERKM": "SAO4SINM",
+        "TOLERANZUN": "1.140000000E+02",
+        "TOLERANZOB": "1.220000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0110",
+        "VERWMERKM": "SAO4SIMT",
+        "TOLERANZUN": "1.200000000E+02",
+        "TOLERANZOB": "1.330000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0120",
+        "VERWMERKM": "MATESIDE",
+        "TOLERANZUN": "0.000000000E+00",
+        "TOLERANZOB": "0.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0130",
+        "VERWMERKM": "DATBERAT",
+        "TOLERANZUN": "0.000000000E+00",
+        "TOLERANZOB": "0.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0140",
+        "VERWMERKM": "HARDNESS",
+        "TOLERANZUN": "0.000000000E+00",
+        "TOLERANZOB": "0.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0150",
+        "VERWMERKM": "STATICUW",
+        "TOLERANZUN": "0.000000000E+00",
+        "TOLERANZOB": "0.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0160",
+        "VERWMERKM": "STATICRW",
+        "TOLERANZUN": "0.000000000E+00",
+        "TOLERANZOB": "0.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0170",
+        "VERWMERKM": "STATICSP",
+        "TOLERANZUN": "0.000000000E+00",
+        "TOLERANZOB": "0.000000000E+00"
+      }
+    ],
+    [
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0010",
+        "MITTELWERT": "1.988636364E+01",
+        "ANZWERTG": "22"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0020",
+        "MITTELWERT": "9.200000000E+01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0030",
+        "MITTELWERT": "1.000000000E+00",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0040",
+        "MITTELWERT": "4.100000000E+01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0050",
+        "MITTELWERT": "4.800000000E+01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0060",
+        "MITTELWERT": "3.660000000E-01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0070",
+        "MITTELWERT": "4.050000000E-01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0080",
+        "MITTELWERT": "1.800000000E-01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0090",
+        "MITTELWERT": "2.650000000E-01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0100",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "0"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0110",
+        "MITTELWERT": "1.260000000E+02",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0120",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0130",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "0"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0140",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "0"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0150",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "0"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0160",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "0"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0170",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "0"
+      }
+    ]
+  ],
+  "050001575038": [
+    [
+      {
+        "PRUEFLOS": "050001575038",
+        "MATNR": "SRAFDI",
+        "CHARG": "0034416633",
+        "ART": "Z04"
+      }
+    ],
+    [
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0010",
+        "VERWMERKM": "SAFDTH00",
+        "TOLERANZUN": "1.940000000E+01",
+        "TOLERANZOB": "2.060000000E+01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0020",
+        "VERWMERKM": "SAFDDTNM",
+        "TOLERANZUN": "0.000000000E+00",
+        "TOLERANZOB": "1.000000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0030",
+        "VERWMERKM": "SAFDDTMT",
+        "TOLERANZUN": "0.000000000E+00",
+        "TOLERANZOB": "1.000000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0040",
+        "VERWMERKM": "SAFDSTNM",
+        "TOLERANZUN": "3.800000000E+01",
+        "TOLERANZOB": "4.400000000E+01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0050",
+        "VERWMERKM": "SAFDSTMT",
+        "TOLERANZUN": "3.800000000E+01",
+        "TOLERANZOB": "4.400000000E+01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0060",
+        "VERWMERKM": "SAFDFDNM",
+        "TOLERANZUN": "4.000000000E-01",
+        "TOLERANZOB": "8.000000000E-01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0070",
+        "VERWMERKM": "SAFDFSNM",
+        "TOLERANZUN": "4.000000000E-01",
+        "TOLERANZOB": "8.000000000E-01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0080",
+        "VERWMERKM": "SAFDFDMT",
+        "TOLERANZUN": "2.500000000E-01",
+        "TOLERANZOB": "4.500000000E-01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0090",
+        "VERWMERKM": "SAFDFSMT",
+        "TOLERANZUN": "2.500000000E-01",
+        "TOLERANZOB": "4.500000000E-01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0100",
+        "VERWMERKM": "SAFDSINM",
+        "TOLERANZUN": "1.140000000E+02",
+        "TOLERANZOB": "1.220000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0110",
+        "VERWMERKM": "SAFDSIMT",
+        "TOLERANZUN": "1.200000000E+02",
+        "TOLERANZOB": "1.330000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0120",
+        "VERWMERKM": "MATESIDE",
+        "TOLERANZUN": "0.000000000E+00",
+        "TOLERANZOB": "0.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0130",
+        "VERWMERKM": "DATBERAT",
+        "TOLERANZUN": "0.000000000E+00",
+        "TOLERANZOB": "0.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0140",
+        "VERWMERKM": "HARDNESS",
+        "TOLERANZUN": "0.000000000E+00",
+        "TOLERANZOB": "0.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0150",
+        "VERWMERKM": "STATICUW",
+        "TOLERANZUN": "0.000000000E+00",
+        "TOLERANZOB": "0.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0160",
+        "VERWMERKM": "STATICRW",
+        "TOLERANZUN": "0.000000000E+00",
+        "TOLERANZOB": "0.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0170",
+        "VERWMERKM": "STATICSP",
+        "TOLERANZUN": "0.000000000E+00",
+        "TOLERANZOB": "0.000000000E+00"
+      }
+    ],
+    [
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0010",
+        "MITTELWERT": "2.021111111E+01",
+        "ANZWERTG": "18"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0020",
+        "MITTELWERT": "9.000000000E+01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0030",
+        "MITTELWERT": "1.000000000E+00",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0040",
+        "MITTELWERT": "4.100000000E+01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0050",
+        "MITTELWERT": "4.800000000E+01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0060",
+        "MITTELWERT": "3.890000000E-01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0070",
+        "MITTELWERT": "4.270000000E-01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0080",
+        "MITTELWERT": "2.180000000E-01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0090",
+        "MITTELWERT": "2.890000000E-01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0100",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "0"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0110",
+        "MITTELWERT": "1.250000000E+02",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0120",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0130",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "0"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0140",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "0"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0150",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "0"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0160",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "0"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0170",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "0"
+      }
+    ]
+  ],
+  "050001561106": [
+    [
+      {
+        "PRUEFLOS": "050001561106",
+        "MATNR": "SRAFDI",
+        "CHARG": "0034061636",
+        "ART": "Z04"
+      }
+    ],
+    [
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0010",
+        "VERWMERKM": "SAFDTH00",
+        "TOLERANZUN": "1.940000000E+01",
+        "TOLERANZOB": "2.060000000E+01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0020",
+        "VERWMERKM": "SAFDDTNM",
+        "TOLERANZUN": "0.000000000E+00",
+        "TOLERANZOB": "1.000000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0030",
+        "VERWMERKM": "SAFDDTMT",
+        "TOLERANZUN": "0.000000000E+00",
+        "TOLERANZOB": "1.000000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0040",
+        "VERWMERKM": "SAFDSTNM",
+        "TOLERANZUN": "3.800000000E+01",
+        "TOLERANZOB": "4.400000000E+01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0050",
+        "VERWMERKM": "SAFDSTMT",
+        "TOLERANZUN": "3.800000000E+01",
+        "TOLERANZOB": "4.400000000E+01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0060",
+        "VERWMERKM": "SAFDFDNM",
+        "TOLERANZUN": "4.000000000E-01",
+        "TOLERANZOB": "8.000000000E-01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0070",
+        "VERWMERKM": "SAFDFSNM",
+        "TOLERANZUN": "4.000000000E-01",
+        "TOLERANZOB": "8.000000000E-01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0080",
+        "VERWMERKM": "SAFDFDMT",
+        "TOLERANZUN": "2.500000000E-01",
+        "TOLERANZOB": "4.500000000E-01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0090",
+        "VERWMERKM": "SAFDFSMT",
+        "TOLERANZUN": "2.500000000E-01",
+        "TOLERANZOB": "4.500000000E-01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0100",
+        "VERWMERKM": "SAFDSINM",
+        "TOLERANZUN": "1.140000000E+02",
+        "TOLERANZOB": "1.220000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0110",
+        "VERWMERKM": "SAFDSIMT",
+        "TOLERANZUN": "1.200000000E+02",
+        "TOLERANZOB": "1.330000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0120",
+        "VERWMERKM": "MATESIDE",
+        "TOLERANZUN": "0.000000000E+00",
+        "TOLERANZOB": "0.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0130",
+        "VERWMERKM": "DATBERAT",
+        "TOLERANZUN": "0.000000000E+00",
+        "TOLERANZOB": "0.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0140",
+        "VERWMERKM": "HARDNESS",
+        "TOLERANZUN": "0.000000000E+00",
+        "TOLERANZOB": "0.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0150",
+        "VERWMERKM": "STATICUW",
+        "TOLERANZUN": "0.000000000E+00",
+        "TOLERANZOB": "0.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0160",
+        "VERWMERKM": "STATICRW",
+        "TOLERANZUN": "0.000000000E+00",
+        "TOLERANZOB": "0.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0170",
+        "VERWMERKM": "STATICSP",
+        "TOLERANZUN": "0.000000000E+00",
+        "TOLERANZOB": "0.000000000E+00"
+      }
+    ],
+    [
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0010",
+        "MITTELWERT": "2.034333333E+01",
+        "ANZWERTG": "30"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0020",
+        "MITTELWERT": "6.300000000E+01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0030",
+        "MITTELWERT": "1.800000000E+01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0040",
+        "MITTELWERT": "4.200000000E+01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0050",
+        "MITTELWERT": "5.000000000E+01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0060",
+        "MITTELWERT": "2.590000000E-01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0070",
+        "MITTELWERT": "2.860000000E-01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0080",
+        "MITTELWERT": "2.660000000E-01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0090",
+        "MITTELWERT": "2.680000000E-01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0100",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "0"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0110",
+        "MITTELWERT": "1.260000000E+02",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0120",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0130",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "0"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0140",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "0"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0150",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "0"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0160",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "0"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0170",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "0"
+      }
+    ]
+  ],
+  "050001538475": [
+    [
+      {
+        "PRUEFLOS": "050001538475",
+        "MATNR": "SRAFDI",
+        "CHARG": "0033679625",
+        "ART": "Z04"
+      }
+    ],
+    [
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0010",
+        "VERWMERKM": "SAFDTH00",
+        "TOLERANZUN": "1.940000000E+01",
+        "TOLERANZOB": "2.060000000E+01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0020",
+        "VERWMERKM": "SAFDDTNM",
+        "TOLERANZUN": "0.000000000E+00",
+        "TOLERANZOB": "1.000000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0030",
+        "VERWMERKM": "SAFDDTMT",
+        "TOLERANZUN": "0.000000000E+00",
+        "TOLERANZOB": "1.000000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0040",
+        "VERWMERKM": "SAFDSTNM",
+        "TOLERANZUN": "3.800000000E+01",
+        "TOLERANZOB": "4.400000000E+01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0050",
+        "VERWMERKM": "SAFDSTMT",
+        "TOLERANZUN": "3.800000000E+01",
+        "TOLERANZOB": "4.400000000E+01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0060",
+        "VERWMERKM": "SAFDFDNM",
+        "TOLERANZUN": "4.000000000E-01",
+        "TOLERANZOB": "8.000000000E-01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0070",
+        "VERWMERKM": "SAFDFSNM",
+        "TOLERANZUN": "4.000000000E-01",
+        "TOLERANZOB": "8.000000000E-01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0080",
+        "VERWMERKM": "SAFDFDMT",
+        "TOLERANZUN": "2.500000000E-01",
+        "TOLERANZOB": "4.500000000E-01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0090",
+        "VERWMERKM": "SAFDFSMT",
+        "TOLERANZUN": "2.500000000E-01",
+        "TOLERANZOB": "4.500000000E-01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0100",
+        "VERWMERKM": "SAFDSINM",
+        "TOLERANZUN": "1.140000000E+02",
+        "TOLERANZOB": "1.220000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0110",
+        "VERWMERKM": "SAFDSIMT",
+        "TOLERANZUN": "1.200000000E+02",
+        "TOLERANZOB": "1.330000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0120",
+        "VERWMERKM": "MATESIDE",
+        "TOLERANZUN": "0.000000000E+00",
+        "TOLERANZOB": "0.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0130",
+        "VERWMERKM": "DATBERAT",
+        "TOLERANZUN": "0.000000000E+00",
+        "TOLERANZOB": "0.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0140",
+        "VERWMERKM": "HARDNESS",
+        "TOLERANZUN": "0.000000000E+00",
+        "TOLERANZOB": "0.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0150",
+        "VERWMERKM": "STATICUW",
+        "TOLERANZUN": "0.000000000E+00",
+        "TOLERANZOB": "0.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0160",
+        "VERWMERKM": "STATICRW",
+        "TOLERANZUN": "0.000000000E+00",
+        "TOLERANZOB": "0.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0170",
+        "VERWMERKM": "STATICSP",
+        "TOLERANZUN": "0.000000000E+00",
+        "TOLERANZOB": "0.000000000E+00"
+      }
+    ],
+    [
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0010",
+        "MITTELWERT": "1.993000000E+01",
+        "ANZWERTG": "20"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0020",
+        "MITTELWERT": "3.000000000E+02",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0030",
+        "MITTELWERT": "3.000000000E+02",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0040",
+        "MITTELWERT": "4.100000000E+01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0050",
+        "MITTELWERT": "4.900000000E+01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0060",
+        "MITTELWERT": "3.670000000E-01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0070",
+        "MITTELWERT": "4.290000000E-01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0080",
+        "MITTELWERT": "3.320000000E-01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0090",
+        "MITTELWERT": "3.680000000E-01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0100",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "0"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0110",
+        "MITTELWERT": "1.270000000E+02",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0120",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0130",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "0"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0140",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "0"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0150",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "0"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0160",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "0"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0170",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "0"
+      }
+    ]
+  ],
+  "SRAFDI/SAFDFDMT": [
+    {
+      "MATNR": "SRAFDI",
+      "MIC": "SAFDFDMT",
+      "KUNNR": "",
+      "LOWER_LIMIT": "0.2",
+      "UPPER_LIMIT": "0.5"
+    }
+  ],
+  "SRAO4I/SAO4FDMT": [
+    {
+      "MATNR": "SRAO4I",
+      "MIC": "SAO4FDMT",
+      "KUNNR": "",
+      "LOWER_LIMIT": "0.2",
+      "UPPER_LIMIT": "0.5"
+    }
+  ],
+  "SRAO4I/SAFDFDMT": [],
+  "0085463349": [
+    [
+      {
+        "VBELN": "0085463349",
+        "KUNAG": "1141000869"
+      }
+    ],
+    [
+      {
+        "POSNR": "000010",
+        "MATNR": "SRAPHI",
+        "CHARG": "",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900001",
+        "MATNR": "SRAPHI",
+        "CHARG": "0034278082",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900002",
+        "MATNR": "SRAPHI",
+        "CHARG": "0034278083",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900003",
+        "MATNR": "SRAPHI",
+        "CHARG": "0034278084",
+        "WERKS": "2000"
+      }
+    ]
+  ],
+  "0085463572": [
+    [
+      {
+        "VBELN": "0085463572",
+        "KUNAG": "1141000869"
+      }
+    ],
+    [
+      {
+        "POSNR": "000010",
+        "MATNR": "SRAOCI",
+        "CHARG": "",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900001",
+        "MATNR": "SRAOCI",
+        "CHARG": "0034437083",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900002",
+        "MATNR": "SRAOCI",
+        "CHARG": "0034437085",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900003",
+        "MATNR": "SRAOCI",
+        "CHARG": "0034437080",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900004",
+        "MATNR": "SRAOCI",
+        "CHARG": "0034437079",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900005",
+        "MATNR": "SRAOCI",
+        "CHARG": "0034437109",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900006",
+        "MATNR": "SRAOCI",
+        "CHARG": "0034437103",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900007",
+        "MATNR": "SRAOCI",
+        "CHARG": "0034437101",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900008",
+        "MATNR": "SRAOCI",
+        "CHARG": "0034437098",
+        "WERKS": "2000"
+      }
+    ]
+  ],
+  "0085463559": [
+    [
+      {
+        "VBELN": "0085463559",
+        "KUNAG": "1141000869"
+      }
+    ],
+    [
+      {
+        "POSNR": "000010",
+        "MATNR": "SRCBZX",
+        "CHARG": "",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900001",
+        "MATNR": "SRCBZX",
+        "CHARG": "9034168318",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900002",
+        "MATNR": "SRCBZX",
+        "CHARG": "9034168339",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900003",
+        "MATNR": "SRCBZX",
+        "CHARG": "9034130884",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900004",
+        "MATNR": "SRCBZX",
+        "CHARG": "9034130886",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900005",
+        "MATNR": "SRCBZX",
+        "CHARG": "9034168408",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900006",
+        "MATNR": "SRCBZX",
+        "CHARG": "9034168386",
+        "WERKS": "2000"
+      }
+    ]
+  ],
+  "0085461242": [
+    [
+      {
+        "VBELN": "0085461242",
+        "KUNAG": "1800000006"
+      }
+    ],
+    [
+      {
+        "POSNR": "000010",
+        "MATNR": "SRAFDI",
+        "CHARG": "",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "000020",
+        "MATNR": "SRAFDI",
+        "CHARG": "",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "000030",
+        "MATNR": "SRIBQI",
+        "CHARG": "",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "000040",
+        "MATNR": "SRIDDI",
+        "CHARG": "",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "000050",
+        "MATNR": "SRIBOI",
+        "CHARG": "",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "000060",
+        "MATNR": "SRICAI",
+        "CHARG": "",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "000070",
+        "MATNR": "SRAO4I",
+        "CHARG": "",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "000080",
+        "MATNR": "SRAO4I",
+        "CHARG": "",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "000090",
+        "MATNR": "SRAO4I",
+        "CHARG": "",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900001",
+        "MATNR": "SRAFDI",
+        "CHARG": "0034061679",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900002",
+        "MATNR": "SRAFDI",
+        "CHARG": "0034061680",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900003",
+        "MATNR": "SRAFDI",
+        "CHARG": "0034061669",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900004",
+        "MATNR": "SRAFDI",
+        "CHARG": "0033679641",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900005",
+        "MATNR": "SRAFDI",
+        "CHARG": "0033679642",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900006",
+        "MATNR": "SRIBQI",
+        "CHARG": "0034153369",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900007",
+        "MATNR": "SRIBQI",
+        "CHARG": "0034153348",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900008",
+        "MATNR": "SRIBQI",
+        "CHARG": "0034153373",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900009",
+        "MATNR": "SRIBQI",
+        "CHARG": "0034153341",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900010",
+        "MATNR": "SRIBQI",
+        "CHARG": "0034153342",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900011",
+        "MATNR": "SRIBQI",
+        "CHARG": "0034153374",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900012",
+        "MATNR": "SRIBQI",
+        "CHARG": "0034153367",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900013",
+        "MATNR": "SRIBQI",
+        "CHARG": "0034153370",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900014",
+        "MATNR": "SRIBQI",
+        "CHARG": "0034153368",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900015",
+        "MATNR": "SRIBQI",
+        "CHARG": "0034153352",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900016",
+        "MATNR": "SRIBQI",
+        "CHARG": "0034153355",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900017",
+        "MATNR": "SRIBQI",
+        "CHARG": "0034153366",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900018",
+        "MATNR": "SRIBQI",
+        "CHARG": "0034153361",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900019",
+        "MATNR": "SRIBQI",
+        "CHARG": "0034153360",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900020",
+        "MATNR": "SRIBQI",
+        "CHARG": "0034153362",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900021",
+        "MATNR": "SRIBQI",
+        "CHARG": "0034153363",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900022",
+        "MATNR": "SRIBQI",
+        "CHARG": "0034153359",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900023",
+        "MATNR": "SRIBQI",
+        "CHARG": "0034153364",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900024",
+        "MATNR": "SRIBQI",
+        "CHARG": "0034167580",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900025",
+        "MATNR": "SRIBQI",
+        "CHARG": "0034167583",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900026",
+        "MATNR": "SRIBQI",
+        "CHARG": "0034153365",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900027",
+        "MATNR": "SRIBQI",
+        "CHARG": "0034167559",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900028",
+        "MATNR": "SRIBQI",
+        "CHARG": "0034167573",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900029",
+        "MATNR": "SRIBQI",
+        "CHARG": "0034167565",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900030",
+        "MATNR": "SRIBQI",
+        "CHARG": "0034167588",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900031",
+        "MATNR": "SRIBQI",
+        "CHARG": "0034167581",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900032",
+        "MATNR": "SRIBQI",
+        "CHARG": "0034167582",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900033",
+        "MATNR": "SRIBQI",
+        "CHARG": "0034153346",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900034",
+        "MATNR": "SRIBQI",
+        "CHARG": "0034167579",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900035",
+        "MATNR": "SRIBQI",
+        "CHARG": "0034167564",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900036",
+        "MATNR": "SRIBQI",
+        "CHARG": "0034167568",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900037",
+        "MATNR": "SRIBQI",
+        "CHARG": "0034167556",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900038",
+        "MATNR": "SRIBQI",
+        "CHARG": "0034167598",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900039",
+        "MATNR": "SRIBQI",
+        "CHARG": "0034167597",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900040",
+        "MATNR": "SRIBQI",
+        "CHARG": "0034167578",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900041",
+        "MATNR": "SRIBQI",
+        "CHARG": "0034148488",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900042",
+        "MATNR": "SRIDDI",
+        "CHARG": "0034110575",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900043",
+        "MATNR": "SRIDDI",
+        "CHARG": "0034077025",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900044",
+        "MATNR": "SRIDDI",
+        "CHARG": "0034077024",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900045",
+        "MATNR": "SRIDDI",
+        "CHARG": "0034077048",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900046",
+        "MATNR": "SRIDDI",
+        "CHARG": "0034077017",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900047",
+        "MATNR": "SRIDDI",
+        "CHARG": "0034077043",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900048",
+        "MATNR": "SRIDDI",
+        "CHARG": "0034077013",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900049",
+        "MATNR": "SRIDDI",
+        "CHARG": "0034110573",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900050",
+        "MATNR": "SRIDDI",
+        "CHARG": "0034110577",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900051",
+        "MATNR": "SRIDDI",
+        "CHARG": "0034168367",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900052",
+        "MATNR": "SRIDDI",
+        "CHARG": "0034168381",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900053",
+        "MATNR": "SRIDDI",
+        "CHARG": "0034168359",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900054",
+        "MATNR": "SRIDDI",
+        "CHARG": "0034168358",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900055",
+        "MATNR": "SRIDDI",
+        "CHARG": "0034168353",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900056",
+        "MATNR": "SRIDDI",
+        "CHARG": "0034168373",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900057",
+        "MATNR": "SRIDDI",
+        "CHARG": "0034168183",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900058",
+        "MATNR": "SRIDDI",
+        "CHARG": "0034168364",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900059",
+        "MATNR": "SRIDDI",
+        "CHARG": "0034168184",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900060",
+        "MATNR": "SRIDDI",
+        "CHARG": "0034168309",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900061",
+        "MATNR": "SRIDDI",
+        "CHARG": "0034168307",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900062",
+        "MATNR": "SRIDDI",
+        "CHARG": "0034168302",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900063",
+        "MATNR": "SRIDDI",
+        "CHARG": "0034168301",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900064",
+        "MATNR": "SRIDDI",
+        "CHARG": "0034110572",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900065",
+        "MATNR": "SRIDDI",
+        "CHARG": "0034104932",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900066",
+        "MATNR": "SRIDDI",
+        "CHARG": "0034168355",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900067",
+        "MATNR": "SRIDDI",
+        "CHARG": "0034168272",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900068",
+        "MATNR": "SRIDDI",
+        "CHARG": "0034168270",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900069",
+        "MATNR": "SRIBOI",
+        "CHARG": "0032870111",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900070",
+        "MATNR": "SRIBOI",
+        "CHARG": "0032870109",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900071",
+        "MATNR": "SRIBOI",
+        "CHARG": "0032870104",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900072",
+        "MATNR": "SRIBOI",
+        "CHARG": "0032870103",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900073",
+        "MATNR": "SRIBOI",
+        "CHARG": "0032870100",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900074",
+        "MATNR": "SRIBOI",
+        "CHARG": "0032870099",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900075",
+        "MATNR": "SRIBOI",
+        "CHARG": "0032870095",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900076",
+        "MATNR": "SRIBOI",
+        "CHARG": "0032870091",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900077",
+        "MATNR": "SRIBOI",
+        "CHARG": "0032870089",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900078",
+        "MATNR": "SRIBOI",
+        "CHARG": "0032870096",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900079",
+        "MATNR": "SRIBOI",
+        "CHARG": "0032870093",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900080",
+        "MATNR": "SRIBOI",
+        "CHARG": "0032870090",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900081",
+        "MATNR": "SRIBOI",
+        "CHARG": "0034338440",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900082",
+        "MATNR": "SRIBOI",
+        "CHARG": "0034338436",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900083",
+        "MATNR": "SRIBOI",
+        "CHARG": "0034338434",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900084",
+        "MATNR": "SRIBOI",
+        "CHARG": "0034338382",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900085",
+        "MATNR": "SRIBOI",
+        "CHARG": "0034338380",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900086",
+        "MATNR": "SRIBOI",
+        "CHARG": "0034338378",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900087",
+        "MATNR": "SRICAI",
+        "CHARG": "0034391906",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900088",
+        "MATNR": "SRICAI",
+        "CHARG": "0034302736",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900089",
+        "MATNR": "SRICAI",
+        "CHARG": "0034302735",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900090",
+        "MATNR": "SRICAI",
+        "CHARG": "0034302734",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900091",
+        "MATNR": "SRICAI",
+        "CHARG": "0034302733",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900092",
+        "MATNR": "SRICAI",
+        "CHARG": "0034302732",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900093",
+        "MATNR": "SRICAI",
+        "CHARG": "0034302731",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900094",
+        "MATNR": "SRICAI",
+        "CHARG": "0034302730",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900095",
+        "MATNR": "SRICAI",
+        "CHARG": "0034144002",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900096",
+        "MATNR": "SRICAI",
+        "CHARG": "0034054641",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900097",
+        "MATNR": "SRICAI",
+        "CHARG": "0034054639",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900098",
+        "MATNR": "SRICAI",
+        "CHARG": "0034054637",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900099",
+        "MATNR": "SRAO4I",
+        "CHARG": "0034416608",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900100",
+        "MATNR": "SRAO4I",
+        "CHARG": "0034416600",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900101",
+        "MATNR": "SRAO4I",
+        "CHARG": "0034416617",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900102",
+        "MATNR": "SRAO4I",
+        "CHARG": "0034416619",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900103",
+        "MATNR": "SRAO4I",
+        "CHARG": "0034416587",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900104",
+        "MATNR": "SRAO4I",
+        "CHARG": "0034416586",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900105",
+        "MATNR": "SRAO4I",
+        "CHARG": "0034416584",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900106",
+        "MATNR": "SRAO4I",
+        "CHARG": "0034416595",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900107",
+        "MATNR": "SRAO4I",
+        "CHARG": "0034416593",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900108",
+        "MATNR": "SRAO4I",
+        "CHARG": "0034416604",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900109",
+        "MATNR": "SRAO4I",
+        "CHARG": "0034416613",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900110",
+        "MATNR": "SRAO4I",
+        "CHARG": "0034416609",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900111",
+        "MATNR": "SRAO4I",
+        "CHARG": "0034416603",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900112",
+        "MATNR": "SRAO4I",
+        "CHARG": "0034416601",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900113",
+        "MATNR": "SRAO4I",
+        "CHARG": "0034416585",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900114",
+        "MATNR": "SRAO4I",
+        "CHARG": "0034416628",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900115",
+        "MATNR": "SRAO4I",
+        "CHARG": "0034416626",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900116",
+        "MATNR": "SRAO4I",
+        "CHARG": "0034416614",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900117",
+        "MATNR": "SRAO4I",
+        "CHARG": "0034416606",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900118",
+        "MATNR": "SRAO4I",
+        "CHARG": "0034416648",
+        "WERKS": "2000"
+      },
+      {
+        "POSNR": "900119",
+        "MATNR": "SRAO4I",
+        "CHARG": "0034416638",
+        "WERKS": "2000"
+      }
+    ]
+  ],
+  "040001082073": [
+    [
+      {
+        "PRUEFLOS": "040001082073",
+        "MATNR": "JRAOCI",
+        "CHARG": "0034436333",
+        "ART": "Z02"
+      }
+    ],
+    [
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0010",
+        "VERWMERKM": "PAOCTH00",
+        "TOLERANZUN": "1.940000000E+01",
+        "TOLERANZOB": "2.060000000E+01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0020",
+        "VERWMERKM": "PAOCTSMD",
+        "TOLERANZUN": "1.000000000E+01",
+        "TOLERANZOB": "1.500000000E+01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0030",
+        "VERWMERKM": "PAOCTSTD",
+        "TOLERANZUN": "2.000000000E+01",
+        "TOLERANZOB": "2.800000000E+01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0040",
+        "VERWMERKM": "PAOCELMD",
+        "TOLERANZUN": "1.500000000E+02",
+        "TOLERANZOB": "1.900000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0050",
+        "VERWMERKM": "PAOCELTD",
+        "TOLERANZUN": "4.000000000E+01",
+        "TOLERANZOB": "8.000000000E+01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0060",
+        "VERWMERKM": "PAOCSFMD",
+        "TOLERANZUN": "1.100000000E+02",
+        "TOLERANZOB": "1.500000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0070",
+        "VERWMERKM": "PAOCSFTD",
+        "TOLERANZUN": "1.800000000E+02",
+        "TOLERANZOB": "2.600000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0080",
+        "VERWMERKM": "PAOCSHMD",
+        "TOLERANZUN": "3.000000000E+00",
+        "TOLERANZOB": "5.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0090",
+        "VERWMERKM": "PAOCSHTD",
+        "TOLERANZUN": "1.000000000E+00",
+        "TOLERANZOB": "3.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0100",
+        "VERWMERKM": "PAOCHZ00",
+        "TOLERANZUN": "7.500000000E+01",
+        "TOLERANZOB": "9.000000000E+01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0110",
+        "VERWMERKM": "PAOCG4MT",
+        "TOLERANZUN": "5.000000000E+00",
+        "TOLERANZOB": "9.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0120",
+        "VERWMERKM": "PAOCSTMT",
+        "TOLERANZUN": "0.000000000E+00",
+        "TOLERANZOB": "0.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0130",
+        "VERWMERKM": "PAOCSTNM",
+        "TOLERANZUN": "4.400000000E+01",
+        "TOLERANZOB": "5.200000000E+01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0140",
+        "VERWMERKM": "PAOCDTNM",
+        "TOLERANZUN": "0.000000000E+00",
+        "TOLERANZOB": "3.000000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0150",
+        "VERWMERKM": "PAOCDTMT",
+        "TOLERANZUN": "0.000000000E+00",
+        "TOLERANZOB": "3.000000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0160",
+        "VERWMERKM": "PAOCSINM",
+        "TOLERANZUN": "1.140000000E+02",
+        "TOLERANZOB": "1.220000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0170",
+        "VERWMERKM": "PAOCSIMT",
+        "TOLERANZUN": "1.200000000E+02",
+        "TOLERANZOB": "1.330000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0180",
+        "VERWMERKM": "PAOCSSMT",
+        "TOLERANZUN": "2.000000000E+02",
+        "TOLERANZOB": "4.000000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0190",
+        "VERWMERKM": "PAOCSSNM",
+        "TOLERANZUN": "2.000000000E+02",
+        "TOLERANZOB": "4.000000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0200",
+        "VERWMERKM": "PAOCFDNM",
+        "TOLERANZUN": "4.000000000E-01",
+        "TOLERANZOB": "8.000000000E-01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0210",
+        "VERWMERKM": "PAOCFSNM",
+        "TOLERANZUN": "4.000000000E-01",
+        "TOLERANZOB": "1.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0220",
+        "VERWMERKM": "PAOCFDMT",
+        "TOLERANZUN": "4.000000000E-01",
+        "TOLERANZOB": "8.000000000E-01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0230",
+        "VERWMERKM": "PAOCFSMT",
+        "TOLERANZUN": "4.000000000E-01",
+        "TOLERANZOB": "1.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0240",
+        "VERWMERKM": "PAOCFDMN",
+        "TOLERANZUN": "5.000000000E-01",
+        "TOLERANZOB": "1.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0250",
+        "VERWMERKM": "PAOCFSMN",
+        "TOLERANZUN": "5.000000000E-01",
+        "TOLERANZOB": "1.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0260",
+        "VERWMERKM": "PAOCDS00",
+        "TOLERANZUN": "8.000000000E-01",
+        "TOLERANZOB": "8.400000000E-01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0270",
+        "VERWMERKM": "TREATED",
+        "TOLERANZUN": "0.000000000E+00",
+        "TOLERANZOB": "0.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0280",
+        "VERWMERKM": "MATESIDE",
+        "TOLERANZUN": "0.000000000E+00",
+        "TOLERANZOB": "0.000000000E+00"
+      }
+    ],
+    [
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0010",
+        "MITTELWERT": "1.997034884E+01",
+        "ANZWERTG": "172"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0080",
+        "MITTELWERT": "3.466666667E+00",
+        "ANZWERTG": "3"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0090",
+        "MITTELWERT": "2.666666667E-01",
+        "ANZWERTG": "3"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0100",
+        "MITTELWERT": "7.859333333E+01",
+        "ANZWERTG": "15"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0110",
+        "MITTELWERT": "6.366666667E+00",
+        "ANZWERTG": "9"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0120",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0130",
+        "MITTELWERT": "4.500000000E+01",
+        "ANZWERTG": "3"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0140",
+        "MITTELWERT": "3.000000000E+02",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0150",
+        "MITTELWERT": "3.000000000E+02",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0160",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "0"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0170",
+        "MITTELWERT": "1.230000000E+02",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0180",
+        "MITTELWERT": "5.222222222E+02",
+        "ANZWERTG": "9"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0190",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "0"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0200",
+        "MITTELWERT": "4.630000000E-01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0210",
+        "MITTELWERT": "4.760000000E-01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0220",
+        "MITTELWERT": "4.070000000E-01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0230",
+        "MITTELWERT": "4.150000000E-01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0240",
+        "MITTELWERT": "3.910000000E-01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0250",
+        "MITTELWERT": "4.720000000E-01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0260",
+        "MITTELWERT": "8.500000000E-01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0270",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0280",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "1"
+      }
+    ]
+  ],
+  "040001082091": [
+    [
+      {
+        "PRUEFLOS": "040001082091",
+        "MATNR": "JRAOCI",
+        "CHARG": "0034436377",
+        "ART": "Z02"
+      }
+    ],
+    [
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0010",
+        "VERWMERKM": "PAOCTH00",
+        "TOLERANZUN": "1.940000000E+01",
+        "TOLERANZOB": "2.060000000E+01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0020",
+        "VERWMERKM": "PAOCTSMD",
+        "TOLERANZUN": "1.000000000E+01",
+        "TOLERANZOB": "1.500000000E+01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0030",
+        "VERWMERKM": "PAOCTSTD",
+        "TOLERANZUN": "2.000000000E+01",
+        "TOLERANZOB": "2.800000000E+01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0040",
+        "VERWMERKM": "PAOCELMD",
+        "TOLERANZUN": "1.500000000E+02",
+        "TOLERANZOB": "1.900000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0050",
+        "VERWMERKM": "PAOCELTD",
+        "TOLERANZUN": "4.000000000E+01",
+        "TOLERANZOB": "8.000000000E+01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0060",
+        "VERWMERKM": "PAOCSFMD",
+        "TOLERANZUN": "1.100000000E+02",
+        "TOLERANZOB": "1.500000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0070",
+        "VERWMERKM": "PAOCSFTD",
+        "TOLERANZUN": "1.800000000E+02",
+        "TOLERANZOB": "2.600000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0080",
+        "VERWMERKM": "PAOCSHMD",
+        "TOLERANZUN": "3.000000000E+00",
+        "TOLERANZOB": "5.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0090",
+        "VERWMERKM": "PAOCSHTD",
+        "TOLERANZUN": "1.000000000E+00",
+        "TOLERANZOB": "3.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0100",
+        "VERWMERKM": "PAOCHZ00",
+        "TOLERANZUN": "7.500000000E+01",
+        "TOLERANZOB": "9.000000000E+01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0110",
+        "VERWMERKM": "PAOCG4MT",
+        "TOLERANZUN": "5.000000000E+00",
+        "TOLERANZOB": "9.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0120",
+        "VERWMERKM": "PAOCSTMT",
+        "TOLERANZUN": "0.000000000E+00",
+        "TOLERANZOB": "0.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0130",
+        "VERWMERKM": "PAOCSTNM",
+        "TOLERANZUN": "4.400000000E+01",
+        "TOLERANZOB": "5.200000000E+01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0140",
+        "VERWMERKM": "PAOCDTNM",
+        "TOLERANZUN": "0.000000000E+00",
+        "TOLERANZOB": "3.000000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0150",
+        "VERWMERKM": "PAOCDTMT",
+        "TOLERANZUN": "0.000000000E+00",
+        "TOLERANZOB": "3.000000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0160",
+        "VERWMERKM": "PAOCSINM",
+        "TOLERANZUN": "1.140000000E+02",
+        "TOLERANZOB": "1.220000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0170",
+        "VERWMERKM": "PAOCSIMT",
+        "TOLERANZUN": "1.200000000E+02",
+        "TOLERANZOB": "1.330000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0180",
+        "VERWMERKM": "PAOCSSMT",
+        "TOLERANZUN": "2.000000000E+02",
+        "TOLERANZOB": "4.000000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0190",
+        "VERWMERKM": "PAOCSSNM",
+        "TOLERANZUN": "2.000000000E+02",
+        "TOLERANZOB": "4.000000000E+02"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0200",
+        "VERWMERKM": "PAOCFDNM",
+        "TOLERANZUN": "4.000000000E-01",
+        "TOLERANZOB": "8.000000000E-01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0210",
+        "VERWMERKM": "PAOCFSNM",
+        "TOLERANZUN": "4.000000000E-01",
+        "TOLERANZOB": "1.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0220",
+        "VERWMERKM": "PAOCFDMT",
+        "TOLERANZUN": "4.000000000E-01",
+        "TOLERANZOB": "8.000000000E-01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0230",
+        "VERWMERKM": "PAOCFSMT",
+        "TOLERANZUN": "4.000000000E-01",
+        "TOLERANZOB": "1.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0240",
+        "VERWMERKM": "PAOCFDMN",
+        "TOLERANZUN": "5.000000000E-01",
+        "TOLERANZOB": "1.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0250",
+        "VERWMERKM": "PAOCFSMN",
+        "TOLERANZUN": "5.000000000E-01",
+        "TOLERANZOB": "1.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0260",
+        "VERWMERKM": "PAOCDS00",
+        "TOLERANZUN": "8.000000000E-01",
+        "TOLERANZOB": "8.400000000E-01"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0270",
+        "VERWMERKM": "TREATED",
+        "TOLERANZUN": "0.000000000E+00",
+        "TOLERANZOB": "0.000000000E+00"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0280",
+        "VERWMERKM": "MATESIDE",
+        "TOLERANZUN": "0.000000000E+00",
+        "TOLERANZOB": "0.000000000E+00"
+      }
+    ],
+    [
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0010",
+        "MITTELWERT": "2.022209302E+01",
+        "ANZWERTG": "172"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0080",
+        "MITTELWERT": "3.350000000E+00",
+        "ANZWERTG": "3"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0090",
+        "MITTELWERT": "1.733333333E-01",
+        "ANZWERTG": "3"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0100",
+        "MITTELWERT": "7.912000000E+01",
+        "ANZWERTG": "15"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0110",
+        "MITTELWERT": "7.222222222E+00",
+        "ANZWERTG": "9"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0120",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0130",
+        "MITTELWERT": "4.500000000E+01",
+        "ANZWERTG": "3"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0140",
+        "MITTELWERT": "3.000000000E+02",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0150",
+        "MITTELWERT": "3.000000000E+02",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0160",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "0"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0170",
+        "MITTELWERT": "1.210000000E+02",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0180",
+        "MITTELWERT": "4.422222222E+02",
+        "ANZWERTG": "9"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0190",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "0"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0200",
+        "MITTELWERT": "3.450000000E-01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0210",
+        "MITTELWERT": "3.970000000E-01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0220",
+        "MITTELWERT": "4.710000000E-01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0230",
+        "MITTELWERT": "5.550000000E-01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0240",
+        "MITTELWERT": "4.560000000E-01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0250",
+        "MITTELWERT": "5.300000000E-01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0260",
+        "MITTELWERT": "8.250000000E-01",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0270",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "1"
+      },
+      {
+        "VORGLFNR": "00000001",
+        "MERKNR": "0280",
+        "MITTELWERT": "0.000000000E+00",
+        "ANZWERTG": "1"
+      }
+    ]
+  ]
+}

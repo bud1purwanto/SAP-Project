@@ -3,6 +3,15 @@
 ## Terakhir Dikerjakan
 | Atribut | Isi |
 |---|---|
+| Waktu | 2026-12-23 |
+| Pekerjaan | Review keluhan `ZQM004` lambat (baca saja di PRD) |
+| Temuan | `USAGE_DECISION` memanggil `VERIFY_UD_RESTORED` (10 x `WAIT 1 dtk`) sebelum UD dipasang lagi, padahal UD sudah dibatalkan: +10 dtk per lot yang pernah UD. Bukti PRD 22 Des QAK_07: 52 lot, jarak UD antar lot 10-11 dtk. Terpisah: `ZQM004P` (`ZQMI_SR_INS`) full scan `ZQM_LOG_GS` (filter `NONIK`, `NOSEQ` tanpa index) |
+| Status | Draft patch lokal, BELUM di-push ke server mana pun, belum diuji submit |
+| File | `outputs/ZQMI_PENDING_BARRIER_perf_ud_wait_patch_v2_20261223.diff`, `outputs/ZQMI_PENDING_BARRIER_perf_ud_wait_candidate_v2_20261223.abap` (v1 jangan dipakai: tidak menutup race cancel/UD) |
+
+## Sebelumnya (9 Des)
+| Atribut | Isi |
+|---|---|
 | Waktu | 2026-12-09 16:23 |
 | Pekerjaan | Push patch `ZQMI_PENDING_BARRIER` (`ZQM004`): samakan lookup toleransi `OK`/`NOT OK` di 3 mode (Pending List, Upload/Preview, Edit ALV) dengan prioritas `ZQM002` (`QAMV` → `PLMK` `GUELTIGAB <= SY-DATUM` terbaru → `QPMK` exact version / `GUELTIGAB <= SY-DATUM` + `LOEKZ = '2'`) ke `sandbox-new` (`TRS` 130) |
 | Status | Patched & pushed ke `sandbox-new` (`TRS` 130) via `Z_RFC_PROGRAM_UPDATE` (`EV_SUCCESS = 'X'`), `SYNTAX_RC 0`, readback `4.688`L (`0` diff kode, beda 1 baris kosong EOF), live test `GET_BARRIER_TOL` (`050000000281`/`SG1BMVTR` `P1_QAMV` & `P2_PLAN`: `TUN=3.0`, `TOB=8.0`) lulus |

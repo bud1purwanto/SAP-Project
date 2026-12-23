@@ -1,0 +1,102 @@
+--- live_PRD
++++ candidate_v2
+@@ -358,6 +358,8 @@
+       V_NCANCELLED    TYPE I,
+       V_INSPOINT      LIKE BAPI2045L4-INSPPOINT,
+       V_TEMP_MEAN     TYPE P DECIMALS 3.
++"Lot yang UD-nya dibatalkan program ini pada submit berjalan
++DATA: GT_UD_CANCELLED TYPE STANDARD TABLE OF QALS-PRUEFLOS.
+ "Usage Decision
+ DATA: IT_QASE         TYPE STANDARD TABLE OF TY_QASE WITH NON-UNIQUE KEY PRUEFLOS WITH HEADER LINE,
+       IT_WVTR         TYPE STANDARD TABLE OF TY_QASE WITH NON-UNIQUE KEY STUECKNR PROBENR WITH HEADER LINE,
+@@ -1376,6 +1378,7 @@
+ 
+ *&---------------------------------------------------------------------*
+ FORM UPDATE_JUDGEMENT.
++  REFRESH GT_UD_CANCELLED.
+   CALL METHOD G_GRID->REFRESH_TABLE_DISPLAY.
+   CLEAR : ITAB, V_ERR .
+   REFRESH : ITAB.
+@@ -2560,6 +2563,7 @@
+   ELSE.
+     COMMIT WORK AND WAIT.
+     LS_SUBRC = 0.
++    APPEND PRUEFLOS TO GT_UD_CANCELLED.
+   ENDIF.
+   PERFORM PROCESS_DELAYING.
+   IF SY-DYNNR EQ '0100'.
+@@ -2608,6 +2612,7 @@
+ *&---------------------------------------------------------------------*
+ FORM VERIFY_UD_RESTORED USING P_LOT P_CODEGRP P_CODE
+                               P_SELECTED_SET
++                              P_MAX TYPE I
+                         CHANGING P_RESTORED.
+   DATA: L_STAT35       TYPE QALS-STAT35,
+         L_CODE         TYPE QAVE-VCODE,
+@@ -2615,7 +2620,7 @@
+         L_SELECTED_SET TYPE QAVE-VAUSWAHLMG.
+ 
+   CLEAR P_RESTORED.
+-  DO 10 TIMES.
++  DO P_MAX TIMES.
+     CLEAR: L_STAT35, L_CODE, L_CODEGRP, L_SELECTED_SET.
+     SELECT SINGLE QALS~STAT35 QAVE~VCODE QAVE~VCODEGRP
+                   QAVE~VAUSWAHLMG
+@@ -2631,7 +2636,9 @@
+       P_RESTORED = 'X'.
+       EXIT.
+     ENDIF.
+-    WAIT UP TO 1 SECONDS.
++    IF SY-INDEX < P_MAX.
++      WAIT UP TO 1 SECONDS.
++    ENDIF.
+   ENDDO.
+ ENDFORM.                    "VERIFY_UD_RESTORED
+ 
+@@ -3621,14 +3628,22 @@
+            LS_UD_RETURN.
+ 
+     IF IT_INSPECTION-HAS_UD EQ 'X'.
+-      " Jika UD lama masih aktif, tidak perlu cancel/set ulang.
+-      PERFORM VERIFY_UD_RESTORED
+-        USING IT_UD-INSPLOT IT_UD-UD_CODE_GROUP
+-              IT_UD-UD_CODE
+-              IT_UD-UD_SELECTED_SET
+-        CHANGING LV_UD_RESTORED.
+-      IF LV_UD_RESTORED EQ 'X'.
+-        LV_UD_OK = 'X'.
++      " Lot yang UD-nya dibatalkan program ini WAJIB di-UD ulang: jangan
++      " percaya STAT35 di sini, karena cancel bisa belum settle (overlap).
++      " WAIT_UD_CLEARED di bawah menunggu sampai cancel benar2 selesai.
++      READ TABLE GT_UD_CANCELLED TRANSPORTING NO FIELDS
++        WITH KEY TABLE_LINE = IT_UD-INSPLOT.
++      IF SY-SUBRC NE 0.
++        " Tidak ada cancel: jika UD lama masih aktif, tidak perlu set ulang.
++        PERFORM VERIFY_UD_RESTORED
++          USING IT_UD-INSPLOT IT_UD-UD_CODE_GROUP
++                IT_UD-UD_CODE
++                IT_UD-UD_SELECTED_SET
++                1
++          CHANGING LV_UD_RESTORED.
++        IF LV_UD_RESTORED EQ 'X'.
++          LV_UD_OK = 'X'.
++        ENDIF.
+       ENDIF.
+     ENDIF.
+ 
+@@ -3664,6 +3679,7 @@
+             USING IT_UD-INSPLOT IT_UD-UD_CODE_GROUP
+                   IT_UD-UD_CODE
+                   IT_UD-UD_SELECTED_SET
++                  10
+             CHANGING LV_UD_RESTORED.
+           IF LV_UD_RESTORED EQ 'X'.
+             LV_UD_OK = 'X'.
+@@ -4191,6 +4207,7 @@
+         LV_MULTIPLE_LOTS TYPE C.
+ 
+   CLEAR: LV_PRUEFLOS, LV_MULTIPLE_LOTS.
++  REFRESH GT_UD_CANCELLED.
+   LOOP AT LT_ROW_NO.
+     READ TABLE IT_OUTPUT INTO WA_OUTPUT INDEX LT_ROW_NO-ROW_ID.
+     IF SY-SUBRC = 0.

@@ -1,0 +1,53 @@
+import { use, readFull, readFullIn } from './full.mjs'; import { rt, rtIn } from './lib.mjs';
+import { readFileSync, writeFileSync } from 'node:fs';
+await use('prod');
+const S = JSON.parse(readFileSync('sets.json')); const M = JSON.parse(readFileSync('manifest.json'));
+const B = new Set(S.B);
+const roll = (await rt('CABN', 'ATINN', ["ATNAM = 'ZZNOMORROLL'"]))[0].ATINN;
+const jr = S.mch1.filter(m => m.MATNR.startsWith('JR'));
+const cu2b = Object.fromEntries(S.mch1.map(m => [m.CUOBJ_BM, m]));
+const rolls = M.AUSP.filter(a => a.ATINN === roll && cu2b[a.OBJEK]?.MATNR.startsWith('JR')).map(a => a.ATWRT);
+const prefs = new Set();
+for (const r of rolls) { const p = r.split(' ').filter(Boolean); if (p.length < 3) continue; const my = p[p.length - 2]; const head = p.slice(0, -2).join(' ');
+  if (!/^\d{3}$/.test(my)) continue; let mm = +my.slice(0, 2), y = +my[2]; prefs.add(`${head} ${my}`); mm--; if (mm < 1) { mm = 12; y = (y + 9) % 10; } prefs.add(`${head} ${String(mm).padStart(2, '0')}${y}`); }
+console.log('rolls', rolls.length, 'prefixes', prefs.size, [...prefs].slice(0, 6));
+const cand = [];
+for (const p of prefs) cand.push(...await rt('AUSP', 'OBJEK,ATWRT', [`ATINN = '${roll}' AND KLART = '023'`, `AND ATWRT LIKE '${p} %'`]));
+const cuo = [...new Set(cand.map(c => c.OBJEK))];
+const mc = await rtIn('MCH1', 'MATNR,CHARG,CUOBJ_BM', 'CUOBJ_BM', cuo);
+const jrNew = mc.filter(m => !B.has(m.CHARG)).map(m => m.CHARG);
+// SR descendants of JR conv batches
+const jrb = jr.map(m => m.CHARG);
+const cons = (await rtIn('AUFM', 'MBLNR,MJAHR,ZEILE,AUFNR,CHARG,BWART', 'CHARG', jrb)).filter(a => a.BWART === '261');
+const ords = [...new Set(cons.map(c => c.AUFNR))];
+const outs = (await rtIn('AUFM', 'MBLNR,MJAHR,ZEILE,AUFNR,CHARG,BWART,MATNR', 'AUFNR', ords)).filter(a => ['101', '261'].includes(a.BWART));
+const srNew = [...new Set(outs.filter(a => a.BWART === '101' && a.CHARG && !B.has(a.CHARG)).map(a => a.CHARG))];
+const N = [...new Set([...jrNew, ...srNew])];
+console.log('cand rolls', cand.length, 'jrNew', jrNew.length, 'desc orders', ords.length, 'srNew', srNew.length, 'total new', N.length);
+const M2 = {};
+M2.MCH1 = await readFullIn('MCH1', 'CHARG', N); M2.MCHA = await readFullIn('MCHA', 'CHARG', N);
+const cu = M2.MCH1.map(m => m.CUOBJ_BM).filter(x => x && !/^0*$/.test(x));
+M2.INOB = await readFullIn('INOB', 'CUOBJ', cu); M2.KSSK = await readFullIn('KSSK', 'OBJEK', cu); M2.AUSP = await readFullIn('AUSP', 'OBJEK', cu);
+M2.QALS = await readFullIn('QALS', 'CHARG', N);
+const mics = new Set([...M.ZMAP_COA.map(z => z.MIC)]);
+const lots = M2.QALS.map(q => q.PRUEFLOS);
+M2.QAMV = (await readFullIn('QAMV', 'PRUEFLOS', lots)).filter(r => mics.has(r.VERWMERKM));
+const lm = new Set(M2.QAMV.map(r => r.PRUEFLOS + r.VORGLFNR + r.MERKNR));
+M2.QAMR = (await readFullIn('QAMR', 'PRUEFLOS', lots)).filter(r => lm.has(r.PRUEFLOS + r.VORGLFNR + r.MERKNR));
+// QASE for barrier MICs of all lots (old + new)
+const allV = [...M.QAMV, ...M2.QAMV].filter(r => /MVTR|WVTR|OTR|O2TR/.test(r.VERWMERKM));
+const bk = new Set(allV.map(r => r.PRUEFLOS + r.VORGLFNR + r.MERKNR));
+M2.QASE = (await readFullIn('QASE', 'PRUEFLOS', [...new Set(allV.map(r => r.PRUEFLOS))])).filter(r => bk.has(r.PRUEFLOS + r.VORGLFNR + r.MERKNR));
+// movement docs for descendants (AUFM+MSEG+MKPF), new orders AFPO
+const have = new Set(M.MSEG.map(m => m.MBLNR + m.MJAHR + m.ZEILE));
+const dk = new Set([...cons, ...outs].map(a => a.MBLNR + a.MJAHR + a.ZEILE).filter(k => !have.has(k)));
+const mbl = [...new Set([...dk].map(k => k.slice(0, 10)))];
+M2.MSEG = (await readFullIn('MSEG', 'MBLNR', mbl)).filter(r => dk.has(r.MBLNR + r.MJAHR + r.ZEILE));
+M2.AUFM = (await readFullIn('AUFM', 'MBLNR', mbl)).filter(r => dk.has(r.MBLNR + r.MJAHR + r.ZEILE));
+const hk = new Set(M.MKPF.map(m => m.MBLNR + m.MJAHR));
+M2.MKPF = (await readFullIn('MKPF', 'MBLNR', mbl)).filter(r => !hk.has(r.MBLNR + r.MJAHR));
+const ho = new Set(M.AFPO.map(a => a.AUFNR));
+M2.AFPO = await readFullIn('AFPO', 'AUFNR', ords.filter(o => !ho.has(o)));
+for (const [k, v] of Object.entries(M2)) console.log(k, v.length);
+writeFileSync('manifest2.json', JSON.stringify(M2));
+process.exit(0);

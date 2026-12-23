@@ -1,0 +1,13 @@
+{"test":"Destination","object":"sandbox-new","status":"PASS","endpoint":"192.168.6.243","aliasSid":"TRS","rfcSid":"TRD","client":"130"}
+{"test":"Active readback","object":"ZPPR_JR_DAILY_F01","status":"PASS","lines":1017,"sha256":"020fb60e16a1ec5ec17c48288dd4bb6dc7454ecfdc6398dcfb1a02c57097bc2c"}
+{"test":"Active readback","object":"ZPPR_JR_DAILY_TTE_F01","status":"PASS","lines":911,"sha256":"4d8381eca082b1e01be9bf59b8d9b73603f0dc47c6bb9286eba10a1ccf33d9e6"}
+{"test":"Active readback","object":"ZTPPR_JR_DAILY_PROCESS_CV_TH","status":"PASS","lines":816,"sha256":"f50a25784893c88a4582ef1e26f5b88cf66fe9e226c88aefc69f973a1766bfad"}
+{"test":"Active readback","object":"ZPPR_SLITTING_REKAP_PC_V2_F01","status":"PASS","lines":2956,"sha256":"0ffa8b365ea9842a37b62ad7f8eae9f18cb3ca30e27f4e9c7645ffb4e11c03d2"}
+{"test":"Active readback","object":"ZPPR_SLITTING_REKAP_PC_TTE_F01","status":"PASS","lines":2178,"sha256":"67bb3d81b910ba9e1363210066079abb3dae001584f435d2c350745482be816a"}
+{"test":"Active readback","object":"ZMMF_SCARP","status":"PASS","lines":287,"sha256":"300078de3e926d262de4b22462e378b1b79aa92941ca76bbdb63349cfc6c7052"}
+{"test":"Syntax","object":"ZPPR_JR_DAILY_PROCESS_CV_TH_LM","status":"PASS","lines":82,"messages":["SYNTAXOK"]}
+{"test":"Syntax","object":"ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE","status":"PASS","lines":47,"messages":["SYNTAXOK"]}
+{"test":"Syntax","object":"ZTPPR_JR_DAILY_PROCESS_CV_TH","status":"PASS","lines":816,"messages":["SYNTAXOK"]}
+{"test":"Syntax","object":"ZPPR_SLITTING_REKAP_PC_V2","status":"PASS","lines":143,"messages":["SYNTAXOK"]}
+{"test":"Syntax","object":"ZPPR_SLITTING_REKAP_PC_TTE_V2","status":"PASS","lines":128,"messages":["SYNTAXOK"]}
+{"test":"Syntax","object":"ZMMF_SCARP","status":"PASS","lines":287,"messages":["SYNTAXOK"]}

@@ -1,0 +1,11 @@
+push ZQMI_COA_F01 8510 X Program source code, Text Elements, dan GUI Titles/Statuses berhasil diperbarui.
+RC     0                                                    0
+ 
+push ZQMI_COA_ALV 1432 X Program source code, Text Elements, dan GUI Titles/Statuses berhasil diperbarui.
+RC     0                                                    0
+ 
+sandbox-new 192.168.6.243
+ZQMI_COA_F01 8510 
+ZQMI_COA_ALV 1432 
+readback F01 identik
+readback ALV identik

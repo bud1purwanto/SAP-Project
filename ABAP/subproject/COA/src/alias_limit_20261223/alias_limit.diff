@@ -1,0 +1,47 @@
+--- ZQMI_COA_F01_dev_orig.abap	2026-12-23 11:31:13.236852902 +0700
++++ ZQMI_COA_F01_dev_patch.abap	2026-12-23 11:32:06.971719555 +0700
+@@ -7033,10 +7033,25 @@
+         LS_QPMK  TYPE QPMK,
+         LV_QMFND TYPE C LENGTH 1,
+         LV_FND   TYPE C LENGTH 1,
+-        LV_NOINS TYPE QALS-PRUEFLOS.
++        LV_NOINS TYPE QALS-PRUEFLOS,
++        LS_AML   TYPE TY_AMIC,
++        LV_LMIC  TYPE ZMAP_COA-MIC.
+   CHECK PS_DATA-COA_PATH = 'ALIAS'.
+   CHECK PS_DATA-BATCH_MIC IS NOT INITIAL.
+   CLEAR: LV_KUN, LV_LOW, LV_UPP, LV_CLOW, LV_CUPP.
++  " 23/12/2026 (DO PRD 0085461242): MIC kunci mapping = MIC material
++  " asli hasil terjemahan alias (GT_AMIC), bukan MIC lot. BATCH_MIC bisa
++  " MIC material lain bila lot lintas material (XMAT/TTA), sehingga
++  " limit mapping tidak ketemu dan jatuh ke spec lot.
++  LV_LMIC = PS_DATA-BATCH_MIC.
++  READ TABLE GT_AMIC INTO LS_AML
++    WITH KEY VBELN = PS_DATA-VBELN
++             AMAT  = PS_DATA-COA_MAT
++             MATNR = PS_DATA-MATNR
++             AMIC  = PS_DATA-MIC.
++  IF SY-SUBRC = 0 AND LS_AML-BMIC IS NOT INITIAL.
++    LV_LMIC = LS_AML-BMIC.
++  ENDIF.
+   " Tanpa lot: spec dari plan (PLMK) lalu master QPMK terbaru
+   IF PS_DATA-INSLOT IS INITIAL.
+     CLEAR: LV_MIN, LV_MAX, LV_FND, LV_NOINS.
+@@ -7076,7 +7091,7 @@
+     SELECT SINGLE LOWER_LIMIT UPPER_LIMIT INTO (LV_LOW, LV_UPP)
+       FROM ZMAP_COA
+       WHERE MATNR    = PS_DATA-MATNR
+-        AND MIC      = PS_DATA-BATCH_MIC
++        AND MIC      = LV_LMIC
+         AND KUNNR    = ' '
+         AND DELETION NE 'X'.
+   ENDIF.
+@@ -7084,7 +7099,7 @@
+     SELECT SINGLE LOWER_LIMIT UPPER_LIMIT INTO (LV_CLOW, LV_CUPP)
+       FROM ZMAP_COA
+       WHERE MATNR    = PS_DATA-MATNR
+-        AND MIC      = PS_DATA-BATCH_MIC
++        AND MIC      = LV_LMIC
+         AND KUNNR    = LV_KUN
+         AND DELETION NE 'X'.
+     IF SY-SUBRC = 0.

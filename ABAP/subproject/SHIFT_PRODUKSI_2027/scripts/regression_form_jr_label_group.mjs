@@ -2,6 +2,7 @@
  *  Pembanding = logika sebelum refactor (jam hardcode jadwal baru / predikat lama per program). Baca saja. */
 import { writeFileSync } from 'node:fs';
 import { HANDLERS as H } from '/var/www/MCP/MCP SAP/sap-leader-mcp/src/tool-registry.js';
+const M3 = process.env.MAP === '3'; // isi ZTMAP_SHIFT: 3 baris (23 Des 2026) atau 4 baris
 await H.set_active_server({ server_ref: 'sandbox-new' });
 const run = async a => {
   const bad = a.find(l => l.length > 72); if (bad) throw new Error('>72: ' + bad);
@@ -9,14 +10,23 @@ const run = async a => {
   if (r.sid !== 'TRS') throw new Error('route'); if (r.result.ERRORMESSAGE) throw new Error(r.result.ERRORMESSAGE);
   return (r.result.WRITES ?? []).map(w => w.ZEILE.trim()).filter(Boolean);
 };
+// CUTOFF=YYYYMMDD,HHMMSS: uji cut off lain, baris ZMAP_TYPE diubah lalu di-ROLLBACK
+const [CD, CT] = (process.env.CUTOFF || '20261231,230000').split(',');
+const setCut = process.env.CUTOFF ? [
+  `UPDATE ZMAP_TYPE SET TEXT1 = '${CD}' TEXT2 = '${CT}'`,
+  "  WHERE TCODE = SPACE AND PROG = 'ZTMAP_SHIFT' AND TYPE = 'SHIFT'",
+  "  AND OPT = 'CUTOFF' AND VALUE = '1'.",
+  "IF SY-DBCNT <> 1. WRITE / 'NOROW'. ROLLBACK WORK. RETURN. ENDIF."] : [];
 const res = [];
 // ---------- JR: ambil sampel GR dari AFRU (baru & lama)
 const pick = async where => (await H.read_table({ table: 'AFRU', fields: ['AUFNR', 'LTXA1', 'IEDD', 'IEDZ', 'WERKS'], where, rowcount: 400 })).rows
   .filter(r => /^\d{10}$/.test(r.LTXA1));
 const nw = await pick(["IEDD >= '20261231'", "AND STOKZ = ' '", "AND STZHL = '00000000'"]);
 const od = await pick(["IEDD BETWEEN '20260101' AND '20261230'", "AND STOKZ = ' '", "AND STZHL = '00000000'"]);
+const n1 = await pick(["IEDD >= '20270101'", "AND STOKZ = ' '", "AND STZHL = '00000000'", "AND ( IEDZ >= '230000' OR IEDZ <= '070001' )"]);
+console.log('sampel jam Shift 1 jadwal baru', n1.length);
 const uniq = a => [...new Map(a.map(r => [r.AUFNR + r.LTXA1, r])).values()];
-const samples = [...uniq(nw).slice(0, 60), ...uniq(od).slice(0, 30)];
+const samples = [...uniq(n1).slice(0, 40), ...uniq(nw).slice(0, 60), ...uniq(od).slice(0, 30)];
 for (const prog of ['ZPPR_JR_DAILY_PROCESS_CV_TH_LM', 'ZPPR_JR_DAILY_PRC_CV_TH_LM_TTE', 'ZTPPR_JR_DAILY_PROCESS_CV_TH']) {
   const a = ['REPORT ZTMP_JR.',
     'DATA: R TYPE REF TO DATA, TN TYPE STRING, NIK TYPE AFRU-PERNR,',
@@ -44,10 +54,10 @@ for (const prog of ['ZPPR_JR_DAILY_PROCESS_CV_TH_LM', 'ZPPR_JR_DAILY_PRC_CV_TH_L
     "    ENDSELECT.",
     "    IF D IS INITIAL. D = &3. ENDIF.",
     "  ENDIF.",
-    "  IF D > '20261231' OR ( D = '20261231' AND T >= '230000' ).",
+    `  IF D > '${CD}' OR ( D = '${CD}' AND T >= '${CT}' ).`,
     "    NEW = 'X'.",
-    "    IF T < '070000' OR T >= '230000'. ES = 'Shift1'.",
-    "    ELSEIF T < '150000'. ES = 'Shift2'. ELSE. ES = 'Shift3'. ENDIF.",
+    `    IF T < '${M3 ? '070001' : '070000'}' OR T >= '230000'. ES = 'Shift1'.`,
+    `    ELSEIF T < '${M3 ? '150001' : '150000'}'. ES = 'Shift2'. ELSE. ES = 'Shift3'. ENDIF.`,
     '    SELECT SINGLE ZZGROUP INTO EG FROM ZGROUP WHERE ZZTANGGAL = D',
     '      AND ZZJAM_MASUK <= T',
     "      AND ( ZZJAM_KELUAR > T OR ZZJAM_KELUAR = '000000' ).",
@@ -69,7 +79,9 @@ for (const prog of ['ZPPR_JR_DAILY_PROCESS_CV_TH_LM', 'ZPPR_JR_DAILY_PRC_CV_TH_L
     "  ASSIGN COMPONENT 'ZGROUP' OF STRUCTURE <L> TO <F>.",
     "  CONCATENATE S <F> W1 W2 INTO S SEPARATED BY '|'.",
     "  WRITE: / S.");
+  a.push(...setCut);
   for (const s of samples) a.push(`TC '${s.AUFNR}' '${s.LTXA1}'`, `   '${s.IEDD}' '${s.IEDZ}'.`);
+  if (setCut.length) a.push('ROLLBACK WORK.');
   const w = await run(a);
   for (const l of w.filter(x => x.startsWith('R|'))) {
     const [, aufnr, mblnr, d, t, nw, es, eg, as, ag, w1, w2] = l.split('|');

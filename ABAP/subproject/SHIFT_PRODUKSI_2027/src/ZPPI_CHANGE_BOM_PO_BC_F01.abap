@@ -1909,11 +1909,13 @@ ENDFORM.                    " GET_BWART_ALL
 *  Semua penentuan Shift dan Group produksi program ini ada di sini.
 *  Jangan menulis aturan jam shift di tempat lain.
 *
-*  CUTOVER jadwal shift : 31.12.2026 jam 23:00:00
-*  (konstanta LC_CUTOVER_DATE / LC_CUTOVER_TIME di bawah)
+*  CUT OFF jadwal shift : dari mapping ZMAP_TYPE, 1 baris untuk semua
+*  program shift: TCODE kosong, PROG ZTMAP_SHIFT, TYPE SHIFT,
+*  OPT CUTOFF, VALUE 1, TEXT1 = tanggal YYYYMMDD, TEXT2 = jam HHMMSS.
+*  Baris tidak ada / dihapus / format salah -> 31.12.2026 23:00:00.
 *  Waktu acuan program  : tanggal/jam selesai konfirmasi (AFRU-IEDD / IEDZ)
 *
-*  A. Waktu >= 31.12.2026 23:00:00 -> JADWAL BARU
+*  A. Waktu >= cut off -> JADWAL BARU
 *     Shift I   23:00 - 07:00 (melewati tengah malam)
 *     Shift II  07:00 - 15:00
 *     Shift III 15:00 - 23:00
@@ -1921,7 +1923,7 @@ ENDFORM.                    " GET_BWART_ALL
 *       ZZJAM_MASUK <= jam < ZZJAM_KELUAR, ZZJAM_KELUAR 00:00:00
 *       berarti tengah malam (akhir hari), tanggal = AFRU-IEDD.
 *
-*  B. Waktu <  31.12.2026 23:00:00 -> JADWAL LAMA (blok ELSE)
+*  B. Waktu <  cut off -> JADWAL LAMA (blok ELSE)
 *     Shift I 00:00-07:00, Shift II 07:00-15:30, Shift III 15:30-24:00.
 *     Logika lama dibiarkan apa adanya (termasuk cara baca ZGROUP
 *     lama) supaya hasil laporan/label historis tidak berubah.
@@ -1931,13 +1933,55 @@ ENDFORM.                    " GET_BWART_ALL
 FORM F_SHIFT_PRODUKSI_2027 USING    PV_DATE TYPE D
                                     PV_TIME TYPE T
                            CHANGING PV_GROUP.
-  CONSTANTS: LC_CUTOVER_DATE TYPE D VALUE '20261231',
-             LC_CUTOVER_TIME TYPE T VALUE '230000'.
+  STATICS: SV_CUTOFF_READ TYPE C,
+           SV_CUTOFF_DATE TYPE D,
+           SV_CUTOFF_TIME TYPE T.
+  DATA: LS_CUTOFF      TYPE ZMAP_TYPE,
+        LV_CUTOFF_DATE TYPE D,
+        LV_CUTOFF_TIME TYPE T.
+
+*  Cut off dari ZMAP_TYPE, dibaca sekali per proses
+  IF SV_CUTOFF_READ IS INITIAL.
+    SV_CUTOFF_READ = 'X'.
+*   Cadangan bila baris tidak ada / dihapus / formatnya salah
+    SV_CUTOFF_DATE = '20261231'.
+    SV_CUTOFF_TIME = '230000'.
+    SELECT SINGLE * FROM ZMAP_TYPE INTO LS_CUTOFF
+      WHERE TCODE = SPACE
+      AND   PROG  = 'ZTMAP_SHIFT'
+      AND   TYPE  = 'SHIFT'
+      AND   OPT   = 'CUTOFF'
+      AND   VALUE = '1'.
+    IF SY-SUBRC = 0 AND LS_CUTOFF-DELETION IS INITIAL AND
+       STRLEN( LS_CUTOFF-TEXT1 ) = 8 AND
+       LS_CUTOFF-TEXT1(8) CO '0123456789' AND
+       STRLEN( LS_CUTOFF-TEXT2 ) = 6 AND
+       LS_CUTOFF-TEXT2(6) CO '0123456789'.
+      LV_CUTOFF_DATE = LS_CUTOFF-TEXT1(8).
+      LV_CUTOFF_TIME = LS_CUTOFF-TEXT2(6).
+      CALL FUNCTION 'DATE_CHECK_PLAUSIBILITY'
+        EXPORTING
+          DATE   = LV_CUTOFF_DATE
+        EXCEPTIONS
+          OTHERS = 1.
+      IF SY-SUBRC = 0.
+        CALL FUNCTION 'TIME_CHECK_PLAUSIBILITY'
+          EXPORTING
+            TIME   = LV_CUTOFF_TIME
+          EXCEPTIONS
+            OTHERS = 1.
+      ENDIF.
+      IF SY-SUBRC = 0.
+        SV_CUTOFF_DATE = LV_CUTOFF_DATE.
+        SV_CUTOFF_TIME = LV_CUTOFF_TIME.
+      ENDIF.
+    ENDIF.
+  ENDIF.
 
 *  Catatan: PV_GROUP sengaja tidak di-CLEAR (sama seperti logika asli:
 *  bila baris ZGROUP tidak ketemu, isi field sebelumnya tetap dipakai).
-  IF PV_DATE > LC_CUTOVER_DATE OR
-     ( PV_DATE = LC_CUTOVER_DATE AND PV_TIME >= LC_CUTOVER_TIME ).
+  IF PV_DATE > SV_CUTOFF_DATE OR
+     ( PV_DATE = SV_CUTOFF_DATE AND PV_TIME >= SV_CUTOFF_TIME ).
 *   ---- A. JADWAL BARU ------------------------------------------------
     SELECT SINGLE ZZGROUP INTO PV_GROUP
       FROM ZGROUP

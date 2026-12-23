@@ -1,0 +1,8 @@
+set -e
+T="$1"; TAG="$2"
+CH=60 node load.mjs "$T" ins MARA MAKT MARC MARM MVKE QPMK QPMT MAPL PLKO PLAS PLPO PLMK ZMAP_COA LIKP VBAK
+CH=100 node load.mjs "$T" ins MCH1 MCHA INOB KSSK ZBATCHISTORY AFPO QALS
+CH=40 node load.mjs "$T" ins LIPS VBUK VBUP VBFA VBAP VBKD VBPA VEKP VEPO MKPF AUFM MSEG
+CH=120 node load.mjs "$T" ins QAMV QAMR
+CH=400 node load.mjs "$T" ins AUSP
+echo DONE

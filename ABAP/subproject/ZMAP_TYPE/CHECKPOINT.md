@@ -2,16 +2,21 @@
 
 | Atribut | Isi |
 |---|---|
-| Tanggal | 2026-12-22 17:17 WIB |
-| Status | Value help popup aktif, teruji di PCR :121 |
+| Tanggal | 2026-12-23 11:09 WIB |
+| Status | Aktif sandbox-new 5.134 baris. Syntax, readback, dan RFC PASS. Shift: 11 program dengan source masing-masing. GUI NOT RUN. 0 write data. |
 | Server source terakhir | sandbox-new client 130 |
-| Jumlah baris source | ZMAP_TYPE 4.725 |
+| Jumlah baris source | ZMAP_TYPE 5.134 |
 | Backup awal | [Source](outputs/ZMAP_TYPE_sandbox-new_before_panel_20261222.abap), [CUA](outputs/ZMAP_TYPE_sandbox-new_before_panel_repository.xml) |
 
 ## Log Sesi
 
 | Waktu | AI / device | Pekerjaan | Status | Next step |
 |---|---|---|---|---|
+| 2026-12-23 11:09 | Codex / Linux | Tambahkan popup daftar program pemakai dan pilihan source per mapping. | Aktif sandbox-new 5.134 baris. Syntax, readback, dan RFC PASS. Shift: 11 program dengan source masing-masing. GUI NOT RUN. 0 write data. | Verifikasi popup, klik Source, dan F3 pada SAP GUI sandbox-new. |
+| 2026-12-23 11:04 | Codex / Linux | Perbaiki Cek pemakaian untuk mapping dengan kunci nama tabel. | Aktif sandbox-new 4.995 baris, syntax RC 0 dan readback PASS. RFC: ZMMF_SCARP baris 233 Dirujuk. GUI NOT RUN. 0 write data. | Verifikasi klik Pemakaian dari GUI sandbox-new. |
+| 2026-12-23 10:57 | Codex / Linux | Analisa Cek pemakaian untuk kunci tabel ZTMAP_SHIFT / SHIFT / CUTOFF / 1. | Penyebab terverifikasi di sandbox-new. PROG berisi tabel transparan, pembuka source menganggap report. 0 write SAP. | Jika disetujui, kenali objek DDIC dan cari pembacaan ZMAP_TYPE dengan kunci yang cocok. |
+| 2026-12-23 08:43 | Codex / Linux | Tambahkan Cari, Simpan (n), Isi mapping, dan judul konteks Value pada Panel Terpadu. | Aktif sandbox-new. EV_SUCCESS=X, readback 4.889 baris cocok, syntax dan uji logika RFC PASS. GUI NOT RUN. 0 write data mapping. | Verifikasi alur Cari, Simpan, dan Isi mapping pada GUI sandbox-new. |
+| 2026-12-23 08:30 | Codex / Linux | Ringkas judul Panel Terpadu ZMAP_TYPE menjadi Mapping Program. | Aktif sandbox-new. EV_SUCCESS=X, syntax RC 0, readback 4.725 baris cocok. GUI NOT RUN. | Verifikasi tampilan saat sesi GUI sandbox-new tersedia. |
 | 2026-12-22 17:17 | Claude / Linux | Value help (F4) di popup Baru, Tambah, dan Ubah panel ZMAP_TYPE untuk T-code, Program, Type, Option. | Aktif sandbox-new 4.725 baris. Syntax, readback, GUI PCR :121 PASS. 0 write data. | Baginda review di sandbox-new. DEV belum diubah. |
 | 2026-12-22 17:13 | Claude / Linux | Deteksi mapping kosong di panel ZMAP_TYPE: baris oranye per T-code dan daftar semua program (tombol Cek mapping kosong). | Aktif sandbox-new 4.537 baris. Syntax, readback, uji RFC, GUI PCR :121 PASS. 33 kunci belum lengkap terdaftar. 0 write data. Jalur editor SAP GUI Windows NOT RUN. | Baginda review 33 kunci dan coba dari SAP GUI Windows. DEV belum diubah. |
 | 2026-12-22 16:53 | Claude / Linux | Klik Pemakaian di panel ZMAP_TYPE membuka source di baris rujukan, Back kembali ke panel. | Aktif sandbox-new 3.910 baris. Syntax, readback, 7 skenario RFC, GUI PCR :121 PASS. 0 write data. Jalur editor SAP GUI Windows NOT RUN. | Baginda coba klik Pemakaian dari SAP GUI Windows. DEV belum diubah. |

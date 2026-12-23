@@ -1129,23 +1129,26 @@ ENDFORM.                                          "fcode_tc_mark_lines
 *  Semua penentuan Shift dan Group produksi program ini ada di sini.
 *  Jangan menulis aturan jam shift di tempat lain.
 *
-*  CUTOVER jadwal shift : 31.12.2026 jam 23:00:00
-*  (konstanta LC_CUTOVER_DATE / LC_CUTOVER_TIME di bawah)
+*  CUT OFF jadwal shift : dari mapping ZMAP_TYPE, 1 baris untuk semua
+*  program shift: TCODE kosong, PROG ZTMAP_SHIFT, TYPE SHIFT,
+*  OPT CUTOFF, VALUE 1, TEXT1 = tanggal YYYYMMDD, TEXT2 = jam HHMMSS.
+*  Baris tidak ada / dihapus / format salah -> 31.12.2026 23:00:00.
 *  Waktu acuan program  : tanggal/jam dokumen GR (MKPF-CPUDT / CPUTM)
 *
-*  A. Waktu >= 31.12.2026 23:00:00 -> JADWAL BARU
+*  A. Waktu >= cut off -> JADWAL BARU
 *     Shift I   23:00 - 07:00 (melewati tengah malam)
 *     Shift II  07:00 - 15:00
 *     Shift III 15:00 - 23:00
 *     - Nomor shift dibaca dari tabel ZTMAP_SHIFT, tidak ada jam
 *       yang ditulis di program:
-*       START_TIME <= jam <= END_TIME, nomor shift = COUNTER.
+*       START_TIME <= jam < END_TIME, nomor shift = COUNTER.
+*       Jam bulat: 07:00-15:00, 15:00-23:00, 23:00-07:00.
 *       Jadwal berubah cukup ubah isi ZTMAP_SHIFT.
-*     - Shift yang melewati tengah malam disimpan 2 baris dengan
-*       COUNTER sama (mis. 23:00-23:59:59 dan 00:00-06:59:59).
-*       Baris malam (bukan yang mulai 00:00) = hari produksi besok.
+*     - Shift lewat tengah malam disimpan 1 baris, START_TIME lebih
+*       besar dari END_TIME (mis. 23:00:00 - 07:00:00).
+*       Jam mulai START_TIME s/d 23:59:59 = hari produksi besok.
 *
-*  B. Waktu <  31.12.2026 23:00:00 -> JADWAL LAMA (blok ELSE)
+*  B. Waktu <  cut off -> JADWAL LAMA (blok ELSE)
 *     Shift I 00:00-07:00, Shift II 07:00-15:30, Shift III 15:30-24:00.
 *     Logika lama dibiarkan apa adanya (termasuk cara baca ZGROUP
 *     lama) supaya hasil laporan/label historis tidak berubah.
@@ -1153,31 +1156,75 @@ ENDFORM.                                          "fcode_tc_mark_lines
 *  Hasil: PS_MSEG-SHIFT_NO dan PS_MSEG-PROD_DATE (tanggal produksi).
 *&---------------------------------------------------------------------*
 FORM F_SHIFT_PRODUKSI_2027 CHANGING PS_MSEG TYPE TY_MSEG.
-  CONSTANTS: LC_CUTOVER_DATE TYPE D VALUE '20261231',
-             LC_CUTOVER_TIME TYPE T VALUE '230000'.
-  DATA: LS_MAP_SHIFT TYPE ZTMAP_SHIFT,
-        LS_MAP_00    TYPE ZTMAP_SHIFT.
+  STATICS: SV_CUTOFF_READ TYPE C,
+           SV_CUTOFF_DATE TYPE D,
+           SV_CUTOFF_TIME TYPE T.
+  DATA: LS_CUTOFF      TYPE ZMAP_TYPE,
+        LV_CUTOFF_DATE TYPE D,
+        LV_CUTOFF_TIME TYPE T.
+  DATA: LS_MAP_SHIFT TYPE ZTMAP_SHIFT.
+
+*  Cut off dari ZMAP_TYPE, dibaca sekali per proses
+  IF SV_CUTOFF_READ IS INITIAL.
+    SV_CUTOFF_READ = 'X'.
+*   Cadangan bila baris tidak ada / dihapus / formatnya salah
+    SV_CUTOFF_DATE = '20261231'.
+    SV_CUTOFF_TIME = '230000'.
+    SELECT SINGLE * FROM ZMAP_TYPE INTO LS_CUTOFF
+      WHERE TCODE = SPACE
+      AND   PROG  = 'ZTMAP_SHIFT'
+      AND   TYPE  = 'SHIFT'
+      AND   OPT   = 'CUTOFF'
+      AND   VALUE = '1'.
+    IF SY-SUBRC = 0 AND LS_CUTOFF-DELETION IS INITIAL AND
+       STRLEN( LS_CUTOFF-TEXT1 ) = 8 AND
+       LS_CUTOFF-TEXT1(8) CO '0123456789' AND
+       STRLEN( LS_CUTOFF-TEXT2 ) = 6 AND
+       LS_CUTOFF-TEXT2(6) CO '0123456789'.
+      LV_CUTOFF_DATE = LS_CUTOFF-TEXT1(8).
+      LV_CUTOFF_TIME = LS_CUTOFF-TEXT2(6).
+      CALL FUNCTION 'DATE_CHECK_PLAUSIBILITY'
+        EXPORTING
+          DATE   = LV_CUTOFF_DATE
+        EXCEPTIONS
+          OTHERS = 1.
+      IF SY-SUBRC = 0.
+        CALL FUNCTION 'TIME_CHECK_PLAUSIBILITY'
+          EXPORTING
+            TIME   = LV_CUTOFF_TIME
+          EXCEPTIONS
+            OTHERS = 1.
+      ENDIF.
+      IF SY-SUBRC = 0.
+        SV_CUTOFF_DATE = LV_CUTOFF_DATE.
+        SV_CUTOFF_TIME = LV_CUTOFF_TIME.
+      ENDIF.
+    ENDIF.
+  ENDIF.
 
   CLEAR PS_MSEG-SHIFT_NO.
   PS_MSEG-PROD_DATE = PS_MSEG-BUDAT.
 
-  IF PS_MSEG-CPUDT > LC_CUTOVER_DATE OR
-     ( PS_MSEG-CPUDT = LC_CUTOVER_DATE AND
-       PS_MSEG-CPUTM >= LC_CUTOVER_TIME ).
+  IF PS_MSEG-CPUDT > SV_CUTOFF_DATE OR
+     ( PS_MSEG-CPUDT = SV_CUTOFF_DATE AND
+       PS_MSEG-CPUTM >= SV_CUTOFF_TIME ).
 *   ---- A. JADWAL BARU ------------------------------------------------
     PS_MSEG-PROD_DATE = PS_MSEG-CPUDT.
     SELECT SINGLE * FROM ZTMAP_SHIFT INTO LS_MAP_SHIFT
       WHERE START_TIME <= PS_MSEG-CPUTM
-      AND   END_TIME   >= PS_MSEG-CPUTM.
+      AND   END_TIME   >  PS_MSEG-CPUTM.
+    IF SY-SUBRC <> 0.
+*     Shift lewat tengah malam (START_TIME > END_TIME)
+      SELECT SINGLE * FROM ZTMAP_SHIFT INTO LS_MAP_SHIFT
+        WHERE START_TIME > ZTMAP_SHIFT~END_TIME
+        AND ( START_TIME <= PS_MSEG-CPUTM OR
+              END_TIME   >  PS_MSEG-CPUTM ).
+    ENDIF.
     IF SY-SUBRC = 0.
       PS_MSEG-SHIFT_NO = LS_MAP_SHIFT-COUNTER.
-*     Bagian malam shift yang melewati tengah malam: shift yang sama
-*     juga punya baris mulai 00:00 -> masuk hari produksi besok
-      IF LS_MAP_SHIFT-START_TIME <> '000000'.
-        SELECT SINGLE * FROM ZTMAP_SHIFT INTO LS_MAP_00
-          WHERE COUNTER    = LS_MAP_SHIFT-COUNTER
-          AND   START_TIME = '000000'.
-        IF SY-SUBRC = 0.
+*     Bagian malam shift lewat tengah malam -> hari produksi besok
+      IF LS_MAP_SHIFT-START_TIME > LS_MAP_SHIFT-END_TIME.
+        IF PS_MSEG-CPUTM >= LS_MAP_SHIFT-START_TIME.
           PS_MSEG-PROD_DATE = PS_MSEG-PROD_DATE + 1.
         ENDIF.
       ENDIF.

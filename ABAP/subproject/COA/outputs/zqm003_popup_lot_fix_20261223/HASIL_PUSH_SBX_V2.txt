@@ -1,0 +1,9 @@
+push ZQMI_COA_F01 8527 X Program source code, Text Elements, dan GUI Titles/Statuses berhasil diperbarui.
+RC     0                                                    0
+ 
+push ZQMI_COA_ALV 1533 X Program source code, Text Elements, dan GUI Titles/Statuses berhasil diperbarui.
+RC     0                                                    0
+ 
+push ZQMI_COA_ALV 1534 X Program source code, Text Elements, dan GUI Titles/Statuses berhasil diperbarui.
+RC     0                                                    0
+ 

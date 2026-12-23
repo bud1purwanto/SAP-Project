@@ -2,11 +2,11 @@
 
 | Atribut | Isi |
 |---|---|
-| Tanggal | 2026-12-22 14:54 |
-| Status | 31 DO diuji. Regresi 27 DO: 25 identik, 2 berubah sesuai aturan. Dua replika identik, dua DO target TTA/non-TTA terisi sesuai skenario. Semua cocok dengan kandidat patch. Email ke Aisyah terkirim. |
-| Server source terakhir | DEV AIX (TRD client 130), ZQMI_COA_F01 |
-| Jumlah baris source | ZQMI_COA_F01 DEV 8461, cocok dengan kandidat teruji |
-| Backup terakhir | `src/audit_mapping_pending_20261222/ZMAP_COA_MIC_dengan_audit_mapping.abap` |
+| Tanggal | 2026-12-23 16:45 |
+| Status | Source aktif dan data PRD mendukung ketiga fix. Regresi output semua kolom BLOCKED karena PRD menolak harness RFC. 0 write SAP. |
+| Server source terakhir | PRD AIX (PRT client 999) dan QA (TRQ client 320) |
+| Jumlah baris source | PRD dan QA: ZQMI_COA_F01 8476, ZMAP_COA_MIC 7745 |
+| Backup terakhir | `outputs/ZMAP_COA_MIC_sandbox_new_TRS_before_restore_audit_20261223.abap` |
 
 Baseline ZQM003 DEV AIX siap dibandingkan. Selesai. 27/27 DO, 33.597 baris ZQM003, 301 baris pembanding ZQM002, 0 write SAP. Source aktif ALV 825 baris dan F01 8.214 baris. [Baseline Markdown](docs/2026-12-17_BASELINE_REGRESI_ZQM003_DEV_AIX.md)
 
@@ -25,6 +25,21 @@ Pengikatan CR ZQM003 terverifikasi. Selesai. APPEND/COMP RC 0, E071 LOCKFLAG=X u
 ## Log Sesi (terbaru di atas, wajib — lihat [08](../00_RULES/08_Checkpoint_Wajib.md))
 | Waktu | AI / device | Pekerjaan | Status | Next step |
 |---|---|---|---|---|
+| 2026-12-23 17:06 | Claude Code / Linux | Uji popup Insp. Lot ZQM003 di sandbox-new, background dan GUI, plus perbaikan v2. | 192 DO, 1.901 popup, 48 klik GUI sesuai. Value identik dengan program asli. Commit F01 v155 dan ALV v22 oleh Baginda. DEV/QA/PRD belum. [Hasil](docs/2026-12-23_HASIL_UJI_POPUP_ZQM003_SANDBOX.md) | Baginda deploy F01 + ALV ke DEV dengan CR baru. Putuskan temuan roll tanpa nomor dan filter Material. |
+| 2026-12-23 16:45 | Codex / Linux | Cek regresi COA case 26–28 di PRD client 999. | Source aktif dan data PRD mendukung ketiga fix. Regresi output semua kolom BLOCKED karena PRD menolak harness RFC. 0 write SAP. [Bukti](docs/2026-12-23_REGRESI_PRD_COA_CASE_26_28.md) | Lanjut cek ZQM002 dan ZQM003 setelah sesi SAP GUI PRD client 999 login di VNC. |
+| 2026-12-23 16:37 | Codex / Linux | Verifikasi import TRDK925145 di PRD AIX (PRT/999). | Import berhasil. TPALOG mencatat 2026-12-23 16:28:07, TARSYSTEM TRP, client 999, step I, RC 0000. Source ZQMI_COA_F01 dan ZMAP_COA_MIC di Production AIX identik dengan QA. DWINACTIV kosong untuk kedua objek. 0 write SAP. | — |
+| 2026-12-23 16:34 | Codex / Linux | Cek ulang import TRDK925145 di PRD AIX (PRT/999). | Belum masuk PRD. TPALOG kosong untuk CR ini. ZQMI_COA_F01 dan ZMAP_COA_MIC di PRD masih versi lama. 0 write SAP. | Menunggu import Basis melalui GLPI #20699. |
+| 2026-12-23 16:25 | Codex / Linux | Cek ulang import TRDK925145 di PRD AIX (PRT/999). | Belum masuk PRD. TPALOG kosong untuk TRDK925145. Source aktif masih versi lama: ZQMI_COA_F01 8.289 vs QA 8.476, ZMAP_COA_MIC 7.605 vs QA 7.745. 0 write SAP. | Menunggu import oleh Basis melalui GLPI #20699. |
+| 2026-12-23 15:47 | Codex / Linux | Rancangan uji klik Insp. Lot ZQM003 TRS 130 | Excel 17 prioritas, 107 kombinasi, 342 baris lot, 19 tambahan. GUI NOT RUN. 0 write SAP. [UAT](docs/2026-12-23_UAT_POPUP_ZQM003_SANDBOX.md) | Uji 9 DO sandbox dan lengkapi data untuk 12 kasus BLOCKED. |
+| 2026-12-23 15:44 | Codex / Linux | Review regresi popup ZQM003 dan Value ZQM002 | WARN. 87 pasangan identik untuk output utama, 62 baris barrier DEV diperiksa, 0 write SAP. [Review](outputs/zqm003_popup_lot_fix_20261223/SKENARIO_UJI.md) | Uji GUI, multi-DO dan preview cetak di DEV. Konfirmasi fallback QAMR sibling. |
+| 2026-12-23 15:38 | Claude / Linux | Perbaiki popup Insp. Lot ZQM003 (barrier, sibling SR, lot JR sebelumnya). | Aktif di sandbox-new: F01 8.510 dan ALV 1.432 baris, syntax RC 0, readback identik, inaktif 0. Regresi 87 DO identik. Uji layar NOT RUN. [Skenario](outputs/zqm003_popup_lot_fix_20261223/SKENARIO_UJI.md) | Baginda deploy F01 + ALV ke DEV, lalu uji layar 5 DO. |
+| 2026-12-23 15:27 | Codex / Linux | Cek ulang status import TRDK925145 di PRD AIX (PRT/999). | Belum masuk PRD. TPALOG kosong. Source ZQMI_COA_F01 dan ZMAP_COA_MIC masih berbeda dari QA. DWINACTIV kosong. 0 write SAP. | Menunggu import Basis melalui GLPI #20699. |
+| 2026-12-23 15:17 | Claude / Linux | Cek popup Lot Value ZQM003 PRD untuk DO 0085463721 MIC SEWBMVTR. | Value 0.22 benar. Rincian popup salah untuk MIC barrier: lot sumber tertulis Tidak, lot tanpa hasil tertulis Ya. 0 write SAP. [Bukti](outputs/cek_popup_ewb_prd_20261223/README.md) | Tunggu keputusan Baginda untuk perbaikan popup di sandbox-new. |
+| 2026-12-23 15:02 | Codex / Linux | Cek ulang import COA TRDK925145 langsung di PRD AIX (PRT client 999). | Belum terimpor. TPALOG dan E070 kosong untuk CR ini. ZQMI_COA_F01 dan ZMAP_COA_MIC masih berbeda dari QA. DWINACTIV kosong untuk kedua objek. 0 write SAP. | Menunggu import oleh Basis melalui GLPI #20699. |
+| 2026-12-23 14:10 | Claude / Linux | Cek import TRDK925145 di QA dan regresi semua kolom ZQM002/ZQM003 di QA (harness baca saja). | Import QA 13:37, source = DEV. 39 DO, 29 berisi data, 38 identik, 0085051571 berubah sesuai aturan fallback (lot 040000140740). [Folder](src/alias_limit_20261223/qa/) | Uji GUI QA: cetak COA dan ZQM001A. Validasi Aisyah OK (chat 22 Des 16:45). PRD belum. |
+| 2026-12-23 13:15 | Claude / Linux | Susun draft balasan release CR TRDK925145 (GLPI #20699). | Terkirim di GLPI 13:26, CR released 13:29, belum di QA. DEV = sandbox-new untuk ZQMI_COA_F01 dan ZMAP_COA_MIC, syntax RC 0, DWINACTIV kosong, LOCKFLAG X, CR/task D. [Draft](outputs/GLPI_RELEASE_CR_TRDK925145_20261223.html) | Baginda kirim ke GLPI. Validasi Aisyah untuk 0085461246 dan 0085006289 belum terlihat. |
+| 2026-12-23 10:26 | Claude / Linux | Cek laporan Aisyah: download ZQM001A Lihat Data tanpa parameter tidak lengkap. | Analisa baca saja. Source PRD GET_DATA tanpa batas baris, tidak ada layout/varian tersimpan. ZMAP_COA PRD 7.217 baris/591 material, QA 2.876/297, DEV 319/26. Penyebab di sisi Aisyah belum terbukti. 0 write SAP. | Minta SID, jumlah baris file dan contoh material yang hilang dari Aisyah. |
+| 2026-12-23 09:53 | Codex / Linux | Pulihkan Audit Mapping dan Back/Exit/Cancel ZQM001A di sandbox-new. | Selesai. EV_SUCCESS=X, 7745 baris identik, syntax aktif RC 0, DWINACTIV kosong dan regresi rutin 10/10 PASS. 0 write data bisnis. | Uji visual SAP GUI belum dijalankan. |
 | 2026-12-22 16:43 | Claude / Linux | Lengkapi 6 master batch resin di DEV AIX agar ZQM015 bisa trace DO uji COA (laporan Aisyah: Batch RPV 1000000029 does not exist). | Selesai. RPC 2000000035; RPV 1000000029, 1000000031, 1000000035, 1000000057, 1000000061 dibuat via BAPI_BATCH_CREATE plant 2000, tanpa stok. GET_DATA ZQM015 lewat RFC: 36 baris roll di 4 DO tanpa error. Nilai ZQM002/ZQM003 4 DO identik. BAPI tetap tersimpan walau ROLLBACK. GUI ZQM015 belum diuji. | Aisyah ulang trace dan lanjut validasi 0085006319, 0085461246, 0085006289. [Skrip](scripts/_adhoc/dev_batch_resin_20261222.mjs) |
 | 2026-12-22 16:10 | Claude / Linux | Perbaiki Back/Exit/Cancel Panel Terpadu ZQM001A (ZMAP_COA_MIC) yang keluar program tanpa tanya simpan. | Aktif sandbox-new 7.613 baris, syntax PASS, GUI status dan text pool identik, GUI :121 PASS. 0 write data. DEV belum. | Baginda deploy ke DEV bila setuju. [Backup](outputs/ZMAP_COA_MIC_sandbox-new_before_back_20261222.abap) |
 | 2026-12-22 14:55 | Claude / Linux | Regresi ulang ZQM002 dan ZQM003 di DEV AIX dengan F01 aktif, termasuk cek GUI :121. | 31 DO. Regresi 27 DO: 25 identik, 0085006289 dan 0085461246 berubah sesuai aturan. Sama dengan regresi sebelumnya. GUI 4 DO cocok. Cetak belum diuji. | Tunggu validasi Aisyah di GLPI #20699, lalu rilis CR TRDK925145 ke QA. |
@@ -236,11 +251,11 @@ Pengikatan CR ZQM003 terverifikasi. Selesai. APPEND/COMP RC 0, E071 LOCKFLAG=X u
 ## 1. Yang Sudah Selesai
 
 ## 2. Perubahan Terakhir
-| Tanggal | 2026-12-17 13:25 |
+| Tanggal | 2026-12-23 15:02 |
 |---|---|---|---|
 
 ## 3. Keputusan Baginda
-| Tanggal | 2026-12-17 13:25 |
+| Tanggal | 2026-12-23 15:02 |
 |---|---|
 
 ## 4. Masih Terbuka / Next Step

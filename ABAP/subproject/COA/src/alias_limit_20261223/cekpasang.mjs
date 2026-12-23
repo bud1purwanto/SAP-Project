@@ -1,0 +1,10 @@
+import { readFileSync } from 'node:fs';
+import { serverManager } from 'file:///var/www/MCP/MCP%20SAP/sap-leader-mcp/src/server-manager.js';
+import { call_function } from 'file:///var/www/MCP/MCP%20SAP/sap-leader-mcp/src/tools/query-tools.js';
+await serverManager.loadConfig(); const i = await serverManager.setActiveServer('sandbox-new'); console.log(i.server?.name);
+const r = await call_function({function_name:'RPY_PROGRAM_READ',parameters:{PROGRAM_NAME:'ZQMI_COA_F01',WITH_INCLUDELIST:' '}});
+const live=(r.result?.SOURCE_EXTENDED||[]).map(x=>x.LINE.replace(/\s+$/,'')), f=readFileSync('ZQMI_COA_F01_sandbox-new_patch.abap','utf8').replace(/\n$/,'').split('\n').map(x=>x.replace(/\s+$/,''));
+console.log('baris',live.length,f.length,'sama:',JSON.stringify(live)===JSON.stringify(f));
+const p=['REPORT ZTMP_SYN.','DATA: LT TYPE TABLE OF ABAPTXT255, M TYPE STRING, L TYPE I.','DATA: W TYPE STRING, D TYPE TRDIR.',"SELECT SINGLE * FROM TRDIR INTO D WHERE NAME = 'ZQMI_COA'.","READ REPORT 'ZQMI_COA' INTO LT.","WRITE: / 'READ', SY-SUBRC, D-SUBC.",'SYNTAX-CHECK FOR LT MESSAGE M LINE L WORD W','DIRECTORY ENTRY D.',"WRITE: / 'SYNTAX', SY-SUBRC, L, W.",'WRITE: / M.'];
+const c = await call_function({function_name:'RFC_ABAP_INSTALL_AND_RUN',parameters:{PROGRAM:p.map(LINE=>({LINE}))}});
+console.log((c.result?.WRITES||[]).map(w=>w.ZEILE).join('\n'), c.result?.ERRORMESSAGE||'');process.exit(0);

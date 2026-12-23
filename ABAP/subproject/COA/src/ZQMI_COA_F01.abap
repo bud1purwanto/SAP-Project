@@ -48,6 +48,7 @@ INITIALIZATION.
            ISJR   TYPE C,
            VAL    TYPE QAMR-MITTELWERT,
            CNT    TYPE I,
+           REFLOT TYPE QALS-PRUEFLOS,  " lot JR sebelumnya (popup)
          END OF TY_JRAVG.
   DATA: GT_JRAVG TYPE TABLE OF TY_JRAVG,
         GS_JRAVG TYPE TY_JRAVG.
@@ -57,6 +58,26 @@ INITIALIZATION.
            VAL   TYPE QAMR-MITTELWERT,
            CNT   TYPE I,
          END OF TY_BARAVG.
+* 23/12/2026: lot sumber nilai barrier per DO (popup Insp. Lot ZQM003)
+  TYPES: BEGIN OF TY_BARLOT,
+           VBELN TYPE LIPS-VBELN,
+           MIC   TYPE QAMV-VERWMERKM,
+           LOT   TYPE QALS-PRUEFLOS,
+           VAL   TYPE QAMR-MITTELWERT,
+         END OF TY_BARLOT.
+  DATA: GT_BARLOT TYPE STANDARD TABLE OF TY_BARLOT,
+        GS_BARLOT TYPE TY_BARLOT.
+* 23/12/2026: MIC mapping yang tidak ada di lot tahapnya + lot tahap itu
+* (kosong = lot tidak ditemukan). Hanya keterangan popup Insp. Lot ZQM003
+  TYPES: BEGIN OF TY_NOMIC,
+           VBELN TYPE LIPS-VBELN,
+           MATNR TYPE LIPS-MATNR,
+           MIC   TYPE QAMV-VERWMERKM,
+           LOT   TYPE QALS-PRUEFLOS,
+         END OF TY_NOMIC.
+  DATA: GT_NOMIC TYPE SORTED TABLE OF TY_NOMIC
+          WITH UNIQUE KEY VBELN MATNR MIC LOT,
+        GS_NOMIC TYPE TY_NOMIC.
   DATA: GT_BARAVG TYPE TABLE OF TY_BARAVG,
         GS_BARAVG TYPE TY_BARAVG.
 * Cache hasil rata-rata SR Convert (enhancement 28/07/2026).
@@ -97,6 +118,9 @@ INITIALIZATION.
   DATA: GT_AVGLOT TYPE STANDARD TABLE OF TY_AVGLOT,
         GS_AVGLOT TYPE TY_AVGLOT.
   DATA: LOT_SR_CONV2 TYPE QALS-PRUEFLOS.
+  DATA: BEGIN OF GS_SIBLOT,
+          LOT TYPE QALS-PRUEFLOS,
+        END OF GS_SIBLOT.
 * Multi-level converting (16/10/2026): lot silsilah penuh per roll DO
 * bila JR Base hasil trace 2 tingkat ternyata JR Converting juga.
   TYPES: BEGIN OF TY_MT_LOT,
@@ -453,7 +477,7 @@ FORM GET_DATA.
   " ----------------------------------------------------------------------
   REFRESH GT_LOT_AVG.
   REFRESH GT_AVGKEY.
-  REFRESH GT_AVGLOT.
+  REFRESH: GT_AVGLOT, GT_NOMIC.
   " Perf 07/12/2026: cache trace JR/SR + rata-rata SR per run
   REFRESH: GT_JRBYSR, GT_SRBYJR, GT_SRAVG_DONE.
   " Alias COA: tentukan jalur per roll (ALIAS / as-is / fallback)
@@ -1171,6 +1195,12 @@ FORM GET_MIC .
          LV_MT_MK  TYPE QAMV-MERKNR.
   DATA : LV_QMIC   TYPE QPMK-MKMNR,
          LV_TTABF  TYPE C LENGTH 1.
+  " 22/12/2026: fallback JR 20 sequence per MIC
+  DATA : LV_PVMOD TYPE C LENGTH 1,
+         LV_PVLOT TYPE QALS-PRUEFLOS,
+         LV_PVMIC TYPE QPMK-MKMNR,
+         LV_PVVAL TYPE QAMR-MITTELWERT,
+         LV_PVCNT TYPE I.
   " 09/12/2026 (no.15): lot tahap mapping per MIC, untuk status
   " baris yang MIC-nya tidak ketemu di lot (SEQ 99)
   TYPES: BEGIN OF LTY_MICINS,
@@ -1198,13 +1228,6 @@ FORM GET_MIC .
   " se-JR (fix): kumpulkan semua lot,
   " skip ANZWERTG=0, bagi jumlah non-empty.
   IF LOT_SR_CONV IS NOT INITIAL.
-    DATA: LV_C0 TYPE CHARG_D.
-    DATA: LV_SR0 TYPE CHARG_D.
-    DATA: LV_JRC TYPE CHARG_D.
-    DATA: LV_NEWB TYPE CHARG_D.
-    DATA: LV_TLOT TYPE QALS-PRUEFLOS.
-    DATA: LT_SRX TYPE TABLE OF ZQM_GET_BATCH_SR
-            WITH HEADER LINE.
     DATA: BEGIN OF LT_SRLOTS OCCURS 0,
             LOT TYPE QALS-PRUEFLOS,
           END OF LT_SRLOTS.
@@ -1214,7 +1237,7 @@ FORM GET_MIC .
             WITH HEADER LINE.
     DATA: L_ASUM TYPE QAMR-MITTELWERT.
     DATA: L_ACNT TYPE I.
-    REFRESH: LT_SRX, LT_SRLOTS, LT_QALL, LT_QU.
+    REFRESH: LT_SRLOTS, LT_QALL, LT_QU.
     " Perf 07/12/2026: hasil blok ini hanya bergantung pada
     " LOT_SR_CONV + LOT_SR_CONV2; GT_LOT_AVG dibaca per kunci (baris
     " pertama), jadi pasangan yang sama cukup dihitung sekali.
@@ -1228,36 +1251,8 @@ FORM GET_MIC .
     ENDIF.
   ENDIF.
   IF LOT_SR_CONV IS NOT INITIAL AND LV_SRAVG_RUN = 'X'.
-    CLEAR LV_C0.
-    SELECT SINGLE CHARG INTO LV_C0 FROM QALS
-      WHERE PRUEFLOS = LOT_SR_CONV.
-    PERFORM GET_ORIGINAL_BATCH USING LV_C0
-                               CHANGING LV_SR0.
-    CLEAR LV_JRC.
-    PERFORM CACHED_JR_BY_SR USING LV_SR0
-                             CHANGING LV_JRC.
-    IF LV_JRC IS NOT INITIAL.
-      PERFORM CACHED_SR_BY_JR TABLES LT_SRX
-                             USING LV_JRC.
-      LOOP AT LT_SRX.
-        PERFORM GET_NEWEST_BATCH
-          USING LT_SRX-CHARG CHANGING LV_NEWB.
-        CLEAR LV_TLOT.
-        SELECT SINGLE PRUEFLOS INTO LV_TLOT
-          FROM QALS WHERE CHARG = LV_NEWB
-            AND ART = 'Z04'.
-        IF LV_TLOT IS NOT INITIAL.
-          LT_SRLOTS-LOT = LV_TLOT.
-          COLLECT LT_SRLOTS.
-        ENDIF.
-      ENDLOOP.
-    ENDIF.
-    LT_SRLOTS-LOT = LOT_SR_CONV.
-    COLLECT LT_SRLOTS.
-    IF LOT_SR_CONV2 IS NOT INITIAL.
-      LT_SRLOTS-LOT = LOT_SR_CONV2.
-      COLLECT LT_SRLOTS.
-    ENDIF.
+    PERFORM SR_SIBLING_LOTS TABLES LT_SRLOTS
+                            USING LOT_SR_CONV LOT_SR_CONV2.
     LOOP AT LT_SRLOTS.
       SELECT * APPENDING TABLE LT_QALL FROM QAMR
         WHERE PRUEFLOS = LT_SRLOTS-LOT.
@@ -1348,6 +1343,17 @@ FORM GET_MIC .
       ENDIF.
     ENDIF.
 
+    " 21/12/2026 (no.26): MIC Base Film/Converting lintas material
+    " (non-TTA), mis. SRAPHI dari JR JRATBI: PAPH* -> PATB* di lot.
+    IF GV_TTA <> 'X' AND INS IS NOT INITIAL AND
+       LV_QMIC = IT_ZMAP-MIC AND
+       ( IT_ZMAP-MAPPING CS 'SR Base Film'  OR
+         IT_ZMAP-MAPPING CS 'JR Base Film'  OR
+         IT_ZMAP-MAPPING CS 'SR Converting' OR
+         IT_ZMAP-MAPPING CS 'JR Converting' ).
+      PERFORM XMAT_MAP_MIC USING IT_ZMAP-MIC INS
+                           CHANGING LV_QMIC.
+    ENDIF.
     " 09/12/2026 (no.15): simpan lot tahap mapping (setelah TTA/multi-level)
     CLEAR LS_MICINS.
     LS_MICINS-MIC  = IT_ZMAP-MIC.
@@ -1427,6 +1433,50 @@ FORM GET_MIC .
               ENDIF.
             ENDIF.
           ENDSELECT.
+        ENDIF.
+        " 22/12/2026: MIC mapping JR tidak ada di lot JR -> 20 sequence
+        " sebelumnya. INSLOT tetap lot JR sendiri; nilai diisi
+        " GET_JR_AVG. Tidak ketemu = as-is (SEQ 99 di bawah).
+        READ TABLE IT_MIC2 TRANSPORTING NO FIELDS
+          WITH KEY MIC = IT_ZMAP-MIC.
+        IF SY-SUBRC <> 0 AND
+           ( IT_ZMAP-MAPPING CS 'JR Base Film' OR
+             IT_ZMAP-MAPPING CS 'JR Converting' ).
+          CLEAR LV_PVMOD.
+          IF LV_TTABF = 'X'.
+            LV_PVMOD = 'T'.
+          ELSEIF GV_TTA <> 'X'.
+            LV_PVMOD = 'N'.
+          ENDIF.
+          PERFORM JR_PREV_MIC USING INS IT_ZMAP-MIC LV_PVMOD
+                              CHANGING LV_PVLOT LV_PVMIC
+                                       LV_PVVAL LV_PVCNT.
+          IF LV_PVCNT > 0.
+            CLEAR IT_MIC.
+            SELECT SINGLE VERWMERKM KURZTEXT TOLERANZUN TOLERANZOB
+                          STELLEN
+              INTO (IT_MIC-MIC, IT_MIC-MICDES, IT_MIC-MICMIN,
+                    IT_MIC-MICMAX, IT_MIC-STELLEN)
+              FROM QAMV
+              WHERE PRUEFLOS  = LV_PVLOT
+                AND VERWMERKM = LV_PVMIC.
+            PERFORM COPY.
+            IF LV_PVMIC <> IT_ZMAP-MIC.
+              CLEAR GS_TTAMIC.
+              GS_TTAMIC-VBELN = IT_DATA-VBELN.
+              GS_TTAMIC-CHARG = IT_DATA-CHARG.
+              GS_TTAMIC-LMIC  = LV_PVMIC.
+              GS_TTAMIC-MMIC  = IT_ZMAP-MIC.
+              APPEND GS_TTAMIC TO GT_TTAMIC.
+            ENDIF.
+            IF IT_ZMAP-MIC_DESC IS NOT INITIAL.
+              IT_MIC-MICDES = IT_ZMAP-MIC_DESC.
+            ENDIF.
+            IT_MIC-UOM = IT_ZMAP-UOM.
+            IT_MIC-SEQ = 1.
+            IT_MIC-INSLOT = INS.
+            APPEND IT_MIC TO IT_MIC2.
+          ENDIF.
         ENDIF.
       ENDIF.
     ENDIF.
@@ -1514,6 +1564,12 @@ FORM GET_MIC .
       IF LS_MICINS-QMIC IS INITIAL.
         LS_MICINS-QMIC = IT_ZMAP-MIC.
       ENDIF.
+      CLEAR GS_NOMIC.
+      GS_NOMIC-VBELN = IT_DATA-VBELN.
+      GS_NOMIC-MATNR = IT_DATA-MATNR.
+      GS_NOMIC-MIC   = IT_ZMAP-MIC.
+      GS_NOMIC-LOT   = LS_MICINS-INS.
+      INSERT GS_NOMIC INTO TABLE GT_NOMIC.
 *NO15_OFF      PERFORM NOLOT_STATUS USING LS_MICINS-INS LS_MICINS-QMIC
 *NO15_OFF                                 IT_ZMAP-MAPPING
 *NO15_OFF                           CHANGING IT_MIC-LOT_ST.
@@ -3811,6 +3867,23 @@ DATA: BEGIN OF GT_JRPREV OCCURS 0,
         CHARG TYPE CHARG_D,
         LOT   TYPE QALS-PRUEFLOS,
       END OF GT_JRPREV.
+* 22/12/2026: fallback per MIC (lihat JR_PREV_MIC). GV_JRCOL = 'X':
+* GET_JR_PREV_LOT hanya mengumpulkan lot 20 sequence sebelumnya.
+DATA: GV_JRCOL TYPE C LENGTH 1,
+      GV_JRCOL_CH TYPE CHARG_D.
+DATA: BEGIN OF GT_JRCOLD OCCURS 0,
+        CHARG TYPE CHARG_D,
+      END OF GT_JRCOLD.
+DATA: BEGIN OF GT_JRCAND OCCURS 0,
+        CHARG TYPE CHARG_D,
+        LOT   TYPE QALS-PRUEFLOS,
+        MATNR TYPE QALS-MATNR,
+      END OF GT_JRCAND.
+DATA: BEGIN OF GT_JRRES OCCURS 0,
+        LOT TYPE QALS-PRUEFLOS,
+        MIC TYPE QAMV-VERWMERKM,
+        VAL TYPE QAMR-MITTELWERT,
+      END OF GT_JRRES.
 
 FORM GET_JR_PREV_LOT USING P_BATCH TYPE CHARG_D
                      CHANGING P_LOT TYPE QALS-PRUEFLOS.
@@ -3865,7 +3938,7 @@ FORM GET_JR_PREV_LOT USING P_BATCH TYPE CHARG_D
   ENDIF.
 
   READ TABLE GT_JRPREV WITH KEY CHARG = P_BATCH.
-  IF SY-SUBRC = 0.
+  IF SY-SUBRC = 0 AND GV_JRCOL IS INITIAL.
     IF GT_JRPREV-LOT IS NOT INITIAL.
       P_LOT = GT_JRPREV-LOT.
     ENDIF.
@@ -4009,6 +4082,10 @@ FORM GET_JR_PREV_LOT USING P_BATCH TYPE CHARG_D
     ENDIF.
   ENDIF.
 
+  IF GV_JRCOL = 'X'.
+    RETURN.
+  ENDIF.
+
   CLEAR GT_JRPREV.
   GT_JRPREV-CHARG = P_BATCH.
   GT_JRPREV-LOT = LV_FOUND.
@@ -4106,6 +4183,13 @@ FORM JR_PREV_CHECK USING P_PREF P_IDX TYPE I P_REF TYPE MCH1-ERSDA
         AND ( ART = 'Z02' OR ART = 'Z03' ).
     SORT LT_QL BY PRUEFLOS DESCENDING.
     LOOP AT LT_QL.
+      IF GV_JRCOL = 'X'.
+        CLEAR GT_JRCAND.
+        GT_JRCAND-CHARG = GV_JRCOL_CH.
+        GT_JRCAND-LOT = LT_QL-PRUEFLOS.
+        APPEND GT_JRCAND.
+        CONTINUE.
+      ENDIF.
       PERFORM JR_LOT_HAS_RESULT USING LT_QL-PRUEFLOS
                                 CHANGING LV_HAS.
       IF LV_HAS = 'X'.
@@ -4135,6 +4219,120 @@ FORM JR_LOT_HAS_RESULT USING P_LOT TYPE QALS-PRUEFLOS
     P_HAS = 'X'.
   ENDIF.
 ENDFORM.                    "JR_LOT_HAS_RESULT
+
+*&---------------------------------------------------------------------*
+*&      Form  JR_PREV_COLLECT
+*&---------------------------------------------------------------------*
+* 22/12/2026: kumpulkan lot JR 20 sequence sebelum P_BATCH (terdekat
+* duluan, aturan sequence/bulan = GET_JR_PREV_LOT) + hasil per MIC.
+* Dibaca sekali per batch JR.
+*----------------------------------------------------------------------*
+FORM JR_PREV_COLLECT USING P_BATCH TYPE CHARG_D.
+  DATA: LV_LOT TYPE QALS-PRUEFLOS.
+  READ TABLE GT_JRCOLD WITH KEY CHARG = P_BATCH.
+  CHECK SY-SUBRC <> 0.
+  GT_JRCOLD-CHARG = P_BATCH.
+  APPEND GT_JRCOLD.
+
+  GV_JRCOL = 'X'.
+  GV_JRCOL_CH = P_BATCH.
+  CLEAR LV_LOT.
+  PERFORM GET_JR_PREV_LOT USING P_BATCH CHANGING LV_LOT.
+  CLEAR: GV_JRCOL, GV_JRCOL_CH.
+
+  LOOP AT GT_JRCAND WHERE CHARG = P_BATCH.
+    SELECT SINGLE MATNR INTO GT_JRCAND-MATNR FROM QALS
+      WHERE PRUEFLOS = GT_JRCAND-LOT.
+    MODIFY GT_JRCAND.
+    READ TABLE GT_JRRES WITH KEY LOT = GT_JRCAND-LOT.
+    IF SY-SUBRC <> 0.
+      SELECT V~PRUEFLOS V~VERWMERKM R~MITTELWERT
+        APPENDING TABLE GT_JRRES
+        FROM QAMV AS V INNER JOIN QAMR AS R
+          ON  R~PRUEFLOS = V~PRUEFLOS
+          AND R~VORGLFNR = V~VORGLFNR
+          AND R~MERKNR   = V~MERKNR
+        WHERE V~PRUEFLOS = GT_JRCAND-LOT
+          AND R~ANZWERTG > 0.
+    ENDIF.
+  ENDLOOP.
+ENDFORM.                    "JR_PREV_COLLECT
+
+*&---------------------------------------------------------------------*
+*&      Form  JR_PREV_MIC
+*&---------------------------------------------------------------------*
+* 22/12/2026 (QA): fallback JR per MIC. Dipakai bila MIC tidak ada di
+* lot JR (P_LOT) atau hasilnya kosong. Cari di 20 sequence sebelumnya,
+* berhenti di JR terdekat yang punya hasil untuk MIC ini. Tidak ada
+* sampai 20 sequence: P_CNT = 0 (as-is).
+* - Titik awal = batch JR asal roll DO (GT_TRACE_DATA), juga bila P_LOT
+*   sendiri lot pengganti, supaya batas tetap 20 dari JR asal.
+* - P_MODE: '' = MIC persis; 'T' (TTA) / 'N' (non-TTA) = MIC mapping,
+*   boleh padanan MIC lot bila material lot = material P_LOT.
+*----------------------------------------------------------------------*
+FORM JR_PREV_MIC USING P_LOT TYPE QALS-PRUEFLOS
+                       P_MIC
+                       P_MODE
+                 CHANGING P_REF  TYPE QALS-PRUEFLOS
+                          P_QMIC TYPE QPMK-MKMNR
+                          P_VAL  TYPE QAMR-MITTELWERT
+                          P_CNT  TYPE I.
+  DATA: LS_TRC TYPE TY_TRACE_DATA,
+        LV_CH  TYPE CHARG_D,
+        LV_MAT TYPE QALS-MATNR,
+        LV_MIC TYPE QPMK-MKMNR,
+        LV_QM  TYPE QPMK-MKMNR.
+  DATA: LT_ORG TYPE STANDARD TABLE OF CHARG_D.
+
+  CLEAR: P_REF, P_QMIC, P_VAL, P_CNT.
+  CHECK P_LOT IS NOT INITIAL AND P_MIC IS NOT INITIAL.
+  LV_MIC = P_MIC.
+  SELECT SINGLE CHARG MATNR INTO (LV_CH, LV_MAT) FROM QALS
+    WHERE PRUEFLOS = P_LOT.
+  CHECK SY-SUBRC = 0.
+
+  LOOP AT GT_TRACE_DATA INTO LS_TRC.
+    IF LS_TRC-LOT_JR_CONV = P_LOT AND
+       LS_TRC-L_JR_CONV_BATCH IS NOT INITIAL.
+      APPEND LS_TRC-L_JR_CONV_BATCH TO LT_ORG.
+    ENDIF.
+    IF LS_TRC-LOT_JR_BASE = P_LOT AND
+       LS_TRC-L_JR_BASE_BATCH IS NOT INITIAL.
+      APPEND LS_TRC-L_JR_BASE_BATCH TO LT_ORG.
+    ENDIF.
+  ENDLOOP.
+  IF LT_ORG IS INITIAL AND LV_CH IS NOT INITIAL.
+    APPEND LV_CH TO LT_ORG.
+  ENDIF.
+  SORT LT_ORG.
+  DELETE ADJACENT DUPLICATES FROM LT_ORG.
+
+  LOOP AT LT_ORG INTO LV_CH.
+    PERFORM JR_PREV_COLLECT USING LV_CH.
+    LOOP AT GT_JRCAND WHERE CHARG = LV_CH AND LOT <> P_LOT.
+      LV_QM = LV_MIC.
+      READ TABLE GT_JRRES WITH KEY LOT = GT_JRCAND-LOT MIC = LV_QM.
+      IF SY-SUBRC <> 0 AND P_MODE IS NOT INITIAL AND
+         GT_JRCAND-MATNR = LV_MAT.
+        IF P_MODE = 'T'.
+          PERFORM TTA_MAP_MIC USING LV_MIC GV_TTA_JRMAT GT_JRCAND-LOT
+                              CHANGING LV_QM.
+        ELSE.
+          PERFORM XMAT_MAP_MIC USING LV_MIC GT_JRCAND-LOT
+                               CHANGING LV_QM.
+        ENDIF.
+        READ TABLE GT_JRRES WITH KEY LOT = GT_JRCAND-LOT MIC = LV_QM.
+      ENDIF.
+      IF SY-SUBRC = 0.
+        P_REF  = GT_JRCAND-LOT.
+        P_QMIC = LV_QM.
+        P_VAL  = GT_JRRES-VAL.
+        P_CNT  = 1.
+        RETURN.
+      ENDIF.
+    ENDLOOP.
+  ENDLOOP.
+ENDFORM.                    "JR_PREV_MIC
 
 *&---------------------------------------------------------------------*
 *&      Form  GET_JR_SIBLING_LOT
@@ -4499,35 +4697,15 @@ FORM GET_JR_AVG USING P_VBELN P_INSLOT P_MIC
         ENDIF.
       ENDIF.
 
-      " 2) Lot JR sendiri tanpa hasil (26/11/26, QA/Alfa): nilai
-      "    dari lot GET_JR_PREV_LOT (20 sequence sebelumnya, lintas
-      "    1 bulan, fokus lot). Lot tampil, kunci rata-rata dan
-      "    ZLOG_COA tetap lot sendiri. Menggantikan fallback per MIC
-      "    1 production order (FIX 08/08/26).
-      IF P_CNT = 0 AND L_ICHARG IS NOT INITIAL.
+      " 2) MIC ini tanpa hasil di lot JR sendiri (22/12/26, QA): nilai
+      "    dari JR terdekat yang punya hasil MIC ini, maks. 20
+      "    sequence sebelumnya (JR_PREV_MIC). Lot tampil, kunci
+      "    rata-rata dan ZLOG_COA tetap lot sendiri.
+      IF P_CNT = 0.
         DATA: LV_PLOT TYPE QALS-PRUEFLOS,
-              LV_PCH TYPE CHARG_D,
-              LV_MK2 TYPE QAMV-MERKNR,
-              LV_MW2 TYPE QAMR-MITTELWERT,
-              LV_AZ2 TYPE QAMR-ANZWERTG.
-        LV_PLOT = P_INSLOT.
-        LV_PCH = L_ICHARG.
-        PERFORM GET_JR_PREV_LOT USING LV_PCH CHANGING LV_PLOT.
-        IF LV_PLOT <> P_INSLOT.
-          CLEAR LV_MK2.
-          SELECT SINGLE MERKNR INTO LV_MK2 FROM QAMV
-            WHERE PRUEFLOS = LV_PLOT AND VERWMERKM = P_MIC.
-          IF LV_MK2 IS NOT INITIAL.
-            CLEAR: LV_MW2, LV_AZ2.
-            SELECT SINGLE MITTELWERT ANZWERTG
-              INTO (LV_MW2, LV_AZ2) FROM QAMR
-              WHERE PRUEFLOS = LV_PLOT AND MERKNR = LV_MK2.
-            IF LV_AZ2 > 0.
-              P_VAL = LV_MW2.
-              P_CNT = 1.
-            ENDIF.
-          ENDIF.
-        ENDIF.
+              LV_PQM  TYPE QPMK-MKMNR.
+        PERFORM JR_PREV_MIC USING P_INSLOT P_MIC SPACE
+                            CHANGING LV_PLOT LV_PQM P_VAL P_CNT.
       ENDIF.
     ENDIF.
   ENDIF.
@@ -4538,6 +4716,7 @@ FORM GET_JR_AVG USING P_VBELN P_INSLOT P_MIC
   GS_JRAVG-ISJR = P_ISJR.
   GS_JRAVG-VAL = P_VAL.
   GS_JRAVG-CNT = P_CNT.
+  GS_JRAVG-REFLOT = LV_PLOT.
   APPEND GS_JRAVG TO GT_JRAVG.
 ENDFORM.                    "GET_JR_AVG
 *&--- Form SPLIT_ROLL ---
@@ -4679,6 +4858,12 @@ FORM GET_BAR_AVG USING P_VBELN P_MIC
       IF SY-SUBRC = 0.
         L_SUM = L_SUM + L_MW.
         P_CNT = P_CNT + 1.
+        CLEAR GS_BARLOT.
+        GS_BARLOT-VBELN = P_VBELN.
+        GS_BARLOT-MIC   = P_MIC.
+        GS_BARLOT-LOT   = LT_LOT-LOT.
+        GS_BARLOT-VAL   = L_MW.
+        APPEND GS_BARLOT TO GT_BARLOT.
       ENDIF.
     ENDIF.
   ENDLOOP.
@@ -6258,6 +6443,55 @@ FORM GET_AVG_KEY USING P_VBELN P_CHARG P_MIC P_INSLOT
   ENDIF.
 ENDFORM.                    "GET_AVG_KEY
 *&---------------------------------------------------------------------*
+*&      Form  SR_SIBLING_LOTS
+*&---------------------------------------------------------------------*
+* Semua lot SR (Z04) satu JR dengan P_LOT1, termasuk P_LOT1/P_LOT2.
+* 23/12/2026: dipindah dari GET_MIC supaya popup Insp. Lot ZQM003 memakai
+* daftar sibling yang sama dengan perhitungan rata-rata.
+*----------------------------------------------------------------------*
+FORM SR_SIBLING_LOTS TABLES PT_LOTS STRUCTURE GS_SIBLOT
+                     USING  P_LOT1 TYPE QALS-PRUEFLOS
+                            P_LOT2 TYPE QALS-PRUEFLOS.
+  DATA: LV_C0   TYPE CHARG_D,
+        LV_SR0  TYPE CHARG_D,
+        LV_JRC  TYPE CHARG_D,
+        LV_NEWB TYPE CHARG_D,
+        LV_TLOT TYPE QALS-PRUEFLOS,
+        LT_SRX  TYPE TABLE OF ZQM_GET_BATCH_SR WITH HEADER LINE.
+
+  REFRESH PT_LOTS.
+  CLEAR LV_C0.
+  SELECT SINGLE CHARG INTO LV_C0 FROM QALS
+    WHERE PRUEFLOS = P_LOT1.
+  PERFORM GET_ORIGINAL_BATCH USING LV_C0
+                             CHANGING LV_SR0.
+  CLEAR LV_JRC.
+  PERFORM CACHED_JR_BY_SR USING LV_SR0
+                           CHANGING LV_JRC.
+  IF LV_JRC IS NOT INITIAL.
+    PERFORM CACHED_SR_BY_JR TABLES LT_SRX
+                           USING LV_JRC.
+    LOOP AT LT_SRX.
+      PERFORM GET_NEWEST_BATCH
+        USING LT_SRX-CHARG CHANGING LV_NEWB.
+      CLEAR LV_TLOT.
+      SELECT SINGLE PRUEFLOS INTO LV_TLOT
+        FROM QALS WHERE CHARG = LV_NEWB
+          AND ART = 'Z04'.
+      IF LV_TLOT IS NOT INITIAL.
+        PT_LOTS-LOT = LV_TLOT.
+        COLLECT PT_LOTS.
+      ENDIF.
+    ENDLOOP.
+  ENDIF.
+  PT_LOTS-LOT = P_LOT1.
+  COLLECT PT_LOTS.
+  IF P_LOT2 IS NOT INITIAL.
+    PT_LOTS-LOT = P_LOT2.
+    COLLECT PT_LOTS.
+  ENDIF.
+ENDFORM.                    "SR_SIBLING_LOTS
+*&---------------------------------------------------------------------*
 *&      Form  GET_BATCH_COL_CFG
 *&  Kolom Batch List untuk 1 DO:
 *&  1. Customer DO (LIKP-KUNAG, fallback LIKP-KUNNR)
@@ -6850,10 +7084,25 @@ FORM ALIAS_APPLY_LIMIT CHANGING PS_DATA LIKE IT_DATA.
         LS_QPMK  TYPE QPMK,
         LV_QMFND TYPE C LENGTH 1,
         LV_FND   TYPE C LENGTH 1,
-        LV_NOINS TYPE QALS-PRUEFLOS.
+        LV_NOINS TYPE QALS-PRUEFLOS,
+        LS_AML   TYPE TY_AMIC,
+        LV_LMIC  TYPE ZMAP_COA-MIC.
   CHECK PS_DATA-COA_PATH = 'ALIAS'.
   CHECK PS_DATA-BATCH_MIC IS NOT INITIAL.
   CLEAR: LV_KUN, LV_LOW, LV_UPP, LV_CLOW, LV_CUPP.
+  " 23/12/2026 (DO PRD 0085461242): MIC kunci mapping = MIC material
+  " asli hasil terjemahan alias (GT_AMIC), bukan MIC lot. BATCH_MIC bisa
+  " MIC material lain bila lot lintas material (XMAT/TTA), sehingga
+  " limit mapping tidak ketemu dan jatuh ke spec lot.
+  LV_LMIC = PS_DATA-BATCH_MIC.
+  READ TABLE GT_AMIC INTO LS_AML
+    WITH KEY VBELN = PS_DATA-VBELN
+             AMAT  = PS_DATA-COA_MAT
+             MATNR = PS_DATA-MATNR
+             AMIC  = PS_DATA-MIC.
+  IF SY-SUBRC = 0 AND LS_AML-BMIC IS NOT INITIAL.
+    LV_LMIC = LS_AML-BMIC.
+  ENDIF.
   " Tanpa lot: spec dari plan (PLMK) lalu master QPMK terbaru
   IF PS_DATA-INSLOT IS INITIAL.
     CLEAR: LV_MIN, LV_MAX, LV_FND, LV_NOINS.
@@ -6893,7 +7142,7 @@ FORM ALIAS_APPLY_LIMIT CHANGING PS_DATA LIKE IT_DATA.
     SELECT SINGLE LOWER_LIMIT UPPER_LIMIT INTO (LV_LOW, LV_UPP)
       FROM ZMAP_COA
       WHERE MATNR    = PS_DATA-MATNR
-        AND MIC      = PS_DATA-BATCH_MIC
+        AND MIC      = LV_LMIC
         AND KUNNR    = ' '
         AND DELETION NE 'X'.
   ENDIF.
@@ -6901,7 +7150,7 @@ FORM ALIAS_APPLY_LIMIT CHANGING PS_DATA LIKE IT_DATA.
     SELECT SINGLE LOWER_LIMIT UPPER_LIMIT INTO (LV_CLOW, LV_CUPP)
       FROM ZMAP_COA
       WHERE MATNR    = PS_DATA-MATNR
-        AND MIC      = PS_DATA-BATCH_MIC
+        AND MIC      = LV_LMIC
         AND KUNNR    = LV_KUN
         AND DELETION NE 'X'.
     IF SY-SUBRC = 0.
@@ -7341,6 +7590,62 @@ FORM TTA_MAP_MIC USING    P_MIC
     ENDIF.
   ENDIF.
 ENDFORM.                    " TTA_MAP_MIC
+*&---------------------------------------------------------------------*
+*&      Form  XMAT_MAP_MIC
+*&---------------------------------------------------------------------*
+* 21/12/2026 (tracker no.26, DO PRD 0085463349): roll tahap mapping
+* dibuat dari material lain (SRAPHI <- JR JRATBI). MIC mapping PAPH*
+* tidak ada di lot (PATB*) -> terjemahkan dengan material lot aktual
+* (aturan TTA_MAP_MIC: RULE/SUFFIX/DESC, hasil wajib ada di lot).
+* Hanya bila MIC persis tidak ada di lot, MIC bukan barrier, dan tipe
+* film lot (MATNR+2(3)) beda dengan tipe film MIC (MIC+1(3)).
+*----------------------------------------------------------------------*
+FORM XMAT_MAP_MIC USING    P_MIC
+                           P_LOT
+                  CHANGING P_QMIC.
+  TYPES: BEGIN OF TY_XMC,
+           MIC  TYPE QPMK-MKMNR,
+           LOT  TYPE QALS-PRUEFLOS,
+           QMIC TYPE QPMK-MKMNR,
+         END OF TY_XMC.
+  STATICS: ST_XMC TYPE HASHED TABLE OF TY_XMC
+             WITH UNIQUE KEY MIC LOT.
+  DATA: LS_XMC TYPE TY_XMC,
+        LV_MIC TYPE QPMK-MKMNR,
+        LV_MAT TYPE MARA-MATNR,
+        LV_MK  TYPE QAMV-MERKNR.
+  P_QMIC = P_MIC.
+  CHECK P_LOT IS NOT INITIAL.
+  LV_MIC = P_MIC.
+  READ TABLE ST_XMC INTO LS_XMC
+    WITH TABLE KEY MIC = LV_MIC LOT = P_LOT.
+  IF SY-SUBRC = 0.
+    P_QMIC = LS_XMC-QMIC.
+    RETURN.
+  ENDIF.
+  LS_XMC-MIC  = LV_MIC.
+  LS_XMC-LOT  = P_LOT.
+  LS_XMC-QMIC = LV_MIC.
+  DO 1 TIMES.
+    CHECK STRLEN( LV_MIC ) = 8.
+    " Barrier tetap lewat jalur MVTR/OTR di GET_MIC
+    CHECK NOT ( LV_MIC CS 'MVTR' OR LV_MIC CS 'WVTR' OR
+                LV_MIC CS 'OTR'  OR LV_MIC CS 'O2TR' ).
+    SELECT SINGLE MERKNR INTO LV_MK FROM QAMV
+      WHERE PRUEFLOS  = P_LOT
+        AND VERWMERKM = LV_MIC.
+    CHECK SY-SUBRC <> 0.
+    SELECT SINGLE MATNR INTO LV_MAT FROM QALS
+      WHERE PRUEFLOS = P_LOT.
+    CHECK STRLEN( LV_MAT ) >= 5.
+    " Tipe film sama = masalah mapping/plan, biarkan as-is
+    CHECK LV_MIC+1(3) <> LV_MAT+2(3).
+    PERFORM TTA_MAP_MIC USING LV_MIC LV_MAT P_LOT
+                        CHANGING LS_XMC-QMIC.
+  ENDDO.
+  INSERT LS_XMC INTO TABLE ST_XMC.
+  P_QMIC = LS_XMC-QMIC.
+ENDFORM.                    " XMAT_MAP_MIC
 *&---------------------------------------------------------------------*
 *&      Form  SET_ITEM_SORT
 *&---------------------------------------------------------------------*

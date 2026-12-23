@@ -1,0 +1,43 @@
+<!--
+Tujuan: Balasan tiket GLPI #20699
+Kepada: William Febrian Piktono <william.fp@trst.co.id>
+URL GLPI: https://itsm.trst.co.id/front/ticket.form.php?id=20699
+Issue: 26080-01
+Judul: Permintaan release CR TRDK925145 | COA fallback JR per MIC dan limit alias
+-->
+<div style="font-family: Calibri, sans-serif; font-size: 11pt; color: #000000; line-height: 1.4;">
+<p>Dear Pak William,</p>
+
+<p>Terima kasih atas CR-nya. Perbaikan untuk Issue <b>26080-01</b> sudah dipasang dan diuji di DEV. Mohon release <b>CR TRDK925145</b> beserta <b>task TRDK925146</b> agar dapat dilanjutkan ke QA.</p>
+
+<ul style="padding-left: 22pt;">
+  <li>CR no. <b>TRDK925145</b></li>
+  <li>CR Description: AB - Update ZQM002/3 case COA fallback JR result per MIC</li>
+  <li>Daftar objek pada task <b>TRDK925146</b>:</li>
+</ul>
+<table style="border-collapse: collapse; font-family: Calibri, sans-serif; font-size: 11pt;">
+  <tr><th scope="col" style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">No</th><th scope="col" style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">Tipe</th><th scope="col" style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">Objek</th><th scope="col" style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">T-Code</th><th scope="col" style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">Perubahan / Keterangan</th></tr>
+  <tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">1</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">R3TR PROG</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZQMI_COA_F01</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZQM002, ZQM003</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;"><ol style="margin: 0; padding-left: 16pt;"><li>Hasil MIC yang tidak ada atau kosong di lot JR asal diambil dari JR terdekat sebelumnya yang punya hasil MIC tersebut, maksimal 20 sequence.</li><li>Limit pada baris alias mengikuti Mapping COA, juga saat roll memakai lot milik material lain. <i>(Tambahan, belum di permintaan CR awal)</i></li></ol></td></tr>
+  <tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">2</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">R3TR PROG</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZMAP_COA_MIC</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZQM001A</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Perbaikan bug tombol Back/Exit/Cancel yang langsung keluar dari program tanpa pertanyaan simpan.<br><i>(Tambahan, belum di daftar objek GLPI awal)</i></td></tr>
+</table>
+
+<p><b>Ringkasan hasil uji</b></p>
+<table style="border-collapse: collapse; font-family: Calibri, sans-serif; font-size: 11pt;">
+  <tr><th scope="col" style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">No</th><th scope="col" style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">Lingkup Uji</th><th scope="col" style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">Data / Skenario</th><th scope="col" style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt; background: #D9E1F2;">Hasil</th></tr>
+  <tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">1</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Fallback JR per MIC</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">DEV, DO <b>0085006322</b> (TTA) dan <b>0085006319</b> (non-TTA)</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Tensile Strength dan Elongation MD/TD yang sebelumnya 0 sekarang terisi.</td></tr>
+  <tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">2</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Regresi fallback JR per MIC</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">DEV, 27 DO</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">25 identik. DO <b>0085461246</b> dan <b>0085006289</b> berubah sesuai aturan baru. Pada DO 0085006289, Shrinkage MD (2.50) dan Gloss (110) menjadi di luar limit. Hasil kedua DO sudah dikirim ke Siti Aisyah (IT) untuk divalidasi.</td></tr>
+  <tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">3</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Limit alias</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">DEV, DO <b>0085461242</b> (data uji meniru DO PRD)</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Limit COF 0.250&ndash;0.450 menjadi 0.2&ndash;0.5, sesuai Mapping COA. Nilai hasil inspeksi tidak berubah.</td></tr>
+  <tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">4</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Regresi limit alias, semua kolom</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">DEV, 32 DO</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">31 identik. Hanya DO 0085461242 yang berubah, pada kolom limit.</td></tr>
+  <tr><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">5</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">ZQM001A</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">sandbox-new</td><td style="border: 1px solid #000; padding: 4px; font-family: Calibri, sans-serif; font-size: 11pt;">Uji tombol Back/Exit/Cancel lulus. Akan diuji ulang di QA.</td></tr>
+</table>
+
+<p><b>Pengecekan teknis di DEV (TRD client 130)</b></p>
+<ul style="padding-left: 22pt;">
+  <li>CR dan task masih Modifiable, kedua objek terkunci di task, dan tidak ada objek COA yang inaktif.</li>
+  <li>Source kedua program sama dengan sandbox-new, dan syntax check tidak menemukan error.</li>
+  <li>Urutan import: setelah <b>TRDK925089</b>, yang source-nya sudah ada di QA dan PRD.</li>
+  <li>Di QA akan diuji nilai fallback JR, limit alias, cetak COA, dan ZQM001A. Transport ke PRD dilakukan setelah uji QA lulus.</li>
+</ul>
+
+<p>Best Regards,<br>J. Budi</p>
+</div>

@@ -496,6 +496,7 @@ CLASS LCL_NV_HANDLER IMPLEMENTATION.
       IF GV_NV_CTX IS NOT INITIAL.
         _NV_BTN 'I_GEN' ICON_PREVIOUS_OBJECT 'Ke umum' 'Tampilkan MIC umum'.
       ENDIF.
+      _NV_BTN 'I_AUD' ICON_DISPLAY 'Audit Mapping' 'Lihat audit mapping COA tersimpan'.
     ELSEIF SENDER = GO_NV_GRID_K.
       IF GV_NV_RO = 'X'.
         _NV_BTN 'K_PRV' ICON_DISPLAY     'Pratinjau' 'MIC yang akan tercetak di COA'.
@@ -2991,6 +2992,10 @@ ENDFORM.                    "NV_PICK_MAT
 *&      Form  NV_UCOMM : tombol toolbar ketiga grid
 *&---------------------------------------------------------------------*
 FORM NV_UCOMM USING PV_UCOMM TYPE SY-UCOMM.
+  IF PV_UCOMM = 'I_AUD'.
+    PERFORM NV_MIC_AUDIT.
+    RETURN.
+  ENDIF.
   PERFORM NV_CHECK_GRIDS.
   CASE PV_UCOMM.
     WHEN 'M_ADD'. PERFORM NV_MAT_ADD USING SPACE.
@@ -3047,6 +3052,133 @@ FORM NV_GET_SEL USING PO_GRID TYPE REF TO CL_GUI_ALV_GRID
     MESSAGE 'Pilih baris dulu' TYPE 'S' DISPLAY LIKE 'W'.
   ENDIF.
 ENDFORM.                    "NV_GET_SEL
+
+*&---------------------------------------------------------------------*
+*&      Form  NV_MIC_AUDIT
+*&---------------------------------------------------------------------*
+FORM NV_MIC_AUDIT.
+  DATA: LT_ID TYPE TY_NV_T_ID,
+        LV_ID TYPE I,
+        LS_DB TYPE ZMAP_COA,
+        LV_MATNR TYPE ZMAP_COA-MATNR,
+        LV_KUNNR TYPE ZMAP_COA-KUNNR,
+        LV_TITLE TYPE LVC_TITLE,
+        LT_FCAT TYPE LVC_T_FCAT,
+        LS_LAYOUT TYPE LVC_S_LAYO,
+        BEGIN OF LS_AUDIT,
+          ACTION TYPE C LENGTH 16,
+          ON_DATE TYPE C LENGTH 10,
+          AT_TIME TYPE C LENGTH 8,
+          BY_USER TYPE SY-UNAME,
+          TERMINAL TYPE ZMAP_COA-TERM1,
+        END OF LS_AUDIT,
+        LT_AUDIT LIKE STANDARD TABLE OF LS_AUDIT.
+  FIELD-SYMBOLS <A> TYPE TY_NV_ALL.
+
+  PERFORM NV_GET_SEL USING GO_NV_GRID_I GT_NV_MIC CHANGING LT_ID.
+  IF LT_ID IS INITIAL.
+    RETURN.
+  ENDIF.
+  IF LINES( LT_ID ) <> 1.
+    MESSAGE 'Pilih satu baris MIC untuk melihat audit mapping.'
+      TYPE 'S' DISPLAY LIKE 'W'.
+    RETURN.
+  ENDIF.
+  READ TABLE LT_ID INTO LV_ID INDEX 1.
+  READ TABLE GT_NV_ALL ASSIGNING <A> WITH KEY ROWID = LV_ID.
+  IF SY-SUBRC <> 0.
+    RETURN.
+  ENDIF.
+  IF <A>-STAT = 'N'.
+    MESSAGE 'Audit mapping tersedia setelah baris baru disimpan.'
+      TYPE 'S' DISPLAY LIKE 'I'.
+    RETURN.
+  ENDIF.
+
+  SELECT SINGLE CPUDT CPUTM USNAM TERM1 AEDAT PSOTM AENAM TERM2
+    FROM ZMAP_COA INTO CORRESPONDING FIELDS OF LS_DB
+    WHERE MATNR = <A>-MATNR AND MIC = <A>-MIC
+      AND KUNNR = <A>-KUNNR.
+  IF SY-SUBRC <> 0.
+    MESSAGE 'Baris MIC tidak ditemukan di SAP. Muat ulang data.'
+      TYPE 'S' DISPLAY LIKE 'W'.
+    RETURN.
+  ENDIF.
+
+  WRITE <A>-MATNR TO LV_MATNR.
+  WRITE <A>-KUNNR TO LV_KUNNR.
+  IF LV_KUNNR IS INITIAL.
+    LV_KUNNR = 'Umum'.
+  ENDIF.
+  CONCATENATE 'Audit Mapping COA' LV_MATNR '/' <A>-MIC '/' LV_KUNNR
+    INTO LV_TITLE SEPARATED BY SPACE.
+
+  LS_AUDIT-ACTION = 'Dibuat'.
+  PERFORM NV_AUDIT_VALUE USING LS_DB-CPUDT LS_DB-CPUTM
+                               LS_DB-USNAM LS_DB-TERM1
+                        CHANGING LS_AUDIT-ON_DATE LS_AUDIT-AT_TIME
+                                 LS_AUDIT-BY_USER LS_AUDIT-TERMINAL.
+  APPEND LS_AUDIT TO LT_AUDIT.
+  LS_AUDIT-ACTION = 'Terakhir diubah'.
+  PERFORM NV_AUDIT_VALUE USING LS_DB-AEDAT LS_DB-PSOTM
+                               LS_DB-AENAM LS_DB-TERM2
+                        CHANGING LS_AUDIT-ON_DATE LS_AUDIT-AT_TIME
+                                 LS_AUDIT-BY_USER LS_AUDIT-TERMINAL.
+  APPEND LS_AUDIT TO LT_AUDIT.
+
+  PERFORM NV_FC USING 'ACTION'   'Aktivitas' 16 CHANGING LT_FCAT.
+  PERFORM NV_FC USING 'ON_DATE'  'Tanggal'   10 CHANGING LT_FCAT.
+  PERFORM NV_FC USING 'AT_TIME'  'Jam'        8 CHANGING LT_FCAT.
+  PERFORM NV_FC USING 'BY_USER'  'User'      12 CHANGING LT_FCAT.
+  PERFORM NV_FC USING 'TERMINAL' 'Terminal'  36 CHANGING LT_FCAT.
+  LS_LAYOUT-NO_ROWMARK = 'X'.
+  LS_LAYOUT-ZEBRA = 'X'.
+
+  CALL FUNCTION 'REUSE_ALV_GRID_DISPLAY_LVC'
+    EXPORTING
+      I_CALLBACK_PROGRAM    = SY-REPID
+      I_GRID_TITLE          = LV_TITLE
+      IS_LAYOUT_LVC         = LS_LAYOUT
+      IT_FIELDCAT_LVC       = LT_FCAT
+      I_SCREEN_START_COLUMN = 4
+      I_SCREEN_START_LINE   = 4
+      I_SCREEN_END_COLUMN   = 102
+      I_SCREEN_END_LINE     = 12
+    TABLES
+      T_OUTTAB              = LT_AUDIT
+    EXCEPTIONS
+      OTHERS                = 1.
+  IF SY-SUBRC <> 0.
+    MESSAGE 'Tampilan audit mapping tidak dapat dibuka.'
+      TYPE 'S' DISPLAY LIKE 'E'.
+  ENDIF.
+ENDFORM.                    "NV_MIC_AUDIT
+
+FORM NV_AUDIT_VALUE USING PV_DATE TYPE D
+                          PV_TIME TYPE T
+                          PV_USER TYPE SY-UNAME
+                          PV_TERM TYPE ZMAP_COA-TERM1
+                 CHANGING CV_DATE TYPE C
+                          CV_TIME TYPE C
+                          CV_USER TYPE SY-UNAME
+                          CV_TERM TYPE ZMAP_COA-TERM1.
+  CV_DATE = '-'.
+  CV_TIME = '-'.
+  CV_USER = '-'.
+  CV_TERM = '-'.
+  IF PV_DATE IS NOT INITIAL.
+    WRITE PV_DATE TO CV_DATE.
+  ENDIF.
+  IF PV_DATE IS NOT INITIAL OR PV_TIME IS NOT INITIAL.
+    WRITE PV_TIME TO CV_TIME.
+  ENDIF.
+  IF PV_USER IS NOT INITIAL.
+    CV_USER = PV_USER.
+  ENDIF.
+  IF PV_TERM IS NOT INITIAL.
+    CV_TERM = PV_TERM.
+  ENDIF.
+ENDFORM.                    "NV_AUDIT_VALUE
 
 *&---------------------------------------------------------------------*
 *&      Form  NV_MAT_ADD : popup rekomendasi material SR / copy MIC
